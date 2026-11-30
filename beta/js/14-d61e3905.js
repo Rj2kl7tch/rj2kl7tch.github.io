@@ -15,7 +15,7 @@ function build(){const R=[];
   const seen=new Set();IDX=R.filter(r=>{const k=r.k+r.sp+r.n+(r.p||'');if(seen.has(k))return false;seen.add(k);return true}).map(r=>Object.assign(r,{q:nrm(r.n)}));return IDX}
 function find(q){q=nrm(q).trim();if(!q)return[];const I=IDX||build(),w=q.split(/\s+/);
   return I.map(r=>{let s=0;if(r.q===q)s=100;else if(r.q.startsWith(q))s=80;else if(w.every(x=>r.q.includes(x)))s=60;else if(r.q.split(/\s+/).some(x=>x.startsWith(w[0])))s=40;if(!s)return null;if(r.k==='p')s+=5;return[s,r]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,25).map(x=>x[1])}
-function open(r){close();if(r.k==='p'){window.NFLH.openLeg({sp:r.sp,id:r.id,m:r.m});return}
+function open(r){close();if(r.k==='p'){if(window.PROFILE){const cur=(document.getElementById('sportsel')||{}).value;if(cur!==r.sp){window.NBAH.setSport(r.sp);setTimeout(()=>PROFILE.open(r.sp,r.id),60)}else PROFILE.open(r.sp,r.id);return}window.NFLH.openLeg({sp:r.sp,id:r.id,m:r.m});return}
   window.NBAH.setSport(r.sp);setTimeout(()=>{if(r.k==='t')location.hash=({nba:'matchups',nfl:'nmatch',nhl:'nhmatch'})[r.sp];else location.hash=r.p},30)}
 const ov=document.createElement('div');ov.id='rjsearch';ov.className='rjsearch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
 ov.innerHTML=`<div class="rjs-box"><div class="rjs-in"><input id="rjsq" type="search" placeholder="Search players, teams, tools…" autocomplete="off" aria-label="Search"><button type="button" class="rjs-x" aria-label="Close search">✕</button></div><div id="rjsr" class="rjs-r" role="listbox"></div></div>`;

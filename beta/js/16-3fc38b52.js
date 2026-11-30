@@ -146,7 +146,7 @@ function render(){if(!window.NBAD||!window.NFLH||!window.NHLH||!window.ROI)retur
   liveCount(s)}
 function bell(){let n=0;try{n=ROI.checklist(sp()).filter(x=>x.score===5).length}catch(e){}const d=document.querySelector('#rjhd .rjdot');if(d){d.hidden=!n;d.textContent=n>9?'9+':n||''}}
 document.addEventListener('click',e=>{const b=e.target.closest('.dash [data-open]');if(!b)return;e.preventDefault();const s=sp(),id=b.dataset.open,m=b.dataset.m;
-  try{if(window.XT&&XT.openPlayer){XT.openPlayer(s,id,m);return}}catch(err){}location.hash=s==='nba'?'props':s==='nfl'?'nprops':'nhprops'});
+  try{if(window.PROFILE){PROFILE.open(s,id);return}if(window.XT&&XT.openPlayer){XT.openPlayer(s,id,m);return}}catch(err){}location.hash=s==='nba'?'props':s==='nfl'?'nprops':'nhprops'});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest&&e.target.closest('.dash tr[data-open]');if(r)r.click()}});
 const run=()=>{paintChips();if(location.hash.slice(1)===HOMEP[sp()]||location.hash===''||location.hash==='#')setTimeout(render,20)};
 header();addEventListener('hashchange',run);const ss=$('sportsel');if(ss)ss.addEventListener('change',()=>setTimeout(run,60));setTimeout(run,0);
