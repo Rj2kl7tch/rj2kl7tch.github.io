@@ -1,0 +1,366 @@
+{
+ "POINTS": {
+  "best": [
+   {
+    "name": "Trae Young",
+    "team": "WSH",
+    "opp": "CHI",
+    "pos": "G",
+    "avg": 17.5,
+    "l5": 15.2,
+    "tr": 28,
+    "pr": 28,
+    "score": 28.0,
+    "grade": "A+",
+    "home": false,
+    "gp": 16
+   },
+   {
+    "name": "Shai Gilgeous-Alexander",
+    "team": "OKC",
+    "opp": "NO",
+    "pos": "G",
+    "avg": 31.1,
+    "l5": 33.6,
+    "tr": 30,
+    "pr": 23,
+    "score": 27.2,
+    "grade": "A+",
+    "home": true,
+    "gp": 15
+   },
+   {
+    "name": "Norman Powell",
+    "team": "CHI",
+    "opp": "WSH",
+    "pos": "G",
+    "avg": 21.2,
+    "l5": 22.6,
+    "tr": 29,
+    "pr": 21,
+    "score": 25.8,
+    "grade": "A",
+    "home": true,
+    "gp": 12
+   }
+  ],
+  "worst": [
+   {
+    "name": "Nikola Jokic",
+    "team": "DEN",
+    "opp": "HOU",
+    "pos": "C",
+    "avg": 24.1,
+    "l5": 26.0,
+    "tr": 5,
+    "pr": 4,
+    "score": 4.6,
+    "grade": "D-",
+    "home": true,
+    "gp": 13
+   },
+   {
+    "name": "Zion Williamson",
+    "team": "NO",
+    "opp": "OKC",
+    "pos": "F",
+    "avg": 21.7,
+    "l5": 23.0,
+    "tr": 6,
+    "pr": 5,
+    "score": 5.6,
+    "grade": "D-",
+    "home": false,
+    "gp": 15
+   },
+   {
+    "name": "Immanuel Quickley",
+    "team": "TOR",
+    "opp": "DET",
+    "pos": "G",
+    "avg": 17.8,
+    "l5": 18.4,
+    "tr": 9,
+    "pr": 3,
+    "score": 6.6,
+    "grade": "D",
+    "home": false,
+    "gp": 13
+   }
+  ],
+  "lab": "PTS ALWD"
+ },
+ "ASSISTS": {
+  "best": [
+   {
+    "name": "Josh Giddey",
+    "team": "CHI",
+    "opp": "WSH",
+    "pos": "G",
+    "avg": 8.5,
+    "l5": 8.6,
+    "tr": 30,
+    "pr": 30,
+    "score": 30.0,
+    "grade": "A+",
+    "home": true,
+    "gp": 14
+   },
+   {
+    "name": "Trae Young",
+    "team": "WSH",
+    "opp": "CHI",
+    "pos": "G",
+    "avg": 8.9,
+    "l5": 9.2,
+    "tr": 29,
+    "pr": 26,
+    "score": 27.8,
+    "grade": "A+",
+    "home": false,
+    "gp": 16
+   },
+   {
+    "name": "Darius Acuff Jr.",
+    "team": "SAC",
+    "opp": "LAL",
+    "pos": "G",
+    "avg": 7.0,
+    "l5": 6.8,
+    "tr": 26,
+    "pr": 28,
+    "score": 26.8,
+    "grade": "A+",
+    "home": false,
+    "gp": 14
+   }
+  ],
+  "worst": [
+   {
+    "name": "Immanuel Quickley",
+    "team": "TOR",
+    "opp": "DET",
+    "pos": "G",
+    "avg": 5.7,
+    "l5": 5.6,
+    "tr": 1,
+    "pr": 2,
+    "score": 1.4,
+    "grade": "F",
+    "home": false,
+    "gp": 13
+   },
+   {
+    "name": "Jamal Murray",
+    "team": "DEN",
+    "opp": "HOU",
+    "pos": "G",
+    "avg": 5.7,
+    "l5": 5.0,
+    "tr": 4,
+    "pr": 5,
+    "score": 4.4,
+    "grade": "D-",
+    "home": true,
+    "gp": 13
+   },
+   {
+    "name": "Devin Booker",
+    "team": "PHX",
+    "opp": "UTAH",
+    "pos": "G",
+    "avg": 5.4,
+    "l5": 6.6,
+    "tr": 3,
+    "pr": 9,
+    "score": 5.4,
+    "grade": "D-",
+    "home": false,
+    "gp": 14
+   }
+  ],
+  "lab": "AST ALWD"
+ },
+ "REBOUNDS": {
+  "best": [
+   {
+    "name": "Josh Giddey",
+    "team": "CHI",
+    "opp": "WSH",
+    "pos": "G",
+    "avg": 5.9,
+    "l5": 7.6,
+    "tr": 29,
+    "pr": 25,
+    "score": 27.4,
+    "grade": "A+",
+    "home": true,
+    "gp": 14
+   },
+   {
+    "name": "Scottie Barnes",
+    "team": "TOR",
+    "opp": "DET",
+    "pos": "F",
+    "avg": 7.4,
+    "l5": 8.0,
+    "tr": 26,
+    "pr": 29,
+    "score": 27.2,
+    "grade": "A+",
+    "home": false,
+    "gp": 10
+   },
+   {
+    "name": "Jarrett Allen",
+    "team": "CLE",
+    "opp": "IND",
+    "pos": "C",
+    "avg": 8.8,
+    "l5": 10.4,
+    "tr": 27,
+    "pr": 27,
+    "score": 27.0,
+    "grade": "A+",
+    "home": true,
+    "gp": 13
+   }
+  ],
+  "worst": [
+   {
+    "name": "Michael Porter Jr.",
+    "team": "BKN",
+    "opp": "ORL",
+    "pos": "F",
+    "avg": 7.1,
+    "l5": 6.6,
+    "tr": 1,
+    "pr": 4,
+    "score": 2.2,
+    "grade": "F",
+    "home": true,
+    "gp": 13
+   },
+   {
+    "name": "Jalen Johnson",
+    "team": "ATL",
+    "opp": "CHA",
+    "pos": "F",
+    "avg": 9.2,
+    "l5": 9.6,
+    "tr": 3,
+    "pr": 2,
+    "score": 2.6,
+    "grade": "F",
+    "home": true,
+    "gp": 12
+   },
+   {
+    "name": "Nikola Jokic",
+    "team": "DEN",
+    "opp": "HOU",
+    "pos": "C",
+    "avg": 10.7,
+    "l5": 11.6,
+    "tr": 5,
+    "pr": 3,
+    "score": 4.2,
+    "grade": "D-",
+    "home": true,
+    "gp": 13
+   }
+  ],
+  "lab": "REB ALWD"
+ },
+ "THREES": {
+  "best": [
+   {
+    "name": "Darius Acuff Jr.",
+    "team": "SAC",
+    "opp": "LAL",
+    "pos": "G",
+    "avg": 3.3,
+    "l5": 3.8,
+    "tr": 28,
+    "pr": 29,
+    "score": 28.4,
+    "grade": "A+",
+    "home": false,
+    "gp": 14
+   },
+   {
+    "name": "Saddiq Bey",
+    "team": "NO",
+    "opp": "OKC",
+    "pos": "F",
+    "avg": 2.3,
+    "l5": 3.6,
+    "tr": 29,
+    "pr": 25,
+    "score": 27.4,
+    "grade": "A+",
+    "home": false,
+    "gp": 16
+   },
+   {
+    "name": "Nickeil Alexander-Walker",
+    "team": "ATL",
+    "opp": "CHA",
+    "pos": "G",
+    "avg": 3.5,
+    "l5": 2.4,
+    "tr": 26,
+    "pr": 25,
+    "score": 25.6,
+    "grade": "A",
+    "home": true,
+    "gp": 15
+   }
+  ],
+  "worst": [
+   {
+    "name": "Immanuel Quickley",
+    "team": "TOR",
+    "opp": "DET",
+    "pos": "G",
+    "avg": 2.6,
+    "l5": 2.6,
+    "tr": 2,
+    "pr": 4,
+    "score": 2.8,
+    "grade": "F",
+    "home": false,
+    "gp": 13
+   },
+   {
+    "name": "Grayson Allen",
+    "team": "CHA",
+    "opp": "ATL",
+    "pos": "G",
+    "avg": 3.4,
+    "l5": 3.4,
+    "tr": 6,
+    "pr": 1,
+    "score": 4.0,
+    "grade": "F",
+    "home": false,
+    "gp": 13
+   },
+   {
+    "name": "Kyshawn George",
+    "team": "WSH",
+    "opp": "CHI",
+    "pos": "F",
+    "avg": 2.4,
+    "l5": 3.0,
+    "tr": 7,
+    "pr": 3,
+    "score": 5.4,
+    "grade": "D-",
+    "home": false,
+    "gp": 16
+   }
+  ],
+  "lab": "3PM ALWD"
+ }
+}

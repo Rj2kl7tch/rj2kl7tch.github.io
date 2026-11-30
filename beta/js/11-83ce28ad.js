@@ -1,0 +1,133 @@
+/* LIVE: in-game tracker with pace-based bet signals (NBA + NFL). Data: ESPN's public scoreboard/summary feeds, polled every 30s.
+   Works where the page may load other sites (the GitHub site). Inside the Claude link those requests are blocked, so it offers demo data. */
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SPORT=()=>($('sportsel')||{}).value||'nba';
+const API={nba:'basketball/nba',nfl:'football/nfl'},BASE='https://site.api.espn.com/apis/site/v2/sports/';
+const GLEN={nba:48,nfl:60},QLEN={nba:12,nfl:15};
+const FIXNFL={WSH:'WAS',LAR:'LA',JAC:'JAX'};
+const norm=s=>String(s||'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+const f1=x=>(Math.round(x*10)/10).toFixed(1),sl=v=>(v>0?'+':'')+v;
+const PENDING=true;  // set to false once live odds are connected
+const S={sp:null,games:[],box:{},t:0,err:null,demo:false,timer:null,busy:false,lines:{},filt:'all'};
+try{S.lines=JSON.parse(localStorage.getItem('live_lines')||'{}')||{}}catch(e){}
+const saveLines=()=>{try{localStorage.setItem('live_lines',JSON.stringify(S.lines))}catch(e){}};
+
+/* ---------- clock ---------- */
+function elapsed(sp,period,clock){const q=QLEN[sp],L=GLEN[sp];const [mm,ss]=String(clock||'0:00').split(':').map(Number);const left=(mm||0)+(ss||0)/60;
+  if(period<=4)return Math.min(L,(period-1)*q+(q-left));return L}  // overtime: treat as full game
+/* ---------- fetch ---------- */
+async function j(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function pull(){if(S.busy||S.demo||PENDING)return;S.busy=true;const sp=S.sp;
+  try{const sb=await j(BASE+API[sp]+'/scoreboard');
+    S.games=(sb.events||[]).map(ev=>{const c=ev.competitions[0],st=ev.status||c.status,h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away'),o=(c.odds||[])[0]||{};
+      const ab=t=>{const x=t.team.abbreviation;return sp==='nfl'?(FIXNFL[x]||x):x};
+      return{id:ev.id,state:st.type.state,detail:st.type.shortDetail,period:st.period,clock:st.displayClock,a:ab(a),h:ab(h),as:+a.score||0,hs:+h.score||0,ou:o.overUnder!=null?+o.overUnder:null,spd:o.details||''}});
+    const live=S.games.filter(g=>g.state==='in');
+    await Promise.all(live.map(async g=>{try{S.box[g.id]=await j(BASE+API[sp]+'/summary?event='+g.id)}catch(e){}}));
+    S.t=Date.now();S.err=null}catch(e){S.err=e.message||'blocked'}
+  S.busy=false;draw()}
+/* ---------- parse box scores into players ---------- */
+function players(sp,g){const B=S.box[g.id];if(!B||!B.boxscore||!B.boxscore.players)return[];const out=[];
+  for(const tm of B.boxscore.players){let t=tm.team.abbreviation;if(sp==='nfl')t=FIXNFL[t]||t;
+    for(const cat of tm.statistics||[]){const lab=(cat.labels||cat.names||[]).map(x=>String(x).toUpperCase());
+      for(const at of cat.athletes||[]){if(at.didNotPlay)continue;const v=k=>{const i=lab.indexOf(k);return i<0?null:at.stats[i]};
+        let p=out.find(x=>x.id===at.athlete.id);if(!p){p={id:at.athlete.id,n:at.athlete.displayName,t,st:{}};out.push(p)}
+        if(sp==='nba'){const num=k=>parseFloat(v(k))||0;p.st.min=num('MIN');p.st.pts=num('PTS');p.st.reb=num('REB');p.st.ast=num('AST');p.st.tpm=parseFloat(String(v('3PT')||'0').split('-')[0])||0;p.st.pf=num('PF')}
+        else{const nm=(cat.name||'').toLowerCase(),num=k=>parseFloat(String(v(k)||'0').split('/')[0])||0;
+          if(nm==='passing')p.st.py=num('YDS');if(nm==='rushing'){p.st.ry=num('YDS');p.st.car=num('CAR')}if(nm==='receiving'){p.st.rcy=num('YDS');p.st.rec=num('REC')}}}}}
+  return out}
+/* ---------- projection + signal ---------- */
+const NBAM=[['pts','Points'],['reb','Rebounds'],['ast','Assists'],['tpm','Threes'],['pra','Pts+Reb+Ast']];
+const NFLM=[['py','Pass Yds'],['ry','Rush Yds'],['rcy','Rec Yds'],['rec','Receptions']];
+function nbaP(n){const D=window.NBAD;if(!D)return null;const k=norm(n);return(D.players||[]).find(P=>norm(P.n)===k)||null}
+function nflP(n){const N=window.NFLH&&window.NFLH.ND;if(!N)return null;const k=norm(n);return(N.players||[]).find(P=>norm(P.n)===k)||null}
+function lineFor(sp,P,m){try{if(sp==='nba')return window.NBAH.lineOf(P,m);return window.NFLH.lineOf(P,window.NFLH.M[m])}catch(e){return null}}
+function signals(sp,g){const E=elapsed(sp,g.period,g.clock),L=GLEN[sp],R=Math.max(0,L-E),out=[],marg=g.hs-g.as,late=g.period>=4;
+  if(E<(sp==='nba'?10:12))return out;
+  for(const p of players(sp,g)){
+    if(sp==='nba'){const P=nbaP(p.n);if(!P||!P.mp10)continue;const m=p.st.min||0;if(m<4)continue;
+      const expS=P.mp10/L,liveS=E>0?m/E:expS;let share=.5*liveS+.5*expS;const foul=p.st.pf>=5||(p.st.pf>=4&&g.period<=3);if(foul)share*=.75;
+      const blow=late&&Math.abs(marg)>=20&&P.mp10>=24;if(blow)share*=.4;const remMin=share*R;
+      for(const [k,lab] of NBAM){const cur=k==='pra'?p.st.pts+p.st.reb+p.st.ast:p.st[k];const sea=k==='pra'?(P.l10.pts+P.l10.reb+P.l10.ast):P.l10[k];if(sea==null)continue;
+        const line=lineFor(sp,P,k);if(line==null)continue;const key=g.id+'|'+p.n+'|'+k,user=S.lines[key];const L2=user!=null?user:line;
+        const sr=sea/P.mp10,lr=m>0?cur/m:sr,w=m/(m+20),rate=w*lr+(1-w)*sr,proj=cur+rate*remMin;
+        const over=proj>L2;if(cur>L2)continue;               // over already cashed / under already lost
+        const scale=Math.max(1.5,L2*.18),edge=Math.abs(proj-L2);if(edge<scale)continue;
+        const checks=[['Pace',`on pace for ${f1(proj)}`,true],
+          ['Minutes',over?(liveS>=expS*.9&&!foul&&!blow?`${f1(m)} min, on his usual workload`:`${f1(m)} min, playing less than usual`):(foul?`${p.st.pf} fouls`:blow?'blowout, starters may sit':liveS<=expS*1.05?`${f1(m)} min, normal or light`:`${f1(m)} min, playing a lot`),over?(liveS>=expS*.9&&!foul&&!blow):(foul||blow||liveS<=expS*1.05)],
+          ['Rate',`${f1(lr*36)} per 36 tonight vs ${f1(sr*36)} usual`,over?lr>=sr*.9:lr<=sr*1.1]];
+        out.push({sp,g,n:p.n,t:p.t,lab,k,side:over?'Over':'Under',line:L2,book:user!=null,cur,proj,edge,scale,checks,key,ctx:`${f1(m)} min · ${p.st.pf} PF`})}}
+    else{const P=nflP(p.n);if(!P)continue;
+      for(const [k,lab] of NFLM){const cur=p.st[k];if(cur==null)continue;const mm=window.NFLH.M[k];if(!mm||!mm.pos.includes(P.pos))continue;
+        const vals=P.logs.slice(-6).map(mm.g),avg=vals.reduce((a,b)=>a+b,0)/Math.max(1,vals.length);if(avg<(k==='rec'?2:20))continue;
+        const line=lineFor(sp,P,k);if(line==null)continue;const key=g.id+'|'+p.n+'|'+k,user=S.lines[key];const L2=user!=null?user:line;
+        const live=E>0?cur*L/E:avg,w=Math.min(.5,E/L),per=w*live+(1-w)*avg,proj=cur+per*R/L;
+        const over=proj>L2;if(cur>L2)continue;const scale=k==='rec'?Math.max(1,L2*.15):Math.max(8,L2*.15),edge=Math.abs(proj-L2);if(edge<scale)continue;
+        const blow=late&&Math.abs(marg)>=17,trail=(p.t===g.h?marg:-marg)<0;
+        const checks=[['Pace',`on pace for ${f1(proj)}`,true],['Usual',`${f1(avg)} avg last 6`,over?avg>=L2*.9:avg<=L2*1.1],
+          ['Script',blow?'blowout, could get pulled or run out the clock':trail?(k==='py'||k==='rcy'||k==='rec'?'trailing, should throw more':'trailing, may run less'):(k==='ry'?'leading, should run more':'leading, may throw less'),
+            over?(!blow&&(trail?k!=='ry':k==='ry')):(blow||(trail?k==='ry':k!=='ry'))]];
+        out.push({sp,g,n:p.n,t:p.t,lab,k,side:over?'Over':'Under',line:L2,book:user!=null,cur,proj,edge,scale,checks,key,ctx:''})}}}
+  /* game total + spread */
+  const tot=g.as+g.hs,pre=g.ou;
+  if(pre){const proj=tot+R*(.5*tot/Math.max(E,1)+.5*pre/L),d=proj-pre,sc=sp==='nba'?6:6;
+    if(Math.abs(d)>=sc)out.push({sp,g,n:`${g.a} @ ${g.h}`,t:'',lab:'Game total',k:'tot',side:d>0?'Over':'Under',line:pre,book:false,cur:tot,proj,edge:Math.abs(d),scale:sc,game:1,key:g.id+'|tot',
+      checks:[['Pace',`on pace for ${f1(proj)} points`,true],['Scoring',`${f1(tot/Math.max(E,1)*L)} full-game pace vs ${pre} total`,(d>0)===(tot/Math.max(E,1)*L>pre)],['Time',`${f1(R)} min left`,R<=L*.6]],ctx:''})}
+  return out}
+const strength=s=>{const al=s.checks.filter(c=>c[2]).length,r=s.edge/s.scale;return r>=1.8&&al===3?['Strong','g']:r>=1.3&&al>=2?['Moderate','y']:['Early','n']};
+/* ---------- render ---------- */
+function card(s){const [st,cls]=strength(s),al=s.checks.filter(c=>c[2]).length,g=s.g;
+  return `<article class="pc lvs ${cls}"><div class="lvh"><span class="lvst ${cls}">${st} signal · ${al}/3 aligned</span><span class="mu">${esc(g.a)} ${g.as} · ${esc(g.h)} ${g.hs} · ${esc(g.detail)}</span></div>
+   <div class="lvt"><b>${esc(s.n)} ${s.side} ${s.line} ${esc(s.lab)}</b>${s.t?`<span class="mu">${esc(s.t)}${s.ctx?' · '+esc(s.ctx):''}</span>`:''}</div>
+   <div class="lvnums"><div><span>Now</span><b>${s.k==='tot'?s.cur:fmt(s.cur)}</b></div><div><span>On pace for</span><b class="${s.side==='Over'?'u':'d'}">${f1(s.proj)}</b></div><div><span>${s.book?'Your line':'Pregame line'}</span><b>${s.line}</b></div></div>
+   <ul class="lvc">${s.checks.map(c=>`<li class="${c[2]?'ok':'no'}">${c[2]?'✓':'✗'} <b>${c[0]}</b> ${esc(c[1])}</li>`).join('')}</ul>
+   ${s.game?'':`<label class="lvin">Your book's live line <input type="text" inputmode="decimal" data-lk="${esc(s.key)}" value="${s.book?s.line:''}" placeholder="${s.line}"></label>`}
+   <button type="button" class="btn alt lvsave" data-savebet="${esc(JSON.stringify(s.game?{sp:s.sp,type:'total',side:s.side,line:String(s.line),player:`${g.a} @ ${g.h}`,ga:g.a,gh:g.h,odds:'-110'}:{sp:s.sp,type:'prop',player:s.n,stat:s.lab,side:s.side,line:String(s.line),odds:'-110',tm:s.t}))}">Save as live bet</button></article>`}
+const fmt=v=>Number.isInteger(v)?v:f1(v);
+function draw(){const o=$('liveout');if(!o)return;const sp=S.sp;
+  if(PENDING&&!S.demo){o.innerHTML=`<div class="pc lvpend"><span class="lvst y">Pending</span><h3>Live signals are coming soon</h3><p class="mu">Live in-game signals turn on once live sportsbook odds are connected. They'll show players and games running well ahead of or behind their line while the game is on, with a strength rating and 3 checks.</p><button type="button" class="btn alt" data-lvdemo="1">Preview with demo data</button></div>`;
+    const db=o.querySelector('[data-lvdemo]');if(db)db.onclick=()=>{S.demo=true;demo();draw()};return}
+  if(sp!=='nba'&&sp!=='nfl'){o.innerHTML='<div class="empty">Live tracking is on for NBA and NFL. Switch the sport at the top.</div>';return}
+  const live=S.games.filter(g=>g.state==='in'),up=S.games.filter(g=>g.state==='pre'),done=S.games.filter(g=>g.state==='post');
+  let sig=[];live.forEach(g=>{sig=sig.concat(signals(sp,g))});
+  {const best={};sig.forEach(x=>{const k=x.g.id+'|'+x.n;if(!best[k]||x.edge/x.scale>best[k].edge/best[k].scale)best[k]=x});sig=Object.values(best)}
+  sig.sort((a,b)=>{const r=x=>({Strong:0,Moderate:1,Early:2})[strength(x)[0]];return r(a)-r(b)||b.edge/b.scale-a.edge/a.scale});
+  const shown=sig.filter(s=>S.filt==='all'||strength(s)[0]!=='Early').slice(0,40);
+  const ago=S.t?Math.round((Date.now()-S.t)/1000):null;
+  const blocked=S.err&&!S.demo;
+  o.innerHTML=`<div class="pc lvbar"><span class="lvdot${S.demo?' demo':blocked?' off':''}"></span><div><b>${S.demo?'Demo data':blocked?'Live data is blocked here':live.length?live.length+' game'+(live.length>1?'s':'')+' live':'No games live right now'}</b>
+    <small>${S.demo?'Made-up numbers so you can see how signals look.':blocked?`Live scores load on your GitHub site: <a href="https://rj2kl7tch.github.io/beta/" target="_blank" rel="noopener">rj2kl7tch.github.io/beta</a>`:ago!=null?`Updated ${ago}s ago · refreshes every 30 seconds`:'Loading…'}</small></div>
+    <button type="button" class="btn alt lvdemo" data-lvdemo="1">${S.demo?'Back to live':'Show demo'}</button></div>
+   <div class="segs lvf">${[['all','All signals'],['strong','Moderate + Strong']].map(([k,l])=>`<button type="button" class="seg${S.filt===k?' on':''}" data-lvf="${k}">${l}</button>`).join('')}</div>
+   ${shown.length?shown.map(card).join(''):`<div class="empty">${live.length||S.demo?'No signals yet. They show up once a player or game is clearly ahead of or behind pace (after about the first quarter).':'Signals show up here once games tip off.'}</div>`}
+   ${live.length||up.length||done.length?`<h3 class="lvh3">Games</h3><div class="lvg">${live.concat(up,done).map(g=>`<div class="lvgm ${g.state}"><span>${esc(g.a)} <b>${g.state==='pre'?'':g.as}</b></span><span>${esc(g.h)} <b>${g.state==='pre'?'':g.hs}</b></span><small>${esc(g.detail)}${g.ou?' · O/U '+g.ou:''}</small></div>`).join('')}</div>`:''}
+   <p class="note">How it works: each player's final number is projected from what he has now plus his per-minute rate (tonight blended with his last 10) times the minutes he should still play, cut for foul trouble and blowouts. A signal needs the projection to beat the line by about 15% of the line. "Aligned" counts how many of the 3 checks agree. The line is the pregame line from Props until you type your book's live line. Not a guarantee; live lines move fast.</p>`;
+  o.querySelectorAll('[data-lk]').forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);if(isFinite(v))S.lines[i.dataset.lk]=v;else delete S.lines[i.dataset.lk];saveLines();draw()});
+  o.querySelectorAll('[data-lvf]').forEach(b=>b.onclick=()=>{S.filt=b.dataset.lvf;draw()});
+  const db=o.querySelector('[data-lvdemo]');if(db)db.onclick=()=>{S.demo=!S.demo;if(S.demo)demo();else{S.games=[];S.box={};S.err=null;pull()}draw()}}
+/* ---------- demo: tonight's real players with made-up in-game numbers ---------- */
+function demo(){const sp=S.sp;S.games=[];S.box={};let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  if(sp==='nba'){const D=window.NBAD;const G=(D.games||[]).slice(0,2);G.forEach((gm,i)=>{const id='demo'+i,per=3,clock='2:00',E=elapsed('nba',per,clock);
+      const mk=t=>(D.players||[]).filter(P=>P.t===t&&P.mp10>=14).slice(0,8).map(P=>{const m=P.mp10*E/48*(0.85+rnd()*.3),z=s=>Math.max(0,Math.round(P.l10[s]/P.mp10*m*(0.6+rnd()*0.8)));
+        return{athlete:{id:P.n,displayName:P.n},stats:[String(Math.round(m)),String(z('pts')),String(z('reb')),String(z('ast')),z('tpm')+'-'+(z('tpm')+3),String(Math.floor(rnd()*5))]}});
+      const box={boxscore:{players:[gm.away,gm.home].map(t=>({team:{abbreviation:t},statistics:[{labels:['MIN','PTS','REB','AST','3PT','PF'],athletes:mk(t)}]}))}};
+      const sc=t=>Math.round(226.5/2*E/48*(0.9+rnd()*0.2));
+      S.games.push({id,state:'in',detail:'Q3 2:00',period:per,clock,a:gm.away,h:gm.home,as:sc(gm.away),hs:sc(gm.home),ou:226.5,spd:''});S.box[id]=box})}
+  else{const N=window.NFLH.ND;const G=(N.games||[]).filter(g=>!g.done).slice(0,1);G.forEach((gm,i)=>{const id='demo'+i,per=3,clock='5:00',E=elapsed('nfl',per,clock);
+      const pick=t=>(N.players||[]).filter(P=>P.t===t&&['QB','RB','WR','TE'].includes(P.pos)).slice(0,6);
+      const cats=t=>{const ps=pick(t);const g6=(P,f)=>P.logs.slice(-6).reduce((a,l)=>a+f(l),0)/6;const r=()=>0.4+rnd()*1.2;
+        return[{name:'passing',labels:['C/ATT','YDS'],athletes:ps.filter(P=>P.pos==='QB').map(P=>({athlete:{id:P.n,displayName:P.n},stats:['15/24',String(Math.round(g6(P,l=>l[3])*E/60*r()))]}))},
+          {name:'rushing',labels:['CAR','YDS'],athletes:ps.filter(P=>P.pos!=='WR').map(P=>({athlete:{id:P.n+'r',displayName:P.n},stats:['8',String(Math.round(g6(P,l=>l[8])*E/60*r()))]}))},
+          {name:'receiving',labels:['REC','YDS'],athletes:ps.filter(P=>P.pos!=='QB').map(P=>({athlete:{id:P.n+'c',displayName:P.n},stats:[String(Math.round(g6(P,l=>l[11])*E/60*r())),String(Math.round(g6(P,l=>l[12])*E/60*r()))]}))}]};
+      S.games.push({id,state:'in',detail:'Q3 5:00',period:per,clock,a:gm.away||gm.a,h:gm.home||gm.h,as:17,hs:13,ou:44.5,spd:''});
+      S.box[id]={boxscore:{players:[S.games[0].a,S.games[0].h].map(t=>({team:{abbreviation:t},statistics:cats(t)}))}}})}
+  S.t=Date.now()}
+/* ---------- lifecycle ---------- */
+function start(){const sp=SPORT();if(S.sp!==sp){S.sp=sp;S.games=[];S.box={};S.demo=false;S.err=null}
+  draw();if(!S.demo)pull();clearInterval(S.timer);S.timer=setInterval(()=>{if(location.hash==='#live'&&!document.hidden){if(!S.demo)pull();else draw()}},30000)}
+function stop(){clearInterval(S.timer);S.timer=null}
+const run=()=>{if(location.hash==='#live')start();else stop()};
+addEventListener('hashchange',run);const ss=$('sportsel');if(ss)ss.addEventListener('change',()=>setTimeout(run,40));run();
+})();
