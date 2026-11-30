@@ -11,7 +11,7 @@ const dec=a=>{a=parseInt(String(a).replace(/[^\d+-]/g,''),10);if(!isFinite(a)||M
 const ready=()=>window.S3&&window.NBAD&&window.NFLH&&window.NHLH&&window.XT&&window.ROI;
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b\.?/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
 const tile=(s,t)=>`<span class="tt" style="${S3.avs(s,t)}">${esc(t)}</span>`;
-const pav=(s,t,n)=>`<span class="pav" style="${S3.avs(s,t)}">${esc(S3.ini(n))}</span>`;
+const pav=(s,t,n)=>`<span class="pav" data-pk="${s}|${esc(n)}" style="${S3.avs(s,t)}">${esc(S3.ini(n))}</span>`;
 const MAIN={nba:[['pts','Points'],['reb','Rebounds'],['ast','Assists']],nfl:null,nhl:[['pts','Points'],['sog','Shots on Goal']]};
 const nflMain=P=>P.pos==='QB'?[['py','Pass Yds']]:P.pos==='RB'?[['ry','Rush Yds'],['rcy','Rec Yds']]:[['rcy','Rec Yds'],['rec','Receptions']];
 const mainOf=(s,P)=>s==='nfl'?nflMain(P):MAIN[s];
@@ -121,10 +121,13 @@ window.SHARECARD=function(s,r){const W=1080,Hh=1350,c=document.createElement('ca
   v.forEach((y,i)=>{const h=Math.max(0,y/mx*bh);x.fillStyle=y>r.line?'#16E77A':'#FF5364';x.fillRect(bx+i*bw+8,by-h,bw-16,h);x.fillStyle='#fff';x.font=F('800',24);x.textAlign='center';x.fillText(String(y),bx+i*bw+bw/2,by+34);x.textAlign='left'});
   const ly=by-r.line/mx*bh;x.strokeStyle='rgba(255,255,255,.7)';x.setLineDash([12,10]);x.lineWidth=3;x.beginPath();x.moveTo(70,ly);x.lineTo(W-70,ly);x.stroke();x.setLineDash([]);
   x.fillStyle='#8D9BAD';x.font=F('600',24);x.fillText('rj2kl7tch.github.io · research only, not a guarantee',70,1300);
-  c.toBlob(async blob=>{const name=(r.P.n+'_'+r.lab).replace(/[^A-Za-z0-9]+/g,'_')+'.png';const file=new File([blob],name,{type:'image/png'});
+  const ph=window.PIMG&&PIMG.src(s+'|'+r.P.n);
+  const drawPh=()=>new Promise(ok=>{if(!ph)return ok();const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const tc=document.createElement('canvas');tc.width=tc.height=2;tc.getContext('2d').drawImage(im,0,0,2,2);tc.toDataURL()}catch(e){return ok()}try{x.save();x.beginPath();x.arc(890,250,120,0,Math.PI*2);x.closePath();x.clip();const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,Math.max(0,(im.height-m)*.15),m,m,770,130,240,240);x.restore();
+      x.strokeStyle='#08A9FF';x.lineWidth=6;x.beginPath();x.arc(890,250,120,0,Math.PI*2);x.stroke()}catch(e){try{x.restore()}catch(_){}}ok()};im.onerror=()=>ok();im.src=ph.u});
+  drawPh().then(()=>c.toBlob(async blob=>{const name=(r.P.n+'_'+r.lab).replace(/[^A-Za-z0-9]+/g,'_')+'.png';const file=new File([blob],name,{type:'image/png'});
     try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`${r.P.n} ${side} ${r.line} ${r.lab}`});return}}catch(e){}
     const url=URL.createObjectURL(blob);const ov=document.createElement('div');ov.className='shov';ov.innerHTML=`<div class="shbox"><img src="${url}" alt="Share card"><div class="shb"><a class="btn" href="${url}" download="${name}">Download</a><button type="button" class="btn alt" data-shx>Close</button></div></div>`;
-    document.body.appendChild(ov);ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-shx]')){ov.remove();URL.revokeObjectURL(url)}})},'image/png')};
+    document.body.appendChild(ov);ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-shx]')){ov.remove();URL.revokeObjectURL(url)}})},'image/png'))};
 
 /* ---------- routing + bell ---------- */
 const PAGES={alerts:renderAlerts,brief:renderBrief,injimp:renderInj,watch:renderWatch,board:renderBoard};

@@ -58,7 +58,7 @@ function extra(s,x){const P=player(s,x.id);if(!P)return{};const o={P,ser:seriesO
 const avs=(s,t)=>{try{return s==='nba'?NBAH.avs({t}):s==='nfl'?NFLH.avs(t):NHLH.avs(t)}catch(e){return''}};
 const tile=(s,t,cls)=>`<span class="tt ${cls||''}" style="${avs(s,t)}">${esc(t)}</span>`;
 const ini=n=>String(n||'').replace(/[^A-Za-z .'-]/g,'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-const avatar=(s,x)=>`<span class="pav" style="${avs(s,x.t)}">${esc(ini(x.name))}</span>`;
+const avatar=(s,x)=>`<span class="pav" data-pk="${s}|${esc(x.name)}" style="${avs(s,x.t)}">${esc(ini(x.name))}</span>`;
 function spark(v,line,w,h,cls){if(!v||v.length<2)return'';const mx=Math.max(...v,line||0)*1.1||1,mn=0,X=i=>i*(w/(v.length-1)),Y=y=>h-2-(y-mn)/(mx-mn)*(h-4);
   const d=v.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join(' ');
   return `<svg class="spk ${cls||''}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${line!=null?`<line x1="0" x2="${w}" y1="${Y(line).toFixed(1)}" y2="${Y(line).toFixed(1)}" class="ln"/>`:''}<path d="${d} L${w} ${h} L0 ${h}Z" class="ar"/><path d="${d}" class="st"/></svg>`}
