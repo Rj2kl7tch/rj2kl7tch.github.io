@@ -632,6 +632,8 @@ details.badd .bform{border:0;padding:0;margin:10px 0 0;background:none}
 .clv{margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--card2);font-size:13px;border-left:4px solid var(--muted)}.clv.g{border-color:var(--g)}.clv.r{border-color:var(--red)}.clv i{color:var(--muted);font-style:normal}
 .mvh{display:flex;justify-content:space-between;gap:8px;align-items:center}.mvl{font-size:13px;margin-top:4px}
 .tprec{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}
+
+.ckl{display:grid;gap:4px;margin-top:8px}.ckl div{font-size:13px;padding:6px 8px;border-radius:8px;background:var(--card2)}.ckl .ok b{color:var(--g)}.ckl .no b{color:var(--red)}.ckl small{color:var(--muted)}
 </style>
 <div class="w">
 <div class="top"><div class="tl"><button type="button" id="menubtn" class="menu" hidden aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="pardot" id="pardot" hidden></i></button><div class="brand">RJ2KL7TCH</div></div><select id="sportsel" class="sportsel" aria-label="Sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option></select><div class="tr"><a class="cta" href="https://dubclub.win/af/afl-bgmtj/" target="_blank" rel="noopener">Join <span class="lg">the </span>Discord</a><button type="button" class="gearbtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
@@ -665,6 +667,12 @@ details.badd .bform{border:0;padding:0;margin:10px 0 0;background:none}
 </div>
 <div id="nhdetail" hidden></div>
 </main>
+<main id="pg-check" class="page" hidden>
+<h1>My <span>5 Steps</span></h1><p class="lead">Props that pass 4 or 5 of your steps: matchup, role, hit rate, supporting cast and game total.</p>
+<div id="ckout"></div>
+<p class="note">Research and entertainment only. 21+, please bet responsibly.</p>
+</main>
+
 <main id="pg-roi" class="page" hidden>
 <h1>Best <span>ROI</span></h1><p class="lead">Tonight's props ranked by expected return at the best posted price.</p>
 <div id="roiout"></div>
@@ -2438,7 +2446,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<
 const imp=a=>a>0?100/(a+100):-a/(-a+100),roiAt=(p,a)=>{const d=a>0?1+a/100:1+100/-a;return p*(d-1)-(1-p)},fp=a=>a==null?'–':(a>0?'+'+a:''+a);
 function fair(bk){const R=(bk.bk||[]).filter(r=>r[1]!=null&&r[2]!=null).map(r=>{const o=imp(r[1]),u=imp(r[2]);return o/(o+u)});return R.length?R.reduce((x,y)=>x+y,0)/R.length:(bk.o!=null&&bk.u!=null?imp(bk.o)/(imp(bk.o)+imp(bk.u)):null)}
 const tfmt=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||''));if(!m)return t||'';const h=+m[1];return((h+11)%12+1)+':'+m[2]+(h>=12?' PM':' AM')};
-function pool(sp){const X=window.XT,F=window.NFLH;if(sp==='nba'){const D=window.NBAD,H=window.NBAH;return D.players.filter(P=>H.gameOf(P.t)).flatMap(P=>H.MKTS.map(([k,l])=>({P,id:P.t+'|'+P.n,m:k,lab:l,vals:H.logsOf(P,k,10).map(x=>x.v),opp:H.oppOf(P.t),time:tfmt((H.gameOf(P.t)||{}).time)})))}
+function pool(sp){const X=window.XT,F=window.NFLH;if(sp==='nba'){const D=window.NBAD,H=window.NBAH;return D.players.filter(P=>H.gameOf(P.t)).flatMap(P=>H.MKTS.map(([k,l])=>({P,id:P.t+'|'+P.n,m:k,lab:l,vals:H.logsOf(P,k,10).map(x=>x.v),opp:H.oppOf(P.t),time:tfmt((H.gameOf(P.t)||{}).tip||(H.gameOf(P.t)||{}).time)})))}
   if(sp==='nfl'){return F.ND.players.filter(P=>F.gameOf(P.t)).flatMap(P=>F.MK.map(k=>({P,id:P.t+'|'+P.n,m:k,lab:F.M[k].l,vals:F.vals(P,F.M[k]).slice(-10),opp:F.oppOf(P.t),time:tfmt((F.gameOf(P.t)||{}).time)})))}return[]}
 function compute(sp){if(sp==='nhl'&&window.NHLROI)return window.NHLROI().map(x=>({sp,name:x.P.n,t:x.P.t,opp:'',lab:x.m.l,m:x.k,id:x.P.t+'|'+x.P.n,side:x.sd,line:x.line,pr:x.pr,book:x.bn,p:x.p,roi:x.roi,hr:x.hr,n:x.n}));
   const X=window.XT,F=window.NFLH,out=[];if(!X||!F)return out;
@@ -2460,6 +2468,61 @@ function render(){const box=$('roiout');if(!box)return;const sp=(($('sportsel')|
    ${x.roi>.2?'<p class="mu" style="margin:6px 0 0">Very big edge: double-check the line and injuries before betting.</p>':''}</article>`).join('')||`<div class="empty">No ${sp.toUpperCase()} prices posted yet. Kalshi player props usually open in the afternoon; odds update every 2 hours.</div>`);
   box.querySelectorAll('#roik2 .mk').forEach(b=>b.onclick=()=>{ST.k=b.dataset.k;render()});$('roils2').onchange=e=>{ST.ls=e.target.checked;render()};
   box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.r];window.SIDE=x.side;try{localStorage.setItem('side',x.side)}catch(_){}window.PAR.ret='roi';window.NFLH.openLeg({sp,id:x.id,m:x.m})})}
+
+/* ---------- RJ's 5-step checklist, scored for every prop with a posted price ----------
+ 1 Matchup: opponent bottom 10 in the stat for an over (rank 21+ of 30 / 23+ of 32), top 10 for an under
+ 2 Role: over = top-2 option on his team in that stat with big minutes; under = lower-volume role
+ 3 Hit rate: 70%+ of the last 10 for the side AND trending his way (last 5 at least as good as the 5 before)
+ 4 Supporting cast (closest data proxy): NBA minutes steady/rising; NFL receivers need the QB playing well, rushers steady carries,
+   QBs their top receiver healthy; NHL skates with a top-3 team scorer or on the top power play
+ 5 Game total: over when the game total is at or above tonight's typical total for that sport, under when at or below
+ Odds must be in RJ's -200 to +137 range. */
+const SUMK={pra:['pts','reb','ast'],pr:['pts','reb'],pa:['pts','ast'],ra:['reb','ast'],stocks:['stl','blk']};
+const nbaStat=(P,k,w)=>(SUMK[k]||[k]).reduce((a,x)=>a+((P[w]||{})[x]||0),0);
+function totals(sp){const X=window.XT,T={};let G=[];if(sp==='nba')G=(window.NBAD.games||[]);else if(sp==='nfl')G=(window.NFLH.ND.games||[]);else G=(window.NHLH.HD.games||[]);
+  const gof=t=>sp==='nba'?window.NBAH.gameOf(t):sp==='nfl'?window.NFLH.gameOf(t):window.NHLH.gameOf(t);
+  return{of:t=>{const g=gof(t);if(!g)return null;const o=X.gameOdds(sp,g.away,g.home);return o&&o.tot?o.tot.o[0]:(g.total||null)}}}
+function median(a){a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null}
+function cands(sp){if(sp==='nhl'){const H=window.NHLH;return H.HD.players.filter(P=>H.gameOf(P.t)).flatMap(P=>H.MK.map(k=>({P,id:P.t+'|'+P.n,m:k,lab:H.M[k].l,vals:H.vals(P,H.M[k]).slice(-10),opp:H.oppOf(P.t),time:(H.gameOf(P.t)||{}).time||''})))}return pool(sp)}
+function checklist(sp){const X=window.XT,TT=totals(sp),out=[];if(!X)return out;const C=cands(sp);
+  const med=median([...new Set(C.map(c=>c.P.t))].map(t=>TT.of(t))),sz=sp==='nba'?30:32,soft=sp==='nba'?21:23;
+  const team={};C.forEach(c=>{(team[c.P.t+'|'+c.m]=team[c.P.t+'|'+c.m]||[]).push(c)});
+  C.forEach(c=>{const bk=X.bookFor(sp,c.P.n,c.m);if(!bk||bk.l==null)return;const ij=X.injOf&&X.injOf(sp,c.P.t,c.P.n);if(ij&&/out|suspen|doubt/i.test(ij[2]))return;
+    const P=c.P,line=bk.l,tot=TT.of(P.t);
+    let rk=16;try{rk=sp==='nba'?window.NBAH.mscore(P,c.m):sp==='nfl'?window.NFLH.oppRank(P,window.NFLH.M[c.m]):window.NHLH.oppRank(P,window.NHLH.M[c.m])}catch(e){}
+    const mates=(team[P.t+'|'+c.m]||[]).map(x=>({n:x.P.n,v:sp==='nba'?nbaStat(x.P,c.m,'l10'):x.vals.length?x.vals.reduce((a,b)=>a+b,0)/x.vals.length:0})).sort((a,b)=>b.v-a.v),pos=mates.findIndex(x=>x.n===P.n)+1;
+    let pp=0,tl=false,ql=null;if(sp==='nhl'){const L=P.logs.slice(-10);pp=L.reduce((a,l)=>a+(+l[15]||0),0)/Math.max(L.length,1);tl=!!(P.logs[P.logs.length-1]||[])[17]}
+    ['Over','Under'].forEach(sd=>{const pr=sd==='Over'?bk.o:bk.u;if(pr==null||pr<-200||pr>137)return;const ov=sd==='Over',S=[];
+      S.push({k:'Matchup',ok:ov?rk>=soft:rk<=10,why:`opp. rank #${Math.round(rk)} of ${sz}`});
+      let role,rw;if(sp==='nba'){role=ov?pos>0&&pos<=2&&P.mp10>=28:(pos>=3||P.mp10<24);rw=`#${pos} on ${P.t} in this stat · ${P.mp10} min`}
+        else if(sp==='nfl'){role=ov?pos===1:pos>=2;rw=`#${pos} on ${P.t} in this stat`}
+        else{role=ov?(pos>0&&pos<=2)||pp>=2.5:(pos>=4&&pp<1);rw=`#${pos} on ${P.t} · ${pp.toFixed(1)} PP min`}
+      S.push({k:'Role',ok:!!role,why:rw});
+      const v=c.vals,hit=x=>ov?x>line:x<line,h=v.filter(hit).length,h5=v.slice(-5).filter(hit).length,hp=v.slice(-10,-5).filter(hit).length;
+      S.push({k:'Hit rate',ok:v.length>=8&&h/v.length>=.7&&h5>=hp,why:`${h}/${v.length} · last 5: ${h5}/5`});
+      let cs=false,cw='';if(sp==='nba'){cs=ov?P.mp5>=P.mp-1:P.mp5<=P.mp+1;cw=`minutes ${P.mp5} last 5 vs ${P.mp} season`}
+      else if(sp==='nfl'){const F=window.NFLH,TM=F.ND.players.filter(x=>x.t===P.t),avgK=(x,i,n)=>{const L=n?x.logs.slice(-n):x.logs;return L.length?L.reduce((a,l)=>a+(+l[i]||0),0)/L.length:0};
+        if(['rcy','rec'].includes(c.m)){const qb=TM.filter(x=>x.pos==='QB').sort((a,b)=>avgK(b,3)-avgK(a,3))[0];if(qb){const r3=avgK(qb,3,3),se=avgK(qb,3);cs=ov?r3>=.9*se:r3<.9*se;cw=`QB ${qb.n} ${r3.toFixed(0)} pass yds last 3 vs ${se.toFixed(0)}`}}
+        else if(c.m==='py'){const wr=TM.filter(x=>x.pos!=='QB').sort((a,b)=>avgK(b,12)-avgK(a,12))[0],wi=wr&&X.injOf&&X.injOf('nfl',P.t,wr.n);cs=ov?!wi:!!wi;cw=wr?`top target ${wr.n} ${wi?wi[2]:'healthy'}`:''}
+        else{const c3=avgK(P,9,3),cse=avgK(P,9);cs=ov?c3>=cse:c3<cse;cw=`carries ${c3.toFixed(1)} last 3 vs ${cse.toFixed(1)}`}}
+      else{cs=ov?(tl||pp>=2):(!tl&&pp<1);cw=tl?'skates with a top-3 scorer':pp>=2?'top power play':'depth role'}
+      S.push({k:'Supporting cast',ok:!!cs,why:cw});
+      S.push({k:'Game total',ok:tot!=null&&med!=null&&(ov?tot>=med:tot<=med),why:tot!=null?`total ${tot} (tonight's typical ${med})`:'no total posted'});
+      const sc=S.filter(x=>x.ok).length;if(sc>=4)out.push({sp,name:P.n,t:P.t,opp:c.opp,time:c.time,lab:c.lab,m:c.m,id:c.id,side:sd,line,pr,book:sd==='Over'?bk.ob:bk.ub,score:sc,steps:S,hr:v.length?h/v.length:0,inj:ij?ij[2]:''})})});
+  return out.sort((a,b)=>b.score-a.score||b.hr-a.hr)}
+const CK={k:'all',res:{}};
+function renderCheck(){const box=$('ckout');if(!box)return;const sp=(($('sportsel')||{}).value)||'nba';
+  if(!CK.res[sp]){box.innerHTML='<div class="empty">Checking every prop against your 5 steps…</div>';setTimeout(()=>{CK.res[sp]=checklist(sp);renderCheck()},30);return}
+  const all=CK.res[sp],L=all.filter(x=>CK.k==='all'||String(x.score)===CK.k);
+  box.innerHTML=`<div class="segs" id="ckk" style="margin:4px 0 10px">${[['all','All'],['5','5 of 5'],['4','4 of 5']].map(([k,l])=>`<button class="seg${CK.k===k?' on':''}" data-k="${k}" type="button">${l} (${k==='all'?all.length:all.filter(x=>String(x.score)===k).length})</button>`).join('')}</div>
+  <p class="mu">Every ${sp.toUpperCase()} prop with a posted price in your -200 to +137 range, run through your 5 steps. Step 4 uses the closest stat we have (see each card).</p>`+
+  (L.slice(0,40).map((x,i)=>`<article class="pc"><div class="podw"><span class="pbad ${x.score===5?'g':'y'}" style="margin:0">${x.score}/5</span><div style="min-width:0"><div class="nm"><button type="button" class="lname" data-c="${i}">${esc(x.name)} ›</button></div><div class="mu">${esc(x.t)} vs ${esc(x.opp)}${x.time?' · '+esc(x.time):''}</div></div>${window.NBAH.starBtn(sp,x.id,x.m)}</div>
+   <div class="podp"><b class="${x.side==='Over'?'ov':'un'}">${x.side} ${x.line}</b> ${esc(x.lab)} <span class="mu" style="font-size:14px">${fp(x.pr)} ${esc(x.book||'')}</span></div>
+   <div class="ckl">${x.steps.map((s,j)=>`<div class="${s.ok?'ok':'no'}"><b>${s.ok?'✓':'✗'} ${j+1}. ${s.k}</b> <small>${esc(s.why)}</small></div>`).join('')}</div></article>`).join('')||`<div class="empty">No ${sp.toUpperCase()} props hit 4 of 5 yet. Kalshi player props usually open in the afternoon.</div>`);
+  box.querySelectorAll('#ckk .seg').forEach(b=>b.onclick=()=>{CK.k=b.dataset.k;renderCheck()});
+  box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.c];window.SIDE=x.side;try{localStorage.setItem('side',x.side)}catch(_){}window.PAR.ret='check';if(sp==='nhl'){window.NBAH.setSport('nhl');location.hash='nhprops';window.NHLH.open(x.id,x.m)}else window.NFLH.openLeg({sp,id:x.id,m:x.m})})}
+addEventListener('hashchange',()=>{if(location.hash==='#check')renderCheck()});{const ss2=$('sportsel');if(ss2)ss2.addEventListener('change',()=>{CK.k='all';if(location.hash==='#check')setTimeout(renderCheck,40)})}
+if(location.hash==='#check')setTimeout(renderCheck,80);
 /* ---------- phone alerts (run headless by the 2-hour odds task via alerts.js) ---------- */
 const nmK=n=>String(n||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').trim().split(/\s+/);
 const sameP=(a,b)=>{const x=nmK(a),y=nmK(b);return x.length&&y.length&&x[x.length-1]===y[y.length-1]&&x[0][0]===y[0][0]};
@@ -2475,16 +2538,16 @@ window.ALERTS=(prev)=>{prev=prev||{};const day=new Date(Date.now()-5*3600e3).toI
   const G=(window.XT.news().nhlg)||{},conf=[];Object.entries(G).forEach(([t,g])=>{st.gl[t]={n:g.n,st:g.st};const p=(prev.gl||{})[t];if(!p)return;
     if(p.n!==g.n)out.push(`🥅 Goalie switch: ${t} now ${g.n} (was ${p.n}, ${g.st})`);else if(g.st==='Confirmed'&&p.st!=='Confirmed')conf.push(`${t} ${g.n}`)});
   if(conf.length)out.push('🥅 Confirmed: '+conf.join(', '));
-  // 3) new Best ROI plays: 15-30% ROI (bigger usually means a stale line), 45%+ chance, -200 to +137, at most 3 a run and 8 a day
-  const R=window.ROI.all().filter(x=>x.roi>=.15&&x.roi<=.3&&x.p>=.45&&x.pr>=-200&&x.pr<=137&&!x.inj),left=Math.max(0,8-Object.keys(st.roi).length),nw=R.filter(x=>!st.roi[x.sp+'|'+x.id+'|'+x.m+'|'+x.side]).slice(0,Math.min(3,left));
-  nw.forEach(x=>{st.roi[x.sp+'|'+x.id+'|'+x.m+'|'+x.side]=1});
-  if(nw.length)out.push('💰 New Best ROI: '+nw.map(x=>`${x.name} ${x.side} ${x.line} ${x.lab} ${fp(x.pr)} ${x.book||''} (+${(x.roi*100).toFixed(0)}%)`).join(' · '));
+  // 3) props that meet 5 of RJ's 5 steps (all new ones) or 4 of 5 (best 3 a run), at most 12 a day
+  const CL=[];['nba','nfl','nhl'].forEach(sp=>{try{CL.push(...checklist(sp))}catch(e){}});const key=x=>x.sp+'|'+x.id+'|'+x.m+'|'+x.side+'|'+x.line,left=()=>Math.max(0,12-Object.keys(st.roi).length);
+  const n5=CL.filter(x=>x.score===5&&!st.roi[key(x)]).slice(0,left()),n4=CL.filter(x=>x.score===4&&!st.roi[key(x)]).sort((a,b)=>b.hr-a.hr).slice(0,Math.min(3,Math.max(0,left()-n5.length)));
+  n5.concat(n4).forEach(x=>{st.roi[key(x)]=1;const miss=x.steps.filter(s=>!s.ok).map(s=>s.k);out.push(`${x.score===5?'✅ 5/5':'☑️ 4/5'} ${x.sp.toUpperCase()}: ${x.name} ${x.side} ${x.line} ${x.lab} ${fp(x.pr)} ${x.book||''}${miss.length?' · missing: '+miss.join(', '):''}`)});
   // 4) lines moving on your posted single plays
   const HI=window.HIST;if(HI){watched().forEach(w=>{const p=w.play;if(/parlay/i.test(p.mkt||''))return;const r=HI.clv(p);if(!r||!r.c)return;const k=p.id+'|'+r.c.l+'|'+(p.side==='Under'?r.c.u:r.c.o);
     const po=parseInt(String(p.odds||'').match(/[+-]?\d+/)||'',10),cp=p.side==='Under'?r.c.u:r.c.o,big=Math.abs(r.c.l-(+p.line))>.01||(isFinite(po)&&cp!=null&&Math.abs(imp(cp)-imp(po))>=.05);
     if(big&&!st.mv[k]){st.mv[k]=1;out.push(`📈 Your play ${p.player} ${p.side} ${p.line} ${p.mkt}: ${r.txt}`)}})}
   return{lines:out,state:st}};
-window.ROI={compute,all(){const o=[];['nba','nfl','nhl'].forEach(sp=>{try{o.push(...compute(sp))}catch(e){}});return o}};
+window.ROI={compute,checklist,all(){const o=[];['nba','nfl','nhl'].forEach(sp=>{try{o.push(...compute(sp))}catch(e){}});return o}};
 addEventListener('hashchange',()=>{if(location.hash==='#roi')render()});const ss=$('sportsel');if(ss)ss.addEventListener('change',()=>{ST.k='all';if(location.hash==='#roi')setTimeout(render,40)});
 if(location.hash==='#roi')setTimeout(render,80);
 })();
@@ -2499,9 +2562,9 @@ const G={
  home:{nba:[['home','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['backtest','Record']],
        nfl:[['nhome','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['backtest','Record']],
        nhl:[['nhhome','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['backtest','Record']]},
- props:{nba:[['props','All props'],['roi','Best ROI'],['finder','Filter'],['streaks','Streaks'],['trends','Trending'],['fb','1st Basket']],
-        nfl:[['nprops','All props'],['roi','Best ROI'],['td','TD Finder'],['finder','Filter'],['streaks','Streaks'],['ntrend','Trending']],
-        nhl:[['nhprops','All props'],['nhroi','Best ROI'],['finder','Filter'],['streaks','Streaks']]},
+ props:{nba:[['props','All props'],['check','My 5 steps'],['roi','Best ROI'],['finder','Filter'],['streaks','Streaks'],['trends','Trending'],['fb','1st Basket']],
+        nfl:[['nprops','All props'],['check','My 5 steps'],['roi','Best ROI'],['td','TD Finder'],['finder','Filter'],['streaks','Streaks'],['ntrend','Trending']],
+        nhl:[['nhprops','All props'],['check','My 5 steps'],['nhroi','Best ROI'],['finder','Filter'],['streaks','Streaks']]},
  games:{nba:[['live','Live · Pending'],['moves','Line moves'],['matchups','Matchups'],['slate','Slate'],['dvp','Defense vs pos'],['pace','Pace & totals'],['sim','Simulator']],
         nfl:[['live','Live · Pending'],['moves','Line moves'],['nmatch','Matchups'],['dvp','Defense vs pos'],['nsim','Simulator'],['ndeep','Deep data'],['nblitz','Blitz']],
         nhl:[['nhmatch','Matchups'],['moves','Line moves'],['dvp','Defense vs pos'],['pace','Pace & totals'],['nhsim','Simulator']]},
@@ -2654,7 +2717,7 @@ const hrCls=(h,n)=>n?(h/n>=.6?'h':h/n>=.4?'m':'l'):'m';
 const fmtO=p=>{const a=S.amer(p);return a==null?'—':(a>0?'+'+a:''+a)};
 const moe=(p,n)=>(1.96*Math.sqrt(Math.max(p*(1-p),.0001)/n)*100).toFixed(1);
 /* nav */
-const GONE=['psplit','compare','lines','plays','pod','record','ev','cards','wnhome','mlhome'],SHP=['moves','roi','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','topplays','backtest','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
+const GONE=['psplit','compare','lines','plays','pod','record','ev','cards','wnhome','mlhome'],SHP=['moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','topplays','backtest','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
 const PAGES=[...new Set(NBAP.concat(NFLP,NHLP,WNP,MLP,GONE))].filter(p=>document.getElementById('pg-'+p));
 let SPORT='nba';try{SPORT=SPOK(localStorage.getItem('sport'))}catch(e){}
 const DR=$('drawer'),SC=$('scrim'),MB=$('menubtn');
