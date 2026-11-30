@@ -116,7 +116,7 @@ function statRow(s){const t=s.st||{};const L=s.sp==='nba'?[['PTS',t.pts],['REB',
 function ring(al){const c=2*Math.PI*18,f=al/3;return `<svg class="lo-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/></svg>`}
 function card(s){const [st,cls]=strength(s),al=s.checks.filter(c=>c[2]).length,g=s.g,d=s.proj-s.line,up=s.side==='Over';
   return `<article class="lo ${up?'up':'dn'}"><span class="lo-tag">${up?'▲ PACE UP':'▼ UNDER WATCH'} · ${st}</span>
-   <div class="lo-top">${s.game?`<span class="lo-av" style="${avs(s.sp,g.h)}">${esc(g.h)}</span>`:`<span class="lo-av" style="${avs(s.sp,s.t)}">${esc(ini(s.n))}</span>`}
+   <div class="lo-top">${s.game?`<span class="lo-av" style="${avs(s.sp,g.h)}">${esc(g.h)}</span>`:`<span class="lo-av" data-pk="${s.sp}|${esc(s.n)}" style="${avs(s.sp,s.t)}">${esc(ini(s.n))}</span>`}
     <div class="lo-who"><b>${esc(s.n)}</b><small>${s.t?esc(s.t)+' · ':''}${esc(s.lab)} ${s.side} ${s.line}${s.ctx?' · '+esc(s.ctx):''}</small>${s.game?`<div class="lo-st"><div><b>${s.cur}</b><span>PTS NOW</span></div></div>`:statRow(s)}</div>
     <div class="lo-est"><span>EST. FINAL</span><b>${f1(s.proj)}</b><small>(${s.book?'Your line':'Line'}: ${s.line})</small></div>
     <div class="lo-edge ${d>=0?'g':'r'}"><b>${d>=0?'+':''}${f1(d)}</b><small>Proj Edge</small></div></div>
