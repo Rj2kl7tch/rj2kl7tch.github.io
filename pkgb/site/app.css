@@ -953,3 +953,10 @@ th{color:var(--muted)}tr:hover td{background:color-mix(in srgb,var(--card2) 70%,
 .shbox{max-width:420px;width:100%;background:var(--rk-card);border-radius:18px;padding:12px}.shbox img{width:100%;border-radius:12px;display:block}.shb{display:flex;gap:8px;margin-top:10px}.shb .btn{flex:1;text-align:center;text-decoration:none}
 @media (min-width:900px){.rjtop button{padding-left:10px;padding-right:10px;font-size:13px}}
 .al .pav{flex:0 0 34px;display:inline-grid}
+/* updated props charts (zone boxes, assist map, passing grid) */
+.zsvg.znew{background:#0B1422;border-radius:14px;padding:4px}
+.zsvg.znew text{font-family:Inter,system-ui,sans-serif}
+.zas{margin:10px 0 0;font-size:14px}.zak{font-size:11px;color:var(--rk-m);font-weight:800;margin:8px 0 4px}
+.zpg{margin-top:8px}.zpg button.pgc{font:inherit;color:inherit;cursor:pointer;width:100%}.zpg .pgc.on{box-shadow:0 0 0 2px #fff inset}
+.zc .tbars>div{grid-template-columns:110px 1fr 28px}
+.zpg .pgc small{display:block;font-size:9.5px;white-space:nowrap}.zpg .pgc b{font-size:18px}.zpg .pgcols,.zpg .pgr{grid-template-columns:56px repeat(3,minmax(0,1fr));gap:6px}

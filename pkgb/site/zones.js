@@ -37,17 +37,13 @@ function nflHTML(P,opp,kind){
   const fav=a.reduce((s,v,i)=>s+(bd[i]===2?v:0),0)/tot;
   const big=a.indexOf(Math.max(...a));
   if(NS.kind!==kind+P.n){NS.kind=kind+P.n;NS.z=big}
-  const W=360,RH=74;let g='';
-  for(let r=0;r<4;r++)for(let k=0;k<3;k++){const i=r*3+k,x=k*120,yy=r*RH;
-    const share=a[i]/tot,rad=10+19*Math.sqrt(share/mx);
-    g+=`<g class="zz" data-z="${i}" tabindex="0" role="button" aria-label="${LOC[k]} ${DEP[r]}"><rect x="${x}" y="${yy}" width="120" height="${RH}" fill="${FILL[bd[i]]}" stroke="#0e0e0e" stroke-width="1"/>${r===0?`<rect x="${x}" y="${yy}" width="120" height="${RH}" fill="url(#ztop)"/>`:''}${i===NS.z?`<rect x="${x+2}" y="${yy+2}" width="116" height="${RH-4}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" rx="3"/>`:''}${bubble(x+60,yy+RH/2,rad,a[i]?pct(share)+'%':'',bd[i],{low:a[i]>0&&a[i]<4,empty:!a[i],ring:i===big})}</g>`;
-  }
-  const pill=(x,yy,t,anchor)=>`<rect x="${anchor==='s'?x:x-30}" y="${yy-11}" width="30" height="22" rx="11" fill="#0e0e0e" fill-opacity=".92"/><text x="${anchor==='s'?x+15:x-15}" y="${yy+5}" text-anchor="middle" font-size="12" font-weight="800" fill="#cfcfcf">${t}</text>`;
-  let ln='';[[RH,'20+'],[2*RH,'10'],[3*RH,'0']].forEach(([yy,t])=>{ln+=`<rect x="0" y="${yy-1.5}" width="${W}" height="3" fill="#eee"/>`+pill(0,yy,t,'s')+pill(W,yy,t,'e')});
-  ln+=`<rect x="120" y="${3*RH-11}" width="120" height="22" rx="8" fill="#101010" fill-opacity=".92"/><text x="180" y="${3*RH+5}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#bdbdbd">Line of scrimmage</text><text x="8" y="${3*RH+26}" font-size="11" font-weight="800" fill="#fff" fill-opacity=".28">BEHIND</text><text x="${W-8}" y="${3*RH+26}" text-anchor="end" font-size="11" font-weight="800" fill="#fff" fill-opacity=".28">BEHIND</text>`;
+  const COLB=['#FF5364','#ffc94a','#16E77A'];let g='<div class="pgw zpg"><div class="pgcols"><span></span><span>Left</span><span>Middle</span><span>Right</span></div>';
+  for(let r=0;r<4;r++){g+=`<div class="pgr${r===3?' los':''}"><span class="pgl">${DEP[r]}</span>`;for(let k=0;k<3;k++){const i=r*3+k;
+    g+=a[i]?`<button type="button" class="pgc zz ${['r','y','g'][bd[i]]}${i===NS.z?' on':''}" data-z="${i}"><b>${pct(c[i]/a[i])}%</b><small>${c[i]}/${a[i]} · ${y[i]} yds</small></button>`:`<div class="pgc e">–</div>`}g+='</div>'}
+  g+='</div>';
   const i=NS.z,r=Math.floor(i/3),k=i%3;
   const det=`<b>${LOC[k]} · ${DEP[r]}</b> — ${a[i]} ${unit} (${pct(a[i]/tot)}%) · ${c[i]} caught${a[i]?` · ${(y[i]/a[i]).toFixed(1)} yds/att`:''}<br><span class="mu">${opp} defense is <b style="color:${TXT[bd[i]]}">${BN[bd[i]]}</b> here: #${df.rk[i]} of ${n} (${df.v[i].toFixed(1)} yds/att allowed)</span>`;
-  return `<div class="zc" data-zk="nfl"><div class="zt">${kind==='pass'?'Passing':'Receiving'} Chart <span class="mu">2026 · vs ${opp}</span></div><div class="zctl">${wchips()}</div>${head(pct(fav)+'%',`of his ${unit} are in zones where this defense is favorable`,favCol(fav))}<svg class="zsvg" viewBox="0 0 ${W} ${RH*4}" role="img" aria-label="${kind==='pass'?'Passing':'Receiving'} chart">${defs}${g}${ln}</svg><div class="zdet">${det}</div>${legend('Bubble size = share of '+unit+' · tap a zone')}</div>`;
+  return `<div class="zc" data-zk="nfl"><div class="zt">${kind==='pass'?'Passing':'Receiving'} Chart <span class="mu">2026 · vs ${opp}</span></div><div class="zctl">${wchips()}</div>${head(pct(fav)+'%',`of his ${unit} are in zones where this defense is favorable`,favCol(fav))}${g}<div class="zdet">${det}</div>${legend('Box = catch % · caught/'+unit+' · yards · color = '+opp+' defense in that zone · tap a box')}</div>`;
 }
 
 
@@ -86,6 +82,9 @@ const PATH=[
  `M${A(22,yC)}L${A(25,yC)}L${A(25,YMAX)}L${A(8,YMAX)}L${A(8,y8)}A${R3} ${R3} 0 0 0 ${A(22,yC)}Z`];
 const LINES=`<g fill="none" stroke="#0b0b0b" stroke-width="2.4" stroke-linejoin="round"><path d="M${A(-22,-5.25)}L${A(-22,yC)}A${R3} ${R3} 0 0 0 ${A(22,yC)}L${A(22,-5.25)}"/><rect x="${sx(-8)}" y="${sy(-5.25)}" width="${16*S}" height="${19*S}"/><path d="M${A(-6,13.75)}A${6*S} ${6*S} 0 0 0 ${A(6,13.75)}"/><path d="M${A(-4,0)}A${4*S} ${4*S} 0 0 0 ${A(4,0)}"/></g><g stroke="#0b0b0b" stroke-width="1.2" fill="none" opacity=".7"><circle cx="${sx(0)}" cy="${sy(0)}" r="${4*S}"/></g><g stroke="#f0f0f0" stroke-width="1.4" fill="none" opacity=".9"><path d="M${A(-3,-1.25)}L${A(3,-1.25)}"/><circle cx="${sx(0)}" cy="${sy(0)}" r="${.75*S}"/></g>`;
 const NSX={mode:'',lastM:'',met:'pts',f:'all',z:-1};
+let CHD=null;fetch('../data/charts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{CHD=j;if(cur)paint()}).catch(()=>{});
+function astSum(A){const n=A.p.length,th=A.p.filter(p=>p[2]).length,mx=Math.max(...A.top.map(t=>t[1]),1);
+  return `<p class="zas"><b>${n} assists · ${Math.round(th/n*100)}% to threes · ${A.mates} different teammates</b></p><p class="zak">TOP TARGETS</p><div class="tbars">${A.top.map((t,i)=>`<div><span>${esc(t[0])}</span><i style="width:${(t[1]/mx*100).toFixed(0)}%" class="${i?'b':'g'}"></i><b>${t[1]}</b></div>`).join('')}</div>`}
 function nbaHTML(P,opp,m){
   const shA=Z.nba.shots[P.n],asA=Z.nba.ast[P.n],sh=shA&&shA[WIN.w],as=asA&&asA[WIN.w],df=Z.nba.def[opp];
   if(!df||(!shA&&!asA))return '';
@@ -107,20 +106,25 @@ function nbaHTML(P,opp,m){
   const lab=i=>ast?pct(val[i]/tot)+'%':met==='pct'?(fa[i]?pct(val[i])+'%':'–'):num(val[i]);
   let big=-1,bv=-1;size.forEach((v,i)=>{if(vis[i]&&v>bv){bv=v;big=i}});
   if(NSX.z<0||!vis[NSX.z])NSX.z=big;
+  const HH=Math.round(sy(YMAX)),flip=v=>+(HH-v).toFixed(1);
   let zs='';
   for(let i=0;i<10;i++){const on=vis[i];
-    zs+=`<g class="zz${on?'':' off'}" data-z="${i}"${on?' tabindex="0" role="button"':''} aria-label="${ZN[i]}"><path d="${PATH[i]}" fill="${FILL[bd[i]]}"${on?'':' opacity=".28"'}/></g>`}
+    zs+=`<g class="zz${on?'':' off'}" data-z="${i}"${on?' tabindex="0" role="button"':''} aria-label="${ZN[i]}"><path d="${PATH[i]}" fill="${FILL[bd[i]]}" fill-opacity="${on?.16:.05}" stroke="none"/></g>`}
+  const LN2=LINES.replace(/stroke="#0b0b0b"/g,'stroke="#3a4a60"').replace('stroke="#f0f0f0"','stroke="#5b6b82"');
+  const dots=ast&&WIN.w==='a'&&CHD&&CHD.nba&&CHD.nba.ast&&CHD.nba.ast[P.n]?CHD.nba.ast[P.n]:null;
   let bs='';
-  for(let i=0;i<10;i++){if(!vis[i])continue;const r=Math.max(11,11+13*Math.sqrt(Math.max(size[i],0)/mx));
-    const low=ast?val[i]<3:fa[i]<8,emp=ast?val[i]===0:fa[i]===0;
-    bs+=`<g class="zb" data-z="${i}">${bubble(sx(BP[i][0]),sy(BP[i][1]),Math.min(r,24),emp?'':lab(i),bd[i],{low:low&&!emp,empty:emp,ring:i===big})}</g>`}
-  const sel=NSX.z,selBox=`<path d="${PATH[sel]}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+  if(dots){bs=dots.p.map(([x,y,t])=>{const cx=sx(x),cy=flip(sy(y));return t?`<rect x="${cx-4.2}" y="${cy-4.2}" width="8.4" height="8.4" fill="#ffc94a" transform="rotate(45 ${cx} ${cy})"/>`:`<circle cx="${cx}" cy="${cy}" r="4.4" fill="#08A9FF"/>`}).join('')}
+  else for(let i=0;i<10;i++){if(!vis[i])continue;const emp=ast?val[i]===0:fa[i]===0,low=ast?val[i]<3:fa[i]<8,w=(i===5||i===6)?46:72,h=42,cx=Math.min(Math.max(sx(BP[i][0]),w/2-12),360+12-w/2),cy=flip(sy(BP[i][1]));
+    const col=['#FF5364','#ffc94a','#16E77A'][bd[i]],sub=ast?`${val[i]} ast`:`${fm[i]}/${fa[i]} · #${df.rk[i]}`;
+    bs+=`<g class="zb" data-z="${i}" opacity="${low&&!emp?.7:1}"><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="9" fill="#0B1422" stroke="${col}" stroke-width="2"${low?' stroke-dasharray="4 3"':''}/>
+      <text x="${cx}" y="${cy+1}" text-anchor="middle" font-size="${w<50?13:16}" font-weight="900" fill="${col}">${emp?'–':lab(i)}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="${w<50?7.5:8.5}" font-weight="600" fill="#8D9BAD">${emp?'none':sub}</text></g>`}
+  const sel=NSX.z,selBox=dots?'':`<path d="${PATH[sel]}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="5 3"/>`;
   const per=ast?`${val[sel]} of ${tot} assisted baskets (${pct(val[sel]/tot)}%)`:`${(fa[sel]/gp).toFixed(1)} FGA/g · ${fa[sel]?pct(fm[sel]/fa[sel]):0}% FG · ${(fm[sel]*(IS3[sel]?3:2)/gp).toFixed(1)} pts/g`;
   const det=`<b>${ZN[sel]}</b> — ${per}<br><span class="mu">${opp} defense is <b style="color:${TXT[bd[sel]]}">${BN[bd[sel]]}</b> here: #${df.rk[sel]} of ${n} (${df.v[sel].toFixed(2)} pts per shot allowed)</span>`;
   const seg=(grp,opts,cur)=>`<div class="segs" data-zg="${grp}">${opts.map(([v,t])=>`<button class="seg${v===cur?' on':''}" type="button" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
   const top=`<div class="zt">${ast?'Assist':'Shot'} Chart <span class="mu">2026 · vs ${opp}</span></div><div class="zctl">${wchips()}${as&&sh?seg('mode',[['shot','Shots'],['ast','Assists']],NSX.mode):''}${ast?'':seg('f',[['all','All'],['3','3PT'],['2','2PT']],f)}${ast?'':seg('met',[['pts','Pts/g'],['fga','FGA/g'],['pct','FG%']],met)}</div>`;
   const big2=head(pct(fav)+'%',ast?'of his assists set up shots in zones where this defense is favorable':met==='pts'?'of his points from the field are in zones where this defense is favorable':'of his shots are in zones where this defense is favorable',favCol(fav));
-  return `<div class="zc" data-zk="nba">${top}${big2}<svg class="zsvg" viewBox="-14 -2 388 ${Math.round(sy(YMAX))+4}" role="img" aria-label="${ast?'Assist':'Shot'} chart">${defs}${zs}${LINES}${selBox}${bs}</svg><div class="zdet">${det}</div>${legend(ast?'Bubble = share of his assists':met==='pct'?'Bubble size = shots taken':met==='fga'?'Bubble size = shots per game':'Bubble size = points per game')}</div>`;
+  return `<div class="zc" data-zk="nba">${top}${big2}<svg class="zsvg znew" viewBox="-14 -6 388 ${HH+10}" role="img" aria-label="${ast?'Assist':'Shot'} chart">${defs}<g transform="translate(0 ${HH}) scale(1 -1)">${zs}${LN2}${selBox}</g>${bs}</svg>${dots?astSum(dots):''}<div class="zdet">${det}</div>${dots?`<div class="zleg"><span><i style="background:#ffc94a"></i>Teammate 3s</span><span><i style="background:#08A9FF"></i>Teammate 2s</span><em>Season assist locations · ESPN play-by-play thru ${esc(CHD.nba.thru)}</em></div>`:legend(ast?'Box = share of his assists':met==='pct'?'Box = FG% · made/att · defense rank':met==='fga'?'Box = shots per game · made/att · defense rank':'Box = points per game · made/att · defense rank')}</div>`;
 }
 
 /* ------------------------------ wiring ------------------------------ */
@@ -138,6 +142,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const z=e.target.closest&&e.target.closest('.zz');if(z){e.preventDefault();z.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 window.ZN={
   nba(P,opp,m){mount(()=>nbaHTML(P,opp,m),'zones')},
-  nfl(P,opp){const k=P.pos==='QB'?'pass':'rec';mount(()=>sitHTML(P,opp,k),'zonesn')}
+  nfl(P,opp){const k=P.pos==='QB'?'pass':'rec';mount(()=>nflHTML(P,opp,k)+sitHTML(P,opp,k),'zonesn')}
 };
 })();
