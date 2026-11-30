@@ -6,9 +6,9 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const sp=()=>($('sportsel')||{}).value||'nba';
 const HOMEP={nba:'home',nfl:'nhome',nhl:'nhhome'};
 const G={
- home:{l:'Home',nba:[['home','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']],
-       nfl:[['nhome','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']],
-       nhl:[['nhhome','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']]},
+ home:{l:'Home',nba:[['home','Today'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']],
+       nfl:[['nhome','Today'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']],
+       nhl:[['nhhome','Today'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']]},
  live:{l:'Live',nba:[['live','Live games'],['moves','Line moves']],nfl:[['live','Live games'],['moves','Line moves']],nhl:[['live','Live games'],['moves','Line moves']]},
  props:{l:'Props',nba:[['props','All props'],['ptable','Props table'],['check','My 5 steps'],['roi','Best ROI'],['ev','+EV props'],['finder','Filter'],['streaks','Streaks'],['trends','Trending'],['fb','1st Basket'],['lines','Paste lines']],
         nfl:[['nprops','All props'],['ptable','Props table'],['check','My 5 steps'],['roi','Best ROI'],['ev','+EV props'],['td','TD Finder'],['finder','Filter'],['streaks','Streaks'],['ntrend','Trending'],['lines','Paste lines']],
@@ -16,18 +16,20 @@ const G={
  games:{l:'Games',nba:[['matchups','Matchups'],['h2h','Side by side'],['slate','Slate'],['pace','Pace & totals'],['sim','Simulator']],
         nfl:[['nmatch','Matchups'],['h2h','Side by side'],['nsim','Simulator'],['ndeep','Deep data'],['nblitz','Blitz']],
         nhl:[['nhmatch','Matchups'],['h2h','Side by side'],['pace','Pace & totals'],['nhsim','Simulator']]},
- players:{l:'Players',nba:[['player','Profile'],['milestones','Milestones'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare'],['psplit','Splits']],
-          nfl:[['player','Profile'],['milestones','Milestones'],['teammate','Teammate out'],['compare','Compare']],
-          nhl:[['player','Profile'],['milestones','Milestones'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare']]},
+ players:{l:'Players',nba:[['player','Profile'],['injimp','Injury impact'],['milestones','Milestones'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare'],['psplit','Splits']],
+          nfl:[['player','Profile'],['injimp','Injury impact'],['milestones','Milestones'],['teammate','Teammate out'],['compare','Compare']],
+          nhl:[['player','Profile'],['injimp','Injury impact'],['milestones','Milestones'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare']]},
  research:{l:'Research',nba:[['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']],
            nfl:[['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']],
            nhl:[['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']]},
+ watch:{l:'Watchlist',nba:[['watch','Watchlist']],nfl:[['watch','Watchlist']],nhl:[['watch','Watchlist']]},
+ board:{l:'Leaderboard',nba:[['board','Leaderboard']],nfl:[['board','Leaderboard']],nhl:[['board','Leaderboard']]},
  parlay:{l:'My Parlay',nba:[['parlay','My Parlay']],nfl:[['parlay','My Parlay']],nhl:[['parlay','My Parlay']]},
  bets:{l:'My Bets',nba:[['plays','My Bets'],['record','My Record'],['backtest','Pick tracker']],nfl:[['plays','My Bets'],['record','My Record'],['backtest','Pick tracker']],nhl:[['plays','My Bets'],['record','My Record'],['backtest','Pick tracker']]}};
-const ORDER=['home','live','props','games','players','research','parlay','bets'],BOTTOM=['home','live','props','games'];
-const MORE_DESC={players:'Milestones, teammate-out boosts, minutes, compare',research:'Defense vs position, correlations, parlay ideas, cards',parlay:'Your saved legs, payout and hit chance',bets:'Your bets, record and the pick tracker'};
+const ORDER=['home','live','props','games','players','research','watch','board','parlay','bets'],BOTTOM=['home','live','props','games'];
+const MORE_DESC={players:'Milestones, teammate-out boosts, minutes, compare',research:'Defense vs position, correlations, parlay ideas, EV calculator, cards',watch:'Players you starred, with tonight\'s props and injury news',board:'Your record, the pick tracker and the most consistent props',parlay:'Your saved legs, payout and hit chance',bets:'Your bets, record and the pick tracker'};
 const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/>',
- props:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',games:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/>',players:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ props:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',games:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/>',watch:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',board:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',players:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  research:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',parlay:'<path d="M6 3h12v18l-6-4-6 4z"/>',bets:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -41,7 +43,7 @@ const tn=document.createElement('nav');tn.id='rjtop';tn.className='rjtop';tn.set
 tn.innerHTML=ORDER.map(g=>`<button type="button" data-g="${g}">${G[g].l}</button>`).join('');
 const sh=document.createElement('div');sh.id='rjmore';sh.className='rjmore';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-label','More sections');
 sh.innerHTML=`<div class="rjm-scrim" data-close></div><div class="rjm-sheet"><div class="rjm-h"><b>More</b><button type="button" class="rjm-x" data-close aria-label="Close">✕</button></div>
- ${['players','research','parlay','bets'].map(g=>`<button type="button" class="rjm-i" data-g="${g}">${svg(g)}<span><b>${G[g].l}${g==='bets'?' / Record':''}</b><small>${MORE_DESC[g]}</small></span></button>`).join('')}
+ ${['players','research','watch','board','parlay','bets'].map(g=>`<button type="button" class="rjm-i" data-g="${g}">${svg(g)}<span><b>${G[g].l}${g==='bets'?' / Record':''}</b><small>${MORE_DESC[g]}</small></span></button>`).join('')}
  <button type="button" class="rjm-i" data-go2="settings">${svg('more')}<span><b>Settings</b><small>Theme, data and app info</small></span></button></div>`;
 document.body.appendChild(bn);document.body.appendChild(sh);
 const top=document.querySelector('.top');if(top)top.after(tn);else document.body.prepend(tn);

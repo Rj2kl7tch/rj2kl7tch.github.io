@@ -79,7 +79,7 @@ function lastBars(r){if(!r||!r.last.length)return'';const v=r.last,mx=Math.max(.
    <div class="lbars">${v.map(x=>`<div class="${x>r.line?'o':'u'}"><i style="height:${Math.max(0,x/mx*100).toFixed(0)}%"></i><b>${x}</b></div>`).join('')}<span class="lbl" style="bottom:${(r.line/mx*100).toFixed(1)}%"></span></div></section>`}
 
 /* ---------- player profile ---------- */
-const PS={};try{Object.assign(PS,JSON.parse(localStorage.getItem('prof')||'{}'))}catch(e){}
+let LASTR=[];const PS={};try{Object.assign(PS,JSON.parse(localStorage.getItem('prof')||'{}'))}catch(e){}
 const saveP=()=>{try{localStorage.setItem('prof',JSON.stringify(PS))}catch(e){}};
 function pool(s){return(D(s).players||[]).filter(P=>gameOf(s,P.t))}
 function findP(s,id){return(D(s).players||[]).find(P=>P.t+'|'+P.n===id)}
@@ -88,7 +88,7 @@ function avgRow(s,P){const K=s==='nba'?[['pts','PTS'],['reb','REB'],['ast','AST'
    (P.pos==='QB'?[['py','PASS YDS'],['ptd','PASS TD'],['ry','RUSH YDS']]:P.pos==='RB'?[['ry','RUSH YDS'],['car','CAR'],['rcy','REC YDS']]:[['rcy','REC YDS'],['rec','REC'],['tgt','TGT']]);
   const v=m=>series(s,P,m).map(x=>x.v);
   return `<div class="pavg"><div class="ph"><span></span><b>Season</b><b>L10</b><b>L5</b></div>${K.map(([m,l])=>{const a=v(m);return`<div><span>${l}</span><b>${f1(avg(a))}</b><b>${f1(avg(a.slice(-10)))}</b><b>${f1(avg(a.slice(-5)))}</b></div>`}).join('')}</div>`}
-function propCard(r){const b=r.best;return `<article class="prc"><div class="prh"><b>${esc(r.lab)}</b><span class="prl">${r.line}</span><span class="prg g${(grade(b&&b[1])||'–')[0]}">${grade(b&&b[1])}</span></div>
+function propCard(r){const b=r.best;return `<article class="prc"><div class="prh"><b>${esc(r.lab)}</b><span class="prl">${r.line}</span><button type="button" class="prsh" data-share="${esc(r.P.t+'|'+r.P.n+'|'+r.m)}" aria-label="Share card">Share</button><span class="prg g${(grade(b&&b[1])||'–')[0]}">${grade(b&&b[1])}</span></div>
   <div class="prgrid"><div><span>Over</span><b>${fo(r.o)}</b></div><div><span>Under</span><b>${fo(r.u)}</b></div><div><span>L5</span><b>${pc(r.h5)}</b></div><div><span>L10</span><b>${pc(r.h10)}</b></div><div><span>L15</span><b>${pc(r.h15)}</b></div>
    <div><span>Season avg</span><b>${f1(r.sea)}</b></div><div><span>Home / Away</span><b>${f1(r.hm)} / ${f1(r.aw)}</b></div><div><span>Proj.</span><b>${f1(r.proj)}</b></div><div><span>Break-even O</span><b>${pc(r.beo)}</b></div><div><span>Model O</span><b>${pc(r.po)}</b></div></div>
   ${b&&b[1]!=null?`<p class="prev ${b[1]>=0?'g':'r'}">Best side: <b>${b[0]} ${r.line} ${fo(b[2])}</b> · EV ${b[1]>=0?'+':'−'}$${Math.abs(b[1]*10).toFixed(2)} per $10 (${b[1]>=0?'+':''}${(b[1]*100).toFixed(1)}%) · ${esc(b[4]||'')}</p>`:''}</article>`}
@@ -96,19 +96,21 @@ async function renderProfile(){const o=$('profout');if(!o||!ready())return;const
   const opts=pool(s).sort((a,b)=>a.n.localeCompare(b.n)).map(p=>`<option value="${esc(p.n)} · ${esc(p.t)}"></option>`).join('');
   if(!P){o.innerHTML='<div class="empty">No players with a game today.</div>';return}
   const g=gameOf(s,P.t)||{},opp=g.home?oppOf(s,P.t):'',home=g.home===P.t,tm=(t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||''));if(!m)return t||'';const h=+m[1];return((h+11)%12+1)+':'+m[2]+(h>=12?' PM':' AM')})(g.tip||g.time);let ij=null;try{ij=XT.injOf(s,P.t,P.n)}catch(e){}
-  const R=markets(s,P).map(([m,l])=>row(s,P,m,l)).filter(Boolean);const top=R.slice().sort((a,b)=>((b.best||[])[1]||-9)-((a.best||[])[1]||-9))[0];
+  const R=markets(s,P).map(([m,l])=>row(s,P,m,l)).filter(Boolean);LASTR=R;const top=R.slice().sort((a,b)=>((b.best||[])[1]||-9)-((a.best||[])[1]||-9))[0];
   o.innerHTML=`<div class="pfpick"><input id="pfq" list="pfl" placeholder="Search tonight's ${SPN[s]} players" aria-label="Player"><datalist id="pfl">${opts}</datalist></div>
    <section class="pfh"><span class="pfav" style="${avs(s,P.t)}">${esc(ini(P.n))}</span><div><h2>${esc(P.n)}</h2><p>${esc(P.t)}${P.pos?' · '+esc(P.pos):''} · ${opp?`${home?'vs':'@'} ${esc(opp)}${tm?' · '+esc(tm)+' ET':''}`:'No game today'}</p>
-    ${ij?`<p class="pfinj">${esc(ij[2])}: ${esc(ij[3]||'')}</p>`:''}</div><button type="button" class="btn alt pfold" data-old="1">Classic view</button></section>
+    ${ij?`<p class="pfinj">${esc(ij[2])}: ${esc(ij[3]||'')}</p>`:''}</div><div class="pfbtns"><button type="button" class="btn alt pfstar" data-star="${esc(s+'|'+P.t+'|'+P.n)}">${window.WATCH&&WATCH.has(s,P.t+'|'+P.n)?'★ Watching':'☆ Watch'}</button><button type="button" class="btn alt pfold" data-old="1">Classic view</button></div></section>
    ${avgRow(s,P)}
    <h3 class="pfh3">Props <small>${R.length?'posted lines only':''}</small></h3>${R.length?R.map(propCard).join(''):'<div class="empty">No posted lines for this player right now. Lines refresh every 2 hours.</div>'}
    <p class="note">Model O = half the player sim, half the market's no-vig price. Break-even = the chance the price needs. EV is per $10 at the posted price. Grade is the value grade from EV (A = +12% or more, C = about even, F = below −3%).</p>
    <div id="pfch" class="pfch">${lastBars(top)}</div>`;
   const q=$('pfq');q.onchange=()=>{const v=q.value.split(' · ');const p=pool(s).find(x=>x.n===v[0]&&(!v[1]||x.t===v[1]));if(p){PS[s]=p.t+'|'+p.n;saveP();renderProfile()}};
+  o.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{const r=LASTR.find(x=>x.P.t+'|'+x.P.n+'|'+x.m===b.dataset.share);if(r&&window.SHARECARD)SHARECARD(s,r)});
   o.querySelector('[data-old]').onclick=()=>{try{XT.openPlayer(s,P.t+'|'+P.n,top?top.m:(markets(s,P)[0]||[])[0])}catch(e){}};
   if(s!=='nhl'){const C=await charts();const box=$('pfch');if(!C||!box||PS[s]!==P.t+'|'+P.n)return;
     const add=s==='nba'?zoneChart(P.n,C)+assistMap(P.n,C):(P.pos==='QB'?passGrid(P.n,C):'');box.innerHTML=add+lastBars(top)}}
 window.PROFILE={open(s,id){PS[s]=id;saveP();location.hash='player'}};
+window.S3={row,markets,findP,pool,series,grade,allRows:s=>allRows(s),avs,ini,D,H};
 
 /* ---------- props table ---------- */
 const TS={sort:'ev',mk:'all',g:'all',q:''};const TC={};

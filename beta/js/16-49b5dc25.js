@@ -27,14 +27,14 @@ const etNice=()=>new Date().toLocaleDateString('en-US',{timeZone:'America/New_Yo
 function header(){const top=document.querySelector('.top');if(!top||$('rjhd'))return;
   const hd=document.createElement('div');hd.id='rjhd';hd.className='rjhd';
   hd.innerHTML=`<a class="rjlogo" href="#${HOMEP[sp()]}" aria-label="RJ2KLTCH Sports Research home"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 30l7-10v10zM11 30l7-16v16zM20 30l7-24v24zM29 30l9-28v28z"/></svg><span><b>RJ2KLTCH</b><small>SPORTS RESEARCH</small></span></a>
-   <div class="rjic"><a class="rjcta" href="https://dubclub.win/af/afl-bgmtj/" target="_blank" rel="noopener">Discord</a><button type="button" class="rji" data-rj="search" aria-label="Search">${ic(I.search)}</button><button type="button" class="rji" data-rj="bell" aria-label="Plays that pass your 5 steps">${ic(I.bell)}<i class="rjdot" hidden></i></button><button type="button" class="rji" data-rj="gear" aria-label="Settings">${ic(I.gear)}</button></div>`;
+   <div class="rjic"><a class="rjcta" href="https://dubclub.win/af/afl-bgmtj/" target="_blank" rel="noopener">Discord</a><button type="button" class="rji" data-rj="search" aria-label="Search">${ic(I.search)}</button><button type="button" class="rji" data-rj="bell" aria-label="Alerts">${ic(I.bell)}<i class="rjdot" hidden></i></button><button type="button" class="rji" data-rj="gear" aria-label="Settings">${ic(I.gear)}</button></div>`;
   top.before(hd);
   const ch=document.createElement('div');ch.id='rjchips';ch.className='rjchips';ch.setAttribute('role','tablist');ch.setAttribute('aria-label','Sport');
   ch.innerHTML=['nba','nfl','nhl'].map(s=>`<button type="button" role="tab" data-sp="${s}">${ic(SIC[s])}<span>${SPN[s]}</span></button>`).join('');
   hd.after(ch);
   hd.addEventListener('click',e=>{const b=e.target.closest('[data-rj]');if(!b)return;const k=b.dataset.rj;
     if(k==='search'){const s=document.querySelector('.rjs-btn');if(s)s.click();else if(window.RJSEARCH&&RJSEARCH.open)RJSEARCH.open()}
-    else if(k==='bell')location.hash='check';else location.hash='settings'});
+    else if(k==='bell')location.hash='alerts';else location.hash='settings'});
   ch.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const ss=$('sportsel');if(!ss||ss.value===b.dataset.sp)return;ss.value=b.dataset.sp;ss.dispatchEvent(new Event('change'))});
   paintChips()}
 function paintChips(){document.querySelectorAll('#rjchips [data-sp]').forEach(b=>{const on=b.dataset.sp===sp();b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
@@ -144,7 +144,7 @@ function render(){if(!window.NBAD||!window.NFLH||!window.NHLH||!window.ROI)retur
       +`<p class="dnote dsrc">Prices: Kalshi${s==='nhl'?', Polymarket and FanDuel/DraftKings/Caesars via SportsGameOdds':''}. Player data through ${esc(s==='nba'?NBAD.asof:s==='nfl'?NFLH.ND.asof:NHLH.HD.asof)}. Research only, not a guarantee.</p>`;
     bell()},30);
   liveCount(s)}
-function bell(){let n=0;try{n=ROI.checklist(sp()).filter(x=>x.score===5).length}catch(e){}const d=document.querySelector('#rjhd .rjdot');if(d){d.hidden=!n;d.textContent=n>9?'9+':n||''}}
+function bell(){let n=0;try{n=window.ALERTCOUNT?ALERTCOUNT(sp()):ROI.checklist(sp()).filter(x=>x.score===5).length}catch(e){}const d=document.querySelector('#rjhd .rjdot');if(d){d.hidden=!n;d.textContent=n>9?'9+':n||''}}
 document.addEventListener('click',e=>{const b=e.target.closest('.dash [data-open]');if(!b)return;e.preventDefault();const s=sp(),id=b.dataset.open,m=b.dataset.m;
   try{if(window.PROFILE){PROFILE.open(s,id);return}if(window.XT&&XT.openPlayer){XT.openPlayer(s,id,m);return}}catch(err){}location.hash=s==='nba'?'props':s==='nfl'?'nprops':'nhprops'});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest&&e.target.closest('.dash tr[data-open]');if(r)r.click()}});

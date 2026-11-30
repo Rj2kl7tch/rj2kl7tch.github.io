@@ -10,7 +10,7 @@ const FIXNFL={WSH:'WAS',LAR:'LA',JAC:'JAX'};
 const norm=s=>String(s||'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
 const f1=x=>(Math.round(x*10)/10).toFixed(1),sl=v=>(v>0?'+':'')+v;
 const PENDING=true;  // set to false once live odds are connected
-const S={sp:null,games:[],box:{},t:0,err:null,demo:false,timer:null,busy:false,lines:{},filt:'all'};
+const S={sp:null,games:[],box:{},t:0,err:null,demo:false,timer:null,busy:false,lines:{},filt:'all',sel:null,tab:'box'};
 try{S.lines=JSON.parse(localStorage.getItem('live_lines')||'{}')||{}}catch(e){}
 const saveLines=()=>{try{localStorage.setItem('live_lines',JSON.stringify(S.lines))}catch(e){}};
 
@@ -26,6 +26,7 @@ async function pull(){if(S.busy||S.demo)return;S.busy=true;const sp=S.sp;
       return{id:ev.id,state:st.type.state,detail:st.type.shortDetail,period:st.period,clock:st.displayClock,a:ab(a),h:ab(h),as:+a.score||0,hs:+h.score||0,ou:o.overUnder!=null?+o.overUnder:null,spd:o.details||''}});
     const live=sp==='nhl'?[]:S.games.filter(g=>g.state==='in');
     await Promise.all(live.map(async g=>{try{S.box[g.id]=await j(BASE+API[sp]+'/summary?event='+g.id)}catch(e){}}));
+    const sg=selGame();if(sg&&sg.state!=='pre'&&(!S.box[sg.id]||sg.state==='in'||!S.box[sg.id].header)){try{S.box[sg.id]=await j(BASE+API[sp]+'/summary?event='+sg.id)}catch(e){}}
     S.t=Date.now();S.err=null}catch(e){S.err=e.message||'blocked'}
   S.busy=false;draw()}
 /* ---------- parse box scores into players ---------- */
@@ -77,6 +78,36 @@ function signals(sp,g){const E=elapsed(sp,g.period,g.clock),L=GLEN[sp],R=Math.ma
       checks:[['Pace',`on pace for ${f1(proj)} points`,true],['Scoring',`${f1(tot/Math.max(E,1)*L)} full-game pace vs ${pre} total`,(d>0)===(tot/Math.max(E,1)*L>pre)],['Time',`${f1(R)} min left`,R<=L*.6]],ctx:''})}
   return out}
 const strength=s=>{const al=s.checks.filter(c=>c[2]).length,r=s.edge/s.scale;return r>=1.8&&al===3?['Strong','g']:r>=1.3&&al>=2?['Moderate','y']:['Early','n']};
+
+/* ---------- Live Center: game picker, box score, game flow ---------- */
+function selGame(){const G=S.games;if(!G.length)return null;return G.find(g=>g.id===S.sel)||G.find(g=>g.state==='in')||G.find(g=>g.state==='post')||G[0]}
+function picker(sp){if(S.games.length<2)return'';const cur=selGame();
+  return `<div class="lc-pick" role="tablist" aria-label="Games">${S.games.map(g=>`<button type="button" role="tab" class="lc-g ${g.state}${cur&&g.id===cur.id?' on':''}" data-gsel="${esc(g.id)}"><span>${esc(g.a)} <b>${g.state==='pre'?'':g.as}</b></span><span>${esc(g.h)} <b>${g.state==='pre'?'':g.hs}</b></span><small>${esc(g.detail)}</small></button>`).join('')}</div>`}
+const BXC={nba:{'':['MIN','PTS','REB','AST','3PT','FG','+/-']},nhl:{forwards:['G','A','SOG','HT','BS','TOI','+/-'],defenses:['G','A','SOG','HT','BS','TOI','+/-'],goalies:['SA','GA','SV%','TOI']},
+  nfl:{passing:['C/ATT','YDS','TD','INT','RTG'],rushing:['CAR','YDS','AVG','TD','LONG'],receiving:['REC','YDS','TD','LONG','TGTS']}};
+const CATL={forwards:'Forwards',defenses:'Defense',goalies:'Goalies',passing:'Passing',rushing:'Rushing',receiving:'Receiving'};
+function boxHTML(sp,B){const T=(B&&B.boxscore&&B.boxscore.players)||[];if(!T.length)return'<div class="empty">Box score shows up once the game starts.</div>';
+  return T.map(tm=>{const ab=tm.team.abbreviation;const cats=(tm.statistics||[]).filter(c=>(BXC[sp]||{})[c.name||'']);if(!cats.length)return'';
+    return `<div class="lc-tm"><h4>${esc(ab)}</h4>${cats.map(c=>{const want=BXC[sp][c.name||''],lab=(c.labels||[]).map(x=>String(x).toUpperCase()),ix=want.map(w=>lab.indexOf(w)).filter(i=>i>=0);
+      const rows=(c.athletes||[]).filter(a=>!a.didNotPlay&&(a.stats||[]).length);if(!rows.length)return'';
+      return `${c.name?`<p class="lc-cat">${esc(CATL[c.name]||c.name)}</p>`:''}<div class="lc-tw"><table class="lc-tab"><thead><tr><th>Player</th>${ix.map(i=>`<th>${esc(lab[i])}</th>`).join('')}</tr></thead><tbody>
+       ${rows.map(a=>`<tr><td>${esc((a.athlete||{}).shortName||(a.athlete||{}).displayName||'')}${a.starter?'':''}</td>${ix.map(i=>`<td>${esc(a.stats[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}).join('')}</div>`}).join('')}
+function flowHTML(sp,g,B){const H=B&&B.header&&B.header.competitions&&B.header.competitions[0];let out='';
+  if(H){const C=H.competitors.slice().sort((a,b)=>a.homeAway==='away'?-1:1),n=Math.max(...C.map(c=>(c.linescores||[]).length));
+    if(n){const lab=i=>sp==='nhl'?(i<3?'P'+(i+1):i===3?'OT':'SO'):(i<4?'Q'+(i+1):'OT'+(i>4?i-3:''));
+      out+=`<div class="lc-tw"><table class="lc-tab lc-ls"><thead><tr><th>Team</th>${Array.from({length:n},(_,i)=>`<th>${lab(i)}</th>`).join('')}<th>T</th></tr></thead><tbody>
+       ${C.map(c=>`<tr><td><b>${esc(c.team.abbreviation)}</b></td>${Array.from({length:n},(_,i)=>`<td>${esc(((c.linescores||[])[i]||{}).displayValue||'')}</td>`).join('')}<td><b>${esc(c.score||'')}</b></td></tr>`).join('')}</tbody></table></div>`}}
+  const W=(B&&B.winprobability)||[];
+  if(W.length>3){const w=600,h=160,pts=W.map((p,i)=>[i/(W.length-1)*w,h-(p.homeWinPercentage*h)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+    const last=W[W.length-1].homeWinPercentage;
+    out+=`<div class="lc-wp"><p class="lc-cat">Win probability · ESPN</p><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="lc-wps" aria-label="Win probability chart"><line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" class="mid"/><path d="${d} L${w} ${h} L0 ${h}Z" class="ar"/><path d="${d}" class="st"/></svg>
+     <div class="lc-wpl"><span>${esc(g.a)} ${Math.round((1-last)*100)}%</span><span>${esc(g.h)} ${Math.round(last*100)}%</span></div><p class="lc-note">Top = ${esc(g.h)} more likely to win, bottom = ${esc(g.a)}. Across the game, play by play.</p></div>`}
+  return out||'<div class="empty">Game flow shows up once the game starts.</div>'}
+function center(sp,g){if(!g||g.state==='pre')return'';const B=S.box[g.id];if(!B)return S.err&&!S.demo?'':`<div class="empty">Loading box score…</div>`;
+  return `<section class="lc"><div class="lc-tabs" role="tablist">${[['box','Live Stats'],['flow','Game Flow']].map(([k,l])=>`<button type="button" role="tab" class="${S.tab===k?'on':''}" data-ltab="${k}">${l}</button>`).join('')}</div>
+   ${S.tab==='box'?boxHTML(sp,B):flowHTML(sp,g,B)}</section>`}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gsel]');if(g){S.sel=g.dataset.gsel;draw();if(!S.demo){S.busy=false;pull()}return}
+  const t=e.target.closest('[data-ltab]');if(t){S.tab=t.dataset.ltab;draw()}});
 /* ---------- render ---------- */
 const avs=(sp,t)=>{try{return sp==='nba'?window.NBAH.avs({t}):sp==='nfl'?window.NFLH.avs(t):window.NHLH.avs(t)}catch(e){return''}};
 const ini=n=>String(n||'').replace(/[^A-Za-z .'-]/g,'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -112,13 +143,13 @@ function draw(){const o=$('liveout');if(!o)return;const sp=S.sp;
     const db=o.querySelector('[data-lvdemo]');if(db)db.onclick=()=>{S.demo=true;demo();draw()};return}
   const pend=PENDING&&!S.demo;
   const live=S.games.filter(g=>g.state==='in'),up=S.games.filter(g=>g.state==='pre'),done=S.games.filter(g=>g.state==='post');
-  let sig=[];if(sp!=='nhl')live.forEach(g=>{sig=sig.concat(signals(sp,g))});const feat=live[0]||up[0]||done[0];
+  let sig=[];if(sp!=='nhl')live.forEach(g=>{sig=sig.concat(signals(sp,g))});const feat=selGame();
   {const best={};sig.forEach(x=>{const k=x.g.id+'|'+x.n;if(!best[k]||x.edge/x.scale>best[k].edge/best[k].scale)best[k]=x});sig=Object.values(best)}
   sig.sort((a,b)=>{const r=x=>({Strong:0,Moderate:1,Early:2})[strength(x)[0]];return r(a)-r(b)||b.edge/b.scale-a.edge/a.scale});
   const shown=sig.filter(s=>S.filt==='all'||strength(s)[0]!=='Early').slice(0,40);
   const ago=S.t?Math.round((Date.now()-S.t)/1000):null;
   const blocked=S.err&&!S.demo;
-  o.innerHTML=hero(sp,feat)+`<div class="pc lvbar"><span class="lvdot${S.demo?' demo':blocked?' off':''}"></span><div><b>${S.demo?'Demo data':blocked?'Live data is blocked here':live.length?live.length+' game'+(live.length>1?'s':'')+' live':'No games live right now'}</b>
+  o.innerHTML=hero(sp,feat)+picker(sp)+center(sp,feat)+`<div class="pc lvbar"><span class="lvdot${S.demo?' demo':blocked?' off':''}"></span><div><b>${S.demo?'Demo data':blocked?'Live data is blocked here':live.length?live.length+' game'+(live.length>1?'s':'')+' live':'No games live right now'}</b>
     <small>${S.demo?'Made-up numbers so you can see how signals look.':blocked?`Live scores load on your GitHub site: <a href="https://rj2kl7tch.github.io/beta/" target="_blank" rel="noopener">rj2kl7tch.github.io/beta</a>`:ago!=null?`Updated ${ago}s ago · refreshes every 30 seconds`:'Loading…'}</small></div>
     ${S.demo||(!pend&&sp!=='nhl')?`<button type="button" class="btn alt lvdemo" data-lvdemo="1">${S.demo?'Back to live':'Show demo'}</button>`:''}</div>
    <h3 class="lo-h">⚡ LIVE OPPORTUNITIES</h3>${pend?`<div class="pc lvpend"><span class="lvst y">Pending</span><p class="mu">Live player signals turn on once live sportsbook odds are connected. Scores above are live from ESPN.</p><button type="button" class="btn alt" data-lvdemo="1">Preview with demo data</button></div>`:sp==='nhl'?'<div class="empty">Live player signals are on for NBA and NFL. NHL shows live scores only.</div>':`<div class="segs lvf">${[['all','All signals'],['strong','Moderate + Strong']].map(([k,l])=>`<button type="button" class="seg${S.filt===k?' on':''}" data-lvf="${k}">${l}</button>`).join('')}</div>
