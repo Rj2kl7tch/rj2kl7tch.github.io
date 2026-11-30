@@ -1,0 +1,24 @@
+{"note":"2026 NFL contract incentives found in public reporting. Amounts as reported; '+' means on top of the tier before.",
+"src":{
+ "nyg":["SI Giants On SI, Nov 16 2026","https://www.si.com/nfl/giants/onsi/giants-players-to-earn-bonuses-01m7g63kkc46"],
+ "nyg7":["SI Giants On SI, Jul 1 2026","https://www.si.com/nfl/giants/onsi/giants-2026-contract-incentives-players-watch-01kwfcb64b9n"],
+ "no":["ESPN, Jan 27 2026","https://www.espn.com.au/nfl/story/_/id/47737115/new-orleans-saints-cash-millions-dollars-contract-incentives-2026"],
+ "buf":["Two Bills Drive, Nov 26 2026","https://www.twobillsdrive.com/2026/11/26/eight-bills-players-are-closing-in-on-hefty-contract-bonuses/"]},
+"list":[
+ {"n":"Isaiah Likely","s":"rec","src":"nyg","tiers":[[60,"$250K"],[70,"$500K"],[80,"$750K"]]},
+ {"n":"Isaiah Likely","s":"rcy","src":"nyg","tiers":[[650,"$250K"],[850,"$750K max"]]},
+ {"n":"Isaiah Likely","s":"rctd","src":"nyg","tiers":[[6,"$250K"],[8,"$500K"],[10,"$750K"]]},
+ {"n":"Darnell Mooney","s":"rec","src":"nyg7","tiers":[[35,"$375K"],[45,"$750K"],[55,"$1.25M"],[65,"$1.75M"],[75,"$2.5M"]]},
+ {"n":"Darnell Mooney","s":"rcy","src":"nyg7","tiers":[[450,"$375K"],[600,"$750K"],[750,"$1.25M"]],"x":"Higher tiers up to $2.5M"},
+ {"n":"Darnell Mooney","s":"rctd","src":"nyg7","tiers":[[3,"$375K"],[5,"$750K"],[7,"$1.25M"],[9,"$1.75M"]]},
+ {"n":"DJ Reader","s":"sacks","src":"nyg","tiers":[[3,"$500K"]]},
+ {"n":"Devin Singletary","s":"scrim","src":"nyg7","tiers":[[1100,"$125K"],[1200,"more"],[1300,"more"]]},
+ {"n":"Chauncey Golston","s":"sacks","src":"nyg","tiers":[[6,"$125K"],[10,"$500K max"]]},
+ {"n":"Chase Young","s":"sacks","src":"no","tiers":[[12,"$500K"],[13,"+$500K"],[14,"+$500K"],[15,"+$500K"]],"x":"Paid as raises to his 2027 salary"},
+ {"n":"Carl Granderson","s":"sacks","src":"no","tiers":[[12,"$500K"],[13,"$1M"],[14,"$1.5M"],[15,"$2M"]]},
+ {"n":"Juwan Johnson","s":"rec","src":"no","tiers":[[60,"$125K"],[70,"+$250K"]]},
+ {"n":"Juwan Johnson","s":"rcy","src":"no","tiers":[[700,"$125K"],[800,"+$250K"]]},
+ {"n":"Alvin Kamara","s":"scrim","src":"no","tiers":[[1600,"$500K per playoff win"]],"x":"Up to $1.5M, paid only with playoff wins"},
+ {"n":"Tyler Bass","s":"kpts","src":"buf","tiers":[[115,"$250K"],[125,"+$100K"],[135,"+$150K"]]},
+ {"n":"Tyler Bass","s":"fgpct","src":"buf","tiers":[[90,"$500K"]],"x":"Needs to finish the season at 90% or better"}
+]}
