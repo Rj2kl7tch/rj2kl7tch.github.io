@@ -661,6 +661,12 @@ details.badd .bform{border:0;padding:0;margin:10px 0 0;background:none}
 </div>
 <div id="nhdetail" hidden></div>
 </main>
+<main id="pg-nhroi" class="page" hidden>
+<h1>Best <span>ROI</span></h1><p class="lead">Tonight's NHL props ranked by expected return at the best FanDuel, DraftKings, Caesars or Kalshi price, plus which supporting stats back each play.</p>
+<div id="nhroiout"></div>
+<p class="note">Expected return is an estimate, not a promise. Research and entertainment only. 21+, please bet responsibly.</p>
+</main>
+
 <main id="pg-nhsim" class="page" hidden>
 <h1>NHL <span>Simulator</span></h1><p class="lead">Simulate a game's score, total and puck line. Sportsbook lines fill in when they are loaded.</p>
 <div class="simbox"><div class="form"><label class="f">Game<select id="hgame"></select></label><label class="f">Game total<input id="htot" type="text" inputmode="decimal" autocomplete="off"></label><label class="f"><span id="hlsp">Home puck line</span><input id="hsp" type="text" inputmode="decimal" autocomplete="off"></label></div>
@@ -2366,7 +2372,7 @@ const G={
        nhl:[['nhhome','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['backtest','Record']]},
  props:{nba:[['props','All props'],['finder','Filter'],['streaks','Streaks'],['trends','Trending'],['fb','1st Basket']],
         nfl:[['nprops','All props'],['td','TD Finder'],['finder','Filter'],['streaks','Streaks'],['ntrend','Trending']],
-        nhl:[['nhprops','All props'],['finder','Filter'],['streaks','Streaks']]},
+        nhl:[['nhprops','All props'],['nhroi','Best ROI'],['finder','Filter'],['streaks','Streaks']]},
  games:{nba:[['live','Live · Pending'],['matchups','Matchups'],['slate','Slate'],['dvp','Defense vs pos'],['pace','Pace & totals'],['sim','Simulator']],
         nfl:[['live','Live · Pending'],['nmatch','Matchups'],['dvp','Defense vs pos'],['nsim','Simulator'],['ndeep','Deep data'],['nblitz','Blitz']],
         nhl:[['nhmatch','Matchups'],['dvp','Defense vs pos'],['pace','Pace & totals'],['nhsim','Simulator']]},
@@ -2517,7 +2523,7 @@ const hrCls=(h,n)=>n?(h/n>=.6?'h':h/n>=.4?'m':'l'):'m';
 const fmtO=p=>{const a=S.amer(p);return a==null?'—':(a>0?'+'+a:''+a)};
 const moe=(p,n)=>(1.96*Math.sqrt(Math.max(p*(1-p),.0001)/n)*100).toFixed(1);
 /* nav */
-const GONE=['psplit','compare','lines','plays','pod','record','ev','cards','wnhome','mlhome'],SHP=['finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','topplays','backtest','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
+const GONE=['psplit','compare','lines','plays','pod','record','ev','cards','wnhome','mlhome'],SHP=['finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','topplays','backtest','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
 const PAGES=[...new Set(NBAP.concat(NFLP,NHLP,WNP,MLP,GONE))].filter(p=>document.getElementById('pg-'+p));
 let SPORT='nba';try{SPORT=SPOK(localStorage.getItem('sport'))}catch(e){}
 const DR=$('drawer'),SC=$('scrim'),MB=$('menubtn');
@@ -3307,14 +3313,47 @@ function renderProps(){const m=M[NS.m];$('nhmseg').innerHTML=MK.map(k=>`<button 
 const open=(id,m)=>openDet(id,m);
 
 /* ---- detail page ---- */
-const DT={id:null,k:'sog',n:10,wr:null};
+const DT={id:null,k:'sog',n:10,wr:null,toi:null,x:null};
 const LS={};MK.forEach(k=>{LS[k]=Object.values(HD.teams).map(t=>t.al[M[k].al]).sort((a,b)=>a-b)});
 const allowedAt=(m,r)=>LS[m.k][clamp(Math.round(r),1,LS[m.k].length)-1];
 const fAt=(m,r)=>clamp(1+.6*(allowedAt(m,r)/HD.league[m.al]-1),.8,1.25);
 const curP=()=>HD.players.find(p=>p.t+'|'+p.n===DT.id);
+/* ---- key stats per market: what moves each bet (slider 2) ---- */
+const tAvg=(L,i)=>L.length?L.reduce((a,l)=>a+(+l[i]||0),0)/L.length:0;
+const KX={sog:{l:'Team shots / game',src:(P)=>HD.teams[P.t].pf.sog,min:20,max:38,st:.5,pow:.6,why:'More team shots = more chances for his shots'},
+  g:{l:'His shots / game',src:(P)=>tAvg(P.logs.slice(-10),6),min:0,max:6,st:.1,pow:1,why:'Goals come from shots: projection = shots × his shooting %'},
+  a:{l:'Team goals / game',src:(P)=>HD.teams[P.t].pf.g,min:2,max:4.5,st:.05,pow:1,why:'Assists follow team scoring'},
+  pts:{l:'Team goals / game',src:(P)=>HD.teams[P.t].pf.g,min:2,max:4.5,st:.05,pow:1,why:'Points follow team scoring'},
+  hits:{l:'Opponent hits / game',src:(P)=>HD.teams[oppOf(P.t)].pf.hits,min:12,max:32,st:.5,pow:.5,why:'Physical games create more hits both ways'},
+  blk:{l:'Opponent shots / game',src:(P)=>HD.teams[oppOf(P.t)].pf.sog,min:20,max:38,st:.5,pow:1,why:'More shots coming at him = more blocks'}};
+const toiOf=P=>tAvg(P.logs.slice(-10),9)||15;
+const keyF=(P,m)=>{const t0=toiOf(P),t=DT.toi==null?t0:DT.toi,k=KX[m.k],x0=k.src(P)||1,x=DT.x==null?x0:DT.x;return{t0,t,x0,x,f:Math.pow(t/t0,.9)*Math.pow(x/x0,k.pow)}};
+/* ---- backtest of supporting stats (all skaters in the data, last 30 games each) ---- */
+const BT={};const LINE0=(m,v)=>['g','a','pts'].includes(m.k)?.5:Math.max(.5,Math.floor(avg(v))+.5);
+const dnum=d=>{const[a,b]=String(d).split('-').map(Number);return(a>=8?0:400)+a*31+b};
+const CONDS=[
+ ['soft','Soft defense (opp. rank #22–#32)',(c)=>c.rk>=22],['tough','Tough defense (opp. rank #1–#10)',(c)=>c.rk<=10],
+ ['home','Home game',(c)=>c.home],['away','Road game',(c)=>!c.home],
+ ['tup','Ice time trending up (L5 ≥ L20 + 1 min)',(c)=>c.t5>=c.t20+1],['tdn','Ice time trending down (L5 ≤ L20 − 1 min)',(c)=>c.t5<=c.t20-1],
+ ['big','Big minutes (19+ min last 10)',(c)=>c.t10>=19],['hot','Hot: last-5 average above the line',(c)=>c.a5>c.line],
+ ['cold','Cold: last-5 average under 60% of the line',(c)=>c.a5<c.line*.6],['vol','Shooter: 3+ shots per game last 10',(c)=>c.s10>=3],
+ ['pp','Power-play scorer (PP goal in last 10)',(c)=>c.pp>0],['b2b','Back-to-back (played yesterday)',(c)=>c.b2b]];
+const ctxAt=(P,m,i,line)=>{const pre=P.logs.slice(Math.max(0,i-20),i),p10=pre.slice(-10),p5=pre.slice(-5),l=P.logs[i]||[],o=l[1];
+  return{rk:HD.teams[o]?HD.teams[o].rk[m.al]:16,home:!!l[2],t5:tAvg(p5,9),t10:tAvg(p10,9),t20:tAvg(pre,9),a5:avg(p5.map(m.g)),s10:tAvg(p10,6),pp:p10.reduce((a,x)=>a+(+x[11]||0),0),b2b:pre.length&&i<P.logs.length?dnum(l[0])-dnum(pre[pre.length-1][0])===1:false,line}};
+function backtest(m){if(BT[m.k])return BT[m.k];const rows=[];HD.players.forEach(P=>{const v=vals(P,m);for(let i=10;i<P.logs.length;i++){const line=LINE0(m,v.slice(i-10,i)),c=ctxAt(P,m,i,line);rows.push([c,v[i]])}});
+  const out={n:rows.length,all:{},c:{}};const sum=(R,side)=>{const h=R.filter(([c,x])=>side==='Over'?x>c.line:x<c.line).length,p=R.filter(([c,x])=>x===c.line).length,d=R.length-p;return d?h/d:0};
+  ['Over','Under'].forEach(sd=>out.all[sd]=sum(rows,sd));CONDS.forEach(([k,,fn])=>{const R=rows.filter(([c])=>fn(c));out.c[k]={n:R.length,Over:sum(R,'Over'),Under:sum(R,'Under')}});return BT[m.k]=out}
+const roiAt=(p,am)=>{const d=am>0?1+am/100:1+100/-am;return p*(d-1)-(1-p)};
+const ctxNow=(P,m,line)=>{const c=ctxAt(P,m,P.logs.length,line),g=gameOf(P.t);c.home=g.home===P.t;c.rk=oppRank(P,m);c.b2b=(()=>{const last=P.logs[P.logs.length-1];if(!last)return false;const t=String(HD.day||'').slice(5);return t?dnum(t)-dnum(last[0])===1:false})();return c};
+function keyStats(P,m,line,lean){const bt=backtest(m),c=ctxNow(P,m,line),bk=window.XT&&window.XT.bookFor?window.XT.bookFor('nhl',P.n,m.k):null,pr=bk&&Math.abs(bk.l-line)<.01?(lean==='Over'?bk.o:bk.u):null,px=pr==null?-110:pr,base=bt.all[lean];
+  const L=CONDS.map(([k,lab,fn])=>{const s=bt.c[k];return{k,lab,on:!!fn(c),n:s.n,p:s[lean],lift:s[lean]-base,roi:roiAt(s[lean],px)}}).filter(x=>x.n>=40).sort((a,b)=>b.lift-a.lift);return{L,base,px,pr,n:bt.n}}
+function keyBox(P,m,line,lean){const K=keyStats(P,m,line,lean),pc=x=>(x*100).toFixed(0)+'%',sg=x=>(x>=0?'+':'')+(x*100).toFixed(1)+'%';
+  return`<p class="mu" style="margin-top:0">Every ${m.l.toLowerCase()} result for the skaters in the data (${K.n.toLocaleString()} games) split by each stat. All games went ${lean.toLowerCase()} ${pc(K.base)} of the time. ROI is what a $1 ${lean.toLowerCase()} bet returned in those games at ${K.pr!=null?'tonight\'s best price '+(K.px>0?'+':'')+K.px:'-110'}. ✓ = true for ${esc(P.n.split(' ').slice(-1)[0])} tonight.</p>
+  <div class="tw"><table><thead><tr><th>Supporting stat</th><th>Games</th><th>${lean} %</th><th>vs all</th><th>ROI</th></tr></thead><tbody>${K.L.map(x=>`<tr class="${x.on?'hl':''}"><td class="pl"><b>${x.on?'✓ ':''}${x.lab}</b></td><td>${x.n}</td><td>${pc(x.p)}</td><td class="${x.lift>=0?'u':'d'}"><b class="${x.lift>=0?'u':'d'}">${sg(x.lift)}</b></td><td><b class="${x.roi>=0?'u':'d'}">${sg(x.roi)}</b></td></tr>`).join('')}</tbody></table></div>`}
+
 const PFR={};MK.forEach(k=>{const e=Object.entries(HD.teams).map(([t,o])=>[t,o.pf[M[k].al]]).sort((a,b)=>b[1]-a[1]);PFR[k]={};e.forEach(([t],i)=>PFR[k][t]=i+1)});
 const rkc=r=>r<=8?'r':r<=16?'o':r<=24?'y':'g';
-function openDet(id,m){window.XT.spl='all';DT.id=id;DT.k=m||DT.k;DT.wr=null;DT.n=10;$('nhwrap').hidden=true;$('nhdetail').hidden=false;renderDet();window.scrollTo(0,0)}
+function openDet(id,m){window.XT.spl='all';DT.id=id;DT.k=m||DT.k;DT.wr=null;DT.toi=null;DT.x=null;DT.n=10;$('nhwrap').hidden=true;$('nhdetail').hidden=false;renderDet();window.scrollTo(0,0)}
 function closeDet(){DT.id=null;$('nhdetail').hidden=true;$('nhwrap').hidden=false;renderProps();window.scrollTo(0,0);if(window.PAR.ret){const r=window.PAR.ret===true?'parlay':window.PAR.ret;window.PAR.ret=false;location.hash=r}}
 function dchart(P,m,line,L,band){try{window.__cb=window.XT&&window.XT.bookFor?window.XT.bookFor('nhl',P.n,m.k):null}catch(e){window.__cb=null}if(window.GSMODE()==='pro')return window.proChart(L.map(l=>{const rk=HD.teams[l[1]]?HD.teams[l[1]].rk[m.al]:16;return{v:m.g(l),opp:l[1],home:!!l[2],d:l[0].replace('-','/'),on:!band||(rk>=band[0]&&rk<=band[1])}}),line,{});const W=360,H=210,pt=26,pb=44,pl=8,pr=8,cw=W-pl-pr,n=Math.max(L.length,1),bw=cw/n,vs=L.map(m.g),mx=Math.max(line*1.35,...vs,1.5),y=v=>pt+(H-pt-pb)*(1-v/mx);
   let s=`<svg viewBox="0 0 ${W} ${H}" class="nhchart" role="img" aria-label="Last ${L.length} games vs line">`;
@@ -3322,11 +3361,11 @@ function dchart(P,m,line,L,band){try{window.__cb=window.XT&&window.XT.bookFor?wi
     s+=`<g opacity="${on?1:.28}"><rect x="${(x+bw*.14).toFixed(1)}" y="${yy.toFixed(1)}" width="${(bw*.72).toFixed(1)}" height="${Math.max(H-pb-yy,1.5).toFixed(1)}" rx="3" fill="${v===line?'var(--muted)':window.hitS(v,line)?'var(--g)':'var(--red)'}"/><text x="${(x+bw/2).toFixed(1)}" y="${(yy-4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--fg)">${v}</text>
     <text x="${(x+bw/2).toFixed(1)}" y="${H-pb+13}" text-anchor="middle" font-size="9" fill="var(--muted)">${l[2]?'vs':'@'}</text><text x="${(x+bw/2).toFixed(1)}" y="${H-pb+24}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--fg)">${l[1]}</text><text x="${(x+bw/2).toFixed(1)}" y="${H-pb+35}" text-anchor="middle" font-size="8.5" fill="var(--muted)">${l[0].replace('-','/')}</text></g>`});
   s+=`<line x1="0" x2="${W}" y1="${y(line).toFixed(1)}" y2="${y(line).toFixed(1)}" stroke="var(--fg)" stroke-dasharray="5 4" opacity=".7"/><text x="${W-2}" y="${(y(line)-4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="900" fill="var(--fg)">${line}</text></svg>`;return s}
-function dcalc(){const P=curP(),m=M[DT.k],line=lineOf(P,m),opp=oppOf(P.t),O=HD.teams[opp],act=O.rk[m.al];if(DT.wr==null)DT.wr=act;const r=DT.wr,fr=fAt(m,r),pj=base(P,m)*fr,pa=proj(P,m),lean=window.SIDE,all=P.logs,sa=window.XT.splitOf(all,opp,1,2),L=DT.n>=99?sa:sa.slice(-DT.n),vs=L.map(m.g),h=vs.filter(x=>window.hitS(x,line)).length,band=r!==act||DT.band?[Math.max(1,r-4),Math.min(32,r+4)]:null;
+function dcalc(){const P=curP(),m=M[DT.k],line=lineOf(P,m),opp=oppOf(P.t),O=HD.teams[opp],act=O.rk[m.al];if(DT.wr==null)DT.wr=act;const r=DT.wr,kf=keyF(P,m),fr=fAt(m,r)*kf.f,pj=base(P,m)*fr,pa=proj(P,m),lean=window.SIDE,all=P.logs,sa=window.XT.splitOf(all,opp,1,2),L=DT.n>=99?sa:sa.slice(-DT.n),vs=L.map(m.g),h=vs.filter(x=>window.hitS(x,line)).length,band=r!==act||DT.band?[Math.max(1,r-4),Math.min(32,r+4)]:null;
   const inb=band?L.filter(l=>{const k=HD.teams[l[1]]?HD.teams[l[1]].rk[m.al]:16;return k>=band[0]&&k<=band[1]}):[],hb=inb.filter(l=>window.hitS(m.g(l),line)).length,sim=simP(P,m,10000,line,{f:fr}),pl=lean==='Over'?sim.over:sim.under,sim0=simP(P,m,10000,line);
-  return{P,m,line,opp,O,act,r,pj,pa,lean,all,L,vs,h,band,inb,hb,pl,sim0}}
+  return{P,m,line,opp,O,act,r,pj,pa,lean,all,L,vs,h,band,inb,hb,pl,sim0,kf}}
 function dChartBox(c){return window.sideSeg()+window.XT.bk('nhl',c.P.n,c.m.k,c.line,c.lean)+`<div class="hit"><span>Last ${c.L.length}: ${c.m.l}</span><span class="hr ${c.h/c.L.length>=.6?'h':c.h/c.L.length>=.4?'m':'l'}">${c.h}/${c.L.length} ${c.lean.toLowerCase()}</span><span>avg <b>${f1(avg(c.vs))}</b></span></div>${dchart(c.P,c.m,c.line,c.L,c.band)}<p class="mu">Green = hit the ${c.lean.toLowerCase()} ${c.line}, red = missed. Each bar shows the game's opponent.${c.band?` Faded bars were against defenses outside ranks #${c.band[0]}–#${c.band[1]}.`:''}</p>`}
-function dWhatBox(c){const{m,line,r,act,pj,pa,lean,pl,sim0,band,inb,hb}=c;return`<div class="evgrid"><div><span>Allows / game</span><b>${f1(allowedAt(m,r))}</b></div><div><span>Projection</span><b>${f1(pj)}</b></div><div><span>${lean} ${line}</span><b class="${pl>=.55?'u':pl<.45?'d':''}">${(pl*100).toFixed(0)}%</b></div></div><p class="mu">${r===act?'This is the real matchup.':'Versus the real matchup: projection '+f1(pa)+' → '+f1(pj)+' ('+(pj>=pa?'+':'')+f1(pj-pa)+'), '+lean+' chance '+((lean==='Over'?sim0.over:sim0.under)*100).toFixed(0)+'% → '+(pl*100).toFixed(0)+'%.'}</p>${band?`<p class="mu"><b>Games vs defenses ranked #${band[0]}–#${band[1]}:</b> ${inb.length?`${hb} of ${inb.length} went ${lean.toLowerCase()} ${line}, averaging ${f1(avg(inb.map(m.g)))}.`:'none in the games shown.'}</p>`:''}`}
+function dWhatBox(c){const{m,line,r,act,pj,pa,lean,pl,sim0,band,inb,hb,kf}=c;return`<div class="evgrid"><div><span>Allows / game</span><b>${f1(allowedAt(m,r))}</b></div><div><span>Projection</span><b>${f1(pj)}</b></div><div><span>${lean} ${line}</span><b class="${pl>=.55?'u':pl<.45?'d':''}">${(pl*100).toFixed(0)}%</b></div></div><p class="mu">${r===act&&Math.abs(c.kf.f-1)<.005?'This is the real matchup.':'Versus the real matchup: projection '+f1(pa)+' → '+f1(pj)+' ('+(pj>=pa?'+':'')+f1(pj-pa)+'), '+lean+' chance '+((lean==='Over'?sim0.over:sim0.under)*100).toFixed(0)+'% → '+(pl*100).toFixed(0)+'%.'}</p>${band?`<p class="mu"><b>Games vs defenses ranked #${band[0]}–#${band[1]}:</b> ${inb.length?`${hb} of ${inb.length} went ${lean.toLowerCase()} ${line}, averaging ${f1(avg(inb.map(m.g)))}.`:'none in the games shown.'}</p>`:''}`}
 function renderDet(){const c=dcalc();if(!c.P)return closeDet();const{P,m,line,opp,O,act,r,pj,pa,lean,all,L,vs,h,band,inb,hb,pl,sim0}=c,g=gameOf(P.t),home=g.home===P.t;
   const streak=(()=>{let n=0,f;for(let i=all.length-1;i>=0;i--){const ov=m.g(all[i])>line;if(i===all.length-1)f=ov;if(ov===f)n++;else break}return{c:n,over:all.length?m.g(all[all.length-1])>line:false}})();
   const ts=(a,k)=>a.length?a.reduce((x,l)=>x+l[k],0)/a.length:0,l10=all.slice(-10),h2h=all.filter(l=>l[1]===opp);
@@ -3337,23 +3376,25 @@ function renderDet(){const c=dcalc();if(!c.P)return closeDet();const{P,m,line,op
   <div class="segs" id="dtn" style="margin:10px 0">${[[5,'L5'],[10,'L10'],[20,'L20'],[99,'All']].map(([v,l])=>`<button class="seg${v===DT.n?' on':''}" data-n="${v}" type="button">${l}</button>`).join('')}</div>${window.XT.splitBar(all,opp,1,2,'dsp')}
   <div class="lnrow"><div class="lnbox"><button class="seg st" data-d="-1" type="button" aria-label="Lower line">−</button><span>${line} <small>${m.l}</small></span><button class="seg st" data-d="1" type="button" aria-label="Raise line">+</button></div><span class="pill" id="dpill">Proj ${f1(pj)} · ${lean} ${(pl*100).toFixed(0)}%</span></div>
   <div class="simbox" id="dchartbox">${dChartBox(c)}</div>
-  <h3>What if the defense changes?</h3><div class="simbox"><p class="mu" style="margin-top:0">Drag to pretend ${esc(P.n.split(' ').slice(-1)[0])} faces a different defense. Rank #1 allows the fewest ${m.l.toLowerCase()}, #32 the most.</p>
+  <h3>What if? Change the key stats</h3><div class="simbox"><p class="mu" style="margin-top:0">Drag any slider to see how the projection and hit chance move. Defense rank #1 allows the fewest ${m.l.toLowerCase()}, #32 the most.</p>
   <label class="sl"><span>Opponent defense rank <b id="wrv">#${r}</b> <small class="mu">${r===act?'(${opp} actual)'.replace('${opp}',opp):'(actual #'+act+')'}</small></span><input id="wr" type="range" min="1" max="32" value="${r}" step="1"></label>
+  <label class="sl"><span>Ice time (min) <b id="wtv">${f1(c.kf.t)}</b> <small class="mu">(last 10: ${f1(c.kf.t0)})</small></span><input id="wt" type="range" min="6" max="28" value="${c.kf.t.toFixed(1)}" step="0.1"></label>
+  <label class="sl"><span>${KX[m.k].l} <b id="wxv">${KX[m.k].st<.1?c.kf.x.toFixed(2):f1(c.kf.x)}</b> <small class="mu">(actual: ${KX[m.k].st<.1?c.kf.x0.toFixed(2):f1(c.kf.x0)})</small></span><input id="wx" type="range" min="${KX[m.k].min}" max="${KX[m.k].max}" value="${c.kf.x}" step="${KX[m.k].st}"></label>
+  <p class="mu" style="margin:0 0 6px">${KX[m.k].why}.</p>
   <div id="dwhat">${dWhatBox(c)}</div>
   <div class="row2"><button class="btn alt" id="wrreset" type="button">Reset to actual</button><button class="btn alt" id="wrband" type="button">${DT.band?'Stop highlighting':'Highlight similar defenses'}</button></div></div>
-  ${window.XT.injBlock('nhl',P)}<h3>Supporting stats</h3><div class="tw"><table><thead><tr><th></th><th>Season</th><th>L10</th><th>L5</th></tr></thead><tbody>${[['Shots on goal',6],['Points',5],['Goals',3],['Assists',4],['Hits',7],['Blocks',8],['Ice time (min)',9],['PP goals',11]].map(([lab,k])=>`<tr><td class="pl"><b>${lab}</b></td><td>${f1(ts(all,k))}</td><td>${f1(ts(l10,k))}</td><td>${f1(ts(all.slice(-5),k))}</td></tr>`).join('')}</tbody></table></div>
-  <h3>${m.l} vs ${opp}</h3><div class="tw"><table><thead><tr><th>Game</th><th>Opp rank</th><th>Result</th><th>Line</th></tr></thead><tbody>${all.slice(-10).reverse().map(l=>{const v=m.g(l),rk=HD.teams[l[1]]?HD.teams[l[1]].rk[m.al]:'–';return`<tr class="${l[1]===opp?'hl':''}"><td class="pl"><b>${l[1]===opp?'★ ':''}${l[2]?'vs':'@'} ${l[1]}</b><span>${l[0].replace('-','/')}</span></td><td><span class="rk ${rkc(rk)}">#${rk}</span></td><td><b>${v}</b></td><td>${v>line?'<span class="u">✔ O</span>':v<line?'<span class="d">✖ U</span>':'push'} ${line}</td></tr>`}).join('')}</tbody></table></div>
-  ${h2h.length?`<p class="mu">Against ${opp} this season: ${h2h.filter(l=>m.g(l)>line).length} of ${h2h.length} over ${line}.</p>`:''}
-  <h3>Insights</h3><div class="alrt" style="background:var(--card2);border-color:var(--line)"><p>${esc(P.n)} has ${streak.over?'gone over':'stayed under'} ${line} ${m.l.toLowerCase()} in ${streak.c} straight game${streak.c===1?'':'s'}. Season average ${f1(avg(vs.length?all.map(m.g):[0]))}, last 5 ${f1(avg(all.slice(-5).map(m.g)))}.</p><p>${opp} ranks #${act} in ${m.l.toLowerCase()} allowed (${f1(O.al[m.al])} per game, league ${f1(HD.league[m.al])}).</p></div>
+  ${window.XT.injBlock('nhl',P)}<h3>Best supporting stats for this bet</h3>${keyBox(P,m,line,lean)}
   <h3>Team rankings</h3><div class="tw"><table><thead><tr><th>Stat</th><th>${P.t} offense</th><th>${opp} defense allows</th></tr></thead><tbody>${MK.map(k=>{const mm=M[k];return`<tr><td class="pl"><b>${mm.l}</b></td><td>${f1(HD.teams[P.t].pf[mm.al])} <span class="rk ${rkc(33-PFR[k][P.t])}">#${PFR[k][P.t]}</span></td><td>${f1(O.al[mm.al])} <span class="rk ${rkc(O.rk[mm.al])}">#${O.rk[mm.al]}</span></td></tr>`}).join('')}</tbody></table></div>
   <p class="note">Rank #1 offense scores/shoots the most; rank #1 defense allows the fewest. Opponent ranks for past games use each team's current rank. Projections blend season, last 10 and last 5, then scale for the defense. Only the last 30 games per player are in the data.</p>`;
   $('nhback').onclick=closeDet;
-  $('nhdetail').querySelectorAll('#dtm .mk').forEach(b=>b.onclick=()=>{DT.k=b.dataset.k;DT.wr=null;renderDet()});
+  $('nhdetail').querySelectorAll('#dtm .mk').forEach(b=>b.onclick=()=>{DT.k=b.dataset.k;DT.wr=null;DT.x=null;renderDet()});
   $('dsp').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;window.XT.spl=b.dataset.sp;renderDet()};
   $('nhdetail').querySelectorAll('#dtn .seg').forEach(b=>b.onclick=()=>{DT.n=+b.dataset.n;renderDet()});
   $('nhdetail').querySelectorAll('.lnbox .st').forEach(b=>b.onclick=()=>{LN[P.t+'|'+P.n+'|'+m.k]=Math.max(.5,lineOf(P,m)+(+b.dataset.d));renderDet()});
   $('wr').oninput=e=>{DT.wr=+e.target.value;const k=dcalc();$('wrv').textContent='#'+k.r;$('dchartbox').innerHTML=dChartBox(k);$('dwhat').innerHTML=dWhatBox(k);$('dpill').textContent='Proj '+f1(k.pj)+' · '+k.lean+' '+(k.pl*100).toFixed(0)+'%'};$('wr').onchange=()=>renderDet();
-  $('wrreset').onclick=()=>{DT.wr=null;DT.band=false;renderDet()};$('wrband').onclick=()=>{DT.band=!DT.band;renderDet()}}
+  const live=()=>{const k=dcalc();$('wrv').textContent='#'+k.r;$('wtv').textContent=f1(k.kf.t);$('wxv').textContent=KX[m.k].st<.1?k.kf.x.toFixed(2):f1(k.kf.x);$('dchartbox').innerHTML=dChartBox(k);$('dwhat').innerHTML=dWhatBox(k);$('dpill').textContent='Proj '+f1(k.pj)+' · '+k.lean+' '+(k.pl*100).toFixed(0)+'%'};
+  $('wt').oninput=e=>{DT.toi=+e.target.value;live()};$('wx').oninput=e=>{DT.x=+e.target.value;live()};$('wt').onchange=$('wx').onchange=()=>renderDet();
+  $('wrreset').onclick=()=>{DT.wr=null;DT.toi=null;DT.x=null;DT.band=false;renderDet()};$('wrband').onclick=()=>{DT.band=!DT.band;renderDet()}}
 /* ---- matchups ---- */
 const MS={k:'sog'};
 function renderMatch(){$('nhmm').innerHTML=MK.map(k=>`<button class="mk${k===MS.k?' on':''}" data-k="${k}" type="button">${M[k].l}</button>`).join('');$('nhmm').querySelectorAll('.mk').forEach(b=>b.onclick=()=>{MS.k=b.dataset.k;renderMatch()});
@@ -3396,6 +3437,33 @@ $('hrun').onclick=()=>{const g=HD.games[+$('hgame').value],e=gEx(g);if(!e)return
    <h5>Game total ${isFinite(tl)?tl:''}</h5><div class="sumline">Over <b>${p(ov)}</b> · Under <b>${p(un)}</b>${isFinite(tl)&&Number.isInteger(tl)?` · Push <b>${p(N-ov-un)}</b>`:''}</div>
    <h5>${g.home} puck line ${isFinite(sp)?(sp>0?'+':'')+sp:''}</h5><div class="sumline">${g.home} covers <b>${p(cov)}</b> · ${g.away} covers <b>${p(N-cov)}</b></div>
    <p class="mini">Goals come from each team's scoring and what the other side allows (season averages), home ice +0.1, Poisson scoring and a weighted overtime coin flip for ties. An estimate, not a guarantee.</p></div>`};
+
+/* ---- Best ROI tonight: sim chance vs the best sportsbook / Kalshi price ---- */
+const RO={k:'all',res:null,ls:false};
+const pois=(lam,k)=>{let p=Math.exp(-lam),c=p;for(let i=1;i<=k;i++){p*=lam/i;c+=p}return c};/* P(X<=k) */
+const imp=a=>a>0?100/(a+100):-a/(-a+100);
+function mktFair(bk){const R=(bk.bk||[]).filter(r=>r[1]!=null&&r[2]!=null).map(r=>{const o=imp(r[1]),u=imp(r[2]);return o/(o+u)});return R.length?R.reduce((x,y)=>x+y,0)/R.length:(bk.o!=null&&bk.u!=null?imp(bk.o)/(imp(bk.o)+imp(bk.u)):null)}
+const PRI={};MK.forEach(k=>{const a=HD.players.filter(p=>p.logs.length>=5).map(p=>avg(vals(p,M[k])));PRI[k]=avg(a)});
+/* shrink small samples toward the league average skater (15 games of prior weight) */
+function modelOver(P,m,line){const n=Math.min(P.logs.length,30),lam=Math.max(.01,(n*proj(P,m)+15*PRI[m.k]*oppF(P,m))/(n+15));return 1-pois(lam,Math.floor(line))}
+function renderROI(){const box=$('nhroiout');if(!box)return;box.innerHTML='<div class="empty">Running the numbers on every NHL prop with a posted price…</div>';
+  setTimeout(()=>{const res=[];HD.players.forEach(P=>{if(!gameOf(P.t))return;MK.forEach(k=>{const m=M[k],bk=window.XT&&window.XT.bookFor?window.XT.bookFor('nhl',P.n,k):null;if(!bk||bk.o==null||bk.u==null)return;
+      const line=bk.l,mo=modelOver(P,m,line),fo=mktFair(bk);if(fo==null)return;const po=.5*mo+.5*fo;[['Over',po,bk.o,bk.ob,mo,fo],['Under',1-po,bk.u,bk.ub,1-mo,1-fo]].forEach(([sd,p,pr,bn,mp,fp_])=>{if(pr==null)return;
+        const roi=roiAt(p,pr);if(roi<=0)return;const K=keyStats(P,m,line,sd),sup=K.L.filter(x=>x.on&&x.lift>0),hurt=K.L.filter(x=>x.on&&x.lift<0);
+        const v=vals(P,m).slice(-10),hr=v.length?v.filter(x=>sd==='Over'?x>line:x<line).length/v.length:0;res.push({P,m,k,sd,line,p,pr,bn,roi,sup,hurt,hr,n:v.length,mp,fp:fp_})})})});
+    RO.res=res.sort((a,b)=>b.roi-a.roi);drawROI()},20)}
+function drawROI(){const box=$('nhroiout');if(!box||!RO.res)return;const fp=x=>(x>0?'+':'')+x,L=RO.res.filter(x=>(RO.k==='all'||x.k===RO.k)&&(RO.ls||(x.pr>=-200&&x.pr<=137)));
+  box.innerHTML=`<div class="scroll" id="roik">${[['all','All']].concat(MK.map(k=>[k,M[k].l])).map(([k,l])=>`<button class="mk${k===RO.k?' on':''}" data-k="${k}" type="button">${l}</button>`).join('')}</div>
+  <label class="ck" style="margin:4px 0 8px"><input type="checkbox" id="roils" ${RO.ls?'checked':''}> Show long shots (outside your -200 to +137 range)</label><p class="mu">${L.length} plays with a positive expected return tonight, best first${RO.ls?'':', odds -200 to +137'}. Chance = half our model (his projection vs tonight's defense, pulled toward the league-average skater when he has few games) and half the market's no-vig price, so one hot streak can't fake an edge. ROI = what a $1 bet is expected to return at the best posted price. Last 10 = his hit rate at tonight's line.</p>`+
+  (L.slice(0,30).map((x,i)=>`<article class="pc"><div class="podw"><span class="av" style="${avs(x.P.t)}">${initials(x.P.n)}</span><div style="min-width:0"><div class="nm"><button type="button" class="lname" data-roi="${i}">${esc(x.P.n)} ›</button></div><div class="mu">${x.P.t} ${gameOf(x.P.t).home===x.P.t?'vs':'@'} ${oppOf(x.P.t)} · ${gameOf(x.P.t).time}</div></div>${window.NBAH.starBtn('nhl',x.P.t+'|'+x.P.n,x.k)}</div>
+   <div class="podp"><b class="${x.sd==='Over'?'ov':'un'}">${x.sd} ${x.line}</b> ${x.m.l} <span class="mu" style="font-size:14px">${fp(x.pr)} ${esc(x.bn||'')}</span></div>
+   <div class="evgrid"><div><span>ROI</span><b class="u">+${(x.roi*100).toFixed(1)}%</b></div><div><span>Chance</span><b>${(x.p*100).toFixed(0)}%</b><small class="mu" style="display:block;font-size:10.5px">model ${(x.mp*100).toFixed(0)} · mkt ${(x.fp*100).toFixed(0)}</small></div><div><span>Last 10</span><b>${Math.round(x.hr*x.n)}/${x.n}</b></div></div>
+   ${x.sup.length?`<p class="mu" style="margin:8px 0 0"><b class="u">Backs it:</b> ${x.sup.slice(0,3).map(s=>esc(s.lab.split(' (')[0])+' ('+(s.lift>=0?'+':'')+(s.lift*100).toFixed(0)+'%)').join(' · ')}</p>`:''}
+   ${x.hurt.length?`<p class="mu" style="margin:4px 0 0"><b class="d">Works against it:</b> ${x.hurt.slice(0,2).map(s=>esc(s.lab.split(' (')[0])).join(' · ')}</p>`:''}
+   ${x.roi>.2?'<p class="mu" style="margin:4px 0 0">Very big edge: double-check the line and injuries before betting.</p>':''}</article>`).join('')||'<div class="empty">No NHL prices posted yet for tonight. Odds update every 2 hours; sportsbook player props load nightly.</div>');
+  box.querySelectorAll('#roik .mk').forEach(b=>b.onclick=()=>{RO.k=b.dataset.k;drawROI()});$('roils').onchange=e=>{RO.ls=e.target.checked;drawROI()};
+  box.querySelectorAll('[data-roi]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.roi];window.SIDE=x.sd;try{localStorage.setItem('side',x.sd)}catch(_){}window.PAR.ret='nhroi';window.NBAH.setSport('nhl');location.hash='nhprops';open(x.P.t+'|'+x.P.n,x.k);window.scrollTo(0,0)})}
+addEventListener('hashchange',()=>{if(location.hash==='#nhroi')renderROI()});if(location.hash==='#nhroi')setTimeout(renderROI,60);
 window.NHLH={HD,M,MK,MIN,PMIN,vals,lineOf,proj,oppRank,grade,avs,legInfo,legProb,newLeg,open,gameOf,oppOf,initials,avg,simP};
 })();
 </script>
