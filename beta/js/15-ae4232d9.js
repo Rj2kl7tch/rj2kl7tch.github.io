@@ -9,7 +9,7 @@ const G={
  home:{l:'Home',nba:[['home','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']],
        nfl:[['nhome','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']],
        nhl:[['nhhome','Today'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']]},
- live:{l:'Live',nba:[['live','Live games'],['moves','Line moves']],nfl:[['live','Live games'],['moves','Line moves']],nhl:[['moves','Line moves']]},
+ live:{l:'Live',nba:[['live','Live games'],['moves','Line moves']],nfl:[['live','Live games'],['moves','Line moves']],nhl:[['live','Live games'],['moves','Line moves']]},
  props:{l:'Props',nba:[['props','All props'],['check','My 5 steps'],['roi','Best ROI'],['ev','+EV props'],['finder','Filter'],['streaks','Streaks'],['trends','Trending'],['fb','1st Basket'],['lines','Paste lines']],
         nfl:[['nprops','All props'],['check','My 5 steps'],['roi','Best ROI'],['ev','+EV props'],['td','TD Finder'],['finder','Filter'],['streaks','Streaks'],['ntrend','Trending'],['lines','Paste lines']],
         nhl:[['nhprops','All props'],['check','My 5 steps'],['nhroi','Best ROI'],['ev','+EV props'],['finder','Filter'],['streaks','Streaks'],['lines','Paste lines']]},

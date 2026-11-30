@@ -4,8 +4,8 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SPORT=()=>($('sportsel')||{}).value||'nba';
-const API={nba:'basketball/nba',nfl:'football/nfl'},BASE='https://site.api.espn.com/apis/site/v2/sports/';
-const GLEN={nba:48,nfl:60},QLEN={nba:12,nfl:15};
+const API={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl'},BASE='https://site.api.espn.com/apis/site/v2/sports/';
+const GLEN={nba:48,nfl:60,nhl:60},QLEN={nba:12,nfl:15,nhl:20};
 const FIXNFL={WSH:'WAS',LAR:'LA',JAC:'JAX'};
 const norm=s=>String(s||'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
 const f1=x=>(Math.round(x*10)/10).toFixed(1),sl=v=>(v>0?'+':'')+v;
@@ -19,12 +19,12 @@ function elapsed(sp,period,clock){const q=QLEN[sp],L=GLEN[sp];const [mm,ss]=Stri
   if(period<=4)return Math.min(L,(period-1)*q+(q-left));return L}  // overtime: treat as full game
 /* ---------- fetch ---------- */
 async function j(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-async function pull(){if(S.busy||S.demo||PENDING)return;S.busy=true;const sp=S.sp;
+async function pull(){if(S.busy||S.demo)return;S.busy=true;const sp=S.sp;
   try{const sb=await j(BASE+API[sp]+'/scoreboard');
     S.games=(sb.events||[]).map(ev=>{const c=ev.competitions[0],st=ev.status||c.status,h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away'),o=(c.odds||[])[0]||{};
       const ab=t=>{const x=t.team.abbreviation;return sp==='nfl'?(FIXNFL[x]||x):x};
       return{id:ev.id,state:st.type.state,detail:st.type.shortDetail,period:st.period,clock:st.displayClock,a:ab(a),h:ab(h),as:+a.score||0,hs:+h.score||0,ou:o.overUnder!=null?+o.overUnder:null,spd:o.details||''}});
-    const live=S.games.filter(g=>g.state==='in');
+    const live=sp==='nhl'?[]:S.games.filter(g=>g.state==='in');
     await Promise.all(live.map(async g=>{try{S.box[g.id]=await j(BASE+API[sp]+'/summary?event='+g.id)}catch(e){}}));
     S.t=Date.now();S.err=null}catch(e){S.err=e.message||'blocked'}
   S.busy=false;draw()}
@@ -58,7 +58,7 @@ function signals(sp,g){const E=elapsed(sp,g.period,g.clock),L=GLEN[sp],R=Math.ma
         const checks=[['Pace',`on pace for ${f1(proj)}`,true],
           ['Minutes',over?(liveS>=expS*.9&&!foul&&!blow?`${f1(m)} min, on his usual workload`:`${f1(m)} min, playing less than usual`):(foul?`${p.st.pf} fouls`:blow?'blowout, starters may sit':liveS<=expS*1.05?`${f1(m)} min, normal or light`:`${f1(m)} min, playing a lot`),over?(liveS>=expS*.9&&!foul&&!blow):(foul||blow||liveS<=expS*1.05)],
           ['Rate',`${f1(lr*36)} per 36 tonight vs ${f1(sr*36)} usual`,over?lr>=sr*.9:lr<=sr*1.1]];
-        out.push({sp,g,n:p.n,t:p.t,lab,k,side:over?'Over':'Under',line:L2,book:user!=null,cur,proj,edge,scale,checks,key,ctx:`${f1(m)} min · ${p.st.pf} PF`})}}
+        out.push({sp,g,n:p.n,t:p.t,lab,k,side:over?'Over':'Under',line:L2,book:user!=null,cur,proj,edge,scale,checks,key,st:p.st,ctx:`${f1(m)} min · ${p.st.pf} PF`})}}
     else{const P=nflP(p.n);if(!P)continue;
       for(const [k,lab] of NFLM){const cur=p.st[k];if(cur==null)continue;const mm=window.NFLH.M[k];if(!mm||!mm.pos.includes(P.pos))continue;
         const vals=P.logs.slice(-6).map(mm.g),avg=vals.reduce((a,b)=>a+b,0)/Math.max(1,vals.length);if(avg<(k==='rec'?2:20))continue;
@@ -69,7 +69,7 @@ function signals(sp,g){const E=elapsed(sp,g.period,g.clock),L=GLEN[sp],R=Math.ma
         const checks=[['Pace',`on pace for ${f1(proj)}`,true],['Usual',`${f1(avg)} avg last 6`,over?avg>=L2*.9:avg<=L2*1.1],
           ['Script',blow?'blowout, could get pulled or run out the clock':trail?(k==='py'||k==='rcy'||k==='rec'?'trailing, should throw more':'trailing, may run less'):(k==='ry'?'leading, should run more':'leading, may throw less'),
             over?(!blow&&(trail?k!=='ry':k==='ry')):(blow||(trail?k==='ry':k!=='ry'))]];
-        out.push({sp,g,n:p.n,t:p.t,lab,k,side:over?'Over':'Under',line:L2,book:user!=null,cur,proj,edge,scale,checks,key,ctx:''})}}}
+        out.push({sp,g,n:p.n,t:p.t,lab,k,side:over?'Over':'Under',line:L2,book:user!=null,cur,proj,edge,scale,checks,key,st:p.st,ctx:''})}}}
   /* game total + spread */
   const tot=g.as+g.hs,pre=g.ou;
   if(pre){const proj=tot+R*(.5*tot/Math.max(E,1)+.5*pre/L),d=proj-pre,sc=sp==='nba'?6:6;
@@ -78,35 +78,56 @@ function signals(sp,g){const E=elapsed(sp,g.period,g.clock),L=GLEN[sp],R=Math.ma
   return out}
 const strength=s=>{const al=s.checks.filter(c=>c[2]).length,r=s.edge/s.scale;return r>=1.8&&al===3?['Strong','g']:r>=1.3&&al>=2?['Moderate','y']:['Early','n']};
 /* ---------- render ---------- */
-function card(s){const [st,cls]=strength(s),al=s.checks.filter(c=>c[2]).length,g=s.g;
-  return `<article class="pc lvs ${cls}"><div class="lvh"><span class="lvst ${cls}">${st} signal · ${al}/3 aligned</span><span class="mu">${esc(g.a)} ${g.as} · ${esc(g.h)} ${g.hs} · ${esc(g.detail)}</span></div>
-   <div class="lvt"><b>${esc(s.n)} ${s.side} ${s.line} ${esc(s.lab)}</b>${s.t?`<span class="mu">${esc(s.t)}${s.ctx?' · '+esc(s.ctx):''}</span>`:''}</div>
-   <div class="lvnums"><div><span>Now</span><b>${s.k==='tot'?s.cur:fmt(s.cur)}</b></div><div><span>On pace for</span><b class="${s.side==='Over'?'u':'d'}">${f1(s.proj)}</b></div><div><span>${s.book?'Your line':'Pregame line'}</span><b>${s.line}</b></div></div>
-   <ul class="lvc">${s.checks.map(c=>`<li class="${c[2]?'ok':'no'}">${c[2]?'✓':'✗'} <b>${c[0]}</b> ${esc(c[1])}</li>`).join('')}</ul>
+const avs=(sp,t)=>{try{return sp==='nba'?window.NBAH.avs({t}):sp==='nfl'?window.NFLH.avs(t):window.NHLH.avs(t)}catch(e){return''}};
+const ini=n=>String(n||'').replace(/[^A-Za-z .'-]/g,'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+function statRow(s){const t=s.st||{};const L=s.sp==='nba'?[['PTS',t.pts],['REB',t.reb],['AST',t.ast]]:[['PASS',t.py],['RUSH',t.ry],['REC YDS',t.rcy]].filter(x=>x[1]!=null);
+  return L.length?`<div class="lo-st">${L.map(([l,v])=>`<div><b>${v==null?'–':fmt(v)}</b><span>${l}</span></div>`).join('')}</div>`:''}
+function ring(al){const c=2*Math.PI*18,f=al/3;return `<svg class="lo-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/></svg>`}
+function card(s){const [st,cls]=strength(s),al=s.checks.filter(c=>c[2]).length,g=s.g,d=s.proj-s.line,up=s.side==='Over';
+  return `<article class="lo ${up?'up':'dn'}"><span class="lo-tag">${up?'▲ PACE UP':'▼ UNDER WATCH'} · ${st}</span>
+   <div class="lo-top">${s.game?`<span class="lo-av" style="${avs(s.sp,g.h)}">${esc(g.h)}</span>`:`<span class="lo-av" style="${avs(s.sp,s.t)}">${esc(ini(s.n))}</span>`}
+    <div class="lo-who"><b>${esc(s.n)}</b><small>${s.t?esc(s.t)+' · ':''}${esc(s.lab)} ${s.side} ${s.line}${s.ctx?' · '+esc(s.ctx):''}</small>${s.game?`<div class="lo-st"><div><b>${s.cur}</b><span>PTS NOW</span></div></div>`:statRow(s)}</div>
+    <div class="lo-est"><span>EST. FINAL</span><b>${f1(s.proj)}</b><small>(${s.book?'Your line':'Line'}: ${s.line})</small></div>
+    <div class="lo-edge ${d>=0?'g':'r'}"><b>${d>=0?'+':''}${f1(d)}</b><small>Proj Edge</small></div></div>
+   <div class="lo-why"><div><b class="lo-wh">WHY IT'S FLAGGED:</b><ul>${s.checks.map(c=>`<li class="${c[2]?'ok':'no'}">${c[2]?'✓':'✗'} <b>${c[0]}</b> ${esc(c[1])}</li>`).join('')}</ul></div>
+    <div class="lo-conf"><span>Checks</span>${ring(al)}<b>${al}/3</b></div></div>
+   <div class="lo-warn">ⓘ MODEL ESTIMATE — NOT A GUARANTEE</div>
    ${s.game?'':`<label class="lvin">Your book's live line <input type="text" inputmode="decimal" data-lk="${esc(s.key)}" value="${s.book?s.line:''}" placeholder="${s.line}"></label>`}
    <button type="button" class="btn alt lvsave" data-savebet="${esc(JSON.stringify(s.game?{sp:s.sp,type:'total',side:s.side,line:String(s.line),player:`${g.a} @ ${g.h}`,ga:g.a,gh:g.h,odds:'-110'}:{sp:s.sp,type:'prop',player:s.n,stat:s.lab,side:s.side,line:String(s.line),odds:'-110',tm:s.t}))}">Save as live bet</button></article>`}
+function hero(sp,g){if(!g)return'';const live=g.state==='in';let o=null;try{o=window.XT.gameOdds(sp,g.a,g.h)}catch(e){}
+  const E=live?elapsed(sp,g.period,g.clock):g.state==='post'?GLEN[sp]:0,pct=Math.min(100,E/GLEN[sp]*100);
+  const L=[];if(o&&o.sp&&o.sp.h)L.push([`${g.h} ${o.sp.h[0]>0?'+':''}${o.sp.h[0]}`,fo(o.sp.h[1])]);else if(g.spd)L.push([g.spd,'']);
+  if(o&&o.tot&&o.tot.o)L.push([`O/U ${o.tot.o[0]}`,fo(o.tot.o[1])]);else if(g.ou)L.push([`O/U ${g.ou}`,'']);
+  if(o&&o.ml&&o.ml.a)L.push([`${g.a} ML`,fo(o.ml.a[0])],[`${g.h} ML`,fo(o.ml.h[0])]);
+  return `<section class="lh"><div class="lh-h"><span class="lh-dot ${live?'on':''}"></span><b>${live?'LIVE GAME':g.state==='pre'?'NEXT UP':'FINAL'}</b><span class="lh-n">${S.games.filter(x=>x.state==='in').length} game${S.games.filter(x=>x.state==='in').length===1?'':'s'} live</span></div>
+   <div class="lh-sb"><div class="lh-t"><span class="lh-av" style="${avs(sp,g.a)}">${esc(g.a)}</span><b>${g.state==='pre'?'–':g.as}</b></div>
+    <div class="lh-c"><b>${esc(live?g.detail:g.detail)}</b>${live?'<span class="lh-live">LIVE</span>':''}</div>
+    <div class="lh-t"><span class="lh-av" style="${avs(sp,g.h)}">${esc(g.h)}</span><b>${g.state==='pre'?'–':g.hs}</b></div></div>
+   <div class="lh-bar"><i style="width:${pct.toFixed(0)}%"></i></div>
+   ${L.length?`<div class="lh-ln">${L.map(([a,b])=>`<div><b>${esc(a)}</b>${b?`<small>(${esc(b)})</small>`:''}</div>`).join('')}</div><p class="lh-src">Pregame prices (Kalshi${sp==='nhl'?' / Polymarket':''}); live odds are not connected yet.</p>`:''}</section>`}
+const fo=a=>a==null?'':(a>0?'+'+a:''+a);
 const fmt=v=>Number.isInteger(v)?v:f1(v);
 function draw(){const o=$('liveout');if(!o)return;const sp=S.sp;
-  if(PENDING&&!S.demo){o.innerHTML=`<div class="pc lvpend"><span class="lvst y">Pending</span><h3>Live signals are coming soon</h3><p class="mu">Live in-game signals turn on once live sportsbook odds are connected. They'll show players and games running well ahead of or behind their line while the game is on, with a strength rating and 3 checks.</p><button type="button" class="btn alt" data-lvdemo="1">Preview with demo data</button></div>`;
+  if(false){o.innerHTML=`<div class="pc lvpend"><span class="lvst y">Pending</span><h3>Live signals are coming soon</h3><p class="mu">Live in-game signals turn on once live sportsbook odds are connected. They'll show players and games running well ahead of or behind their line while the game is on, with a strength rating and 3 checks.</p><button type="button" class="btn alt" data-lvdemo="1">Preview with demo data</button></div>`;
     const db=o.querySelector('[data-lvdemo]');if(db)db.onclick=()=>{S.demo=true;demo();draw()};return}
-  if(sp!=='nba'&&sp!=='nfl'){o.innerHTML='<div class="empty">Live tracking is on for NBA and NFL. Switch the sport at the top.</div>';return}
+  const pend=PENDING&&!S.demo;
   const live=S.games.filter(g=>g.state==='in'),up=S.games.filter(g=>g.state==='pre'),done=S.games.filter(g=>g.state==='post');
-  let sig=[];live.forEach(g=>{sig=sig.concat(signals(sp,g))});
+  let sig=[];if(sp!=='nhl')live.forEach(g=>{sig=sig.concat(signals(sp,g))});const feat=live[0]||up[0]||done[0];
   {const best={};sig.forEach(x=>{const k=x.g.id+'|'+x.n;if(!best[k]||x.edge/x.scale>best[k].edge/best[k].scale)best[k]=x});sig=Object.values(best)}
   sig.sort((a,b)=>{const r=x=>({Strong:0,Moderate:1,Early:2})[strength(x)[0]];return r(a)-r(b)||b.edge/b.scale-a.edge/a.scale});
   const shown=sig.filter(s=>S.filt==='all'||strength(s)[0]!=='Early').slice(0,40);
   const ago=S.t?Math.round((Date.now()-S.t)/1000):null;
   const blocked=S.err&&!S.demo;
-  o.innerHTML=`<div class="pc lvbar"><span class="lvdot${S.demo?' demo':blocked?' off':''}"></span><div><b>${S.demo?'Demo data':blocked?'Live data is blocked here':live.length?live.length+' game'+(live.length>1?'s':'')+' live':'No games live right now'}</b>
+  o.innerHTML=hero(sp,feat)+`<div class="pc lvbar"><span class="lvdot${S.demo?' demo':blocked?' off':''}"></span><div><b>${S.demo?'Demo data':blocked?'Live data is blocked here':live.length?live.length+' game'+(live.length>1?'s':'')+' live':'No games live right now'}</b>
     <small>${S.demo?'Made-up numbers so you can see how signals look.':blocked?`Live scores load on your GitHub site: <a href="https://rj2kl7tch.github.io/beta/" target="_blank" rel="noopener">rj2kl7tch.github.io/beta</a>`:ago!=null?`Updated ${ago}s ago · refreshes every 30 seconds`:'Loading…'}</small></div>
-    <button type="button" class="btn alt lvdemo" data-lvdemo="1">${S.demo?'Back to live':'Show demo'}</button></div>
-   <div class="segs lvf">${[['all','All signals'],['strong','Moderate + Strong']].map(([k,l])=>`<button type="button" class="seg${S.filt===k?' on':''}" data-lvf="${k}">${l}</button>`).join('')}</div>
-   ${shown.length?shown.map(card).join(''):`<div class="empty">${live.length||S.demo?'No signals yet. They show up once a player or game is clearly ahead of or behind pace (after about the first quarter).':'Signals show up here once games tip off.'}</div>`}
+    ${S.demo||(!pend&&sp!=='nhl')?`<button type="button" class="btn alt lvdemo" data-lvdemo="1">${S.demo?'Back to live':'Show demo'}</button>`:''}</div>
+   <h3 class="lo-h">⚡ LIVE OPPORTUNITIES</h3>${pend?`<div class="pc lvpend"><span class="lvst y">Pending</span><p class="mu">Live player signals turn on once live sportsbook odds are connected. Scores above are live from ESPN.</p><button type="button" class="btn alt" data-lvdemo="1">Preview with demo data</button></div>`:sp==='nhl'?'<div class="empty">Live player signals are on for NBA and NFL. NHL shows live scores only.</div>':`<div class="segs lvf">${[['all','All signals'],['strong','Moderate + Strong']].map(([k,l])=>`<button type="button" class="seg${S.filt===k?' on':''}" data-lvf="${k}">${l}</button>`).join('')}</div>
+   ${shown.length?shown.map(card).join(''):`<div class="empty">${live.length||S.demo?'No signals yet. They show up once a player or game is clearly ahead of or behind pace (after about the first quarter).':'Signals show up here once games tip off.'}</div>`}`}
    ${live.length||up.length||done.length?`<h3 class="lvh3">Games</h3><div class="lvg">${live.concat(up,done).map(g=>`<div class="lvgm ${g.state}"><span>${esc(g.a)} <b>${g.state==='pre'?'':g.as}</b></span><span>${esc(g.h)} <b>${g.state==='pre'?'':g.hs}</b></span><small>${esc(g.detail)}${g.ou?' · O/U '+g.ou:''}</small></div>`).join('')}</div>`:''}
    <p class="note">How it works: each player's final number is projected from what he has now plus his per-minute rate (tonight blended with his last 10) times the minutes he should still play, cut for foul trouble and blowouts. A signal needs the projection to beat the line by about 15% of the line. "Aligned" counts how many of the 3 checks agree. The line is the pregame line from Props until you type your book's live line. Not a guarantee; live lines move fast.</p>`;
   o.querySelectorAll('[data-lk]').forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);if(isFinite(v))S.lines[i.dataset.lk]=v;else delete S.lines[i.dataset.lk];saveLines();draw()});
   o.querySelectorAll('[data-lvf]').forEach(b=>b.onclick=()=>{S.filt=b.dataset.lvf;draw()});
-  const db=o.querySelector('[data-lvdemo]');if(db)db.onclick=()=>{S.demo=!S.demo;if(S.demo)demo();else{S.games=[];S.box={};S.err=null;pull()}draw()}}
+  o.querySelectorAll('[data-lvdemo]').forEach(db=>db.onclick=()=>{S.demo=!S.demo;if(S.demo)demo();else{S.games=[];S.box={};S.err=null;pull()}draw()})}
 /* ---------- demo: tonight's real players with made-up in-game numbers ---------- */
 function demo(){const sp=S.sp;S.games=[];S.box={};let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
   if(sp==='nba'){const D=window.NBAD;const G=(D.games||[]).slice(0,2);G.forEach((gm,i)=>{const id='demo'+i,per=3,clock='2:00',E=elapsed('nba',per,clock);
