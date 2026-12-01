@@ -4894,6 +4894,9 @@ const KX={sog:{l:'His shot attempts / game',src:(P)=>tAvg(P.logs.slice(-10),13),
   blk:{l:'Opponent shots / game',src:(P)=>HD.teams[oppOf(P.t)].pf.sog,min:20,max:38,st:.5,pow:1,why:'More shots coming at him = more blocks'}};
 const toiOf=P=>tAvg(P.logs.slice(-10),9)||15;
 const ppOf=P=>tAvg(P.logs.slice(-10),15);
+/* slider ranges that fit the minutes this player actually played (season games) */
+const tRange=(P,i,lo,pad)=>{const v=P.logs.map(l=>+l[i]).filter(x=>isFinite(x)&&x>0);if(!v.length)return null;v.sort((x,y)=>x-y);const mn=v[0],mx=pad<1?v[Math.floor(.95*(v.length-1))]:v[v.length-1];return{min:Math.max(lo,Math.floor((mn-pad)*2)/2),max:Math.ceil((mx+pad)*2)/2,mn,mx}};
+const clampTo=(x,R)=>R?Math.min(R.max,Math.max(R.min,x)):x;
 const TX=t=>(HD.teams[t]&&HD.teams[t].x)||{};
 const dnum2=d=>{const[a,b]=String(d).split('-').map(Number);return(a>=8?0:400)+a*31+b};
 /* likely starting goalie: most starts in the last 5; on a back-to-back the goalie who played yesterday usually sits */
@@ -4969,9 +4972,9 @@ function renderDet(){const c=dcalc();if(!c.P)return closeDet();const{P,m,line,op
   <div class="simbox" id="dchartbox">${dChartBox(c)}</div>
   <h3>What if? Change the key stats</h3><div class="simbox"><p class="mu" style="margin-top:0">Drag any slider to see how the projection and hit chance move. Defense rank #1 allows the fewest ${m.l.toLowerCase()}, #32 the most.</p>
   <label class="sl"><span>Opponent defense rank <b id="wrv">#${r}</b> <small class="mu">${r===act?'(${opp} actual)'.replace('${opp}',opp):'(actual #'+act+')'}</small></span><input id="wr" type="range" min="1" max="32" value="${r}" step="1"></label>
-  <label class="sl"><span>Ice time (min) <b id="wtv">${f1(c.kf.t)}</b> <small class="mu">(last 10: ${f1(c.kf.t0)})</small></span><input id="wt" type="range" min="6" max="28" value="${c.kf.t.toFixed(1)}" step="0.1"></label>
+  ${(c.TR=tRange(curP(),9,3,1),c.PR=tRange(curP(),15,0,.5),'')}<label class="sl"><span>Ice time (min) <b id="wtv">${f1(c.kf.t)}</b> <small class="mu">(last 10: ${f1(c.kf.t0)}${c.TR?` · his games ${f1(c.TR.mn)}–${f1(c.TR.mx)}`:''})</small></span><input id="wt" type="range" min="${c.TR?c.TR.min:6}" max="${c.TR?c.TR.max:28}" value="${clampTo(c.kf.t,c.TR).toFixed(1)}" step="0.1"></label>
   <label class="sl"><span>${KX[m.k].l} <b id="wxv">${KX[m.k].st<.1?c.kf.x.toFixed(2):f1(c.kf.x)}</b> <small class="mu">(actual: ${KX[m.k].st<.1?c.kf.x0.toFixed(2):f1(c.kf.x0)})</small></span><input id="wx" type="range" min="${KX[m.k].min}" max="${KX[m.k].max}" value="${c.kf.x}" step="${KX[m.k].st}"></label>
-  <label class="sl"><span>Power-play ice time (min) <b id="wpv">${c.kf.pp.toFixed(1)}</b> <small class="mu">(last 10: ${c.kf.p0.toFixed(1)})</small></span><input id="wp" type="range" min="0" max="6" value="${c.kf.pp.toFixed(1)}" step="0.1"></label>
+  <label class="sl"><span>Power-play ice time (min) <b id="wpv">${c.kf.pp.toFixed(1)}</b> <small class="mu">(last 10: ${c.kf.p0.toFixed(1)}${c.PR?` · his games 0–${f1(c.PR.mx)}`:''})</small></span><input id="wp" type="range" min="0" max="${c.PR?Math.max(1,c.PR.max):6}" value="${clampTo(c.kf.pp,c.PR?{min:0,max:Math.max(1,c.PR.max)}:null).toFixed(1)}" step="0.1"></label>
   ${['g','a','pts'].includes(m.k)?`<label class="sl"><span>Opponent goalie save % <b id="wsv">${c.kf.sv.toFixed(3).slice(1)}</b> <small class="mu">(${esc((likelyG(opp)||{}).n||opp)}: ${c.kf.s0.toFixed(3).slice(1)})</small></span><input id="ws" type="range" min="0.860" max="0.930" value="${c.kf.sv.toFixed(3)}" step="0.001"></label>`:''}
   <p class="mu" style="margin:0 0 6px">${KX[m.k].why}.</p>
   <div id="dwhat">${dWhatBox(c)}</div>
