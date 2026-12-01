@@ -3486,7 +3486,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');i
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMore()});
 /* record + play of the day on Home */
 function potd(){let T=[];try{T=JSON.parse($('topdata').textContent)}catch(e){}if(!T.length)return'';
-  const dec=o=>{o=parseInt(String(o).replace(/[^\d+-]/g,''),10);if(!isFinite(o)||Math.abs(o)<100)o=-110;return o>0?1+o/100:1+100/-o};
+  const dec=o=>{const s=String(o),x=s.match(/(\d+(?:\.\d+)?)\s*x/i);if(x&&+x[1]>1)return +x[1];const m=s.match(/[+-]?\d+/);o=m?parseInt(m[0],10):NaN;if(!isFinite(o)||Math.abs(o)<100)o=-110;return o>0?1+o/100:1+100/-o};
   let w=0,l=0,pr=0;T.forEach(x=>{if(x.res==='W'){w++;pr+=10*(dec(x.odds)-1)}else if(x.res==='L'){l++;pr-=10}});
   const lst=T[T.length-1],r=lst.res==='W'?['WIN','g']:lst.res==='L'?['LOSS','r']:['TONIGHT','y'];
   return `<button type="button" class="pc potd" data-go2="topplays"><div class="potdl"><span class="k">Play of the day · ${esc(lst.date||'')}</span><b>${esc(lst.player)} ${esc(lst.side)} ${esc(lst.line)} ${esc(lst.mkt)}</b><small>${esc(lst.time||'')}</small></div>
