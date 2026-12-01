@@ -4015,7 +4015,9 @@ const idx={};
 function ix(sp){if(idx[sp])return idx[sp];const m=idx[sp]={};const p=OD.p[sp]||{};for(const k in p){const[nm,mk]=k.split('|'),w=nm.split(' '),f=w[0][0],l=w[w.length-1];(m[f+' '+l+'|'+mk]=m[f+' '+l+'|'+mk]||[]).push(k)}return m}
 const MAPM={nba:{pts:'pts',reb:'reb',ast:'ast',tpm:'tpm'},nfl:{py:'py',ry:'ry',rcy:'rcy',rec:'rec'},nhl:{sog:'sog',pts:'pts',g:'g',a:'a',blk:'blk',hits:'hits'}};
 function find(sp,name,mk){const c=MAPM[sp]&&MAPM[sp][mk];if(!c||!(OD.p[sp]))return null;const full=norm(name)+'|'+c;if(OD.p[sp][full])return OD.p[sp][full];
-  const w=norm(name).split(' ');if(!w.length)return null;const k=ix(sp)[w[0][0]+' '+w[w.length-1]+'|'+c];return k&&k.length===1?OD.p[sp][k[0]]:null}
+  const w=norm(name).split(' ');if(!w.length)return null;const k=ix(sp)[w[0][0]+' '+w[w.length-1]+'|'+c];if(!k||k.length!==1)return null;
+  /* initial + last name fallback only when the first names can be the same person (abbreviated "R." or one is a short form of the other), so Davion Mitchell never gets Donovan Mitchell's line */
+  const f=w[0],bf=k[0].split('|')[0].split(' ')[0];return(f.length===1||bf.length===1||bf.startsWith(f)||f.startsWith(bf))?OD.p[sp][k[0]]:null}
 X.bookFor=(...a)=>ODDS_OFF?null:find(...a);
 const fp=p=>p==null?'–':(p>0?'+'+p:''+p);
 const age=()=>{try{const t=new Date(OD.ts),m=Math.round((Date.now()-t)/60000);return m<90?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}catch(e){return ''}};
