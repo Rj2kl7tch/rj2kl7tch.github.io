@@ -1,4 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Daily Sports Research by RJ2KL7TCH: NBA, NFL and NHL props, matchups, simulators and records."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Daily Sports Research by RJ2KL7TCH: NBA, NFL and NHL props, matchups, simulators and records."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.fbbest{display:flex;flex-direction:column;gap:2px;margin:6px 0 8px;padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--g)}.fbbest b{font-size:18px;font-weight:900}.fbbest span{font-size:13px;font-weight:600}.fbbest .mu{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.fbbest b.u,.fbroi b.u{color:var(--g)}.fbbest b.d,.fbroi b.d{color:var(--red)}
+table.fbm th,table.fbm td{padding:8px 4px;font-size:13.5px}table.fbm td.pl b{font-size:13.5px}table.fbm td.pl span{font-size:11px}
+table.fbm input.fbo{width:66px;font:inherit;font-size:16px;font-weight:800;text-align:center;padding:7px 4px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
+.fbroi b{display:block;font-size:15px}.fbroi small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+tr.fbtop td{background:color-mix(in srgb,var(--g) 14%,transparent)}
+</style></head><body>
 <title>RJ2KLTCH Sports Research</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@500;700;800;900&family=Space+Grotesk:wght@500;700&family=Manrope:wght@500;700;800&family=Sora:wght@500;700;800&family=Outfit:wght@500;700;800;900&family=Rubik:wght@500;700;800;900&family=Montserrat:wght@500;700;800;900&family=Barlow+Condensed:wght@500;700;800;900&family=Oswald:wght@500;700&display=swap">
@@ -4484,21 +4491,38 @@ function renderFB(){const g=D.games[FS.g],A=g.away,H=g.home,ra=fbRecs(A,H),rh=fb
   $('fbwin').innerHTML=WIN.map(([k,l])=>`<button class="mk${k===FS.w?' on':''}" type="button" data-k="${k}" aria-pressed="${k===FS.w}">${l}</button>`).join('');
   $('fbwin').querySelectorAll('.mk').forEach(b=>b.onclick=()=>{FS.w=b.dataset.k;renderFB()});
   const md=modelFirst(A,H);
-  const rowsM=md.map((x,i)=>`<tr><td class="pl"><b>${i+1}. ${esc(x.n)}</b><span>${x.t} · ${x.pos}</span></td><td>${(x.p*100).toFixed(1)}%</td><td>${fmtO(x.p)}</td><td>${x.obs}</td></tr>`).join('');
+  const gk=A+'@'+H+'|';FBM.md=md;FBM.gk=gk;
+  const rowsM=md.map((x,i)=>`<tr data-fbi="${i}"><td class="pl"><b>${i+1}. ${esc(x.n)}</b><span>${x.t}${x.pos?' · '+x.pos:''} · ${x.obs} team 1st FG${x.obs===1?'':'s'}</span></td><td>${(x.p*100).toFixed(1)}%</td><td>${fmtO(x.p)}</td><td><input class="fbo" type="text" inputmode="numeric" autocomplete="off" placeholder="odds" aria-label="${esc(x.n)} first basket odds" value="${esc(FBM.o[gk+x.n]||'')}" data-i="${i}"></td><td class="fbroi">–</td></tr>`).join('');
   const pl=(t,recs)=>{const rows=playerRows(t,recs).map(p=>`<tr><td class="pl"><b>${esc(p.n)}</b><span>${t}${p.pos?' · '+p.pos:''}</span></td><td>${p.st}</td><td>${(p.gA/p.n_*100).toFixed(0)}%</td><td>${(p.tA/p.n_*100).toFixed(0)}%</td><td>${p.tF}</td><td>${p.gF}</td></tr>`).join('');return rows};
   $('fbbody').innerHTML=`<div class="fbgame"><div class="tm"><b>${A}</b></div><div class="mid"><span>${g.tip} ET</span><small>${aa.n} / ${ah.n} games</small></div><div class="tm"><b>${H}</b></div></div>
   <div class="tw"><table class="cmp" style="min-width:0"><tbody>${cmpRow('Tip Win %',aa.tip,ah.tip,pf)}${cmpRow('First FG %',aa.fg,ah.fg,pf)}${cmpRow('First Point %',aa.fp,ah.fp,pf)}${cmpRow('First Three %',aa.f3,ah.f3,pf)}${cmpRow('Avg Shots to First FG',aa.s1,ah.s1,nf,true)}${cmpRow('Avg Shots to First 3PT',aa.s3,ah.s3,nf,true)}</tbody></table></div>
   <p class="note">Each team's own games in the window (green = better). "First FG %" = the team scored the game's first basket. Fewer shots to the first FG or three is better.</p>
-  <h5>Who scores first? (model estimate)</h5><div class="tw"><table style="min-width:0"><thead><tr><th>Player</th><th>Chance</th><th>Fair odds</th><th>Team 1st FGs</th></tr></thead><tbody>${rowsM}</tbody></table></div>
+  <h5>Who scores first? (model estimate + ROI)</h5><div id="fbbest" class="fbbest"></div><div class="tw"><table class="fbm" style="min-width:0"><thead><tr><th>Player</th><th>Chance</th><th>Fair</th><th>Book odds</th><th>ROI</th></tr></thead><tbody>${rowsM}</tbody></table></div>
+  <p class="note">Type each player's first-basket odds from your book (like +650). ROI = what $1 returns on average at those odds if the model's chance is right. Books hold a big edge on this market (often 20–30%), so treat small positive ROI as a coin flip and look for the big gaps.</p>
   ${window.XT&&window.XT.fbGames?window.XT.fbGames(A,H):''}
-  <p class="note">Team's chance of the first basket from both teams' first-FG history (shrunk toward 50/50) × the player's share of that team's first baskets (half his own history, half starters' shot volume). Small samples. No sportsbook prices are shown; compare the fair odds yourself.</p>
+  <p class="note">Team's chance of the first basket from both teams' first-FG history (shrunk toward 50/50) × the player's share of that team's first baskets (half his own history, half starters' shot volume). Small samples, so the chances are rough.</p>
   ${tblAllowed(A,ra,'pos')}${tblAllowed(H,rh,'pos')}${tblAllowed(A,ra,'type')}${tblAllowed(H,rh,'type')}
   ${tblTip('Visitor tip players · '+A,ra)}${tblTip('Home tip players · '+H,rh)}
   <h5>Players</h5><div class="tw"><table style="min-width:520px"><thead><tr><th>Player</th><th>Starts</th><th>1st FGA game</th><th>1st FGA team</th><th>1st FG team</th><th>1st FG game</th></tr></thead><tbody>${pl(A,ra)}${pl(H,rh)}</tbody></table></div>
-  <p class="note">1st FGA = took the first shot attempt of the game or of his team's possessions (as % of games). 1st FG = number of games he made his team's first basket or the game's first basket. Free throws don't count.</p>`}
+  <p class="note">1st FGA = took the first shot attempt of the game or of his team's possessions (as % of games). 1st FG = number of games he made his team's first basket or the game's first basket. Free throws don't count.</p>`;fbROI()}
+const FBM={o:(()=>{try{return JSON.parse(localStorage.getItem('fbodds')||'{}')}catch(e){return{}}})(),md:[],gk:''};
+const fbDec=s=>{const o=parseFloat(String(s).replace(/[^0-9.+-]/g,''));if(!isFinite(o)||Math.abs(o)<100)return null;return o>0?1+o/100:1+100/-o};
+function fbROI(){const box=$('fbbody');if(!box)return;let best=null;
+  box.querySelectorAll('tr[data-fbi]').forEach(tr=>{const x=FBM.md[+tr.dataset.fbi],inp=tr.querySelector('.fbo'),c=tr.querySelector('.fbroi'),d=fbDec(inp.value);
+    if(!d){c.textContent='–';c.className='fbroi';tr.classList.remove('fbtop');return}
+    const r=x.p*d-1;c.innerHTML=`<b class="${r>=0?'u':'d'}">${r>=0?'+':''}${(r*100).toFixed(0)}%</b><small>BE ${(100/d).toFixed(1)}%</small>`;c.className='fbroi';
+    if(!best||r>best.r)best={x,r,d,tr,o:inp.value}});
+  box.querySelectorAll('tr.fbtop').forEach(t=>t.classList.remove('fbtop'));
+  const b=$('fbbest');if(!b)return;
+  if(!best){b.innerHTML='<span class="mu">Enter book odds below to rank the best first-basket pick by ROI.</span>';return}
+  best.tr.classList.add('fbtop');
+  b.innerHTML=best.r>0?`<span class="mu">Best pick by ROI</span><b>${esc(best.x.n)} ${esc(best.o)}</b><span>${(best.x.p*100).toFixed(1)}% chance vs ${(100/best.d).toFixed(1)}% break-even · <b class="u">+${(best.r*100).toFixed(0)}% ROI</b></span>`
+    :`<span class="mu">No positive ROI yet</span><b>Closest: ${esc(best.x.n)} ${esc(best.o)}</b><span>${(best.x.p*100).toFixed(1)}% chance vs ${(100/best.d).toFixed(1)}% break-even · <b class="d">${(best.r*100).toFixed(0)}% ROI</b> (pass)</span>`}
+document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('#fbbody .fbo');if(!i)return;const x=FBM.md[+i.dataset.i];if(!x)return;const k=FBM.gk+x.n;
+  if(i.value.trim())FBM.o[k]=i.value.trim();else delete FBM.o[k];try{localStorage.setItem('fbodds',JSON.stringify(FBM.o))}catch(_){}fbROI()});
 $('fbgame').innerHTML=D.games.map((g,i)=>`<option value="${i}">${g.away} @ ${g.home} · ${g.tip} ET</option>`).join('');
-$('fbgame').onchange=e=>{FS.g=+e.target.value;FS.out='none';renderFB()};$('fbout').onchange=e=>{FS.out=e.target.value;renderFB()};
-renderFB();
+$('fbgame').onchange=e=>{FS.g=+e.target.value;FS.out='none';renderFB();fbROI()};$('fbout').onchange=e=>{FS.out=e.target.value;renderFB();fbROI()};
+renderFB();fbROI();
 
 route();renderProps();
 })();
