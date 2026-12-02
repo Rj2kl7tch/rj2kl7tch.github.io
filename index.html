@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Daily Sports Research by RJ2KL7TCH: NBA, NFL and NHL props, matchups, simulators and records."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Daily Sports Research by RJ2KL7TCH: NBA, NFL and NHL props, matchups, simulators and records."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.lvrec small{display:block;font-size:11px;color:var(--muted);font-weight:700}table.lvrt th,table.lvrt td{padding:8px 4px;font-size:13px}table.lvrt td.pl b{font-size:13.5px}table.lvrt td.pl span{font-size:11px}table.lvrt td small{display:block;font-size:10px;color:var(--muted)}
+</style></head><body>
 <title>RJ2KLTCH Sports Research</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@500;700;800;900&family=Space+Grotesk:wght@500;700&family=Manrope:wght@500;700;800&family=Sora:wght@500;700;800&family=Outfit:wght@500;700;800;900&family=Rubik:wght@500;700;800;900&family=Montserrat:wght@500;700;800;900&family=Barlow+Condensed:wght@500;700;800;900&family=Oswald:wght@500;700&display=swap">
@@ -2647,10 +2649,31 @@ const GLEN={nba:48,nfl:60,nhl:60},QLEN={nba:12,nfl:15,nhl:20};
 const FIXNFL={WSH:'WAS',LAR:'LA',JAC:'JAX'};
 const norm=s=>String(s||'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
 const f1=x=>(Math.round(x*10)/10).toFixed(1),sl=v=>(v>0?'+':'')+v;
-const PENDING=true;  // set to false once live odds are connected
+const PENDING=false;  // signals run on the pregame Props line (or a live line typed in); every Moderate/Strong signal is logged and graded
 const S={sp:null,games:[],box:{},t:0,err:null,demo:false,timer:null,busy:false,lines:{},filt:'all',sel:null,tab:'box'};
 try{S.lines=JSON.parse(localStorage.getItem('live_lines')||'{}')||{}}catch(e){}
 const saveLines=()=>{try{localStorage.setItem('live_lines',JSON.stringify(S.lines))}catch(e){}};
+/* ---------- signal log: every Moderate/Strong signal, graded when the game is final (kept on this device) ---------- */
+let LOG={};try{LOG=JSON.parse(localStorage.getItem('live_log')||'{}')||{}}catch(e){}
+const saveLog=()=>{try{const ks=Object.keys(LOG);if(ks.length>600)ks.sort((a,b)=>(LOG[a].ts||0)-(LOG[b].ts||0)).slice(0,ks.length-600).forEach(k=>delete LOG[k]);localStorage.setItem('live_log',JSON.stringify(LOG))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function logSigs(sig){if(S.demo)return;let ch=false;sig.forEach(s=>{const st=strength(s)[0];if(st==='Early')return;const k=s.key+'|'+s.side;const o=LOG[k];
+  if(!o){LOG[k]={d:today(),ts:Date.now(),sp:s.sp,gid:s.g.id,n:s.n,t:s.t,lab:s.lab,k:s.k,side:s.side,line:s.line,book:!!s.book,cur:s.cur,proj:Math.round(s.proj*10)/10,str:st,at:s.g.detail,game:!!s.game};ch=true}
+  else if(o.str!=='Strong'&&st==='Strong'){o.str='Strong';ch=true}});if(ch)saveLog()}
+function finalVal(o,g){if(o.game)return g.as+g.hs;const p=players(o.sp,g).find(x=>norm(x.n)===norm(o.n));if(!p)return null;return o.k==='pra'?p.st.pts+p.st.reb+p.st.ast:p.st[o.k]}
+async function grade(){if(S.demo)return;const open=Object.values(LOG).filter(o=>!o.res&&o.sp===S.sp);let ch=false;
+  for(const o of open){const g=S.games.find(x=>x.id===o.gid);if(!g){if(Date.now()-o.ts>3*864e5){o.res='V';ch=true}continue}if(g.state!=='post')continue;
+    if(!S.box[g.id]||!S.box[g.id].__final){try{S.box[g.id]=await j(BASE+API[o.sp]+'/summary?event='+g.id);S.box[g.id].__final=1}catch(e){continue}}
+    const v=finalVal(o,g);if(v==null){o.res='V';ch=true;continue}o.fin=v;o.res=v===o.line?'P':((o.side==='Over')===(v>o.line)?'W':'L');ch=true}
+  if(ch)saveLog()}
+function recHTML(){const L=Object.values(LOG).filter(o=>o.sp===S.sp);if(!L.length)return`<h3 class="lvh3">Live signal record</h3><div class="empty">Every Moderate and Strong signal gets logged here the moment it shows up, then graded when the game ends. Nothing logged yet on this device.</div>`;
+  const r=a=>{const w=a.filter(o=>o.res==='W').length,l=a.filter(o=>o.res==='L').length;return{w,l,t:w+l?Math.round(w/(w+l)*100)+'%':'–',p:a.filter(o=>!o.res).length}};
+  const A=r(L),St=r(L.filter(o=>o.str==='Strong')),Mo=r(L.filter(o=>o.str==='Moderate')),Pl=r(L.filter(o=>!o.game)),Gm=r(L.filter(o=>o.game));
+  const box=(lab,x)=>`<div><span>${lab}</span><b>${x.w}-${x.l}</b><small>${x.t}${x.p?' · '+x.p+' live':''}</small></div>`;
+  const rows=L.slice().sort((a,b)=>b.ts-a.ts).slice(0,15).map(o=>`<tr><td class="pl"><b>${esc(o.n)}</b><span>${esc(o.d.slice(5))} · ${esc(o.str)} · at ${esc(o.at)}</span></td><td>${o.side==='Over'?'O':'U'} ${o.line} ${esc(o.lab)}${o.book?'':'<small>pregame line</small>'}</td><td>${o.fin!=null?o.fin:'–'}<small>proj ${o.proj}</small></td><td>${o.res?`<span class="gr ${o.res==='W'?'g':o.res==='L'?'r':'y'}">${o.res==='V'?'Void':o.res}</span>`:'<span class="gr y">Live</span>'}</td></tr>`).join('');
+  return`<h3 class="lvh3">Live signal record</h3><div class="stat3 lvrec">${box('All signals',A)}${box('Strong',St)}${box('Moderate',Mo)}</div><div class="stat3 lvrec">${box('Player props',Pl)}${box('Game totals',Gm)}<div><span>Logged</span><b>${L.length}</b><small>this device</small></div></div>
+   <div class="tw"><table class="lvrt" style="min-width:0"><thead><tr><th>Signal</th><th>Bet</th><th>Final</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p class="note">Graded against the line shown when the signal first fired (the pregame Props line unless you typed your book's live line). Live books move fast, so the real price is usually worse than this. Kept on this phone or browser only.</p>`}
 
 /* ---------- clock ---------- */
 function elapsed(sp,period,clock){const q=QLEN[sp],L=GLEN[sp];const [mm,ss]=String(clock||'0:00').split(':').map(Number);const left=(mm||0)+(ss||0)/60;
@@ -2665,7 +2688,7 @@ async function pull(){if(S.busy||S.demo)return;S.busy=true;const sp=S.sp;
     const live=sp==='nhl'?[]:S.games.filter(g=>g.state==='in');
     await Promise.all(live.map(async g=>{try{S.box[g.id]=await j(BASE+API[sp]+'/summary?event='+g.id)}catch(e){}}));
     const sg=selGame();if(sg&&sg.state!=='pre'&&(!S.box[sg.id]||sg.state==='in'||!S.box[sg.id].header)){try{S.box[sg.id]=await j(BASE+API[sp]+'/summary?event='+sg.id)}catch(e){}}
-    S.t=Date.now();S.err=null}catch(e){S.err=e.message||'blocked'}
+    S.t=Date.now();S.err=null;await grade()}catch(e){S.err=e.message||'blocked'}
   S.busy=false;draw()}
 /* ---------- parse box scores into players ---------- */
 function players(sp,g){const B=S.box[g.id];if(!B||!B.boxscore||!B.boxscore.players)return[];const out=[];
@@ -2783,7 +2806,7 @@ function draw(){const o=$('liveout');if(!o)return;const sp=S.sp;
   const live=S.games.filter(g=>g.state==='in'),up=S.games.filter(g=>g.state==='pre'),done=S.games.filter(g=>g.state==='post');
   let sig=[];if(sp!=='nhl')live.forEach(g=>{sig=sig.concat(signals(sp,g))});const feat=selGame();
   {const best={};sig.forEach(x=>{const k=x.g.id+'|'+x.n;if(!best[k]||x.edge/x.scale>best[k].edge/best[k].scale)best[k]=x});sig=Object.values(best)}
-  sig.sort((a,b)=>{const r=x=>({Strong:0,Moderate:1,Early:2})[strength(x)[0]];return r(a)-r(b)||b.edge/b.scale-a.edge/a.scale});
+  sig.sort((a,b)=>{const r=x=>({Strong:0,Moderate:1,Early:2})[strength(x)[0]];return r(a)-r(b)||b.edge/b.scale-a.edge/a.scale});logSigs(sig);
   const shown=sig.filter(s=>S.filt==='all'||strength(s)[0]!=='Early').slice(0,40);
   const ago=S.t?Math.round((Date.now()-S.t)/1000):null;
   const blocked=S.err&&!S.demo;
@@ -2793,6 +2816,7 @@ function draw(){const o=$('liveout');if(!o)return;const sp=S.sp;
    <h3 class="lo-h">⚡ LIVE OPPORTUNITIES</h3>${pend?`<div class="pc lvpend"><span class="lvst y">Pending</span><p class="mu">Live player signals turn on once live sportsbook odds are connected. Scores above are live from ESPN.</p><button type="button" class="btn alt" data-lvdemo="1">Preview with demo data</button></div>`:sp==='nhl'?'<div class="empty">Live player signals are on for NBA and NFL. NHL shows live scores only.</div>':`<div class="segs lvf">${[['all','All signals'],['strong','Moderate + Strong']].map(([k,l])=>`<button type="button" class="seg${S.filt===k?' on':''}" data-lvf="${k}">${l}</button>`).join('')}</div>
    ${shown.length?shown.map(card).join(''):`<div class="empty">${live.length||S.demo?'No signals yet. They show up once a player or game is clearly ahead of or behind pace (after about the first quarter).':'Signals show up here once games tip off.'}</div>`}`}
    ${live.length||up.length||done.length?`<h3 class="lvh3">Games</h3><div class="lvg">${live.concat(up,done).map(g=>`<div class="lvgm ${g.state}"><span>${esc(g.a)} <b>${g.state==='pre'?'':g.as}</b></span><span>${esc(g.h)} <b>${g.state==='pre'?'':g.hs}</b></span><small>${esc(g.detail)}${g.ou?' · O/U '+g.ou:''}</small></div>`).join('')}</div>`:''}
+   ${recHTML()}
    <p class="note">How it works: each player's final number is projected from what he has now plus his per-minute rate (tonight blended with his last 10) times the minutes he should still play, cut for foul trouble and blowouts. A signal needs the projection to beat the line by about 15% of the line. "Aligned" counts how many of the 3 checks agree. The line is the pregame line from Props until you type your book's live line. Not a guarantee; live lines move fast.</p>`;
   o.querySelectorAll('[data-lk]').forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);if(isFinite(v))S.lines[i.dataset.lk]=v;else delete S.lines[i.dataset.lk];saveLines();draw()});
   o.querySelectorAll('[data-lvf]').forEach(b=>b.onclick=()=>{S.filt=b.dataset.lvf;draw()});
