@@ -2655,9 +2655,16 @@ const saveLines=()=>{try{localStorage.setItem('live_lines',JSON.stringify(S.line
 let LOG={};try{LOG=JSON.parse(localStorage.getItem('live_log')||'{}')||{}}catch(e){}
 const saveLog=()=>{try{const ks=Object.keys(LOG);if(ks.length>600)ks.sort((a,b)=>(LOG[a].ts||0)-(LOG[b].ts||0)).slice(0,ks.length-600).forEach(k=>delete LOG[k]);localStorage.setItem('live_log',JSON.stringify(LOG))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* ---------- phone alerts through the free ntfy app (topic saved on this device only, Settings → Phone alerts) ---------- */
+const NT=()=>{try{return JSON.parse(localStorage.getItem('ntfy')||'{}')||{}}catch(e){return{}}};
+function ntfySend(title,msg,tags){const c=NT();if(!c.topic)return Promise.resolve(false);return fetch('https://ntfy.sh/'+encodeURIComponent(c.topic)+'?title='+encodeURIComponent(title)+'&tags='+encodeURIComponent(tags||'zap'),{method:'POST',body:msg}).then(r=>r.ok).catch(()=>false)}
+window.RJNTFY={send:ntfySend,get:NT};
+function ntfySig(s,st){const c=NT();if(!c.topic||c.live===false)return;if(c.lvl!=='mod'&&st!=='Strong')return;
+  const al=s.checks.filter(x=>x[2]).length;const now=s.game?`${s.g.as}-${s.g.hs}`:`${fmt(s.cur)} now`;
+  ntfySend(`⚡ ${st} live signal`,`${s.n} ${s.side} ${s.line} ${s.lab} · on pace for ${f1(s.proj)} (${now}, ${s.g.detail}) · ${al}/3 checks`,st==='Strong'?'zap,rotating_light':'zap')}
 function logSigs(sig){if(S.demo)return;let ch=false;sig.forEach(s=>{const st=strength(s)[0];if(st==='Early')return;const k=s.key+'|'+s.side;const o=LOG[k];
-  if(!o){LOG[k]={d:today(),ts:Date.now(),sp:s.sp,gid:s.g.id,n:s.n,t:s.t,lab:s.lab,k:s.k,side:s.side,line:s.line,book:!!s.book,cur:s.cur,proj:Math.round(s.proj*10)/10,str:st,at:s.g.detail,game:!!s.game};ch=true}
-  else if(o.str!=='Strong'&&st==='Strong'){o.str='Strong';ch=true}});if(ch)saveLog()}
+  if(!o){ntfySig(s,st);LOG[k]={d:today(),ts:Date.now(),sp:s.sp,gid:s.g.id,n:s.n,t:s.t,lab:s.lab,k:s.k,side:s.side,line:s.line,book:!!s.book,cur:s.cur,proj:Math.round(s.proj*10)/10,str:st,at:s.g.detail,game:!!s.game};ch=true}
+  else if(o.str!=='Strong'&&st==='Strong'){o.str='Strong';ch=true;if(NT().lvl!=='mod')ntfySig(s,st)}});if(ch)saveLog()}
 function finalVal(o,g){if(o.game)return g.as+g.hs;const p=players(o.sp,g).find(x=>norm(x.n)===norm(o.n));if(!p)return null;return o.k==='pra'?p.st.pts+p.st.reb+p.st.ast:p.st[o.k]}
 async function grade(){if(S.demo)return;const open=Object.values(LOG).filter(o=>!o.res&&o.sp===S.sp);let ch=false;
   for(const o of open){const g=S.games.find(x=>x.id===o.gid);if(!g){if(Date.now()-o.ts>3*864e5){o.res='V';ch=true}continue}if(g.state!=='post')continue;
@@ -2848,6 +2855,24 @@ function start(){const sp=SPORT();if(S.sp!==sp){S.sp=sp;S.games=[];S.box={};S.de
 function stop(){clearInterval(S.timer);S.timer=null}
 const run=()=>{if(location.hash==='#live')start();else stop()};
 addEventListener('hashchange',run);const ss=$('sportsel');if(ss)ss.addEventListener('change',()=>setTimeout(run,40));run();
+})();
+
+/* Settings → Phone alerts (ntfy) */
+(function(){const $=id=>document.getElementById(id);
+function cardN(){const pg=$('pg-settings');if(!pg||$('ntfyset'))return;let c={};try{c=JSON.parse(localStorage.getItem('ntfy')||'{}')||{}}catch(e){}
+  const d=document.createElement('section');d.id='ntfyset';d.className='dk2';
+  d.innerHTML=`<h3>Phone alerts (ntfy)</h3><p class="mu">Get live signals as push notifications. Install the free <b>ntfy</b> app, subscribe to your private topic, and paste the same topic name here. It's saved on this device only.</p>
+   <label class="f" style="display:block;margin:8px 0">Topic name<input id="ntfyt" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${(c.topic||'').replace(/"/g,'&quot;')}" placeholder="your-private-topic" style="font:inherit;font-size:16px;width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);margin-top:4px"></label>
+   <label class="f" style="display:block;margin:8px 0">Live signals to send<select id="ntfyl" style="margin-top:4px"><option value="strong"${c.lvl!=='mod'?' selected':''}>Strong only</option><option value="mod"${c.lvl==='mod'?' selected':''}>Strong + Moderate</option></select></label>
+   <div class="pimgb"><button type="button" class="btn" id="ntfys">Save</button><button type="button" class="btn alt" id="ntfyx">Send a test</button></div><p class="mu" id="ntfym"></p>
+   <p class="note">Live signals send while the Live page is open on any device (leave it open on your laptop during games). The scheduled odds updates send the 5/5 plays with positive ROI to the same topic.</p>`;
+  pg.appendChild(d);const msg=t=>d.querySelector('#ntfym').textContent=t;
+  const save=()=>{const t=d.querySelector('#ntfyt').value.trim(),l=d.querySelector('#ntfyl').value;try{localStorage.setItem('ntfy',JSON.stringify({topic:t,lvl:l}))}catch(e){msg('This browser blocked saving.');return false}return true};
+  d.querySelector('#ntfys').onclick=()=>{if(save())msg(d.querySelector('#ntfyt').value.trim()?'Saved. Live signals will alert this topic.':'Cleared. No phone alerts from this device.')};
+  d.querySelector('#ntfyx').onclick=async()=>{if(!save())return;if(!d.querySelector('#ntfyt').value.trim()){msg('Type your topic first.');return}msg('Sending…');
+    const ok=window.RJNTFY?await window.RJNTFY.send('✅ RJ2KLTCH test','Phone alerts are working. Live signals will show up here.','white_check_mark'):false;
+    msg(ok?'Sent. Check your phone.':'Could not reach ntfy from here. Open the site at rj2kl7tch.github.io and try again.')}}
+addEventListener('hashchange',()=>{if(location.hash==='#settings')setTimeout(cardN,60)});if(location.hash==='#settings')setTimeout(cardN,320);
 })();
 </script>
 <script>/* Odds history (oddshist block, filled every odds refresh): closing-line tracker for Top Plays + Line moves page */
