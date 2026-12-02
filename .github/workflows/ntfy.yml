@@ -1,0 +1,30 @@
+name: Phone alerts (ntfy)
+# Sends every line of alerts/latest.txt to RJ's ntfy topic whenever the odds refresh commits a new alert file.
+on:
+  push:
+    branches: [main]
+    paths: ['alerts/latest.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send alerts to ntfy
+        env:
+          TOPIC: rj2kl7tch-plays-5e675560
+        run: |
+          tail -n +2 alerts/latest.txt | head -n 10 | while IFS= read -r line; do
+            [ -z "$line" ] && continue
+            case "$line" in
+              *"5/5"*) title="5/5 play"; tags="white_check_mark,moneybag"; prio=4 ;;
+              *"4/5"*) title="4/5 play"; tags="ballot_box_with_check"; prio=3 ;;
+              *"Goalie"*|*"oalie"*) title="Goalie news"; tags="goal_net"; prio=3 ;;
+              *"injury"*|*"⚠️"*) title="Injury on your play"; tags="warning"; prio=4 ;;
+              *) title="RJ2KLTCH alert"; tags="chart_with_upwards_trend"; prio=3 ;;
+            esac
+            curl -s -o /dev/null -w "%{http_code}\n" -H "Title: $title" -H "Tags: $tags" -H "Priority: $prio" --data-binary "$line" "https://ntfy.sh/$TOPIC"
+            sleep 1
+          done
