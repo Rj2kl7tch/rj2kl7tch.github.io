@@ -1029,6 +1029,16 @@ table.wxt,table.qht{min-width:0}table.wxt td,table.wxt th,table.qht td,table.qht
 .dci.done .dct{background:var(--g);border-color:var(--g);color:#101010}.dci.done .dcg b{text-decoration:line-through;color:var(--muted)}
 .dcg{flex:1;min-width:0;background:none;border:0;text-align:left;padding:2px 0;cursor:pointer}.dcg b{display:block;font-size:14.5px;font-weight:800}.dcg small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
 .qhg.g4{grid-template-columns:repeat(4,1fr)}@media (max-width:520px){.qhg.g4{grid-template-columns:1fr 1fr}}
+/* Ask AI */
+.aichat{display:flex;flex-direction:column;gap:10px;max-height:62vh;overflow-y:auto;padding:2px 0 8px;overscroll-behavior:contain}
+.aihi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.aihi b{display:block;font-size:16px;font-weight:900}.aihi small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:4px}
+.aisug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.aisug .seg{font-size:13px;text-align:left}
+.aim{display:flex}.aim.u{justify-content:flex-end}.aib{max-width:88%;padding:10px 12px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;font-family:var(--font)}
+.aim.u .aib{background:var(--red);color:#fff;border-bottom-right-radius:6px}.aim.a .aib{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.aiform{position:sticky;bottom:78px;background:var(--bg);padding-top:8px}.aiform textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;resize:none}
+.aiform .row2{margin-top:8px}.aiform .row2 .btn{margin-left:0}.aiform #aisend{margin-left:auto}
+.ckb{display:flex;gap:8px;margin-left:auto}.ckx .ckb .dcbtn{margin-left:0}.aibtn{font-size:13px;padding:8px 12px}
+.aiform .row2 .btn{width:auto}
 </style>
 <div class="w">
 <div class="top"><div class="tl"><button type="button" id="menubtn" class="menu" hidden aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="pardot" id="pardot" hidden></i></button><div class="brand">RJ2KL7TCH</div></div><select id="sportsel" class="sportsel" aria-label="Sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option></select><div class="tr"><a class="cta" href="https://dubclub.win/af/afl-bgmtj/" target="_blank" rel="noopener">Join <span class="lg">the </span>Discord</a><button type="button" class="gearbtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
@@ -1334,6 +1344,11 @@ table.wxt,table.qht{min-width:0}table.wxt td,table.wxt th,table.qht td,table.qht
 <article class="pc"><h3>Good to know</h3><p class="mu">Odds and injuries update every 2 hours from 10 AM to 10 PM ET. Player props usually show up mid-morning. Everything here is research, not a guarantee, so bet what you can afford.</p>
 <a class="btn" href="https://dubclub.win/af/afl-bgmtj/" target="_blank" rel="noopener">Join the Discord</a></article>
 </div>
+</main>
+
+<main id="pg-ai" class="page" hidden>
+<h1>Ask <span>AI</span></h1><p class="lead">Ask about any player, game or play tonight. It answers from the site's own numbers and grades plays with your 5 steps.</p>
+<div id="aiout"></div>
 </main>
 
 <main id="pg-stake" class="page" hidden>
@@ -3183,9 +3198,9 @@ const HOMEP={nba:'home',nfl:'nhome',nhl:'nhhome'};
 const T3=(nba,nfl,nhl)=>({nba,nfl,nhl});
 const OLDP=[['check','My 5 steps','find'],['roi','Best ROI','find'],['ev','+EV props','find'],['finder','Filter builder','find'],['streaks','Streaks','find']];
 const G={
- home:{l:'Home',...T3([['home','Today'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']],
-       [['nhome','Today'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']],
-       [['nhhome','Today'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']])},
+ home:{l:'Home',...T3([['home','Today'],['ai','Ask AI'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']],
+       [['nhome','Today'],['ai','Ask AI'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']],
+       [['nhhome','Today'],['ai','Ask AI'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']])},
  props:{l:'Props',...T3([['props','All props'],['find','Find a play'],['ptable','Props table'],['lines','Paste lines'],...OLDP,['trends','Trending','find']],
         [['nprops','All props'],['find','Find a play'],['ptable','Props table'],['td','TD Finder'],['lines','Paste lines'],...OLDP,['ntrend','Trending','find']],
         [['nhprops','All props'],['find','Find a play'],['ptable','Props table'],['lines','Paste lines'],...OLDP.filter(x=>x[0]!=='roi'),['nhroi','Best ROI','find']])},
@@ -3901,7 +3916,7 @@ const hrCls=(h,n)=>n?(h/n>=.6?'h':h/n>=.4?'m':'l'):'m';
 const fmtO=p=>{const a=S.amer(p);return a==null?'—':(a>0?'+'+a:''+a)};
 const moe=(p,n)=>(1.96*Math.sqrt(Math.max(p*(1-p),.0001)/n)*100).toFixed(1);
 /* nav */
-const GONE=['wnhome','mlhome'],SHP=['f3','stake','wx','qh','find','game','ladder','start','alerts','brief','injimp','watch','board','player','ptable','h2h','evcalc','compare','lines','plays','pod','record','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','topplays','backtest','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
+const GONE=['wnhome','mlhome'],SHP=['f3','stake','wx','qh','find','game','ladder','start','ai','alerts','brief','injimp','watch','board','player','ptable','h2h','evcalc','compare','lines','plays','pod','record','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','topplays','backtest','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
 const PAGES=[...new Set(NBAP.concat(NFLP,NHLP,WNP,MLP,GONE))].filter(p=>document.getElementById('pg-'+p));
 let SPORT='nba';try{SPORT=SPOK(localStorage.getItem('sport'))}catch(e){}
 const DR=$('drawer'),SC=$('scrim'),MB=$('menubtn');
@@ -5628,7 +5643,7 @@ function showDiscord(c){let t=null;try{t=discordText(c)}catch(e){t=null}
   const cb=ov.querySelector('#dccopy');if(cb)cb.onclick=()=>copyText(t,cb);
   // copy right away (the tap counts as the click) so it really is one tap
   if(t&&cb)copyText(t,cb)}
-window.FEAT={discordText,showDiscord,stakeLine,stake,roiMap};
+window.FEAT={discordText,showDiscord,stakeLine,stake,roiMap,valsOf,playerOf};
 
 /* ================= 19. NFL weather & wind ================= */
 const WX=J('wxdata')||{games:[],hist:{}};
@@ -5723,8 +5738,9 @@ function playCard(x,i){const sc=x.score,stk=window.FEAT&&x.p!=null&&x.pr!=null?w
    <div class="podp"><b class="${x.side==='Over'?'ov':'un'}">${x.side} ${x.line}</b> ${esc(x.lab)} <span class="mu" style="font-size:14px">${fp(x.pr)} ${esc(x.book||'')}</span></div>
    <div class="fpm">${x.p!=null?`<span>${Math.round(x.p*100)}% chance</span>`:''}${x.roi!=null?`<span class="${x.roi>0?'u':'d'}">ROI ${x.roi>0?'+':''}${Math.round(x.roi*100)}%</span>`:''}${hr?`<span>${hr}</span>`:''}</div>
    ${x.steps?`<details class="fps"><summary>See the 5 steps</summary><div class="ckl">${x.steps.map((s,j)=>`<div class="${s.ok?'ok':'no'}"><b>${s.ok?'✓':'✗'} ${j+1}. ${s.k}</b> <small>${esc(s.why)}</small></div>`).join('')}</div></details>`:''}
-   <div class="ckx">${stk}<button type="button" class="btn alt dcbtn" data-fd="${i}">Discord post</button></div></article>`}
+   <div class="ckx">${stk}<span class="ckb"><button type="button" class="btn alt aibtn" data-fa="${i}">Ask AI</button><button type="button" class="btn alt dcbtn" data-fd="${i}">Discord post</button></span></div></article>`}
 function wire(box,L){box.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.fo];window.SIDE=x.side;try{localStorage.setItem('side',x.side)}catch(_){}if(window.PAR)window.PAR.ret=false;window.NFLH.openLeg({sp:x.sp,id:x.id,m:x.m})});
+  box.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.fa];window.AI&&window.AI.ask(`Is ${x.name} ${x.side} ${x.line} ${x.lab} (${x.pr>0?'+':''}${x.pr} ${x.book||''}) a good play tonight? Go through my 5 steps and tell me if I should play it, pass, or lean the other way.`,x)});
   box.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.fd];window.FEAT&&window.FEAT.showDiscord({sp:x.sp,id:x.id,m:x.m,side:x.side,line:x.line,lab:x.lab,opp:x.opp})})}
 
 /* ---------- Find a play ---------- */
@@ -5831,7 +5847,91 @@ const R={find:renderFind,game:renderGame,ladder:renderLadder};
 function go(){const h=(location.hash||'#home').slice(1);if(R[h])try{R[h]()}catch(e){const b=$({find:'findout',game:'gameout',ladder:'ladout'}[h]);if(b)b.innerHTML='<div class="empty">Could not load: '+esc(e.message)+'</div>'}
   setTimeout(paintHome,80);setTimeout(slateBtns,300)}
 addEventListener('hashchange',go);const sel=$('sportsel');if(sel)sel.addEventListener('change',()=>setTimeout(go,120));setTimeout(go,50);
-window.STRUCT={plays,openGame,renderFind,renderGame};
+window.STRUCT={plays,openGame,renderFind,renderGame,gamesOf,LAD};
+})();
+</script>
+<script>/* Ask AI (Dec 3): a chat that answers from the site's own numbers, using the viewer's own Claude account
+   (the artifact "sample" capability). Works when the page is opened as the Claude artifact link; the GitHub copy shows a note. */
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sp=()=>(($('sportsel')||{}).value)||'nba';
+const SPN={nba:'NBA',nfl:'NFL',nhl:'NHL'};
+const fp=a=>a==null?'':(a>0?'+'+a:''+a);
+let SAMPLE=null,READY=false,turns=[],busy=null,focus=null;
+const hasClaude=typeof window.claude==='object'&&window.claude&&typeof window.claude.use==='function';
+if(hasClaude)window.claude.use('sample').then(s=>{SAMPLE=s;READY=true;paint()}).catch(()=>{READY=true;paint()});else READY=true;
+
+function etNow(){return new Date().toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}
+function playLine(x){const st=x.steps?x.steps.map((s,j)=>`${j+1}.${s.k} ${s.ok?'PASS':'FAIL'} (${s.why})`).join('; '):'';
+  return `${x.name} (${x.t}${x.opp?' vs '+x.opp:''}${x.time?', '+x.time:''}) ${x.side} ${x.line} ${x.lab} ${fp(x.pr)} ${x.book||''}`+
+    `${x.score?` | ${x.score}/5`:''}${x.p!=null?` | chance ${Math.round(x.p*100)}%`:''}${x.roi!=null?` | ROI ${Math.round(x.roi*100)}%`:''}${x.hr!=null?` | L10 hit ${Math.round(x.hr*100)}%`:''}${st?` | steps: ${st}`:''}`}
+function context(s){const S=window.STRUCT,X=window.XT,out=[];
+  out.push(`Now: ${etNow()}. Sport selected: ${SPN[s]}.`);
+  let G=[];try{G=S.gamesOf(s)}catch(e){}
+  out.push(`\n${SPN[s]} games on the slate:`);G.slice(0,16).forEach(g=>{let o=null;try{o=X.gameOdds(s,g.a,g.h)}catch(e){}
+    const ml=o&&o.ml||{},spd=o&&o.sp||{},tot=o&&o.tot||{};
+    out.push(`- ${g.a} @ ${g.h} ${g.t||''}${ml.a?` | ML ${g.a} ${fp(ml.a[0])} / ${g.h} ${fp(ml.h&&ml.h[0])}`:''}${spd.h?` | spread ${g.h} ${spd.h[0]>0?'+':''}${spd.h[0]}`:''}${tot.o?` | total ${tot.o[0]}`:''}`)});
+  let P=[];try{P=S.plays(s)}catch(e){}
+  const best=P.filter(x=>x.score>=4||(x.roi!=null&&x.roi>0)).sort((a,b)=>(b.score||0)-(a.score||0)||(b.roi||-9)-(a.roi||-9)).slice(0,30);
+  out.push(`\nTop ${best.length} ${SPN[s]} props by RJ's 5 steps then ROI (of ${P.length} priced props):`);best.forEach(x=>out.push('- '+playLine(x)));
+  const teams=new Set(G.flatMap(g=>[g.a,g.h])),inj=[];
+  try{if(s==='nfl'){const I=JSON.parse($('injdata').textContent).teams||{};teams.forEach(t=>(I[t]||[]).filter(r=>!/injured reserve/i.test(r[3]||'')&&(/out|doubt|quest/i.test(r[2]||'')||/dnp/i.test(r[4]||''))).forEach(r=>inj.push(`${t} ${r[0]} (${r[1]}) ${r[2]||''} ${r[3]||''} ${r[4]||''}`.trim())))}
+    else teams.forEach(t=>(X.injList(s,t)||[]).filter(r=>/out|doubt|quest|day-to-day|gtd/i.test(r[2]||'')).forEach(r=>inj.push(`${t} ${r[0]} ${r[2]}`)))}catch(e){}
+  out.push(`\nInjury report for tonight's teams (${inj.length}):`);inj.slice(0,60).forEach(r=>out.push('- '+r));
+  try{const T=JSON.parse($('topdata').textContent),l=T[T.length-1];if(l)out.push(`\nRJ's latest play of the day (${l.date}): ${l.player} ${l.side} ${l.line} ${l.mkt} ${l.odds||''}, result ${l.res||'pending'}.`)}catch(e){}
+  try{const L=S.LAD;if(L){const r=(L.rungs||[]).slice(-1)[0];out.push(`Ladder challenge: start $${L.start}, goal $${L.goal}${r?`, latest rung ${r.n}: ${r.pick} ${r.odds} $${r.stake} to pay $${r.pay}, ${r.res}${r.note?' ('+r.note+')':''}`:''}.`)}}catch(e){}
+  return out.join('\n').slice(0,60000)}
+const RULES=`You are the research assistant inside RJ2KL7TCH Sports Research, a sports-betting research site. People ask about tonight's NBA, NFL and NHL player props and games.
+How RJ grades a play (his 5 steps): 1 Matchup: an over faces a bottom-10 defense in that stat, an under a top-10 one. 2 Role: an over is a top-2 option on his team in that stat with big minutes; an under a smaller role. 3 Hit rate: 70%+ of the last 10 for that side and the last 5 at least as good as the 5 before. 4 Supporting cast: minutes steady or rising (NBA), QB or top target playing well (NFL), top line and power play (NHL). 5 Game total: overs in games at or above the slate's typical total, unders at or below. Odds must be between -200 and +137. "Chance" is the site's blend of its 10,000-run simulator and the market's no-vig price, and runs a little high; ROI is the expected return of $1 at that price.
+Rules: use ONLY the numbers in the site data below and from your tools. Never invent a stat, line, price, injury or result. If something isn't in the data, say you don't have it. Name the step numbers when you grade. Give a clear verdict (play, pass, or lean the other way) with the 2-4 reasons that matter most. Keep it short and plain: no tables, no markdown headers, short paragraphs or "-" bullets. For 2-man parlays, use two different games. Remind people to bet only what they can afford when they ask how much to bet; you're research, not financial advice.`;
+function tools(){return[
+  {name:'find_plays',description:'Search tonight\'s priced props for one sport. Returns up to 15 matches with the 5-step score, each step, chance, ROI and last-10 hit rate. Use it for questions about another sport or a market/side not in the list you were given.',
+   inputSchema:{type:'object',properties:{sport:{type:'string',enum:['nba','nfl','nhl']},min_score:{type:'number',description:'0-5'},side:{type:'string',enum:['Over','Under','any']},market:{type:'string',description:'e.g. Points, Rebounds, Assists, Threes, Receiving Yds; blank for any'},positive_roi_only:{type:'boolean'}},required:['sport']},
+   execute(i){const s=String(i.sport||sp()).toLowerCase();let P=window.STRUCT.plays(s);const ms=+i.min_score||0,sd=String(i.side||'any'),mk=String(i.market||'').toLowerCase();
+     P=P.filter(x=>(x.score||0)>=ms&&(sd==='any'||x.side===sd)&&(!mk||x.lab.toLowerCase().includes(mk))&&(!i.positive_roi_only||x.roi>0)).sort((a,b)=>(b.score||0)-(a.score||0)||(b.roi||-9)-(a.roi||-9));
+     return P.slice(0,15).map(playLine).join('\n')||'No props match.'}},
+  {name:'player_lookup',description:'Every priced prop for one player tonight (any sport), with the 5 steps, chance, ROI, and his actual last-10 game values for each market. Use it whenever someone asks about a specific player.',
+   inputSchema:{type:'object',properties:{name:{type:'string',description:'Player name or last name'}},required:['name']},
+   execute(i){const q=String(i.name||'').toLowerCase().trim();if(!q)throw new Error('no name');const out=[];
+     ['nba','nfl','nhl'].forEach(s=>{let P=[];try{P=window.STRUCT.plays(s)}catch(e){}P.filter(x=>x.name.toLowerCase().includes(q)).slice(0,12).forEach(x=>{let v=[];try{v=window.FEAT.valsOf(s,window.FEAT.playerOf(s,x.id),x.m)}catch(e){}out.push(`${SPN[s]}: ${playLine(x)}${v.length?` | last ${v.length} games (oldest first): ${v.join(', ')}`:''}`)})});
+     return out.join('\n')||`No priced props for "${i.name}" tonight.`}}]}
+
+function paint(){const box=$('aiout');if(!box)return;
+  if(!READY){box.innerHTML='<div class="empty">Starting the assistant…</div>';return}
+  if(!SAMPLE){box.innerHTML=`<div class="empty">Ask AI works when the site is opened from its Claude link while signed in to Claude. It uses your own Claude account. ${hasClaude?'This view can\'t use it.':'This copy of the site can\'t reach Claude.'}</div>`;return}
+  const s=sp();
+  box.innerHTML=`<div id="aichat" class="aichat" aria-live="polite">${turns.length?'':`<div class="aihi"><b>Ask anything about tonight's ${SPN[s]} slate.</b><small>Answers come from the site's own numbers: your 5 steps, chance, ROI, lines and injuries. The first question asks you to allow it, and it uses your own Claude account.</small>
+     <div class="aisug">${["What's the best play tonight?","Build me a 2-man from different games","Which games have injury news I should know?",'Any unders that are 5/5?'].map(q=>`<button type="button" class="seg" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`}
+   ${turns.map((t,i)=>`<div class="aim ${t.role==='user'?'u':'a'}"><div class="aib" data-i="${i}"></div></div>`).join('')}</div>
+   <form id="aiform" class="aiform"><textarea id="aitext" rows="2" placeholder="Ask about a player, a game or a play…" aria-label="Your question"></textarea><div class="row2"><button type="button" class="btn alt" id="aiclear">New chat</button><button type="button" class="btn alt" id="aistop" hidden>Stop</button><button type="submit" class="btn" id="aisend">Ask</button></div></form>
+   <p class="note">AI can be wrong. It only knows what's on the site right now. Research, not financial advice.</p>`;
+  box.querySelectorAll('.aib').forEach(el=>{const t=turns[+el.dataset.i];el.textContent=t.show||t.content});
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>send(b.dataset.q));
+  $('aiform').onsubmit=e=>{e.preventDefault();const v=$('aitext').value.trim();if(v)send(v)};
+  $('aitext').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('aiform').requestSubmit()}};
+  $('aiclear').onclick=()=>{if(busy)busy.abort();turns=[];focus=null;paint()};
+  $('aistop').onclick=()=>{if(busy)busy.abort()};
+  const c=$('aichat');c.scrollTop=c.scrollHeight}
+const MSG={not_granted:'Ask AI needs your OK to use your Claude account. Reload the page to be asked again.',sampling_disabled:'Claude isn\'t available on this account.',rate_limited:'Too many questions at once, or you\'ve hit your Claude usage limit. Try again in a bit.',session_expired:'Sign in to Claude again, then ask.',refused:'Claude wouldn\'t answer that one. Try asking it another way.',empty_completion:'No answer came back. Try a simpler question.',prompt_too_large:'That was too much to send. Start a new chat.',tools_unavailable:'This view can\'t look things up. Try again in the Claude app.'};
+async function send(q){if(!SAMPLE||busy)return;const s=sp();
+  turns.push({role:'user',content:q});const a={role:'assistant',content:'',show:'Thinking…'};turns.push(a);paint();
+  const ta=$('aitext');if(ta)ta.value='';$('aisend').disabled=true;$('aistop').hidden=false;
+  const ctl=new AbortController();busy=ctl;
+  const head={role:'user',content:RULES+'\n\nSITE DATA ('+etNow()+'):\n'+context(s)+(focus?'\n\nThe person is asking about this play:\n'+playLine(focus):'')+'\n\nAnswer the questions that follow.'};
+  const hist=turns.slice(0,-1).filter(t=>t.content).slice(-10).map(t=>({role:t.role,content:t.content}));
+  const input=[head,{role:'assistant',content:'Got it. I\'ll answer from the site data only.'},...hist];
+  let lim=null;try{lim=await SAMPLE.limits()}catch(e){}
+  const el=()=>document.querySelector(`.aib[data-i="${turns.indexOf(a)}"]`);
+  try{const r=await SAMPLE(input,{cache:false,signal:ctl.signal,tools:lim&&lim.tools?tools():undefined,onText:({text})=>{a.show=null;a.content=text;const e=el();if(e)e.textContent=text;const c=$('aichat');if(c)c.scrollTop=c.scrollHeight}});
+    a.content=r.text;a.show=null;if(r.truncated)a.content+='\n\n(Cut short. Ask for less at a time.)'}
+  catch(e){a.content=e&&e.text&&e.code!=='refused'?e.text:'';a.show=e&&e.code==='cancelled'?(a.content||'Stopped.'):(a.content?a.content+'\n\n':'')+(MSG[e&&e.code]||'Something went wrong reaching Claude. Try again.');if(!a.content)a.content=''}
+  finally{busy=null;if(!a.content){turns.pop();turns.pop();turns.push({role:'user',content:q,show:q});turns.push({role:'assistant',content:'',show:a.show})}paint()}
+  // failed turns stay on screen but are not resent as history
+  turns=turns.filter(t=>t.content||t.show);turns.forEach(t=>{if(!t.content&&t.role==='assistant')t._fail=1})}
+window.AI={ask(q,play){focus=play||null;if(location.hash!=='#ai')location.hash='ai';setTimeout(()=>{if(SAMPLE)send(q);else paint()},150)}};
+addEventListener('hashchange',()=>{if(location.hash==='#ai')paint()});if(location.hash==='#ai')setTimeout(paint,0);
+const sel=$('sportsel');if(sel)sel.addEventListener('change',()=>{if(location.hash==='#ai'){turns=[];focus=null;setTimeout(paint,60)}});
 })();
 </script>
 <script>/* Cards page: auto-built every time from the latest data (updates with the daily refresh) */
