@@ -1075,6 +1075,8 @@ table.gsbx td,table.gsbx th{padding:7px 5px;font-size:13px}
 .gsdf{display:inline-block;margin-left:6px}
 .gswin{display:flex;justify-content:space-between}.gswin b{font-size:28px;font-weight:900;line-height:1}.gswin small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}.gswin .r{text-align:right}.gswin .u,.gswho .u{color:var(--g)}.gswin .d,.gswho .d{color:var(--red)}
 .gswho em{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--muted)}
+.aioff{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-family:var(--font)}.aioff b{display:block;font-size:16px;font-weight:900;margin-bottom:6px}.aioff p{margin:0 0 12px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.45}.aioff .btn{width:100%}
+.gs-nhl .gssvg{filter:drop-shadow(0 0 12px rgba(95,212,255,.35))}.gs-nfl .gssvg{transform:rotateX(34deg) scale(1.02);filter:drop-shadow(0 0 10px rgba(0,0,0,.5))}
 </style>
 <div class="w">
 <div class="top"><div class="tl"><button type="button" id="menubtn" class="menu" hidden aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="pardot" id="pardot" hidden></i></button><div class="brand">RJ2KL7TCH</div></div><select id="sportsel" class="sportsel" aria-label="Sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option></select><div class="tr"><a class="cta" href="https://dubclub.win/af/afl-bgmtj/" target="_blank" rel="noopener">Join <span class="lg">the </span>Discord</a><button type="button" class="gearbtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
@@ -3246,8 +3248,8 @@ const G={
         [['nprops','All props'],['find','Find a play'],['ptable','Props table'],['td','TD Finder'],['lines','Paste lines'],...OLDP,['ntrend','Trending','find']],
         [['nhprops','All props'],['find','Find a play'],['ptable','Props table'],['lines','Paste lines'],...OLDP.filter(x=>x[0]!=='roi'),['nhroi','Best ROI','find']])},
  games:{l:'Games',...T3([['game','Game pages'],['gsim','Game sim'],['matchups','Matchups'],['h2h','Side by side'],['slate','Slate'],['pace','Pace & totals'],['sim','Simulator']],
-        [['game','Game pages'],['nmatch','Matchups'],['h2h','Side by side'],['wx','Weather & wind'],['nsim','Simulator'],['ndeep','Deep data'],['nblitz','Blitz']],
-        [['game','Game pages'],['nhmatch','Matchups'],['h2h','Side by side'],['pace','Pace & totals'],['nhsim','Simulator']])},
+        [['game','Game pages'],['gsim','Game sim'],['nmatch','Matchups'],['h2h','Side by side'],['wx','Weather & wind'],['nsim','Simulator'],['ndeep','Deep data'],['nblitz','Blitz']],
+        [['game','Game pages'],['gsim','Game sim'],['nhmatch','Matchups'],['h2h','Side by side'],['pace','Pace & totals'],['nhsim','Simulator']])},
  players:{l:'Players',...T3([['player','Profile'],['injimp','Injury impact'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare'],['psplit','Splits'],['milestones','Milestones']],
           [['player','Profile'],['injimp','Injury impact'],['teammate','Teammate out'],['compare','Compare'],['milestones','Milestones']],
           [['player','Profile'],['injimp','Injury impact'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare'],['milestones','Milestones']])},
@@ -5831,9 +5833,9 @@ function renderGame(){const box=$('gameout');if(!box)return;const s=sp(),G=games
         return`<div class="spr"><span><b>${KL}</b> total ${t?t.ln:'–'} · proj ${Math.round(x.pt*10)/10}${sp_?` · ${esc(sp_.fav)} -${sp_.ln}`:''}</span><b>${esc(lean)}</b></div>`};
       extra+=`<h3>1st quarter & 1st half</h3>${r('q1')}${r('h1')}<div class="row2"><button type="button" class="lk" data-gsim="1">Watch the game sim</button><button type="button" class="lk" data-go2="qh">Full 1Q & 1H page</button><button type="button" class="lk" data-go2="fb">1st Basket</button><button type="button" class="lk" data-go2="f3">First 3 min</button></div>`}
     else extra+=`<div class="row2"><button type="button" class="lk" data-gsim="1">Watch the game sim</button><button type="button" class="lk" data-go2="fb">1st Basket</button><button type="button" class="lk" data-go2="f3">First 3 min</button><button type="button" class="lk" data-go2="qh">1Q & 1H</button></div>`}
-  if(s==='nfl'&&window.FEAT){const w=window.FEAT.wxOf(g.a,g.h);extra+=`<h3>Weather</h3>`+(w?`<div class="wxs"><span><small>Temp</small><b>${w.temp!=null?w.temp+'°':'–'}</b></span><span><small>Gusts</small><b>${w.gust!=null?w.gust+' mph':'–'}</b></span><span><small>Rain/snow</small><b>${w.precip!=null?w.precip+'%':'–'}</b></span></div><div class="wxf">${window.FEAT.wxFlags(w).map(f=>`<span class="oc ${f.c==='n'?'':f.c}">${esc(f.t)}</span>`).join('')}</div>`:'<p class="mu">No forecast for this game yet.</p>')+`<div class="row2"><button type="button" class="lk" data-go2="wx">All games' weather</button><button type="button" class="lk" data-go2="td">TD Finder</button></div>`}
+  if(s==='nfl'&&window.FEAT){const w=window.FEAT.wxOf(g.a,g.h);extra+=`<h3>Weather</h3>`+(w?`<div class="wxs"><span><small>Temp</small><b>${w.temp!=null?w.temp+'°':'–'}</b></span><span><small>Gusts</small><b>${w.gust!=null?w.gust+' mph':'–'}</b></span><span><small>Rain/snow</small><b>${w.precip!=null?w.precip+'%':'–'}</b></span></div><div class="wxf">${window.FEAT.wxFlags(w).map(f=>`<span class="oc ${f.c==='n'?'':f.c}">${esc(f.t)}</span>`).join('')}</div>`:'<p class="mu">No forecast for this game yet.</p>')+`<div class="row2"><button type="button" class="lk" data-gsim="1">Watch the game sim</button><button type="button" class="lk" data-go2="wx">All games' weather</button><button type="button" class="lk" data-go2="td">TD Finder</button></div>`}
   if(s==='nhl'){let N={};try{N=JSON.parse($('newsdata').textContent).nhlg||{}}catch(e){}const gl=t=>N[t]||N[{NJ:'NJD',LA:'LAK',SJ:'SJS',TB:'TBL'}[t]];
-    extra+=`<h3>Starting goalies</h3>`+[g.a,g.h].map(t=>{const x=gl(t);return`<div class="spr"><span><b>${esc(t)}</b> ${x?esc(x.n):'not posted yet'}${x&&x.sv?` <small>${esc(x.sv)} sv% · ${esc(x.gaa)} GAA</small>`:''}</span><b class="${x&&/confirm/i.test(x.st)?'u':''}">${x?esc(x.st):''}</b></div>`}).join('')}
+    extra+=`<div class="row2"><button type="button" class="lk" data-gsim="1">Watch the game sim</button></div><h3>Starting goalies</h3>`+[g.a,g.h].map(t=>{const x=gl(t);return`<div class="spr"><span><b>${esc(t)}</b> ${x?esc(x.n):'not posted yet'}${x&&x.sv?` <small>${esc(x.sv)} sv% · ${esc(x.gaa)} GAA</small>`:''}</span><b class="${x&&/confirm/i.test(x.st)?'u':''}">${x?esc(x.st):''}</b></div>`}).join('')}
   // best plays in this game
   const P=plays(s).filter(x=>(x.t===g.a||x.t===g.h)&&(x.score>=4||x.roi>0)).sort((a,b)=>(b.score||0)-(a.score||0)||(b.roi||-9)-(a.roi||-9)).slice(0,8);
   const props={nba:'props',nfl:'nprops',nhl:'nhprops'}[s],mt={nba:'matchups',nfl:'nmatch',nhl:'nhmatch'}[s],sim={nba:'sim',nfl:'nsim',nhl:'nhsim'}[s];
@@ -5843,7 +5845,7 @@ function renderGame(){const box=$('gameout');if(!box)return;const s=sp(),G=games
    ${extra}
    <h3>Best plays in this game</h3>${P.length?P.map(playCard).join(''):'<div class="empty">No 4/5 or positive-ROI props for this game yet. Props usually post mid-morning.</div>'}
    <div class="fold"><b>Go deeper</b><button type="button" class="lk" data-go2="${props}">All props</button><button type="button" class="lk" data-go2="${mt}">Matchups</button><button type="button" class="lk" data-go2="h2h">Side by side</button><button type="button" class="lk" data-go2="${sim}">Simulator</button></div>`;
-  box.querySelectorAll('[data-gsim]').forEach(b=>b.onclick=()=>window.GSIM&&window.GSIM.open(g.a,g.h));
+  box.querySelectorAll('[data-gsim]').forEach(b=>b.onclick=()=>window.GSIM&&window.GSIM.open(g.a,g.h,s));
   $('gpsel').onchange=e=>{GP[s]=e.target.value;ls.set('gpsel',GP);renderGame()};
   wire(box,P)}
 /* "Game page" button on every slate card */
@@ -5902,7 +5904,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const sp=()=>(($('sportsel')||{}).value)||'nba';
 const SPN={nba:'NBA',nfl:'NFL',nhl:'NHL'};
 const fp=a=>a==null?'':(a>0?'+'+a:''+a);
-let SAMPLE=null,READY=false;
+let SAMPLE=null,READY=false;const CLAUDE_URL='https://claude.ai/artifact/3JUBhU562N94xeDpWVL5Ry';
 const hasClaude=typeof window.claude==='object'&&window.claude&&typeof window.claude.use==='function';
 if(hasClaude)window.claude.use('sample').then(s=>{SAMPLE=s;READY=true;repaint()}).catch(()=>{READY=true;repaint()});else READY=true;
 
@@ -5969,7 +5971,7 @@ const MSG={not_granted:'Ask AI needs your OK to use your Claude account. Reload 
 function Chat(box,opt){this.box=box;this.opt=opt;this.turns=[];this.busy=null;this.focus=null}
 Chat.prototype.paint=function(){const box=this.box,o=this.opt,me=this;if(!box)return;
   if(!READY){box.innerHTML='<div class="empty">Starting the assistant…</div>';return}
-  if(!SAMPLE){box.innerHTML=`<div class="empty">Ask AI works when the site is opened from its Claude link while signed in to Claude. It uses your own Claude account. ${hasClaude?'This view can\'t use it.':'This copy of the site can\'t reach Claude.'}</div>`;return}
+  if(!SAMPLE){const h=(location.hash||'#home').slice(1),link=CLAUDE_URL+(/^[a-z0-9-]+$/i.test(h)?'#'+h:'');box.innerHTML=`<div class="aioff"><b>Ask AI runs on the Claude version of the site</b><p>${hasClaude?'This view can\'t use it. Sign in to Claude and open the site from its Claude link.':'This copy of the site can\'t reach Claude. Open the same page on the Claude link (free to sign in) and the Ask button works there, using your own Claude account.'}</p><a class="btn" href="${link}" target="_blank" rel="noopener">Open this page with Ask AI</a></div>`;return}
   const sug=o.sug();
   box.innerHTML=`<div class="aichat" aria-live="polite">${this.turns.length?'':`<div class="aihi"><b>${esc(o.hello())}</b><small>Answers come from the site's own numbers${o.screen?' and what\'s on this screen':''}. The first question asks you to allow it, and it uses your own Claude account.</small>
      <div class="aisug">${sug.map(q=>`<button type="button" class="seg" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`}
@@ -6025,188 +6027,299 @@ addEventListener('hashchange',()=>{if(!sh.hidden)closeSheet();if(location.hash==
 const sel=$('sportsel');if(sel)sel.addEventListener('change',()=>{PAGE.turns=[];PAGE.focus=null;if(location.hash==='#ai')setTimeout(paintPage,60)});
 })();
 </script>
-<script>/* Game Sim (Dec 3): 10,000 full-game NBA simulations with box scores, filter them by any result,
-   see how every player line hits in those sims, and watch one sim play out on a court. */
+<script>/* Game Sim (Dec 3): 10,000 full-game simulations for NBA, NFL and NHL with player box scores.
+   Filter the sims by any result, see how every player line hits in those sims, compare sims with the market,
+   and watch one sim play out on a court, field or rink. */
 (function(){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fp=a=>a==null?'–':(a>0?'+'+a:''+a);
-const N=10000,ST=['pts','reb','ast','tpm'],SL={pts:'pts',reb:'reb',ast:'ast',tpm:'3PM'},SLONG={pts:'Points',reb:'Rebounds',ast:'Assists',tpm:'Threes'};
-const TC={ATL:'#e03a3e',BOS:'#007a33',BKN:'#9a9a9a',CHA:'#1d8cab',CHI:'#ce1141',CLE:'#860038',DAL:'#0064b1',DEN:'#fec524',DET:'#c8102e',GS:'#ffc72c',HOU:'#ce1141',IND:'#fdbb30',LAC:'#c8102e',LAL:'#fdb927',MEM:'#5d76a9',MIA:'#98002e',MIL:'#00471b',MIN:'#78be20',NO:'#b4975a',NY:'#f58426',OKC:'#007ac1',ORL:'#0077c0',PHI:'#006bb6',PHX:'#e56020',POR:'#e03a3e',SAC:'#5a2d81',SA:'#c4ced4',TOR:'#ce1141',UTAH:'#7b2cbf',WSH:'#e31837'};
+const N=10000;
+const sport=()=>(($('sportsel')||{}).value)||'nba';
+const TC={nba:{ATL:'#e03a3e',BOS:'#007a33',BKN:'#9a9a9a',CHA:'#1d8cab',CHI:'#ce1141',CLE:'#860038',DAL:'#0064b1',DEN:'#fec524',DET:'#c8102e',GS:'#ffc72c',HOU:'#ce1141',IND:'#fdbb30',LAC:'#c8102e',LAL:'#fdb927',MEM:'#5d76a9',MIA:'#98002e',MIL:'#00471b',MIN:'#78be20',NO:'#b4975a',NY:'#f58426',OKC:'#007ac1',ORL:'#0077c0',PHI:'#006bb6',PHX:'#e56020',POR:'#e03a3e',SAC:'#5a2d81',SA:'#c4ced4',TOR:'#ce1141',UTAH:'#7b2cbf',WSH:'#e31837'},
+ nfl:{ARI:'#97233f',ATL:'#a71930',BAL:'#241773',BUF:'#00338d',CAR:'#0085ca',CHI:'#c83803',CIN:'#fb4f14',CLE:'#ff3c00',DAL:'#003594',DEN:'#fb4f14',DET:'#0076b6',GB:'#203731',HOU:'#03202f',IND:'#002c5f',JAX:'#006778',KC:'#e31837',LA:'#003594',LAC:'#0080c6',LV:'#a5acaf',MIA:'#008e97',MIN:'#4f2683',NE:'#002244',NO:'#d3bc8d',NYG:'#0b2265',NYJ:'#125740',PHI:'#004c54',PIT:'#ffb612',SEA:'#69be28',SF:'#aa0000',TB:'#d50a0a',TEN:'#4b92db',WAS:'#5a1414'},
+ nhl:{ANA:'#f47a38',BOS:'#ffb81c',BUF:'#003087',CAR:'#ce1126',CBJ:'#002654',CGY:'#c8102e',CHI:'#cf0a2c',COL:'#6f263d',DAL:'#006847',DET:'#ce1126',EDM:'#ff4c00',FLA:'#c8102e',LAK:'#a2aaad',MIN:'#154734',MTL:'#af1e2d',NJD:'#ce1126',NSH:'#ffb81c',NYI:'#00539b',NYR:'#0038a8',OTT:'#c52032',PHI:'#f74902',PIT:'#fcb514',SEA:'#99d9d9',SJS:'#006d75',STL:'#002f87',TBL:'#002868',TOR:'#00205b',UTA:'#71afe5',VAN:'#00205b',VGK:'#b4975a',WPG:'#041e42',WSH:'#c8102e'}};
 function rng(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function mkNorm(r){return function(){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}}
+function pois(r,l){if(l<=0)return 0;if(l>30){const n=mkNorm(r);return Math.max(0,Math.round(l+Math.sqrt(l)*n()))}const L=Math.exp(-l);let k=0,p=1;do{k++;p*=r()}while(p>L);return k-1}
+function pickW(r,ids,w){let s=0;for(const i of ids)s+=w(i);if(s<=0)return ids[Math.floor(r()*ids.length)];let u=r()*s;for(const i of ids){u-=w(i);if(u<=0)return i}return ids[ids.length-1]}
 const ncdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
 const dec=a=>a>0?1+a/100:1+100/-a,imp=a=>1/dec(a);
-const idx={pts:1,reb:2,ast:3,tpm:4};
-const bl=o=>.35*o.sea+.4*o.l10+.25*o.l5;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,sdv=a=>{const m=avg(a);return Math.sqrt(avg(a.map(x=>(x-m)**2)))};
+const lastName=n=>String(n).split(' ').filter(w=>!/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).slice(-1)[0];
+function injOut(sp,t){try{if(sp==='nfl'){const I=JSON.parse($('injdata').textContent).teams||{};return(I[t]||[]).filter(r=>/out|injured reserve|doubtful/i.test((r[2]||'')+' '+(r[3]||''))).map(r=>r[0])}
+  return(window.XT.injList(sp,t)||[]).filter(r=>/^out|suspen|injured reserve|^ir/i.test(r[2]||'')).map(r=>r[0])}catch(e){return[]}}
+function bookLine(sp,n,k){let b=null;try{b=window.XT.bookFor(sp,n,k)}catch(_){}return b&&b.l!=null?{l:b.l,o:b.o,u:b.u,ob:b.ob||'',ub:b.ub||''}:null}
 
-/* ---------- the 10,000 sims ---------- */
-const CACHE={};
-function rotation(t,day){const D=window.NBAD;let out=[];try{out=(window.XT.injList('nba',t)||[]).filter(r=>/^out|suspen/i.test(r[2]||'')).map(r=>r[0])}catch(e){}
-  const cut=new Date(day+'T12:00');cut.setDate(cut.getDate()-10);const cs=cut.toISOString().slice(0,10);
-  return D.players.filter(p=>p.t===t&&!out.includes(p.n)&&(p.lastd||'')>=cs&&(p.mp10||p.mp)>=8).sort((a,b)=>(b.mp10||b.mp)-(a.mp10||a.mp)).slice(0,10)}
-function build(a,h){const key=a+'@'+h;if(CACHE[key])return CACHE[key];
-  const D=window.NBAD,S=window.SIM,r=rng(12345+key.length*97+a.charCodeAt(0)*13+h.charCodeAt(1)),nz=mkNorm(r);
-  const e=S.teamExp(D,a,h,false),L=D.league,pl=[];
-  [[a,h,0],[h,a,1]].forEach(([t,o,side])=>rotation(t,D.day).forEach(P=>{const O=D.teams[o];
-    const mpB=.3*P.mp+.4*(P.mp10||P.mp)+.3*(P.mp5||P.mp),logs=P.logs.slice(-15),mpl=logs.map(l=>l[0]),mm=mpl.reduce((x,y)=>x+y,0)/Math.max(1,mpl.length);
-    const sdMin=Math.max(2.4,Math.sqrt(mpl.reduce((x,y)=>x+(y-mm)**2,0)/Math.max(1,mpl.length)));
-    const m={},sd={};ST.forEach(k=>{const of=Math.pow((O.allowed[k]||L.allowed[k])/L.allowed[k],.5);m[k]=bl({sea:P.sea[k]||0,l10:P.l10[k]||0,l5:P.l5[k]||0})*of;
-      const pm=logs.map(l=>l[idx[k]]/Math.max(l[0],1)*mpB),pmm=pm.reduce((x,y)=>x+y,0)/Math.max(1,pm.length);sd[k]=Math.max(Math.sqrt(Math.max(m[k],.2))*.7,Math.sqrt(pm.reduce((x,y)=>x+(y-pmm)**2,0)/Math.max(1,pm.length))*.85)});
-    pl.push({P,n:P.n,t,side,pos:P.pos,mpB,sdMin,m,sd})}));
-  const np=pl.length,A=new Int16Array(N),B=new Int16Array(N),box=new Int16Array(N*np*5);// pts reb ast tpm min
-  const tS=[[],[]];pl.forEach((p,i)=>tS[p.side].push(i));
-  const vals=new Float64Array(np);
-  for(let s=0;s<N;s++){const pf=1+.035*nz();let sa=Math.round(e.ea*pf+9.5*nz()),sb=Math.round(e.eb*pf+9.5*nz());if(sa===sb){if(r()<.5)sa+=1+Math.floor(r()*3);else sb+=1+Math.floor(r()*3)}
-    A[s]=sa;B[s]=sb;const mg=Math.abs(sa-sb),blw=Math.min(1,Math.max(0,mg-15)/25);
-    for(const side of [0,1]){const score=side?sb:sa,exp=side?e.eb:e.ea,sr=score/exp;let sum=0;
-      for(const i of tS[side]){const p=pl[i];let mn=p.mpB*(p.mpB>=26?1-.2*blw:1+.12*blw)+p.sdMin*nz();mn=Math.max(0,Math.min(44,mn));const f=mn/Math.max(p.mpB,1),o=(s*np+i)*5;
-        const v={};for(const k of ST){const tf=(k==='pts'||k==='ast'||k==='tpm')?sr:Math.pow(pf,.7);v[k]=Math.max(0,p.m[k]*f*tf+p.sd[k]*Math.sqrt(f)*nz())}
-        vals[i]=v.pts;sum+=v.pts;box[o+1]=Math.round(v.reb);box[o+2]=Math.round(v.ast);box[o+3]=Math.round(v.tpm);box[o+4]=Math.round(mn)}
-      // points add up to the team's score
-      const k=sum>0?score/sum:0;let acc=0,best=-1,bv=-1;for(const i of tS[side]){const o=(s*np+i)*5;let x=Math.round(vals[i]*k);box[o]=x;acc+=x;if(vals[i]>bv){bv=vals[i];best=i}}
-      if(best>=0){const o=(s*np+best)*5;box[o]=Math.max(0,box[o]+score-acc)}
-      for(const i of tS[side]){const o=(s*np+i)*5;box[o+3]=Math.min(box[o+3],Math.floor(box[o]/3));if(box[o+4]===0){box[o]=box[o+1]=box[o+2]=box[o+3]=0}}}}
-  // market lines for each player
-  const lines=[];pl.forEach((p,i)=>ST.forEach(k=>{let b=null;try{b=window.XT.bookFor('nba',p.n,k)}catch(_){}if(b&&b.l!=null)lines.push({i,k,l:b.l,o:b.o,u:b.u,ob:b.ob||'',ub:b.ub||''})}));
-  let go=null;try{go=window.XT.gameOdds('nba',a,h)}catch(_){}
-  return CACHE[key]={a,h,e,pl,np,A,B,box,lines,go}}
-const val=(G,s,i,k)=>G.box[(s*G.np+i)*5+ST.indexOf(k)];
-
-/* ---------- filters ---------- */
-const F={win:null,tot:null,spr:null,pl:[]};// pl: [{i,k,l}]
-function totLine(G){return G.go&&G.go.tot&&G.go.tot.o?G.go.tot.o[0]:Math.round((G.e.ea+G.e.eb)*2)/2-.5}
-function sprLine(G){const s=G.go&&G.go.sp&&G.go.sp.h?G.go.sp.h[0]:null;return s!=null?s:-(Math.round((G.e.eb-G.e.ea)*2)/2)}// home spread
-function match(G,s){const a=G.A[s],b=G.B[s];if(F.win==='a'&&!(a>b))return false;if(F.win==='h'&&!(b>a))return false;
-  const tl=totLine(G);if(F.tot==='o'&&!(a+b>tl))return false;if(F.tot==='u'&&!(a+b<tl))return false;
-  const sl=sprLine(G);if(F.spr==='h'&&!(b-a+sl>0))return false;if(F.spr==='a'&&!(b-a+sl<0))return false;
-  for(const f of F.pl){if(!(val(G,s,f.i,f.k)>f.l))return false}return true}
-function filtered(G){const S=[];for(let s=0;s<N;s++)if(match(G,s))S.push(s);return S}
-function typical(G,S){if(!S.length)return null;const ma=S.reduce((x,s)=>x+G.A[s],0)/S.length,mb=S.reduce((x,s)=>x+G.B[s],0)/S.length;let best=S[0],bd=1e9;for(const s of S){const d=(G.A[s]-ma)**2+(G.B[s]-mb)**2;if(d<bd){bd=d;best=s}}return best}
-
-/* ---------- play-by-play for one sim ---------- */
-function makePBP(G,s){const r=rng(777+s),ev=[];
-  for(const side of [0,1]){const ids=G.pl.map((p,i)=>i).filter(i=>G.pl[i].side===side&&val(G,s,i,'pts')+val(G,s,i,'reb')+val(G,s,i,'ast')>0);
-    const astPool=[];ids.forEach(i=>{for(let k=0;k<val(G,s,i,'ast');k++)astPool.push(i)});
-    const rebPool=[];ids.forEach(i=>{for(let k=0;k<val(G,s,i,'reb');k++)rebPool.push(i)});
-    const shoot=[];ids.forEach(i=>{const pts=val(G,s,i,'pts'),t3=val(G,s,i,'tpm'),rest=pts-3*t3;let ft=Math.round(pts*.17);let two=Math.max(0,Math.floor((rest-ft)/2));ft=rest-2*two;if(ft<0){two=Math.max(0,two-1);ft=rest-2*two}
+/* ======================= sport models ======================= */
+const SP={};
+/* ---- NBA ---- */
+SP.nba={name:'NBA',K:['pts','reb','ast','tpm','min'],LK:['pts','reb','ast','tpm'],SL:{pts:'pts',reb:'reb',ast:'ast',tpm:'3PM'},SLONG:{pts:'Points',reb:'Rebounds',ast:'Assists',tpm:'Threes'},
+ per:4,plen:720,ot:300,sd:13.4,unit:'',field:'court',
+ games:()=>((window.NBAD||{}).games||[]).map(g=>({a:g.away,h:g.home,t:g.tip})),
+ BX:[['min','MIN'],['pts','PTS'],['reb','REB'],['ast','AST'],['tpm','3PM']],
+ build(a,h,r,nz){const D=window.NBAD,S=window.SIM,L=D.league,e=S.teamExp(D,a,h,false),pl=[],idx={pts:1,reb:2,ast:3,tpm:4},bl=o=>.35*o.sea+.4*o.l10+.25*o.l5,ST=this.LK;
+  const rot=t=>{const out=injOut('nba',t),cut=new Date(D.day+'T12:00');cut.setDate(cut.getDate()-10);const cs=cut.toISOString().slice(0,10);return D.players.filter(p=>p.t===t&&!out.includes(p.n)&&(p.lastd||'')>=cs&&(p.mp10||p.mp)>=8).sort((x,y)=>(y.mp10||y.mp)-(x.mp10||x.mp)).slice(0,10)};
+  [[a,h,0],[h,a,1]].forEach(([t,o,side])=>rot(t).forEach(P=>{const O=D.teams[o],mpB=.3*P.mp+.4*(P.mp10||P.mp)+.3*(P.mp5||P.mp),logs=P.logs.slice(-15),mpl=logs.map(l=>l[0]),sdMin=Math.max(2.4,sdv(mpl)),m={},sd={};
+    ST.forEach(k=>{const of=Math.pow((O.allowed[k]||L.allowed[k])/L.allowed[k],.5);m[k]=bl({sea:P.sea[k]||0,l10:P.l10[k]||0,l5:P.l5[k]||0})*of;const pm=logs.map(l=>l[idx[k]]/Math.max(l[0],1)*mpB);sd[k]=Math.max(Math.sqrt(Math.max(m[k],.2))*.7,sdv(pm)*.85)});
+    pl.push({n:P.n,t,side,P,mpB,sdMin,m,sd})}));
+  return{pl,e:{ea:e.ea,eb:e.eb},sim(s,put){const pf=1+.035*nz();let sa=Math.round(e.ea*pf+9.5*nz()),sb=Math.round(e.eb*pf+9.5*nz());if(sa===sb){if(r()<.5)sa+=1+Math.floor(r()*3);else sb+=1+Math.floor(r()*3)}
+    const blw=Math.min(1,Math.max(0,Math.abs(sa-sb)-15)/25);
+    for(const side of [0,1]){const score=side?sb:sa,sr=score/(side?e.eb:e.ea),ids=pl.map((p,i)=>i).filter(i=>pl[i].side===side),raw={};let sum=0,best=-1,bv=-1;
+      for(const i of ids){const p=pl[i];let mn=p.mpB*(p.mpB>=26?1-.2*blw:1+.12*blw)+p.sdMin*nz();mn=Math.max(0,Math.min(44,mn));const f=mn/Math.max(p.mpB,1),v={};
+        for(const k of ST){const tf=(k==='pts'||k==='ast'||k==='tpm')?sr:Math.pow(pf,.7);v[k]=Math.max(0,p.m[k]*f*tf+p.sd[k]*Math.sqrt(f)*nz())}v.min=mn;raw[i]=v;sum+=v.pts;if(v.pts>bv){bv=v.pts;best=i}}
+      const k=sum>0?score/sum:0;let acc=0;for(const i of ids){const v=raw[i];v.p2=Math.round(v.pts*k);acc+=v.p2}if(best>=0)raw[best].p2=Math.max(0,raw[best].p2+score-acc);
+      for(const i of ids){const v=raw[i],mn=Math.round(v.min);if(!mn){put(i,{pts:0,reb:0,ast:0,tpm:0,min:0});continue}put(i,{pts:v.p2,reb:Math.round(v.reb),ast:Math.round(v.ast),tpm:Math.min(Math.round(v.tpm),Math.floor(v.p2/3)),min:mn})}}
+    return[sa,sb]}}},
+ pbp(G,s,r){const ev=[],val=(i,k)=>G.val(s,i,k);
+  for(const side of [0,1]){const ids=G.pl.map((p,i)=>i).filter(i=>G.pl[i].side===side&&val(i,'min')>0),astPool=[],rebPool=[],shoot=[];
+    ids.forEach(i=>{for(let k=0;k<val(i,'ast');k++)astPool.push(i);for(let k=0;k<val(i,'reb');k++)rebPool.push(i);
+      const pts=val(i,'pts'),t3=val(i,'tpm'),rest=pts-3*t3;let ft=Math.round(pts*.17),two=Math.max(0,Math.floor((rest-ft)/2));ft=rest-2*two;if(ft<0){two=Math.max(0,two-1);ft=rest-2*two}
       for(let k=0;k<t3;k++)shoot.push({i,v:3});for(let k=0;k<two;k++)shoot.push({i,v:2});let f=ft;while(f>0){const n=f>=2?2:1;shoot.push({i,v:1,n});f-=n}});
-    const pick=a=>a.length?a.splice(Math.floor(r()*a.length),1)[0]:null;
-    const made=[];shoot.forEach(x=>{const e={side,i:x.i,v:x.v,n:x.n||0};e.x=x.v===3?(r()*2-1):(x.v===2?(r()*1.2-.6)*.55:0);e.y=x.v===3?.35+r()*.65:(x.v===2?r()*.55:.42);ev.push(e);if(x.v>1)made.push(e)});
-    // every assist in his box score goes on a teammate's made basket
+    const made=[];shoot.forEach(x=>{const pts=x.v===1?x.n:x.v,e={side,i:x.i,pts,kind:x.v===3?'3':x.v===2?'2':'ft',cr:[[x.i,'pts',pts]].concat(x.v===3?[[x.i,'tpm',1]]:[]),x:x.v===3?(r()*2-1):(x.v===2?(r()*1.2-.6)*.55:0),y:x.v===3?.35+r()*.65:(x.v===2?r()*.55:.42)};ev.push(e);if(x.v>1)made.push(e)});
     for(let k=astPool.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[astPool[k],astPool[j]]=[astPool[j],astPool[k]]}
     astPool.sort((x,y)=>astPool.filter(z=>z===y).length-astPool.filter(z=>z===x).length);
-    for(const j of astPool){const c=made.filter(e=>e.ast==null&&e.i!==j);if(c.length)c[Math.floor(r()*c.length)].ast=j}
-    const misses=Math.round(shoot.filter(x=>x.v>1).length*.95);for(let k=0;k<misses;k++){const sh=ids[Math.floor(r()*ids.length)];const rb=pick(rebPool);ev.push({side,i:sh,v:0,three:r()<.38,reb:rb,x:r()*2-1,y:r()*.9})}
-    rebPool.forEach(rb=>ev.push({side,i:null,v:-1,reb:rb}))}
-  // shuffle into a 48-minute game
-  for(let k=ev.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[ev[k],ev[j]]=[ev[j],ev[k]]}
-  const T=2880;ev.forEach((e,k)=>{e.t=Math.round((k+.5+(r()-.5)*.8)/ev.length*T)});ev.sort((x,y)=>x.t-y.t);
-  let a=0,b=0;ev.forEach(e=>{if(e.v>0){const pts=e.v===1?e.n:e.v;if(e.side)b+=pts;else a+=pts}e.sa=a;e.sb=b});
-  return ev}
-function clock(t){t=Math.floor(t);const q=Math.min(4,Math.floor(t/720)+1),left=Math.max(0,q*720-t);return{q,txt:Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}}
-function winProb(G,t,sa,sb){const rem=Math.max(0,2880-t)/2880,mu=(sb-sa)+(G.e.eb-G.e.ea)*rem,sd=13.4*Math.sqrt(Math.max(rem,.0004));return ncdf(mu/sd)}// home
-function evText(G,e){const P=i=>G.pl[i].n.split(' ').filter(w=>!/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).slice(-1)[0],nm=i=>G.pl[i].n;
-  if(e.v===3)return `${nm(e.i)} makes a three${e.ast!=null?` (${P(e.ast)} assist)`:''}`;
-  if(e.v===2)return `${nm(e.i)} scores inside${e.ast!=null?` (${P(e.ast)} assist)`:''}`;
-  if(e.v===1)return `${nm(e.i)} makes ${e.n===2?'2 free throws':'a free throw'}`;
-  if(e.v===0)return `${nm(e.i)} misses ${e.three?'from deep':'a jumper'}${e.reb!=null?` · ${P(e.reb)} rebound`:''}`;
-  return `${nm(e.reb)} grabs the rebound`}
+    for(const j of astPool){const c=made.filter(e=>e.ast==null&&e.i!==j);if(c.length){const e=c[Math.floor(r()*c.length)];e.ast=j;e.cr.push([j,'ast',1])}}
+    const misses=Math.round(made.length*.95);for(let k=0;k<misses&&ids.length;k++){const sh=ids[Math.floor(r()*ids.length)],rb=rebPool.length?rebPool.splice(Math.floor(r()*rebPool.length),1)[0]:null;ev.push({side,i:sh,pts:0,kind:'miss',three:r()<.38,reb:rb,cr:rb!=null?[[rb,'reb',1]]:[],x:r()*2-1,y:r()*.9})}
+    rebPool.forEach(rb=>ev.push({side,i:null,pts:0,kind:'reb',reb:rb,cr:[[rb,'reb',1]],quiet:1}))}
+  return spread(ev,2880,r)},
+ text(G,e){const nm=i=>G.pl[i].n,ln=i=>lastName(G.pl[i].n);
+  if(e.kind==='3')return`${nm(e.i)} makes a three${e.ast!=null?` (${ln(e.ast)} assist)`:''}`;if(e.kind==='2')return`${nm(e.i)} scores inside${e.ast!=null?` (${ln(e.ast)} assist)`:''}`;
+  if(e.kind==='ft')return`${nm(e.i)} makes ${e.pts===2?'2 free throws':'a free throw'}`;if(e.kind==='miss')return`${nm(e.i)} misses ${e.three?'from deep':'a jumper'}${e.reb!=null?` · ${ln(e.reb)} rebound`:''}`;return`${nm(e.reb)} grabs the rebound`},
+ spots:[[40,0],[36,.95],[36,-.95],[42,1.45],[12,-.6]],goal:87.5};
+/* ---- NHL ---- */
+SP.nhl={name:'NHL',K:['g','a','pts','sog'],LK:['g','a','pts','sog'],SL:{g:'G',a:'A',pts:'pts',sog:'SOG'},SLONG:{g:'Goals',a:'Assists',pts:'Points',sog:'Shots on goal'},
+ per:3,plen:1200,ot:300,sd:2.3,unit:'',field:'rink',
+ games:()=>(((window.NHLH||{}).HD||{}).games||[]).map(g=>({a:g.away,h:g.home,t:g.time})),
+ BX:[['g','G'],['a','A'],['pts','PTS'],['sog','SOG']],
+ build(a,h,r,nz){const H=window.NHLH,D=H.HD,L=D.league,pl=[];let gl={};try{gl=JSON.parse($('newsdata').textContent).nhlg||{}}catch(_){}
+  const dd=s=>{const[m,d]=String(s||'').split('-').map(Number);const y=+D.day.slice(0,4)-(m>+D.day.slice(5,7)?1:0);return`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+  const cut=new Date(D.day+'T12:00');cut.setDate(cut.getDate()-12);const cs=cut.toISOString().slice(0,10);
+  const rot=t=>{const out=injOut('nhl',t).map(lastName);const P=D.players.filter(p=>p.t===t&&p.pos!=='G'&&p.logs.length&&dd(p.logs[p.logs.length-1][0])>=cs&&!out.includes(lastName(p.n)));
+    const F=P.filter(p=>p.pos!=='D').sort((x,y)=>y.toi-x.toi).slice(0,12),Df=P.filter(p=>p.pos==='D').sort((x,y)=>y.toi-x.toi).slice(0,6);return F.concat(Df)};
+  const svF=t=>{const g=gl[t];const sv=g&&g.sv?+g.sv:((D.teams[t]||{}).gl||{}).tsv||L.sv;return Math.pow((1-sv)/(1-L.sv),.5)};
+  const T=t=>D.teams[t];const eg=(t,o,home)=>(.55*T(t).pf.g+.45*T(o).al.g)*(home?1.03:.97)*svF(o);
+  const e={ea:eg(a,h,0),eb:eg(h,a,1)};
+  [[a,h,0],[h,a,1]].forEach(([t,o,side])=>rot(t).forEach(P=>{const rate=k=>{const v=H.vals(P,H.M[k]);return .4*avg(v)+.6*avg(v.slice(-10))};
+    const of=k=>Math.pow((T(o).al[k]||L[k])/L[k],.5);pl.push({n:P.n,t,side,P,gR:Math.max(.01,rate('g')),aR:Math.max(.01,rate('a')),sR:Math.max(.1,rate('sog')*of('sog'))})}));
+  return{pl,e,sim(s,put){const pf=Math.exp(.12*nz());let ga=pois(r,e.ea*pf),gb=pois(r,e.eb*pf),ot=0;
+    if(ga===gb){ot=1;if(r()<e.ea/(e.ea+e.eb))ga++;else gb++}
+    for(const side of [0,1]){const ids=pl.map((p,i)=>i).filter(i=>pl[i].side===side),st={};ids.forEach(i=>st[i]={g:0,a:0,pts:0,sog:0});const goals=side?gb:ga;
+      for(let k=0;k<goals;k++){const sc=pickW(r,ids,i=>pl[i].gR);st[sc].g++;const na=r()<.08?0:(r()<.3?1:2);const used=[sc];for(let q=0;q<na;q++){const c=ids.filter(i=>!used.includes(i));if(!c.length)break;const as=pickW(r,c,i=>pl[i].aR);used.push(as);st[as].a++}}
+      const sf=Math.pow(pf,.5);ids.forEach(i=>{const p=pl[i];st[i].sog=Math.max(st[i].g,pois(r,p.sR*sf));st[i].pts=st[i].g+st[i].a;put(i,st[i])})}
+    return[ga,gb,ot]}}},
+ pbp(G,s,r){const ev=[],val=(i,k)=>G.val(s,i,k),ot=G.OT[s],T=ot?3600+120+Math.floor(r()*170):3600;
+  const shots=[];for(const side of [0,1]){const ids=G.pl.map((p,i)=>i).filter(i=>G.pl[i].side===side);
+    ids.forEach(i=>{const g=val(i,'g'),sg=val(i,'sog');for(let k=0;k<sg;k++)shots.push({side,i,goal:k<g,x:r()*.9,y:r()*2-1})})}
+  // assists go on this team's goals
+  for(const side of [0,1]){const gs=shots.filter(x=>x.side===side&&x.goal),pool=[];G.pl.forEach((p,i)=>{if(p.side===side)for(let k=0;k<val(i,'a');k++)pool.push(i)});
+    for(const j of pool){const c=gs.filter(x=>x.i!==j&&(x.ast||[]).length<2&&!(x.ast||[]).includes(j));if(c.length){const x=c[Math.floor(r()*c.length)];(x.ast=x.ast||[]).push(j)}}}
+  shots.forEach(x=>ev.push({side:x.side,i:x.i,pts:x.goal?1:0,kind:x.goal?'goal':'shot',ast:x.ast,cr:[[x.i,'sog',1]].concat(x.goal?[[x.i,'g',1],[x.i,'pts',1]]:[]).concat((x.ast||[]).flatMap(j=>[[j,'a',1],[j,'pts',1]])),x:x.x,y:x.y}));
+  const out=spread(ev,3600,r);
+  if(ot){// the deciding goal happens in overtime; everything else in regulation
+    const win=G.A[s]>G.B[s]?0:1,gi=out.map((e,k)=>[e,k]).filter(([e])=>e.kind==='goal'&&e.side===win).pop();
+    if(gi){const e=gi[0];out.splice(gi[1],1);e.t=T;out.push(e);restate(out)}}
+  return out},
+ text(G,e){const nm=i=>G.pl[i].n,ln=i=>lastName(G.pl[i].n);if(e.kind==='goal')return`GOAL! ${nm(e.i)} scores${e.ast&&e.ast.length?` (${e.ast.map(ln).join(', ')})`:' (unassisted)'}`;return`${nm(e.i)} shot on goal, saved`},
+ spots:[[18,0],[34,.6],[34,-.6],[45,.25],[45,-.25]],goal:84};
+/* ---- NFL ---- */
+SP.nfl={name:'NFL',K:['py','ptd','ry','rec','rcy','td'],LK:['py','ptd','ry','rec','rcy','td'],SL:{py:'pass yds',ptd:'pass TD',ry:'rush yds',rec:'rec',rcy:'rec yds',td:'TD'},SLONG:{py:'Pass Yds',ptd:'Pass TDs',ry:'Rush Yds',rec:'Receptions',rcy:'Rec Yds',td:'Anytime TD'},
+ per:4,plen:900,ot:600,sd:13.5,unit:'',field:'field',
+ games:()=>(((window.NFLH||{}).ND||{}).games||[]).map(g=>({a:g.away,h:g.home,t:(g.day?new Date(g.day+'T12:00').toLocaleDateString('en-US',{weekday:'short'})+' ':'')+(()=>{const m=/^(\d{1,2}):(\d{2})$/.exec(g.time||'');if(!m)return g.time||'';const h=+m[1];return((h+11)%12+1)+':'+m[2]+(h>=12?' PM':' AM')})(),sp:g.spread,tot:g.total})),
+ BX:[['py','PASS'],['ptd','PTD'],['ry','RUSH'],['rec','REC'],['rcy','RCYD'],['td','TD']],
+ build(a,h,r,nz){const F=window.NFLH,D=F.ND,pl=[];const g=D.games.find(x=>x.away===a&&x.home===h)||{};let go=null;try{go=window.XT.gameOdds('nfl',a,h)}catch(_){}
+  const tot=go&&go.tot&&go.tot.o?go.tot.o[0]:g.total,hsp=go&&go.sp&&go.sp.h?go.sp.h[0]:g.spread;
+  const T=t=>D.teams[t],rat=(t,o)=>.5*(.6*T(t).pf+.4*(T(t).pf5||T(t).pf))+.5*(.6*T(o).pa+.4*(T(o).pa5||T(o).pa));
+  let ea=rat(a,h)-1.2,eb=rat(h,a)+1.2;if(tot!=null&&hsp!=null){const mh=(tot-hsp)/2,ma=tot-mh;ea=.5*ea+.5*ma;eb=.5*eb+.5*mh}
+  const wk=Math.max(...D.players.flatMap(p=>p.logs.map(l=>l[0])));
+  const rot=t=>{const out=injOut('nfl',t),P=D.players.filter(p=>p.t===t&&!out.includes(p.n)&&p.logs.length&&p.logs[p.logs.length-1][0]>=wk-3);
+    const qb=P.filter(p=>p.pos==='QB').sort((x,y)=>avg(y.logs.slice(-4).map(l=>l[6]))-avg(x.logs.slice(-4).map(l=>l[6]))).slice(0,1);
+    const rb=P.filter(p=>p.pos==='RB').sort((x,y)=>avg(y.logs.slice(-4).map(l=>l[9]+l[13]))-avg(x.logs.slice(-4).map(l=>l[9]+l[13]))).slice(0,2);
+    const wr=P.filter(p=>p.pos==='WR'||p.pos==='TE').sort((x,y)=>avg(y.logs.slice(-4).map(l=>l[13]))-avg(x.logs.slice(-4).map(l=>l[13]))).slice(0,5);return qb.concat(rb,wr)};
+  [[a,0],[h,1]].forEach(([t,side])=>rot(t).forEach(P=>{const m={},sd={},q=k=>{try{return F.proj(P,F.M[k])}catch(_){return 0}},vv=k=>{try{return F.vals(P,F.M[k]).slice(-8)}catch(_){return[]}};
+    for(const k of ['py','ptd','ry','rec','rcy','td']){if(!F.M[k].pos.includes(P.pos)&&!(k==='td'&&P.pos==='QB')){m[k]=0;sd[k]=0;continue}const v=k==='td'&&P.pos==='QB'?P.logs.slice(-8).map(l=>l[10]):vv(k);m[k]=k==='td'&&P.pos==='QB'?avg(v):Math.max(0,q(k));sd[k]=Math.max(k==='py'?45:k==='ry'||k==='rcy'?12:k==='rec'?1.2:.3,sdv(v)*.9)}
+    pl.push({n:P.n,t,side,P,pos:P.pos,m,sd})}));
+  return{pl,e:{ea,eb},sim(s,put){const out=[];for(const side of [0,1]){const ex=side?eb:ea,pf=Math.exp(.1*nz()),lT=.74*ex*pf/6.95,lF=.26*ex*pf/3;const td=pois(r,lT),fg=pois(r,lF);let xp=0;for(let k=0;k<td;k++)if(r()<.95)xp++;
+      const sc=td*6+xp+fg*3;out.push({td,fg,sc});const ids=pl.map((p,i)=>i).filter(i=>pl[i].side===side),sf=Math.pow((td+.5)/(lT+.5),.35),st={};
+      ids.forEach(i=>{const p=pl[i];st[i]={py:0,ptd:0,ry:0,rec:0,rcy:0,td:0};if(p.m.py)st[i].py=Math.max(0,Math.round(p.m.py*sf+p.sd.py*nz()));if(p.m.ry)st[i].ry=Math.round(Math.max(-5,p.m.ry*sf+p.sd.ry*nz()));
+        if(p.m.rcy){st[i].rcy=Math.max(0,p.m.rcy*sf+p.sd.rcy*nz());st[i].rec=Math.max(0,Math.round(p.m.rec*Math.pow(sf,.6)+p.sd.rec*nz()))}});
+      const qb=ids.find(i=>pl[i].pos==='QB'),rc=ids.filter(i=>pl[i].m.rcy>0),sum=rc.reduce((x,i)=>x+st[i].rcy,0);
+      if(qb!=null&&sum>0){const k=st[qb].py*.9/sum;rc.forEach(i=>{st[i].rcy=Math.round(st[i].rcy*k)})}else rc.forEach(i=>{st[i].rcy=Math.round(st[i].rcy)});
+      rc.forEach(i=>{if(st[i].rcy>0&&st[i].rec===0)st[i].rec=1;if(st[i].rec===0)st[i].rcy=0});
+      // who scores the touchdowns
+      for(let k=0;k<td;k++){const rush=r()<.42,c=ids.filter(i=>rush?(pl[i].m.ry>0):(pl[i].m.rcy>0));if(!c.length)continue;const w=i=>Math.max(.05,pl[i].m.td||.05)*(rush?(pl[i].m.ry||1):(pl[i].m.rcy||1));const i=pickW(r,c,w);st[i].td++;if(!rush&&qb!=null)st[qb].ptd++;(out[side].who=out[side].who||[]).push([i,rush?'rush':'rec'])}
+      ids.forEach(i=>put(i,st[i]))}
+    let sa=out[0].sc,sb=out[1].sc,ot=0;if(sa===sb){ot=1;if(r()<ea/(ea+eb))sa+=3;else sb+=3}
+    return[sa,sb,ot]}}},
+ pbp(G,s,r){const ev=[],val=(i,k)=>G.val(s,i,k);
+  // rebuild the drive outcomes for this sim from its box score and final score
+  const drives=[];for(const side of [0,1]){const ids=G.pl.map((p,i)=>i).filter(i=>G.pl[i].side===side),tds=[];ids.forEach(i=>{for(let k=0;k<val(i,'td');k++)tds.push(i)});
+    let sc=side?G.B[s]:G.A[s];const otfg=G.OT[s]&&((side===0&&G.A[s]>G.B[s])||(side===1&&G.B[s]>G.A[s]));if(otfg)sc-=3;
+    let tdPts=tds.length*7;while(tdPts>sc&&tdPts>0)tdPts--;let rest=Math.max(0,sc-tdPts),fg=Math.floor(rest/3);const xpMiss=tds.length*7-tdPts;
+    const nd=Math.max(tds.length+fg+3,10+Math.floor(r()*3)),D=[];tds.forEach((i,k)=>D.push({side,res:'td',who:i,xp:k>=xpMiss}));for(let k=0;k<fg;k++)D.push({side,res:'fg'});while(D.length<nd)D.push({side,res:r()<.18?'to':'punt'});
+    for(let k=D.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[D[k],D[j]]=[D[j],D[k]]}
+    // spread each player's yards and catches over this team's drives (scoring drives get more)
+    const w=D.map(d=>d.res==='td'?2.4:d.res==='fg'?1.6:.7),W=w.reduce((x,y)=>x+y,0);D.forEach(d=>d.cr=[]);
+    ids.forEach(i=>['py','ry','rcy','rec'].forEach(k=>{let tot=val(i,k);if(!tot)return;const parts=D.map((d,j)=>w[j]/W*tot*(.6+.8*r())),ps=parts.reduce((x,y)=>x+y,0);let acc=0;
+      D.forEach((d,j)=>{const x=j===D.length-1?tot-acc:Math.round(parts[j]/ps*tot);acc+=x;if(x)d.cr.push([i,k,x])})}));
+    D.forEach(d=>{if(d.res==='td'){d.cr.push([d.who,'td',1]);const q=ids.find(i=>G.pl[i].pos==='QB');d.rush=G.pl[d.who].m.rcy>0&&G.pl[d.who].pos!=='RB'?false:(G.pl[d.who].pos==='RB'?r()<.7:false);if(!d.rush&&q!=null&&G.pl[d.who].pos!=='QB'){d.cr.push([q,'ptd',1]);d.passer=q}}});
+    drives.push(D)}
+  // fix pass TD credits so the QB total matches his box score
+  for(const side of [0,1]){const q=G.pl.findIndex((p,i)=>p.side===side&&p.pos==='QB');if(q<0)continue;const want=val(q,'ptd');let have=0;drives[side].forEach(d=>d.cr.forEach(c=>{if(c[0]===q&&c[1]==='ptd')have+=c[2]}));
+    for(const d of drives[side]){if(have===want)break;if(have>want){const j=d.cr.findIndex(c=>c[0]===q&&c[1]==='ptd');if(j>=0){d.cr.splice(j,1);d.passer=null;d.rush=true;have--}}else if(d.res==='td'&&!d.cr.some(c=>c[0]===q&&c[1]==='ptd')){d.cr.push([q,'ptd',1]);d.passer=q;d.rush=false;have++}}}
+  // alternate possessions across the game
+  const A=drives[0],B=drives[1],seq=[];let ia=0,ib=0,turn=r()<.5?0:1;while(ia<A.length||ib<B.length){if(turn===0&&ia<A.length)seq.push(A[ia++]);else if(ib<B.length)seq.push(B[ib++]);else seq.push(A[ia++]);turn=1-turn}
+  const OT=G.OT[s];seq.forEach((d,k)=>{const pts=d.res==='td'?(d.xp?7:6):d.res==='fg'?3:0;ev.push({side:d.side,pts,kind:d.res,who:d.who,rush:d.rush,passer:d.passer,cr:d.cr,yds:d.cr.filter(c=>c[1]==='ry'||c[1]==='rcy').reduce((x,c)=>x+c[2],0)})});
+  const out=spread(ev,3600,r,true);
+  if(OT){const win=G.A[s]>G.B[s]?0:1;out.push({side:win,pts:3,kind:'fg',ot:1,cr:[],yds:0,t:3600+120+Math.floor(r()*300)});restate(out)}
+  return out},
+ text(G,e){const T=e.side?G.h:G.a,nm=i=>G.pl[i].n;if(e.kind==='td')return`${T} TOUCHDOWN: ${nm(e.who)} ${e.rush?'runs it in':e.passer!=null?`catches it from ${lastName(G.pl[e.passer].n)}`:'scores'}${e.pts===6?' (extra point missed)':''}`;
+  if(e.kind==='fg')return`${T} field goal is good${e.ot?' in overtime':''}`;if(e.kind==='to')return`${T} drive ends in a turnover`;return`${T} drive stalls, punt`},
+ spots:null};
+/* spread events over the game clock and keep a running score */
+function spread(ev,T,r,ordered){if(!ordered)for(let k=ev.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[ev[k],ev[j]]=[ev[j],ev[k]]}
+  ev.forEach((e,k)=>{e.t=Math.round((k+.5+(r()-.5)*.8)/ev.length*T)});ev.sort((x,y)=>x.t-y.t);return restate(ev)}
+function restate(ev){let a=0,b=0;ev.forEach(e=>{if(e.side)b+=e.pts;else a+=e.pts;e.sa=a;e.sb=b});return ev}
 
-/* ---------- render ---------- */
-const UI={g:null,tab:'props',filt:false,sim:null,pbp:null,t:0,play:false,speed:8,timer:null};
+/* ======================= the 10,000 sims ======================= */
+const CACHE={};
+function build(sp,a,h){const key=sp+':'+a+'@'+h;if(CACHE[key])return CACHE[key];const M=SP[sp],seed=[...key].reduce((x,c)=>x*31+c.charCodeAt(0)>>>0,7),r=rng(seed),nz=mkNorm(r);
+  const B=M.build(a,h,r,nz),pl=B.pl,np=pl.length,K=M.K,NK=K.length,box=new Int16Array(N*np*NK),A=new Int16Array(N),Bs=new Int16Array(N),OT=new Uint8Array(N);
+  for(let s=0;s<N;s++){const put=(i,o)=>{const b=(s*np+i)*NK;for(let j=0;j<NK;j++)box[b+j]=o[K[j]]||0};const res=B.sim(s,put);A[s]=res[0];Bs[s]=res[1];OT[s]=res[2]?1:0}
+  const lines=[];pl.forEach((p,i)=>M.LK.forEach(k=>{const b=bookLine(sp,p.n,k);if(b)lines.push(Object.assign({i,k},b))}));
+  let go=null;try{go=window.XT.gameOdds(sp,a,h)}catch(_){}
+  const G={sp,M,a,h,e:B.e,pl,np,K,NK,A,B:Bs,OT,box,lines,go,val(s,i,k){return box[(s*np+i)*NK+K.indexOf(k)]}};
+  const g=M.games().find(x=>x.a===a&&x.h===h)||{};G.tl=go&&go.tot&&go.tot.o?go.tot.o[0]:(g.tot!=null?g.tot:Math.round((B.e.ea+B.e.eb)*2)/2-.5);
+  G.sl=go&&go.sp&&go.sp.h?go.sp.h[0]:(g.sp!=null?g.sp:(sp==='nhl'?(B.e.eb>B.e.ea?-1.5:1.5):-(Math.round((B.e.eb-B.e.ea)*2)/2)));
+  return CACHE[key]=G}
+
+/* ======================= filters ======================= */
+const F={win:null,tot:null,spr:null,pl:[]};
+function match(G,s){const a=G.A[s],b=G.B[s];if(F.win==='a'&&!(a>b))return false;if(F.win==='h'&&!(b>a))return false;
+  if(F.tot==='o'&&!(a+b>G.tl))return false;if(F.tot==='u'&&!(a+b<G.tl))return false;
+  if(F.spr==='h'&&!(b-a+G.sl>0))return false;if(F.spr==='a'&&!(b-a+G.sl<0))return false;
+  for(const f of F.pl){if(!(G.val(s,f.i,f.k)>f.l))return false}return true}
+function filtered(G){const S=[];for(let s=0;s<N;s++)if(match(G,s))S.push(s);return S}
+function typical(G,S){if(!S.length)return null;const ma=avg(S.map(s=>G.A[s])),mb=avg(S.map(s=>G.B[s]));let best=S[0],bd=1e9;for(const s of S){const d=(G.A[s]-ma)**2+(G.B[s]-mb)**2;if(d<bd){bd=d;best=s}}return best}
+
+/* ======================= clock + win prob ======================= */
+function endT(G){return G.M.per*G.M.plen}
+function lastT(G,ev){return Math.max(endT(G),ev.length?ev[ev.length-1].t:0)}
+function clock(G,t){t=Math.floor(t);const M=G.M,E=endT(G);if(t>=E){const left=Math.max(0,E+M.ot-t);return{q:'OT',txt:Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}}
+  const q=Math.min(M.per,Math.floor(t/M.plen)+1),left=Math.max(0,q*M.plen-t);return{q:(G.sp==='nhl'?'P':'Q')+q,txt:Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}}
+function winProb(G,t,sa,sb){const E=endT(G),rem=Math.max(0,E-t)/E,mu=(sb-sa)+(G.e.eb-G.e.ea)*rem,sd=G.M.sd*Math.sqrt(Math.max(rem,.0004));if(t>=E&&sa===sb)return .5;return ncdf(mu/sd)}
+
+/* ======================= drawing ======================= */
 function cdist(x,y){const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=h(x),b=h(y);return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])}
-function teamCols(G){let ca=TC[G.a]||'#e03a3e',ch=TC[G.h]||'#4f8cff';if(cdist(ca,ch)<120)ch=cdist(ca,'#4f8cff')<120?'#f0c83c':'#4f8cff';return[ca,ch]}
-function games(){return((window.NBAD||{}).games||[])}
-function render(){const box=$('gsimout');if(!box)return;const L=games();
-  if(!L.length){box.innerHTML='<div class="empty">No NBA games on the slate right now. The game sim is NBA only for now.</div>';return}
-  if(!UI.g||!L.some(g=>g.away+'@'+g.home===UI.g))UI.g=L[0].away+'@'+L[0].home;
-  const [a,h]=UI.g.split('@');box.innerHTML=`<div class="ctl" style="grid-template-columns:1fr"><select id="gsg" aria-label="Game">${L.map(g=>`<option value="${g.away}@${g.home}"${g.away+'@'+g.home===UI.g?' selected':''}>${g.away} @ ${g.home} · ${g.tip}</option>`).join('')}</select></div><div id="gsbody"><div class="empty">Running 10,000 sims of ${esc(a)} @ ${esc(h)}…</div></div>`;
-  $('gsg').onchange=e=>{stop();UI.g=e.target.value;UI.sim=null;F.win=F.tot=F.spr=null;F.pl=[];render()};
-  setTimeout(()=>{const G=build(a,h);if(UI.sim==null){UI.sim=typical(G,filtered(G));UI.pbp=null;UI.t=0}body(G)},20)}
-function body(G){const el=$('gsbody');if(!el)return;if(!UI.pbp)UI.pbp=makePBP(G,UI.sim);
-  const [ca,ch]=teamCols(G);G.ca=ca;G.ch=ch;
-  el.innerHTML=`<article class="gscard"><div class="gsh"><button type="button" class="gsplay" id="gsplay" aria-label="${UI.play?'Pause':'Play'}">${UI.play?'❚❚':'▶'}</button><div class="gsmid"><b>${esc(G.a)} @ ${esc(G.h)} · ${new Date().toLocaleDateString('en-US',{weekday:'short',timeZone:'America/New_York'}).toUpperCase()}</b><small>Sim ${(UI.sim+1).toLocaleString()} of 10,000${G.go&&G.go.tot?' · Vegas total '+G.go.tot.o[0]:''}</small></div><button type="button" class="gsspd" id="gsspd">${UI.speed}x</button></div>
-    <div class="gssc"><span class="gsteam"><em class="gslogo" style="background:${ca}">${esc(G.a)}</em><b id="gsa">0</b></span><span class="gsclk"><small id="gsq">Q1</small><b id="gsc">12:00</b></span><span class="gsteam r"><b id="gsb">0</b><em class="gslogo" style="background:${ch}">${esc(G.h)}</em></span></div>
-    <input type="range" id="gsr" min="0" max="2880" value="${UI.t}" aria-label="Game time">
+function teamCols(G){const T=TC[G.sp]||{};let ca=T[G.a]||'#e03a3e',ch=T[G.h]||'#4f8cff';if(cdist(ca,ch)<120)ch=cdist(ca,'#4f8cff')<120?'#f0c83c':'#4f8cff';if(cdist(ca,'#0d1f4f')<60)ca='#e03a3e';if(cdist(ch,'#0d1f4f')<60)ch='#f0c83c';return[ca,ch]}
+const GLOW=`<filter id="gsgl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+function arena(G){const [ca,ch]=[G.ca,G.ch],dots=`<g id="gsdots"></g><g id="gspl">${G.M.spots?[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle r="3.4" fill="${i<5?ca:ch}" stroke="#fff" stroke-width=".9"/>`).join(''):''}</g><circle id="gsball" r="2" fill="${G.sp==='nhl'?'#111':'#ff9a3c'}" stroke="#fff" stroke-width=".5"/>
+  <text id="gsover" x="0" y="-30" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" letter-spacing="2" filter="url(#gsgl)"></text><text id="gsover2" x="0" y="-22" text-anchor="middle" font-size="5.5" font-weight="800" fill="#cfe0ff"></text>`;
+  if(G.sp==='nba'){const C='#5fd4ff';return`<svg viewBox="-104 -58 208 116" class="gssvg" role="img" aria-label="Court with the players, the ball and shot locations"><defs><linearGradient id="gsfl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d3f8f"/><stop offset="1" stop-color="#0d1f4f"/></linearGradient>${GLOW}<pattern id="gsgr" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#2f5bbd" stroke-width=".25" opacity=".55"/></pattern></defs>
+    <rect x="-94" y="-50" width="188" height="100" rx="2" fill="url(#gsfl)"/><rect x="-94" y="-50" width="188" height="100" rx="2" fill="url(#gsgr)"/>
+    <g fill="none" stroke="${C}" stroke-width="1" filter="url(#gsgl)"><rect x="-94" y="-50" width="188" height="100" rx="2" stroke-width="1.6"/><line x1="0" y1="-50" x2="0" y2="50"/><circle r="12"/><circle r="4" opacity=".6"/>
+    ${[-1,1].map(sd=>`<g transform="scale(${sd},1)"><rect x="-94" y="-12" width="38" height="24"/><path d="M-56 -12 A12 12 0 0 1 -56 12"/><path d="M-94 -44 L-80 -44 A44 44 0 0 1 -80 44 L-94 44"/><line x1="-90" y1="-6" x2="-90" y2="6" stroke-width="1.4"/></g>`).join('')}</g>
+    ${[-1,1].map(sd=>`<circle cx="${sd*87.5}" cy="0" r="2.4" fill="none" stroke="#ff9a3c" stroke-width="1.1" filter="url(#gsgl)"/>`).join('')}${dots}</svg>`}
+  if(G.sp==='nhl')return`<svg viewBox="-104 -58 208 116" class="gssvg" role="img" aria-label="Rink with the players, the puck and shots"><defs><linearGradient id="gsice" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9f5ff"/><stop offset="1" stop-color="#bfdcf5"/></linearGradient>${GLOW}</defs>
+    <rect x="-96" y="-48" width="192" height="96" rx="26" fill="url(#gsice)" stroke="#5fd4ff" stroke-width="1.8" filter="url(#gsgl)"/><line x1="0" y1="-48" x2="0" y2="48" stroke="#e0283c" stroke-width="2"/>
+    ${[-1,1].map(sd=>`<line x1="${sd*24}" y1="-48" x2="${sd*24}" y2="48" stroke="#2f6bff" stroke-width="2"/><line x1="${sd*84}" y1="-44" x2="${sd*84}" y2="44" stroke="#e0283c" stroke-width=".8"/><path d="M${sd*84} -5 A6 6 0 0 ${sd>0?0:1} ${sd*84} 5" fill="#9fd0ff" stroke="#e0283c" stroke-width=".6"/><rect x="${sd>0?84:-87}" y="-3" width="3" height="6" fill="none" stroke="#e0283c" stroke-width=".9"/>${[-1,1].map(v=>`<circle cx="${sd*66}" cy="${v*22}" r="9" fill="none" stroke="#e0283c" stroke-width=".7"/><circle cx="${sd*66}" cy="${v*22}" r="1.2" fill="#e0283c"/>`).join('')}`).join('')}
+    <circle r="9" fill="none" stroke="#2f6bff" stroke-width=".8"/><circle r="1.2" fill="#2f6bff"/>${dots}</svg>`;
+  return`<svg viewBox="-104 -58 208 116" class="gssvg" role="img" aria-label="Field with the ball and each drive"><defs>${GLOW}<pattern id="gsgrass" width="16" height="100" patternUnits="userSpaceOnUse"><rect width="8" height="100" fill="#1f7a3a"/><rect x="8" width="8" height="100" fill="#1b6e34"/></pattern></defs>
+    <rect x="-100" y="-46" width="200" height="92" fill="url(#gsgrass)" stroke="#fff" stroke-width="1.2"/><rect x="-100" y="-46" width="16" height="92" fill="${ca}" opacity=".85"/><rect x="84" y="-46" width="16" height="92" fill="${ch}" opacity=".85"/>
+    <text x="-92" y="0" font-size="7" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(-90 -92 0)">${esc(G.a)}</text><text x="92" y="0" font-size="7" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(90 92 0)">${esc(G.h)}</text>
+    ${Array.from({length:9},(_,k)=>{const x=-84+(k+1)*16.8;return`<line x1="${x}" y1="-46" x2="${x}" y2="46" stroke="#fff" stroke-width=".6" opacity=".8"/><text x="${x}" y="-38" font-size="4.5" fill="#fff" text-anchor="middle" opacity=".85">${(k+1)*10>50?100-(k+1)*10:(k+1)*10}</text>`}).join('')}
+    <line id="gsdrive" x1="0" y1="0" x2="0" y2="0" stroke="#ffd23c" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>${dots}</svg>`}
+const PS=Array.from({length:10},()=>({x:0,y:0}));
+function spot(G,dir,k,t,j,def){const [d,a]=G.M.spots[k];const dd=def?d*.72:d,hx=dir*G.M.goal,w=Math.sin(t*.8+j*1.7)*2.2,v=Math.cos(t*.6+j*2.3)*2;return[hx-dir*Math.cos(a)*dd+w,Math.sin(a)*dd*.95+v]}
+function moveAll(G,ev,k,t){const ball=$('gsball');if(!ball)return;const E=lastT(G,ev);
+  if(G.sp==='nfl'){// ball marches down the field on each drive
+    const nx=ev.find(e=>e.t>t)||null,pv=k>=0?ev[k]:null,ln=$('gsdrive');if(!nx||t>=E){ball.setAttribute('cx',0);ball.setAttribute('cy',0);if(ln)ln.setAttribute('x2',ln.getAttribute('x1'));return}
+    const t0=pv?pv.t:0,f=Math.max(0,Math.min(1,(t-t0)/Math.max(1,nx.t-t0))),dir=nx.side?-1:1,start=-dir*59,endx=nx.kind==='td'?dir*92:nx.kind==='fg'?dir*58:nx.kind==='to'?-dir*(10+((nx.t%30))):dir*(-10+(nx.t%25));
+    const x=start+(endx-start)*f,y=Math.sin(t*.7)*10;ball.setAttribute('cx',x.toFixed(1));ball.setAttribute('cy',y.toFixed(1));if(ln){ln.setAttribute('x1',start);ln.setAttribute('y1',0);ln.setAttribute('x2',x.toFixed(1));ln.setAttribute('y2',0)}return}
+  const nx=ev.find(e=>e.t>t&&!e.quiet)||ev[ev.length-1],pos=t<=0?null:(nx?nx.side:0),pl=document.querySelectorAll('#gspl circle');if(!pl.length)return;
+  const tgt=[];for(let i=0;i<10;i++){const side=i<5?0:1,slot=i%5;if(pos==null){const a=slot/5*Math.PI*2;tgt.push([(side?10:-10)+Math.cos(a)*(slot?14:2),Math.sin(a)*(slot?14:2)]);continue}
+    tgt.push(spot(G,pos?-1:1,slot,t,i,side!==pos))}
+  const ease=UI.play?.18:1;for(let i=0;i<10;i++){PS[i].x+=(tgt[i][0]-PS[i].x)*ease;PS[i].y+=(tgt[i][1]-PS[i].y)*ease;pl[i].setAttribute('cx',PS[i].x.toFixed(1));pl[i].setAttribute('cy',PS[i].y.toFixed(1))}
+  let bx=0,by=0;if(pos!=null&&t<E){const sh=nx&&nx.i!=null?(nx.i%5):0,base=(pos?5:0)+sh,dt=nx?nx.t-t:99,dir=pos?-1:1,shot=nx&&nx.kind!=='ft'&&!nx.quiet;
+    if(shot&&dt<2.2){const f=1-dt/2.2,p=PS[base];bx=p.x+(dir*G.M.goal-p.x)*f;by=p.y-p.y*f-(G.sp==='nba'?Math.sin(f*Math.PI)*9:0)}else{const p=PS[(pos?5:0)+(Math.floor(t/7)%5)];bx=p.x+1.5;by=p.y+1.5+(G.sp==='nba'?Math.abs(Math.sin(t*9))*1.2:0)}}
+  ball.setAttribute('cx',bx.toFixed(1));ball.setAttribute('cy',by.toFixed(1))}
+function shotDots(G,ev,k){const dots=$('gsdots');if(!dots||G.sp==='nfl'){if(dots)dots.innerHTML='';return}
+  const kinds=G.sp==='nba'?['3','2','miss']:['goal','shot'],shots=ev.slice(0,k+1).filter(e=>kinds.includes(e.kind)).slice(-14);
+  dots.innerHTML=shots.map((e,j)=>{const dir=e.side?-1:1,hx=dir*G.M.goal,op=(.35+.65*(j+1)/shots.length).toFixed(2),col=e.side?G.ch:G.ca;let x,y;
+    if(G.sp==='nba'){const dist=e.kind==='3'||e.three?44+e.y*8:6+e.y*30,ang=e.x*1.25;x=hx-dir*Math.cos(ang)*dist;y=Math.sin(ang)*dist*.95}else{const dist=8+e.x*40,ang=e.y*.9;x=hx-dir*Math.cos(ang)*dist;y=Math.sin(ang)*dist*.8}
+    const good=e.kind==='goal'||e.kind==='3'||e.kind==='2';return good?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${e.kind==='goal'?4.2:3.2}" fill="${col}" stroke="#fff" stroke-width="${e.kind==='goal'?1.4:.8}" opacity="${op}"/>`:`<g opacity="${op}" stroke="${G.sp==='nhl'?'#555':'#ff5a6e'}" stroke-width="1.1"><line x1="${(x-2.2).toFixed(1)}" y1="${(y-2.2).toFixed(1)}" x2="${(x+2.2).toFixed(1)}" y2="${(y+2.2).toFixed(1)}"/><line x1="${(x-2.2).toFixed(1)}" y1="${(y+2.2).toFixed(1)}" x2="${(x+2.2).toFixed(1)}" y2="${(y-2.2).toFixed(1)}"/></g>`}).join('')}
+
+/* ======================= page ======================= */
+const UI={g:{},tab:'props',filt:false,sim:null,pbp:null,t:0,play:false,speed:8,timer:null,G:null};
+function render(){const box=$('gsimout');if(!box)return;const sp=sport(),M=SP[sp],L=M.games();stop();
+  if(!L.length){box.innerHTML=`<div class="empty">No ${M.name} games on the schedule right now.</div>`;return}
+  if(!UI.g[sp]||!L.some(g=>g.a+'@'+g.h===UI.g[sp]))UI.g[sp]=L[0].a+'@'+L[0].h;
+  const [a,h]=UI.g[sp].split('@');box.innerHTML=`<div class="ctl" style="grid-template-columns:1fr"><select id="gsg" aria-label="Game">${L.map(g=>`<option value="${esc(g.a+'@'+g.h)}"${g.a+'@'+g.h===UI.g[sp]?' selected':''}>${esc(g.a)} @ ${esc(g.h)}${g.t?' · '+esc(g.t):''}</option>`).join('')}</select></div><div id="gsbody"><div class="empty">Running 10,000 sims of ${esc(a)} @ ${esc(h)}…</div></div>`;
+  $('gsg').onchange=e=>{stop();UI.g[sp]=e.target.value;UI.sim=null;F.win=F.tot=F.spr=null;F.pl=[];render()};
+  setTimeout(()=>{let G;try{G=build(sp,a,h)}catch(e){const b=$('gsbody');if(b)b.innerHTML=`<div class="empty">Couldn't sim this game: ${esc(e.message)}</div>`;return}
+    if(UI.G!==G){UI.G=G;UI.sim=typical(G,filtered(G));UI.pbp=null;UI.t=0}body(G)},20)}
+function body(G){const el=$('gsbody');if(!el)return;if(!UI.pbp)UI.pbp=G.M.pbp(G,UI.sim,rng(777+UI.sim));const [ca,ch]=teamCols(G);G.ca=ca;G.ch=ch;const E=lastT(G,UI.pbp);
+  const pn=G.sp==='nhl'?'Play-by-play':G.sp==='nfl'?'Drives':'Play-by-play';
+  el.innerHTML=`<article class="gscard gs-${G.sp}"><div class="gsh"><button type="button" class="gsplay" id="gsplay" aria-label="${UI.play?'Pause':'Play'}">${UI.play?'❚❚':'▶'}</button><div class="gsmid"><b>${esc(G.a)} @ ${esc(G.h)}</b><small>Sim ${(UI.sim+1).toLocaleString()} of 10,000${G.tl!=null?' · Vegas total '+G.tl:''}</small></div><button type="button" class="gsspd" id="gsspd">${UI.speed}x</button></div>
+    <div class="gssc"><span class="gsteam"><em class="gslogo" style="background:${ca}">${esc(G.a)}</em><b id="gsa">0</b></span><span class="gsclk"><small id="gsq">${G.sp==='nhl'?'P1':'Q1'}</small><b id="gsc"></b></span><span class="gsteam r"><b id="gsb">0</b><em class="gslogo" style="background:${ch}">${esc(G.h)}</em></span></div>
+    <input type="range" id="gsr" min="0" max="${E}" value="${UI.t}" aria-label="Game time">
     <div class="gswp"><span>${esc(G.a)} <b id="gswa"></b></span><small>WIN PROBABILITY</small><span><b id="gswh"></b> ${esc(G.h)}</span></div><div class="gswb"><i id="gswbar" style="background:${ca}"></i><u style="background:${ch}"></u></div>
-    <div class="gscourt">${courtSVG(ca,ch)}</div><div class="gslast" id="gslast">Tip-off coming up.</div></article>
-    <div class="segs gstabs">${[['pbp','Play-by-play'],['box','Box score'],['props','Props'],['inj','Injuries']].map(([k,l])=>`<button type="button" class="seg${UI.tab===k?' on':''}" data-gt="${k}">${l}</button>`).join('')}</div>
+    <div class="gscourt">${arena(G)}</div><div class="gslast" id="gslast"></div></article>
+    <div class="segs gstabs">${[['pbp',pn],['box','Box score'],['props','Props'],['inj','Injuries']].map(([k,l])=>`<button type="button" class="seg${UI.tab===k?' on':''}" data-gt="${k}">${l}</button>`).join('')}</div>
     <div id="gstab"></div>`;
   $('gsplay').onclick=()=>UI.play?stop():start(G);
   $('gsspd').onclick=()=>{const S=[1,2,4,8,16,32];UI.speed=S[(S.indexOf(UI.speed)+1)%S.length];$('gsspd').textContent=UI.speed+'x'};
   $('gsr').oninput=e=>{UI.t=+e.target.value;frame(G)};
   el.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{UI.tab=b.dataset.gt;el.querySelectorAll('[data-gt]').forEach(x=>x.classList.toggle('on',x===b));tab(G)});
   frame(G);tab(G)}
-function courtSVG(ca,ch){const N='#5fd4ff';return`<svg viewBox="-104 -58 208 116" class="gssvg" role="img" aria-label="Court with the players, the ball and shot locations"><defs><linearGradient id="gsfl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d3f8f"/><stop offset="1" stop-color="#0d1f4f"/></linearGradient>
-  <filter id="gsgl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <pattern id="gsgr" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#2f5bbd" stroke-width=".25" opacity=".55"/></pattern></defs>
-  <rect x="-94" y="-50" width="188" height="100" rx="2" fill="url(#gsfl)"/><rect x="-94" y="-50" width="188" height="100" rx="2" fill="url(#gsgr)"/>
-  <g fill="none" stroke="${N}" stroke-width="1" filter="url(#gsgl)"><rect x="-94" y="-50" width="188" height="100" rx="2" stroke-width="1.6"/><line x1="0" y1="-50" x2="0" y2="50"/><circle r="12"/><circle r="4" opacity=".6"/>
-  ${[-1,1].map(sd=>`<g transform="scale(${sd},1)"><rect x="-94" y="-12" width="38" height="24"/><path d="M-56 -12 A12 12 0 0 1 -56 12"/><path d="M-94 -44 L-80 -44 A44 44 0 0 1 -80 44 L-94 44"/><line x1="-90" y1="-6" x2="-90" y2="6" stroke-width="1.4"/></g>`).join('')}</g>
-  ${[-1,1].map(sd=>`<circle cx="${sd*87.5}" cy="0" r="2.4" fill="none" stroke="#ff9a3c" stroke-width="1.1" filter="url(#gsgl)"/>`).join('')}
-  <g id="gsdots"></g><g id="gspl">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle r="3.4" fill="${i<5?ca:ch}" stroke="#fff" stroke-width=".9"/>`).join('')}</g>
-  <circle id="gsball" r="2" fill="#ff9a3c" stroke="#fff" stroke-width=".5"/>
-  <text id="gsover" x="0" y="-30" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" letter-spacing="2" filter="url(#gsgl)"></text><text id="gsover2" x="0" y="-22" text-anchor="middle" font-size="5.5" font-weight="800" fill="#cfe0ff"></text></svg>`}
-/* players drift into a half-court set on whoever has the ball; the ball goes to the shooter and up to the rim */
-const SPOTS=[[40,0],[36,.95],[36,-.95],[42,1.45],[12,-.6]],PS=Array.from({length:10},()=>({x:0,y:0}));
-function spot(dir,k,t,j,def){const [d,a]=SPOTS[k];const dd=def?d*.72:d,hx=dir*87.5,w=Math.sin(t*.8+j*1.7)*2.2,v=Math.cos(t*.6+j*2.3)*2;return[hx-dir*Math.cos(a)*dd+w,Math.sin(a)*dd*.95+v]}
-function movePlayers(G,ev,k,t){const nx=ev.find(e=>e.t>t&&e.v>=0)||ev[ev.length-1],pos=t<=0?null:(nx?nx.side:0),pl=document.querySelectorAll('#gspl circle'),ball=$('gsball');if(!pl.length)return;
-  const tgt=[];for(let i=0;i<10;i++){const side=i<5?0:1,slot=i%5;if(pos==null){const a=slot/5*Math.PI*2;tgt.push([(side?10:-10)+Math.cos(a)*(slot?14:2),Math.sin(a)*(slot?14:2)]);continue}
-    const off=side===pos,dir=pos?-1:1;tgt.push(spot(dir,slot,t,i,!off))}
-  const ease=UI.play?.18:1;for(let i=0;i<10;i++){PS[i].x+=(tgt[i][0]-PS[i].x)*ease;PS[i].y+=(tgt[i][1]-PS[i].y)*ease;pl[i].setAttribute('cx',PS[i].x.toFixed(1));pl[i].setAttribute('cy',PS[i].y.toFixed(1))}
-  if(!ball)return;let bx,by;if(pos==null||t>=2880){bx=0;by=0}else{const sh=nx&&nx.i!=null?(nx.i%5):0,base=(pos?5:0)+sh,dt=nx?nx.t-t:99,dir=pos?-1:1;
-    if(nx&&nx.v!==1&&nx.v>=0&&dt<2.2){const f=1-dt/2.2,p=PS[base];bx=p.x+(dir*87.5-p.x)*f;by=p.y+(0-p.y)*f-Math.sin(f*Math.PI)*9}else{const p=PS[(pos?5:0)+(Math.floor(t/7)%5)];bx=p.x+1.5;by=p.y+1.5+Math.abs(Math.sin(t*9))*1.2}}
-  ball.setAttribute('cx',bx.toFixed(1));ball.setAttribute('cy',by.toFixed(1))}
-function frame(G){const ev=UI.pbp,t=UI.t;let k=-1;for(let j=0;j<ev.length;j++){if(ev[j].t<=t)k=j;else break}
-  const cur=k>=0?ev[k]:{sa:0,sb:0},c=clock(t);
-  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
-  set('gsa',cur.sa);set('gsb',cur.sb);set('gsq',t>=2880?'FINAL':'Q'+c.q);set('gsc',t>=2880?`${cur.sa}-${cur.sb}`:c.txt);
-  const wp=t>=2880?(cur.sb>cur.sa?1:0):winProb(G,t,cur.sa,cur.sb);set('gswh',Math.round(wp*100)+'%');set('gswa',Math.round((1-wp)*100)+'%');const bar=$('gswbar');if(bar)bar.style.width=((1-wp)*100).toFixed(1)+'%';
-  const r=$('gsr');if(r&&+r.value!==t)r.value=t;movePlayers(G,ev,k,t);
-  const ov=$('gsover'),ov2=$('gsover2');if(ov){ov.textContent=t>=2880?'FINAL':t<=0?'TIP-OFF':'';ov2.textContent=t>=2880?`${G.a} ${cur.sa} · ${G.h} ${cur.sb}`:t<=0?'Jump ball at center court':''}
-  // shots: last 14 shots, away attacks right, home attacks left
-  const shots=ev.slice(0,k+1).filter(e=>e.v>=0&&e.v!==1).slice(-14),dots=$('gsdots');
-  if(dots)dots.innerHTML=shots.map((e,j)=>{const dir=e.side?-1:1,hx=dir*88,dist=e.v===3||e.three?44+e.y*8:(e.v===2||e.v===0?6+e.y*30:0),ang=e.x*1.25;
-    const x=hx-dir*Math.cos(ang)*dist,y=Math.sin(ang)*dist*.95,op=(.35+.65*(j+1)/shots.length).toFixed(2),col=e.side?G.ch:G.ca;
-    return e.v>0?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${col}" stroke="#fff" stroke-width=".8" opacity="${op}"/>`:`<g opacity="${op}" stroke="#ff5a6e" stroke-width="1.1"><line x1="${(x-2.2).toFixed(1)}" y1="${(y-2.2).toFixed(1)}" x2="${(x+2.2).toFixed(1)}" y2="${(y+2.2).toFixed(1)}"/><line x1="${(x-2.2).toFixed(1)}" y1="${(y+2.2).toFixed(1)}" x2="${(x+2.2).toFixed(1)}" y2="${(y-2.2).toFixed(1)}"/></g>`}).join('');
-  const last=$('gslast');if(last)last.textContent=t>=2880?`Final: ${G.a} ${cur.sa}, ${G.h} ${cur.sb}. ${cur.sb>cur.sa?G.h:G.a} win ${Math.max(cur.sa,cur.sb)}-${Math.min(cur.sa,cur.sb)}.`:(k>=0?evText(G,ev[k]):'Tip-off coming up.');
+function frame(G){const ev=UI.pbp,t=UI.t,E=lastT(G,ev),fin=t>=E;let k=-1;for(let j=0;j<ev.length;j++){if(ev[j].t<=t)k=j;else break}
+  const cur=k>=0?ev[k]:{sa:0,sb:0},c=clock(G,t),set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  set('gsa',cur.sa);set('gsb',cur.sb);set('gsq',fin?(G.OT[UI.sim]&&G.sp==='nhl'&&G.A[UI.sim]+G.B[UI.sim]===cur.sa+cur.sb?'FINAL/OT':G.OT[UI.sim]?'FINAL/OT':'FINAL'):c.q);set('gsc',fin?`${cur.sa}-${cur.sb}`:c.txt);
+  const wp=fin?(cur.sb>cur.sa?1:0):winProb(G,t,cur.sa,cur.sb);set('gswh',Math.round(wp*100)+'%');set('gswa',Math.round((1-wp)*100)+'%');const bar=$('gswbar');if(bar)bar.style.width=((1-wp)*100).toFixed(1)+'%';
+  const r=$('gsr');if(r&&+r.value!==Math.round(t))r.value=t;
+  moveAll(G,ev,k,t);shotDots(G,ev,k);
+  const start0=G.sp==='nba'?['TIP-OFF','Jump ball at center court']:G.sp==='nhl'?['PUCK DROP','Opening faceoff']:['KICKOFF','Opening kickoff'];
+  const ov=$('gsover'),ov2=$('gsover2');if(ov){ov.textContent=fin?'FINAL':t<=0?start0[0]:'';ov2.textContent=fin?`${G.a} ${cur.sa} · ${G.h} ${cur.sb}`:t<=0?start0[1]:''}
+  const last=$('gslast');if(last){const vis=ev.slice(0,k+1).filter(e=>!e.quiet);last.textContent=fin?`Final${G.OT[UI.sim]?' (OT)':''}: ${G.a} ${cur.sa}, ${G.h} ${cur.sb}. ${cur.sb>cur.sa?G.h:G.a} win.`:(vis.length?G.M.text(G,vis[vis.length-1]):start0[1]+'.')}
   if(UI.tab==='pbp'||UI.tab==='box')tab(G,true)}
-function start(G){if(UI.t>=2880)UI.t=0;UI.play=true;const b=$('gsplay');if(b){b.textContent='❚❚';b.setAttribute('aria-label','Pause')}let last=performance.now();
-  const step=now=>{if(!UI.play)return;const dt=(now-last)/1000;last=now;UI.t=Math.min(2880,UI.t+dt*UI.speed*6);frame(G);if(UI.t>=2880){stop();return}UI.timer=requestAnimationFrame(step)};UI.timer=requestAnimationFrame(step)}
+function start(G){const E=lastT(G,UI.pbp);if(UI.t>=E)UI.t=0;UI.play=true;const b=$('gsplay');if(b){b.textContent='❚❚';b.setAttribute('aria-label','Pause')}let last=performance.now();
+  const rate=G.sp==='nba'?6:G.sp==='nhl'?6:7;
+  const step=now=>{if(!UI.play)return;const dt=(now-last)/1000;last=now;UI.t=Math.min(E,UI.t+dt*UI.speed*rate);frame(G);if(UI.t>=E){stop();return}UI.timer=requestAnimationFrame(step)};UI.timer=requestAnimationFrame(step)}
 function stop(){UI.play=false;if(UI.timer)cancelAnimationFrame(UI.timer);UI.timer=null;const b=$('gsplay');if(b){b.textContent='▶';b.setAttribute('aria-label','Play')}}
 let lastTabKey='';
-function tab(G,live){const el=$('gstab');if(!el)return;const s=UI.sim;
+function tab(G,live){const el=$('gstab');if(!el)return;const s=UI.sim,M=G.M;
   if(live){const k=UI.tab+'|'+Math.floor(UI.t/(UI.tab==='box'?30:6));if(k===lastTabKey)return;lastTabKey=k}else lastTabKey='';
-  if(UI.tab==='pbp'){const ev=UI.pbp.filter(e=>e.t<=UI.t&&(e.v>=0)).slice(-40).reverse();
-    el.innerHTML=ev.length?`<div class="gspbp">${ev.map(e=>{const c=clock(e.t);return`<div class="gspe${e.v>0?' mk':''}"><i style="background:${e.side?G.ch:G.ca}"></i><span>${esc(evText(G,e))}<small>Q${c.q} · ${c.txt} · ${e.sa}-${e.sb}</small></span></div>`}).join('')}</div>`:'<div class="empty">Press play to start the game.</div>';return}
-  if(UI.tab==='box'){const frac=Math.min(1,UI.t/2880),ev=UI.pbp.filter(e=>e.t<=UI.t),agg={};
-    ev.forEach(e=>{if(e.v>0){const a=agg[e.i]=agg[e.i]||{pts:0,reb:0,ast:0,tpm:0};a.pts+=e.v===1?e.n:e.v;if(e.v===3)a.tpm++;if(e.ast!=null){(agg[e.ast]=agg[e.ast]||{pts:0,reb:0,ast:0,tpm:0}).ast++}}if(e.reb!=null){(agg[e.reb]=agg[e.reb]||{pts:0,reb:0,ast:0,tpm:0}).reb++}});
-    el.innerHTML=[0,1].map(side=>{const t=side?G.h:G.a;return`<h3>${esc(t)}</h3><div class="tw"><table class="qht gsbx"><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th></tr></thead><tbody>${G.pl.map((p,i)=>[p,i]).filter(([p])=>p.side===side).map(([p,i])=>{const a=agg[i]||{pts:0,reb:0,ast:0,tpm:0};return`<tr><td class="pl"><b>${esc(p.n)}</b></td><td>${Math.round(val(G,s,i,'pts')>=0?G.box[(s*G.np+i)*5+4]*frac:0)}</td><td>${a.pts}</td><td>${a.reb}</td><td>${a.ast}</td><td>${a.tpm}</td></tr>`}).join('')}</tbody></table></div>`}).join('')+`<p class="note">Box score of this one sim, building as the game plays.</p>`;return}
-  if(UI.tab==='inj'){el.innerHTML=[G.a,G.h].map(t=>{let L=[];try{L=window.XT.injList('nba',t)||[]}catch(e){}return`<div class="gpi"><b>${esc(t)}</b>${L.length?L.map(r=>`<span class="oc ${/out|susp/i.test(r[2])?'r':'y'}">${esc(r[0])} · ${esc(r[2])}</span>`).join(''):'<span class="mu">No one listed</span>'}</div>`}).join('')+'<p class="note">Players listed out are left out of every sim.</p>';return}
-  // props: sims vs market + filter panel
-  const S=filtered(G),n=S.length,all=N,ALL=Array.from({length:N},(_,i)=>i);
-  const pctOf=(set,f)=>{let c=0;for(const x of set)if(f(x))c++;return set.length?c/set.length:0};
-  const tl=totLine(G),sl=sprLine(G),fav=sl<0?G.h:G.a,fl=Math.abs(sl);
-  const lineRows=G.lines.map(L=>{const p=G.pl[L.i],po=pctOf(S,s2=>val(G,s2,L.i,L.k)>L.l),pa=pctOf(ALL,s2=>val(G,s2,L.i,L.k)>L.l);
-    const mo=L.o!=null&&L.u!=null?imp(L.o)/(imp(L.o)+imp(L.u)):null;const side=po>=.5?'Over':'Under',ps=side==='Over'?po:1-po,ms=mo==null?null:(side==='Over'?mo:1-mo),pr=side==='Over'?L.o:L.u;
-    return{L,p,po,pa,side,ps,ms,pr,diff:ms==null?null:ps-ms}}).sort((x,y)=>(y.diff==null?-9:y.diff)-(x.diff==null?-9:x.diff));
-  const avgA=n?S.reduce((x,s2)=>x+G.A[s2],0)/n:0,avgB=n?S.reduce((x,s2)=>x+G.B[s2],0)/n:0,ty=typical(G,S);
-  const chip=(k,v,l)=>`<button type="button" class="seg${F[k]===v?' on':''}" data-fk="${k}" data-fv="${v}">${esc(l)}</button>`;
+  if(UI.tab==='pbp'){const ev=UI.pbp.filter(e=>e.t<=UI.t&&!e.quiet).slice(-40).reverse();
+    el.innerHTML=ev.length?`<div class="gspbp">${ev.map(e=>{const c=clock(G,e.t);return`<div class="gspe${e.pts>0?' mk':''}"><i style="background:${e.side?G.ch:G.ca}"></i><span>${esc(M.text(G,e))}<small>${c.q} · ${c.txt} · ${e.sa}-${e.sb}</small></span></div>`}).join('')}</div>`:'<div class="empty">Press play to start the game.</div>';return}
+  if(UI.tab==='box'){const E=lastT(G,UI.pbp),fin=UI.t>=E,frac=Math.min(1,UI.t/endT(G)),agg={};
+    UI.pbp.forEach(e=>{if(e.t>UI.t)return;(e.cr||[]).forEach(([i,k,n])=>{(agg[i]=agg[i]||{})[k]=((agg[i]||{})[k]||0)+n})});
+    el.innerHTML=[0,1].map(side=>{const t=side?G.h:G.a;return`<h3>${esc(t)}</h3><div class="tw"><table class="qht gsbx"><thead><tr><th>Player</th>${M.BX.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${G.pl.map((p,i)=>[p,i]).filter(([p])=>p.side===side).map(([p,i])=>{const a=agg[i]||{};
+      return`<tr><td class="pl"><b>${esc(p.n)}</b>${p.pos?`<span>${esc(p.pos)}</span>`:''}</td>${M.BX.map(([k])=>`<td>${k==='min'?Math.round(G.val(s,i,'min')*frac):fin?G.val(s,i,k):(a[k]||0)}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`}).join('')+`<p class="note">Box score of this one sim, building as the game plays.</p>`;return}
+  if(UI.tab==='inj'){el.innerHTML=[G.a,G.h].map(t=>{let L=[];try{if(G.sp==='nfl'){const I=JSON.parse($('injdata').textContent).teams||{};L=(I[t]||[]).filter(r=>!/injured reserve/i.test(r[3]||'')).map(r=>[r[0],r[2]||(r[4]?r[4]+' practice':'')])}else L=(window.XT.injList(G.sp,t)||[]).map(r=>[r[0],r[2]])}catch(e){}
+      L=L.filter(r=>r[1]);return`<div class="gpi"><b>${esc(t)}</b>${L.length?L.slice(0,14).map(r=>`<span class="oc ${/out|susp|doubt|dnp/i.test(r[1])?'r':'y'}">${esc(r[0])} · ${esc(r[1])}</span>`).join(''):'<span class="mu">No one listed</span>'}</div>`}).join('')+'<p class="note">Players listed out are left out of every sim.</p>';return}
+  // props + filter
+  const S=filtered(G),n=S.length,ALL=Array.from({length:N},(_,i)=>i),pctOf=(set,f)=>{let c=0;for(const x of set)if(f(x))c++;return set.length?c/set.length:0};
+  const tl=G.tl,sl=G.sl,fav=sl<0?G.h:G.a,fl=Math.abs(sl);
   const dlt=(a,b)=>{const d=Math.round((a-b)*100);return n===N?'no change':`<span class="${d>0?'u':d<0?'d':''}">${d>0?'+':''}${d} vs all</span>`};
+  const lineRows=G.lines.map(L=>{const p=G.pl[L.i],po=pctOf(S,s2=>G.val(s2,L.i,L.k)>L.l);const mo=L.o!=null&&L.u!=null?imp(L.o)/(imp(L.o)+imp(L.u)):null;
+    const side=po>=.5?'Over':'Under',ps=side==='Over'?po:1-po,ms=mo==null?null:(side==='Over'?mo:1-mo),pr=side==='Over'?L.o:L.u;return{L,p,side,ps,ms,pr,diff:ms==null?null:ps-ms}}).sort((x,y)=>(y.diff==null?-9:y.diff)-(x.diff==null?-9:x.diff));
+  const avgA=n?avg(S.map(x=>G.A[x])):0,avgB=n?avg(S.map(x=>G.B[x])):0,ty=typical(G,S);
+  const chip=(k,v,l)=>`<button type="button" class="seg${F[k]===v?' on':''}" data-fk="${k}" data-fv="${v}">${esc(l)}</button>`;
+  const ln=k=>M.SL[k],lab=(L)=>L.k==='td'?'Anytime TD':`Over ${L.l} ${ln(L.k)}`;
   el.innerHTML=`<button type="button" class="gsfb" id="gsfb"><span><small>10,000 SIMS</small><b>${F.win||F.tot||F.spr||F.pl.length?`${n.toLocaleString()} sims match your filter`:'Filter by any result'}</b></span><i>${UI.filt?'▴':'▾'}</i></button>
    <div class="gsfp" ${UI.filt?'':'hidden'}><div class="mu" style="margin:4px 0 6px">Show me sims where</div>
     <div class="segs">${chip('win','a',G.a+' win')}${chip('win','h',G.h+' win')}${chip('tot','o','Over '+tl)}${chip('tot','u','Under '+tl)}${chip('spr',sl<0?'h':'a',fav+' -'+fl)}${chip('spr',sl<0?'a':'h',(sl<0?G.a:G.h)+' +'+fl)}</div>
-    ${F.pl.length?`<div class="segs" style="margin-top:6px">${F.pl.map((f,j)=>`<button type="button" class="seg on" data-rm="${j}">${esc(G.pl[f.i].n.split(' ').slice(-1)[0])} over ${f.l} ${SL[f.k]} ✕</button>`).join('')}</div>`:''}
+    ${F.pl.length?`<div class="segs" style="margin-top:6px">${F.pl.map((f,j)=>`<button type="button" class="seg on" data-rm="${j}">${esc(lastName(G.pl[f.i].n))} ${f.k==='td'?'scores a TD':'over '+f.l+' '+esc(ln(f.k))} ✕</button>`).join('')}</div>`:''}
     <div class="gsmt">${n.toLocaleString()} of 10,000 sims match${F.win||F.tot||F.spr||F.pl.length?` · <button type="button" class="lk" id="gsclr">Clear</button>`:''}</div>
-    ${n?(()=>{const wa=pctOf(S,s2=>G.A[s2]>G.B[s2]),wa0=pctOf(ALL,s2=>G.A[s2]>G.B[s2]);return`<div class="gswin"><div><b>${Math.round(wa*100)}%</b><small>${esc(G.a)} win<br>${dlt(wa,wa0)}</small></div><div class="r"><b>${Math.round((1-wa)*100)}%</b><small>${esc(G.h)} win<br>${dlt(1-wa,1-wa0)}</small></div></div><div class="gswb" style="margin:6px 0 10px"><i style="width:${(wa*100).toFixed(1)}%;background:${G.ca}"></i><u style="background:${G.ch}"></u></div>`})():''}${n?`<div class="gswho"><div><small>${esc(G.a)} win</small><b>${Math.round(pctOf(S,s2=>G.A[s2]>G.B[s2])*100)}%</b></div><div><small>${esc(G.h)} win</small><b>${Math.round(pctOf(S,s2=>G.B[s2]>G.A[s2])*100)}%</b></div><div><small>Avg score</small><b>${avgA.toFixed(1)}-${avgB.toFixed(1)}</b></div><div><small>Over ${tl}</small><b>${Math.round(pctOf(S,s2=>G.A[s2]+G.B[s2]>tl)*100)}%</b><em>${dlt(pctOf(S,s2=>G.A[s2]+G.B[s2]>tl),pctOf(ALL,s2=>G.A[s2]+G.B[s2]>tl))}</em></div><div><small>${esc(fav)} -${fl}</small><b>${Math.round(pctOf(S,s2=>sl<0?G.B[s2]-G.A[s2]>fl:G.A[s2]-G.B[s2]>fl)*100)}%</b></div></div>
+    ${n?(()=>{const wa=pctOf(S,x=>G.A[x]>G.B[x]),wa0=pctOf(ALL,x=>G.A[x]>G.B[x]);return`<div class="gswin"><div><b>${Math.round(wa*100)}%</b><small>${esc(G.a)} win<br>${dlt(wa,wa0)}</small></div><div class="r"><b>${Math.round((1-wa)*100)}%</b><small>${esc(G.h)} win<br>${dlt(1-wa,1-wa0)}</small></div></div><div class="gswb" style="margin:6px 0 10px"><i style="width:${(wa*100).toFixed(1)}%;background:${G.ca}"></i><u style="background:${G.ch}"></u></div>`})():''}
+    ${n?`<div class="gswho"><div><small>Avg score</small><b>${avgA.toFixed(1)}-${avgB.toFixed(1)}</b></div><div><small>Over ${tl}</small><b>${Math.round(pctOf(S,x=>G.A[x]+G.B[x]>tl)*100)}%</b><em>${dlt(pctOf(S,x=>G.A[x]+G.B[x]>tl),pctOf(ALL,x=>G.A[x]+G.B[x]>tl))}</em></div><div><small>${esc(fav)} -${fl}</small><b>${Math.round(pctOf(S,x=>sl<0?G.B[x]-G.A[x]>fl:G.A[x]-G.B[x]>fl)*100)}%</b><em>${dlt(pctOf(S,x=>sl<0?G.B[x]-G.A[x]>fl:G.A[x]-G.B[x]>fl),pctOf(ALL,x=>sl<0?G.B[x]-G.A[x]>fl:G.A[x]-G.B[x]>fl))}</em></div>${G.sp!=='nba'?`<div><small>Goes to OT</small><b>${Math.round(pctOf(S,x=>G.OT[x])*100)}%</b></div>`:''}</div>
     <button type="button" class="gstyp" id="gstyp"><span><small>THE TYPICAL GAME HERE</small><b>Watch it: ${esc(G.a)} ${G.A[ty]}, ${esc(G.h)} ${G.B[ty]}</b><em>The sim closest to the middle of these ${n.toLocaleString()}</em></span><i>▶</i></button>
     <h5>Player lines in these sims</h5><p class="mu">% of these sims where he goes over. Tap a line to filter by it.</p>
-    <div class="gspl">${G.pl.filter(p=>G.lines.some(L=>G.pl[L.i]===p)).slice(0,14).map(p=>{const i=G.pl.indexOf(p);return`<div class="gspp"><b>${esc(p.n)} <small>${esc(p.t)}</small></b><div class="gsppr">${G.lines.filter(L=>L.i===i).map(L=>{const po=pctOf(S,s2=>val(G,s2,i,L.k)>L.l),pa=pctOf(ALL,s2=>val(G,s2,i,L.k)>L.l),d=Math.round((po-pa)*100),on=F.pl.some(f=>f.i===i&&f.k===L.k);return`<button type="button" class="gspc${on?' on':''}" data-pf="${i}|${L.k}|${L.l}"><small>Over ${L.l} ${SL[L.k]}</small><b>${Math.round(po*100)}%</b><em class="${d>0?'u':d<0?'d':''}">${d>0?'+':''}${d} vs all</em></button>`}).join('')}</div></div>`}).join('')}</div>`:'<div class="empty">No sims match. Remove a filter.</div>'}
+    <div class="gspl">${G.pl.filter((p,i)=>G.lines.some(L=>L.i===i)).slice(0,18).map(p=>{const i=G.pl.indexOf(p);return`<div class="gspp"><b>${esc(p.n)} <small>${esc(p.t)}${p.pos?' '+esc(p.pos):''}</small></b><div class="gsppr">${G.lines.filter(L=>L.i===i).map(L=>{const po=pctOf(S,x=>G.val(x,i,L.k)>L.l),pa=pctOf(ALL,x=>G.val(x,i,L.k)>L.l),d=Math.round((po-pa)*100),on=F.pl.some(f=>f.i===i&&f.k===L.k);return`<button type="button" class="gspc${on?' on':''}" data-pf="${i}|${L.k}|${L.l}"><small>${esc(lab(L))}</small><b>${Math.round(po*100)}%</b><em class="${d>0?'u':d<0?'d':''}">${n===N?'all sims':(d>0?'+':'')+d+' vs all'}</em></button>`}).join('')}</div></div>`}).join('')||'<div class="empty">No player lines posted for this game yet.</div>'}</div>`:'<div class="empty">No sims match. Remove a filter.</div>'}
    </div>
    <h5>Props · sims vs market</h5><p class="mu">${n<N?`Inside your filter (${n.toLocaleString()} sims). `:''}Sims = % of sims the side hits. Market = the no-vig price. Sorted by the biggest gap.</p>
-   <div class="gsprops">${lineRows.slice(0,30).map(x=>`<div class="gspr"><span><b>${esc(x.p.n)}</b><small>${x.side} ${x.L.l} ${SLONG[x.L.k]} · ${fp(x.pr)} ${esc(x.side==='Over'?x.L.ob:x.L.ub)}${x.diff!=null?`<em class="gsdf ${x.diff>0?'u':'d'}">${x.diff>0?'+':''}${(x.diff*100).toFixed(1)} difference</em>`:''}${(()=>{const v=val(G,UI.sim,x.L.i,x.L.k),hit=x.side==='Over'?v>x.L.l:v<x.L.l;return`<i class="gstag ${hit?'h':''}">${hit?'Hit':'Not'} in this sim (${v})</i>`})()}</small></span><span class="gspn"><small>SIMS</small><b>${Math.round(x.ps*100)}%</b></span><span class="gspn"><small>MARKET</small><b>${x.ms==null?'–':Math.round(x.ms*100)+'%'}</b></span></div>`).join('')||'<div class="empty">No player lines posted for this game yet.</div>'}</div>
-   <p class="note">Each sim plays the whole game: team scores from both teams' offense, defense and pace (60% last 10, 40% season, home court), then every rotation player's minutes and stats from his own recent games and the matchup, with points adding up to the team score. Players listed out are left out. The sims don't know about late scratches, so check news before you bet. Research, not a guarantee.</p>`;
+   <div class="gsprops">${lineRows.slice(0,30).map(x=>{const v=G.val(UI.sim,x.L.i,x.L.k),hit=x.side==='Over'?v>x.L.l:v<x.L.l;return`<div class="gspr"><span><b>${esc(x.p.n)}</b><small>${x.L.k==='td'?(x.side==='Over'?'Scores a TD':'No TD'):`${x.side} ${x.L.l} ${esc(M.SLONG[x.L.k])}`} · ${fp(x.pr)} ${esc(x.side==='Over'?x.L.ob:x.L.ub)}${x.diff!=null?`<em class="gsdf ${x.diff>0?'u':'d'}">${x.diff>0?'+':''}${(x.diff*100).toFixed(1)} difference</em>`:''}<i class="gstag ${hit?'h':''}">${hit?'Hit':'Not'} in this sim (${v})</i></small></span><span class="gspn"><small>SIMS</small><b>${Math.round(x.ps*100)}%</b></span><span class="gspn"><small>MARKET</small><b>${x.ms==null?'–':Math.round(x.ms*100)+'%'}</b></span></div>`}).join('')||'<div class="empty">No player lines posted for this game yet.</div>'}</div>
+   <p class="note">${G.sp==='nba'?"Each sim plays the whole game: team scores from both teams' offense, defense and pace (60% last 10, 40% season, home court), then every rotation player's minutes and stats from his own recent games and the matchup, with points adding up to the team score.":G.sp==='nhl'?"Each sim plays the whole game: goals for each team from its scoring, the other team's goals allowed and tonight's starting goalie, with overtime when it's tied. Every goal goes to a skater by his scoring rate, with assists by his assist rate, and shots from his recent shot volume and the matchup.":"Each sim plays the whole game: each team's touchdowns and field goals from its points scored and the other team's points allowed (blended with the Vegas spread and total). Yards and catches come from each player's projection for this matchup, receiving yards add up to the QB's passing yards, and touchdowns go to players by their scoring rate."} Players listed out are left out. The sims don't know about late scratches, so check news before you bet. Research, not a guarantee.</p>`;
   $('gsfb').onclick=()=>{UI.filt=!UI.filt;tab(G)};
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk,v=b.dataset.fv;F[k]=F[k]===v?null:v;tab(G)});
   el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{F.pl.splice(+b.dataset.rm,1);tab(G)});
@@ -6214,8 +6327,8 @@ function tab(G,live){const el=$('gstab');if(!el)return;const s=UI.sim;
   const c=$('gsclr');if(c)c.onclick=()=>{F.win=F.tot=F.spr=null;F.pl=[];tab(G)};
   const ty2=$('gstyp');if(ty2)ty2.onclick=()=>{stop();UI.sim=ty;UI.pbp=null;UI.t=0;UI.tab='pbp';body(G);window.scrollTo({top:$('gsbody').offsetTop-70,behavior:'smooth'});start(G)}}
 function go(){if(location.hash==='#gsim')render();else stop()}
-addEventListener('hashchange',go);setTimeout(go,60);
-window.GSIM={build,filtered,typical,makePBP,open(a,h){UI.g=a+'@'+h;UI.sim=null;if(location.hash==='#gsim')render();else location.hash='gsim'}};
+addEventListener('hashchange',go);const sel=$('sportsel');if(sel)sel.addEventListener('change',()=>{if(location.hash==='#gsim'){F.win=F.tot=F.spr=null;F.pl=[];setTimeout(render,80)}});setTimeout(go,60);
+window.GSIM={build,filtered,typical,SP,open(a,h,sp){sp=sp||sport();UI.g[sp]=a+'@'+h;UI.G=null;if(location.hash==='#gsim')render();else location.hash='gsim'}};
 })();
 </script>
 <script>/* Cards page: auto-built every time from the latest data (updates with the daily refresh) */
