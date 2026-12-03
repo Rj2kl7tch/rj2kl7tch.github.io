@@ -2861,16 +2861,16 @@ addEventListener('hashchange',run);const ss=$('sportsel');if(ss)ss.addEventListe
 (function(){const $=id=>document.getElementById(id);
 function cardN(){const pg=$('pg-settings');if(!pg||$('ntfyset'))return;let c={};try{c=JSON.parse(localStorage.getItem('ntfy')||'{}')||{}}catch(e){}
   const d=document.createElement('section');d.id='ntfyset';d.className='dk2';
-  d.innerHTML=`<h3>Phone alerts (ntfy)</h3><p class="mu">Get live signals as push notifications. Install the free <b>ntfy</b> app, subscribe to your private topic, and paste the same topic name here. It's saved on this device only.</p>
+  d.innerHTML=`<h3>Phone alerts (ntfy)</h3><p class="mu">Your 5/5 plays with positive ROI, injury news on your plays, goalie news and line moves come to the free <b>ntfy</b> app from the 2-hour odds updates. Paste your topic here to send yourself a test.</p>
    <label class="f" style="display:block;margin:8px 0">Topic name<input id="ntfyt" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${(c.topic||'').replace(/"/g,'&quot;')}" placeholder="your-private-topic" style="font:inherit;font-size:16px;width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);margin-top:4px"></label>
-   <label class="f" style="display:block;margin:8px 0">Live signals to send<select id="ntfyl" style="margin-top:4px"><option value="strong"${c.lvl!=='mod'?' selected':''}>Strong only</option><option value="mod"${c.lvl==='mod'?' selected':''}>Strong + Moderate</option></select></label>
+   <select id="ntfyl" hidden><option value="strong" selected>Strong only</option></select>
    <div class="pimgb"><button type="button" class="btn" id="ntfys">Save</button><button type="button" class="btn alt" id="ntfyx">Send a test</button></div><p class="mu" id="ntfym"></p>
-   <p class="note">Live signals send while the Live page is open on any device (leave it open on your laptop during games). The scheduled odds updates send the 5/5 plays with positive ROI to the same topic.</p>`;
+   <p class="note">Alerts only go out when something new comes up at an update (10 AM to 10 PM, every 2 hours).</p>`;
   pg.appendChild(d);const msg=t=>d.querySelector('#ntfym').textContent=t;
   const save=()=>{const t=d.querySelector('#ntfyt').value.trim(),l=d.querySelector('#ntfyl').value;try{localStorage.setItem('ntfy',JSON.stringify({topic:t,lvl:l}))}catch(e){msg('This browser blocked saving.');return false}return true};
   d.querySelector('#ntfys').onclick=()=>{if(save())msg(d.querySelector('#ntfyt').value.trim()?'Saved. Live signals will alert this topic.':'Cleared. No phone alerts from this device.')};
   d.querySelector('#ntfyx').onclick=async()=>{if(!save())return;if(!d.querySelector('#ntfyt').value.trim()){msg('Type your topic first.');return}msg('Sending…');
-    const ok=window.RJNTFY?await window.RJNTFY.send('✅ RJ2KLTCH test','Phone alerts are working. Live signals will show up here.','white_check_mark'):false;
+    const ok=window.RJNTFY?await window.RJNTFY.send('✅ RJ2KLTCH test','Phone alerts are working. Your plays and news will show up here.','white_check_mark'):false;
     msg(ok?'Sent. Check your phone.':'Could not reach ntfy from here. Open the site at rj2kl7tch.github.io and try again.')}}
 addEventListener('hashchange',()=>{if(location.hash==='#settings')setTimeout(cardN,60)});if(location.hash==='#settings')setTimeout(cardN,320);
 })();
@@ -3083,7 +3083,6 @@ const G={
  home:{l:'Home',nba:[['home','Today'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']],
        nfl:[['nhome','Today'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']],
        nhl:[['nhhome','Today'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays'],['pod','Prop of the Day']]},
- live:{l:'Live',nba:[['live','Live games'],['moves','Line moves']],nfl:[['live','Live games'],['moves','Line moves']],nhl:[['live','Live games'],['moves','Line moves']]},
  props:{l:'Props',nba:[['props','All props'],['ptable','Props table'],['check','My 5 steps'],['roi','Best ROI'],['ev','+EV props'],['finder','Filter'],['streaks','Streaks'],['trends','Trending'],['fb','1st Basket'],['lines','Paste lines']],
         nfl:[['nprops','All props'],['ptable','Props table'],['check','My 5 steps'],['roi','Best ROI'],['ev','+EV props'],['td','TD Finder'],['finder','Filter'],['streaks','Streaks'],['ntrend','Trending'],['lines','Paste lines']],
         nhl:[['nhprops','All props'],['ptable','Props table'],['check','My 5 steps'],['nhroi','Best ROI'],['ev','+EV props'],['finder','Filter'],['streaks','Streaks'],['lines','Paste lines']]},
@@ -3093,16 +3092,17 @@ const G={
  players:{l:'Players',nba:[['player','Profile'],['injimp','Injury impact'],['milestones','Milestones'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare'],['psplit','Splits']],
           nfl:[['player','Profile'],['injimp','Injury impact'],['milestones','Milestones'],['teammate','Teammate out'],['compare','Compare']],
           nhl:[['player','Profile'],['injimp','Injury impact'],['milestones','Milestones'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare']]},
- research:{l:'Research',nba:[['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']],
-           nfl:[['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']],
-           nhl:[['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']]},
+ research:{l:'Research',nba:[['moves','Line moves'],['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']],
+           nfl:[['moves','Line moves'],['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']],
+           nhl:[['moves','Line moves'],['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']]},
  quick:{l:'First 3 Min',nba:[['f3','First 3 min'],['fb','1st Basket']],nfl:[['f3','First 3 min (NBA)']],nhl:[['f3','First 3 min (NBA)']]},
  watch:{l:'Watchlist',nba:[['watch','Watchlist']],nfl:[['watch','Watchlist']],nhl:[['watch','Watchlist']]},
  board:{l:'Leaderboard',nba:[['board','Leaderboard']],nfl:[['board','Leaderboard']],nhl:[['board','Leaderboard']]},
  parlay:{l:'My Parlay',nba:[['parlay','My Parlay']],nfl:[['parlay','My Parlay']],nhl:[['parlay','My Parlay']]},
  bets:{l:'My Bets',nba:[['plays','My Bets'],['record','My Record'],['backtest','Pick tracker']],nfl:[['plays','My Bets'],['record','My Record'],['backtest','Pick tracker']],nhl:[['plays','My Bets'],['record','My Record'],['backtest','Pick tracker']]}};
-const ORDER=['home','live','props','games','players','research','quick','watch','board','parlay','bets'],BOTTOM=['home','live','props','games'];
-const MORE_DESC={quick:'Who scores in the first 3 minutes, defenses and what to look for',players:'Milestones, teammate-out boosts, minutes, compare',research:'Defense vs position, correlations, parlay ideas, EV calculator, cards',watch:'Players you starred, with tonight\'s props and injury news',board:'Your record, the pick tracker and the most consistent props',parlay:'Your saved legs, payout and hit chance',bets:'Your bets, record and the pick tracker'};
+const ORDER=['home','props','games','players','research','quick','watch','board','parlay','bets'],BOTTOM=['home','props','games','players'];
+if(location.hash==='#live')location.replace('#home');addEventListener('hashchange',()=>{if(location.hash==='#live')location.replace('#home')});
+const MORE_DESC={quick:'Who scores in the first 3 minutes, defenses and what to look for',players:'Milestones, teammate-out boosts, minutes, compare',research:'Line moves, defense vs position, correlations, parlay ideas, EV calculator, cards',watch:'Players you starred, with tonight\'s props and injury news',board:'Your record, the pick tracker and the most consistent props',parlay:'Your saved legs, payout and hit chance',bets:'Your bets, record and the pick tracker'};
 const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/>',
  props:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',games:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/>',watch:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',board:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',players:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  quick:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/>',research:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',parlay:'<path d="M6 3h12v18l-6-4-6 4z"/>',bets:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
@@ -3118,7 +3118,7 @@ const tn=document.createElement('nav');tn.id='rjtop';tn.className='rjtop';tn.set
 tn.innerHTML=ORDER.map(g=>`<button type="button" data-g="${g}">${G[g].l}</button>`).join('');
 const sh=document.createElement('div');sh.id='rjmore';sh.className='rjmore';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-label','More sections');
 sh.innerHTML=`<div class="rjm-scrim" data-close></div><div class="rjm-sheet"><div class="rjm-h"><b>More</b><button type="button" class="rjm-x" data-close aria-label="Close">✕</button></div>
- ${['quick','players','research','watch','board','parlay','bets'].map(g=>`<button type="button" class="rjm-i" data-g="${g}">${svg(g)}<span><b>${G[g].l}${g==='bets'?' / Record':''}</b><small>${MORE_DESC[g]}</small></span></button>`).join('')}
+ ${['quick','research','watch','board','parlay','bets'].map(g=>`<button type="button" class="rjm-i" data-g="${g}">${svg(g)}<span><b>${G[g].l}${g==='bets'?' / Record':''}</b><small>${MORE_DESC[g]}</small></span></button>`).join('')}
  <button type="button" class="rjm-i" data-go2="settings">${svg('more')}<span><b>Settings</b><small>Theme, data and app info</small></span></button></div>`;
 document.body.appendChild(bn);document.body.appendChild(sh);
 const top=document.querySelector('.top');if(top)top.after(tn);else document.body.prepend(tn);
