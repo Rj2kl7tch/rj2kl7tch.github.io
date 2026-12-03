@@ -6092,8 +6092,11 @@ function makePBP(G,s){const r=rng(777+s),ev=[];
     const shoot=[];ids.forEach(i=>{const pts=val(G,s,i,'pts'),t3=val(G,s,i,'tpm'),rest=pts-3*t3;let ft=Math.round(pts*.17);let two=Math.max(0,Math.floor((rest-ft)/2));ft=rest-2*two;if(ft<0){two=Math.max(0,two-1);ft=rest-2*two}
       for(let k=0;k<t3;k++)shoot.push({i,v:3});for(let k=0;k<two;k++)shoot.push({i,v:2});let f=ft;while(f>0){const n=f>=2?2:1;shoot.push({i,v:1,n});f-=n}});
     const pick=a=>a.length?a.splice(Math.floor(r()*a.length),1)[0]:null;
-    shoot.forEach(x=>{const e={side,i:x.i,v:x.v,n:x.n||0};if(x.v>1&&r()<.62){const as=astPool.filter(j=>j!==x.i);if(as.length){const j=as[Math.floor(r()*as.length)];astPool.splice(astPool.indexOf(j),1);e.ast=j}}
-      e.x=x.v===3?(r()*2-1):(x.v===2?(r()*1.2-.6)*.55:0);e.y=x.v===3?.35+r()*.65:(x.v===2?r()*.55:.42);ev.push(e)});
+    const made=[];shoot.forEach(x=>{const e={side,i:x.i,v:x.v,n:x.n||0};e.x=x.v===3?(r()*2-1):(x.v===2?(r()*1.2-.6)*.55:0);e.y=x.v===3?.35+r()*.65:(x.v===2?r()*.55:.42);ev.push(e);if(x.v>1)made.push(e)});
+    // every assist in his box score goes on a teammate's made basket
+    for(let k=astPool.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[astPool[k],astPool[j]]=[astPool[j],astPool[k]]}
+    astPool.sort((x,y)=>astPool.filter(z=>z===y).length-astPool.filter(z=>z===x).length);
+    for(const j of astPool){const c=made.filter(e=>e.ast==null&&e.i!==j);if(c.length)c[Math.floor(r()*c.length)].ast=j}
     const misses=Math.round(shoot.filter(x=>x.v>1).length*.95);for(let k=0;k<misses;k++){const sh=ids[Math.floor(r()*ids.length)];const rb=pick(rebPool);ev.push({side,i:sh,v:0,three:r()<.38,reb:rb,x:r()*2-1,y:r()*.9})}
     rebPool.forEach(rb=>ev.push({side,i:null,v:-1,reb:rb}))}
   // shuffle into a 48-minute game
