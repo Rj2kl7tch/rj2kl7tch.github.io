@@ -1,6 +1,11 @@
-# 2026-12-07 08:16 ET odds refresh
-✅ Karl-Anthony Towns is off the injury report
-🥅 Goalie switch: VAN now Leevi Merilainen (was Kevin Lankinen, Projected)
-☑️ 4/5 NFL: Sam Darnold Over 4.5 Rush Yds -127 Kalshi · 74% hit · ROI +32% · 8:15 PM · missing: Role
-☑️ 4/5 NBA: Derrick White Under 14.5 Points -138 Kalshi · 65% hit · ROI +12% · 7:30 PM · missing: Game total
-☑️ 4/5 NHL: C. Brown Over 0.5 Points -117 Kalshi · 57% hit · ROI +5% · 3:00 PM · missing: Game total
+# 2026-12-07 15:02 ET odds refresh
+✅ 5/5 NBA: Yaxel Lendeborg Over 7.5 Rebounds +127 Kalshi · 53% hit · ROI +20% · 8:00 PM
+✅ 5/5 NHL: C. Hutson Over 0.5 Points -170 Kalshi · 69% hit · ROI +10% · 9:00 PM
+✅ 5/5 NBA: Brandin Podziemski Over 14.5 Points -127 Kalshi · 61% hit · ROI +9% · 8:00 PM
+🥅 Goalie switch: COL now Ilya Nabokov (was Scott Wedgewood, Confirmed)
+🥅 Goalie switch: CBJ now Jet Greaves (was Cam Talbot, Confirmed)
+🥅 Goalie switch: NYR now Joonas Korpisalo (was Dylan Garand, Confirmed)
+🥅 Confirmed: NYI Ilya Sorokin, NJD Connor Hellebuyck, VAN Leevi Merilainen
+☑️ 4/5 NFL: AJ Barner Under 24.5 Rec Yds +104 Kalshi · 65% hit · ROI +32% · 8:15 PM · missing: Supporting cast
+☑️ 4/5 NBA: Brandin Podziemski Over 2.5 Threes +104 Kalshi · 60% hit · ROI +23% · 8:00 PM · missing: Matchup
+☑️ 4/5 NBA: Zion Williamson Over 19.5 Points -133 Kalshi · 66% hit · ROI +16% · 8:00 PM · missing: Matchup
