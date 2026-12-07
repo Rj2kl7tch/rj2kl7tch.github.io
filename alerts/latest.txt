@@ -1,11 +1,5 @@
-# 2026-12-07 15:02 ET odds refresh
-✅ 5/5 NBA: Yaxel Lendeborg Over 7.5 Rebounds +127 Kalshi · 53% hit · ROI +20% · 8:00 PM
-✅ 5/5 NHL: C. Hutson Over 0.5 Points -170 Kalshi · 69% hit · ROI +10% · 9:00 PM
-✅ 5/5 NBA: Brandin Podziemski Over 14.5 Points -127 Kalshi · 61% hit · ROI +9% · 8:00 PM
-🥅 Goalie switch: COL now Ilya Nabokov (was Scott Wedgewood, Confirmed)
-🥅 Goalie switch: CBJ now Jet Greaves (was Cam Talbot, Confirmed)
-🥅 Goalie switch: NYR now Joonas Korpisalo (was Dylan Garand, Confirmed)
-🥅 Confirmed: NYI Ilya Sorokin, NJD Connor Hellebuyck, VAN Leevi Merilainen
-☑️ 4/5 NFL: AJ Barner Under 24.5 Rec Yds +104 Kalshi · 65% hit · ROI +32% · 8:15 PM · missing: Supporting cast
-☑️ 4/5 NBA: Brandin Podziemski Over 2.5 Threes +104 Kalshi · 60% hit · ROI +23% · 8:00 PM · missing: Matchup
-☑️ 4/5 NBA: Zion Williamson Over 19.5 Points -133 Kalshi · 66% hit · ROI +16% · 8:00 PM · missing: Matchup
+# 2026-12-07 18:02 ET odds refresh
+🥅 Confirmed: WSH Logan Thompson
+☑️ 4/5 NBA: Giannis Antetokounmpo Under 5.5 Assists +113 Kalshi · 61% hit · ROI +29% · 7:00 PM · missing: Role
+☑️ 4/5 NBA: Immanuel Quickley Over 2.5 Threes -122 Kalshi · 62% hit · ROI +13% · 7:30 PM · missing: Game total
+☑️ 4/5 NBA: Andrew Nembhard Under 14.5 Points -104 Kalshi · 55% hit · ROI +8% · 7:00 PM · missing: Matchup
