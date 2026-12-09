@@ -1,6 +1,5 @@
-# 2026-12-09 00:02 ET odds refresh
-🥅 Goalie switch: COL now Ilya Nabokov (was Scott Wedgewood, Confirmed)
-🥅 Confirmed: ANA Lukas Dostal, CHI Spencer Knight, NSH Juuse Saros, SEA Nikke Kokko
-☑️ 4/5 NFL: Rashee Rice Over 39.5 Rec Yds -127 Kalshi · 65% hit · ROI +15% · 1:00 PM · missing: Matchup
-☑️ 4/5 NFL: AJ Barner Under 24.5 Rec Yds -133 Kalshi · 62% hit · ROI +8% · 4:25 PM · missing: Matchup
-☑️ 4/5 NFL: Tony Pollard Over 69.5 Rush Yds +108 Kalshi · 48% hit · ROI +0% · 1:00 PM · missing: Matchup
+# 2026-12-09 15:02 ET odds refresh
+🥅 Goalie switch: SJS now Alex Nedeljkovic (was Yaroslav Askarov, Projected)
+☑️ 4/5 NFL: Bo Nix Under 9.5 Rush Yds -133 Kalshi · 71% hit · ROI +24% · 1:00 PM · missing: Matchup
+☑️ 4/5 NFL: Darren Waller Over 19.5 Rec Yds -133 Kalshi · 62% hit · ROI +9% · 1:00 PM · missing: Role
+☑️ 4/5 NHL: I. Stenberg Over 0.5 Points -104 Kalshi · 55% hit · ROI +7% · 10:00 PM · missing: Game total
