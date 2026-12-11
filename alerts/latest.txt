@@ -1,6 +1,5 @@
-# 2026-12-11 15:02 ET odds refresh
-☑️ 5/6 NFL: Bo Nix Under 9.5 Rush Yds -127 Kalshi · 69% hit · ROI +24% · 1:00 PM · missing: Matchup
-☑️ 5/6 NFL: Mitchell Evans Over 14.5 Rec Yds +104 Kalshi · 59% hit · ROI +20% · 1:00 PM · missing: Role
-☑️ 5/6 NFL: Rashee Rice Over 39.5 Rec Yds -122 Kalshi · 65% hit · ROI +17% · 1:00 PM · missing: Matchup
-🥅 Goalie switch: NYI now Semyon Varlamov (was Ilya Sorokin, Confirmed)
-🥅 Goalie switch: CGY now Devin Cooley (was Dustin Wolf, Confirmed)
+# 2026-12-11 18:02 ET odds refresh
+🥅 Confirmed: SJS Alex Nedeljkovic
+☑️ 5/6 NFL: Rashee Rice Over 3.5 Receptions -127 Kalshi · 64% hit · ROI +15% · 1:00 PM · missing: Matchup
+☑️ 5/6 NFL: AJ Barner Under 24.5 Rec Yds -117 Kalshi · 61% hit · ROI +13% · 4:25 PM · missing: Matchup
+☑️ 6/7 NBA: Paul George Under 19.5 Points -163 Kalshi · 70% hit · ROI +12% · 8:00 PM · missing: Role
