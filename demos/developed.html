@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developed Automotive website preview</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow%20Condensed:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#151515,#f1f1f1);--acc:light-dark(#ea6a0a,#ff8a3d);--sup:light-dark(#232323,#1c1c1c);--mute:light-dark(#5a5f66,#a8adb4);--line:light-dark(#e3e5e8,#2a2e33);--card:light-dark(#f5f6f7,#1a1d21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Barlow Condensed",Impact,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.note{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
+nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 0}
+.logo{font-size:26px;margin-right:auto}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:28px 0 56px}
+.hero h1{font-size:clamp(36px,6vw,58px)}
+.hero p{font-size:18px;color:var(--mute);max-width:36em}
+.rate{display:flex;align-items:baseline;gap:10px;margin:18px 0}.rate b{font-size:40px;font-family:"Barlow Condensed",sans-serif;color:var(--acc)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto;max-height:440px}
+.band{background:var(--sup);color:#fff;padding:56px 0}
+.band h2,.sec h2{font-size:clamp(30px,4vw,44px);margin-bottom:24px}
+.svc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.svc li{background:rgba(255,255,255,.08);border-left:4px solid var(--acc);padding:14px 16px;font-weight:600;border-radius:6px}
+.sec{padding:56px 0}
+.whys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.why h3{font-size:26px;color:var(--acc);margin-bottom:8px}.why p{margin:0;color:var(--mute)}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+figure{margin:0;background:var(--card);padding:22px;border-radius:14px;display:flex;flex-direction:column}
+.stars{color:#f5b301;letter-spacing:2px}blockquote{margin:10px 0 14px;font-size:18px;flex:1}figcaption{color:var(--mute);font-size:14px}
+.small{color:var(--mute);font-size:13px;margin-top:14px}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.hrs{border-collapse:collapse;width:100%}.hrs td{padding:8px 0;border-bottom:1px solid var(--line)}.hrs td+td{text-align:right;font-weight:600}
+.blank{color:var(--mute);font-style:italic}
+.mapcard{background:var(--card);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.mapcard svg{width:100%;height:auto}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero,.visit{grid-template-columns:minmax(0,1fr)}.whys{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:300px}nav a.l{display:none}}
+</style></head><body>
+<div class="note">Website preview made for Developed Automotive by RJ. Not live yet.</div>
+<header class="wrap"><nav><span class="logo">Developed Automotive</span><a class="l" href="#services">Services</a><a class="l" href="#reviews">Reviews</a><a class="l" href="#visit">Visit</a><a class="btn" href="tel:+14104300603">Call (410) 430-0603</a></nav>
+<section class="hero"><div><h1>Fair prices. Straight answers. Five star repair work.</h1><p>A 5.0 star rated shop on North Salisbury Blvd for oil changes, brakes, diagnostics and tires. Same day help when you can&#x27;t wait.</p>
+<div class="rate"><b>5.0</b><span>stars on Google, and a CARFAX Top-rated Service Center</span></div>
+<div class="cta"><a class="btn" href="tel:+14104300603">Call (410) 430-0603</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Developed%20Automotive%2C%201726%20N%20Salisbury%20Blvd%2C%20Salisbury%2C%20MD%2021801">Get directions</a></div></div>
+<div><svg viewBox="0 0 400 400" role="img" aria-label="Car on a lift with a wrench"><rect x="0" y="0" width="400" height="400" rx="28" fill="var(--acc)" opacity=".12"/>
+<rect x="40" y="330" width="320" height="14" rx="7" fill="var(--ink)" opacity=".8"/><rect x="80" y="250" width="14" height="82" fill="var(--ink)" opacity=".7"/><rect x="306" y="250" width="14" height="82" fill="var(--ink)" opacity=".7"/><rect x="66" y="240" width="268" height="14" rx="7" fill="var(--ink)" opacity=".85"/>
+<path d="M70 214 L92 160 Q100 140 124 138 L250 132 Q276 132 292 152 L318 182 Q352 186 356 206 L356 222 Q356 230 346 230 L70 230 Q60 230 62 220 Z" fill="var(--acc)"/>
+<path d="M120 154 L134 146 L196 142 L196 180 L110 182 Z M212 141 L252 140 Q268 142 280 156 L296 178 L212 180 Z" fill="var(--bg)" opacity=".9"/>
+<circle cx="126" cy="230" r="26" fill="var(--ink)"/><circle cx="126" cy="230" r="11" fill="var(--bg)"/><circle cx="296" cy="230" r="26" fill="var(--ink)"/><circle cx="296" cy="230" r="11" fill="var(--bg)"/>
+<g transform="translate(250 40) rotate(40)"><rect x="-8" y="0" width="16" height="96" rx="8" fill="var(--ink)"/><path d="M-22 -6 a22 22 0 1 1 44 0 l-10 0 l0 -14 l-24 0 l0 14 Z" fill="var(--ink)"/></g></svg></div></section></header>
+<section class="band" id="services"><div class="wrap"><h2>What we do</h2><ul class="svc"><li>Oil changes</li><li>Brake repair</li><li>Engine diagnostics</li><li>Engine repair</li><li>Tires and flat repair</li><li>Trailer tires</li></ul></div></section>
+<section class="sec wrap"><div class="whys"><div class="why"><h3>No upselling</h3><p>Customers say they fix what&#x27;s needed and skip the extras.</p></div><div class="why"><h3>Same day help</h3><p>Nail in your tire? Reviewers got fixed the same day.</p></div><div class="why"><h3>They follow up</h3><p>One customer got a check in call two weeks after the repair.</p></div></div></section>
+<section class="sec wrap" id="reviews" style="padding-top:0"><h2>What customers say</h2><div class="revs"><figure><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Got a nail in my tire. Saw me same day and fixed my tire. Excellent service.”</blockquote><figcaption>A Google reviewer, Google</figcaption></figure><figure><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Good service, affordable, and fair!!!!”</blockquote><figcaption>A Carfax reviewer, Carfax</figcaption></figure></div>
+<p class="small">Quotes come from the shop's public review listings.</p></section>
+<section class="sec wrap" id="visit" style="padding-top:0"><div class="visit"><div><h2>Come see us</h2>
+<p><b>Address</b><br>1726 N Salisbury Blvd, Salisbury, MD 21801</p><p><b>Phone</b><br>(410) 430-0603</p><p><b>Hours</b></p><table class="hrs"><tr><td>Monday to Friday</td><td>8:30 AM to 5:00 PM</td></tr><tr><td>Saturday</td><td>Closed</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
+<div class="mapcard"><svg viewBox="0 0 400 220" role="img" aria-label="Map pin"><rect width="400" height="220" rx="12" fill="var(--bg)"/><g stroke="var(--line)" stroke-width="10"><path d="M0 70H400M0 160H400M110 0V220M290 0V220"/></g><path d="M200 50c-22 0-38 16-38 37 0 28 38 73 38 73s38-45 38-73c0-21-16-37-38-37z" fill="var(--acc)"/><circle cx="200" cy="88" r="13" fill="#fff"/></svg>
+<div><b>Developed Automotive</b><br>1726 N Salisbury Blvd, Salisbury, MD 21801</div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Developed%20Automotive%2C%201726%20N%20Salisbury%20Blvd%2C%20Salisbury%2C%20MD%2021801">Open in Google Maps</a></div></div></section>
+<footer><div class="wrap">© Developed Automotive, Salisbury, MD · Site preview by RJ</div></footer>
+</body></html>
