@@ -1118,7 +1118,7 @@ table.gsbx td,table.gsbx th{padding:7px 5px;font-size:13px}
 </main>
 
 <main id="pg-ladplays" class="page" hidden>
-<h1>Ladder <span>Plays</span></h1><p class="lead">Players with a real shot at going way over their line. Each card shows the steps up the ladder (his line, then the next steps) with the price, the simulator chance and how often he cleared it in his last 10. A player shows when 4 of the 5 upside checks pass.</p>
+<h1>Ladder <span>Plays</span></h1><p class="lead">Players with a real shot at going way over their line. Each card shows the steps up the ladder (his line, then the next steps) with the price, the simulator chance and how often he cleared it in his last 10. A player shows only when all 5 upside checks pass, including a bottom-3 style matchup (the defense ranks 27th or worse in the NBA).</p>
 <div id="ladpout"></div>
 <p class="note">Research and entertainment only. Higher steps hit rarely, so keep stakes small. 21+, please bet responsibly.</p>
 </main>
@@ -3205,13 +3205,13 @@ if(location.hash==='#roi')setTimeout(render,80);
 </script>
 <script>/* Ladder plays: players with a real shot at going way over their line, with each step up the ladder (X+, Y+, Z+)
    Uses the Kalshi step lines on the site (XT.bookFor(...).lad), the player simulator, defense rank, game total, minutes and the last-10 games.
-   A player shows when at least 4 of the 5 upside checks pass and he has cleared the first step at least 3 times in his last 10. */
+   A player shows when all 5 upside checks pass and he has cleared the first step at least 3 times in his last 10. */
 (function(){
 const fp=p=>p==null?'–':(p>0?'+'+p:''+p),imp=p=>p==null?null:p>0?100/(p+100):-p/(-p+100);
 const ST={res:{}},esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plus=x=>Math.floor(x)+1;
 function compute(sp){const X=window.XT,out=[];if(!X||!X.OD||!X.OD.p||!X.OD.p[sp])return out;const R=window.ROI,C=R.cands(sp),TT=R.totals(sp),F=window.NFLH;
-  const teams=[...new Set(C.map(c=>c.P.t))],typical=R.median(teams.map(t=>TT.of(t))),sz=sp==='nba'?30:32,soft=sp==='nba'?21:23;
+  const teams=[...new Set(C.map(c=>c.P.t))],typical=R.median(teams.map(t=>TT.of(t))),sz=sp==='nba'?30:32,soft=sp==='nba'?27:30;
   C.forEach(c=>{const bk=X.bookFor(sp,c.P.n,c.m);if(!bk||bk.l==null||!bk.lad)return;const ij=X.injOf&&X.injOf(sp,c.P.t,c.P.n);if(ij&&/out|suspen|doubt/i.test(ij[2]))return;
     const v=c.vals;if(v.length<6)return;
     const lines=Object.keys(bk.lad).map(Number).filter(l=>l>=bk.l-.01&&bk.lad[String(l)]&&bk.lad[String(l)][0]!=null).sort((a,b)=>a-b);
@@ -3229,7 +3229,7 @@ function compute(sp){const X=window.XT,out=[];if(!X||!X.OD||!X.OD.p||!X.OD.p[sp]
     else S.push({k:'Recent form',ok:a5>=a10,why:`last 5 avg ${a5.toFixed(1)} vs last 10 avg ${a10.toFixed(1)}`});
     S.push({k:'Ceiling',ok:v.filter(x=>x>r1.line).length>=3,why:`cleared ${r1.t}+ in ${r1.h} of his last ${r1.n}; best game ${mx}`});
     S.push({k:'Sim vs price',ok:r1.sim!=null&&r1.ip!=null&&r1.sim>=r1.ip,why:r1.sim!=null?`sim ${Math.round(r1.sim*100)}% vs price ${Math.round(r1.ip*100)}% at ${r1.t}+`:'no sim'});
-    const sc=S.filter(x=>x.ok).length;if(sc<4)return;
+    const sc=S.filter(x=>x.ok).length;if(sc<5)return;
     out.push({sp,name:P.n,t:P.t,opp:c.opp,time:c.time,lab:c.lab,m:c.m,id:c.id,rows,S,sc,a5,a10,inj:ij?ij[2]:'',edge:(r1.sim||0)-(r1.ip||0)})});
   return out.sort((a,b)=>b.sc-a.sc||b.edge-a.edge).filter((x,i,arr)=>arr.findIndex(y=>y.id===x.id)===i||true)}
 function card(x){const chips=x.S.map(s=>`<span class="lpc ${s.ok?'ok':'no'}" title="${esc(s.why)}">${s.ok?'✓':'✗'} ${esc(s.k)}</span>`).join('');
