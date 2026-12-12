@@ -1,6 +1,11 @@
-# 2026-12-12 00:02 ET odds refresh
-✅ 6/6 NFL: Quentin Johnston Under 1.5 Receptions +122 Kalshi · 56% hit · ROI +24% · 4:05 PM
-🥅 Confirmed: CAR Brandon Bussi, NYR Joonas Korpisalo, LAK Darcy Kuemper
-☑️ 5/6 NFL: Bo Nix Under 9.5 Rush Yds -122 Kalshi · 69% hit · ROI +26% · 1:00 PM · missing: Matchup
-☑️ 5/6 NFL: Darius Cooper Under 2.5 Receptions -138 Kalshi · 70% hit · ROI +21% · 1:00 PM · missing: Supporting cast
-☑️ 5/6 NFL: Mitchell Evans Over 14.5 Rec Yds +108 Kalshi · 57% hit · ROI +19% · 1:00 PM · missing: Role
+# 2026-12-12 15:02 ET odds refresh
+✅ 7/7 NBA: Brandin Podziemski Over 2.5 Threes +108 Kalshi · 61% hit · ROI +27% · 8:00 PM
+✅ 7/7 NBA: Anfernee Simons Under 1.5 Rebounds -104 Kalshi · 58% hit · ROI +14% · 7:30 PM
+✅ 6/6 NHL: Z. Benson Over 0.5 Points -178 Kalshi · 69% hit · ROI +8% · 7:00 PM
+✅ 7/7 NBA: Anfernee Simons Under 1.5 Assists -150 Kalshi · 65% hit · ROI +8% · 7:30 PM
+✅ 6/6 NHL: R. Greig Under 0.5 Points -186 Kalshi · 68% hit · ROI +5% · 7:00 PM
+✅ 6/6 NHL: A. Panarin Over 0.5 Assists -138 Kalshi · 61% hit · ROI +5% · 10:00 PM
+✅ 6/6 NHL: B. Sennecke Over 0.5 Points -163 Kalshi · 64% hit · ROI +4% · 7:00 PM
+✅ 7/7 NBA: Miles Bridges Under 14.5 Points -150 Kalshi · 62% hit · ROI +3% · 9:00 PM
+🥅 Goalie switch: DET now John Gibson (was Daniil Tarasov, Projected)
+🥅 Goalie switch: LAK now Anton Forsberg (was Darcy Kuemper, Projected)
