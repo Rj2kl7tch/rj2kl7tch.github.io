@@ -87,7 +87,7 @@ if nhl:
         out_nhl.append((max(ov, un), f"NHL · {P['n']} ({P['t']} {at} {opp}, {tm}) · {LABEL.get(mk, mk.upper())} {line} · over {fmt(pr.get('o'))} {pr.get('ob','')} / under {fmt(pr.get('u'))} {pr.get('ub','')} · L10 over {ov}/10, under {un}/10 · TOI L10 avg {sum(toi)/len(toi):.1f}"))
 
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-head = [f"RJ2KLTCH site digest for Jarvis. Built {now}. Odds snapshot {odds.get('ts')}. NBA slate {sim.get('day')} (stats as of {sim.get('asof')}). NHL slate {nhl.get('day') if nhl else 'n/a'}.",
+head = [f"RJ2KLTCH site digest for Jarvis. Built {now}. Odds snapshot {odds.get('ts')}. NBA slate {sim.get('day')} (stats through {sim.get('lastgame') or sim.get('asof')}). NHL slate {nhl.get('day') if nhl else 'n/a'}.",
         "Data checks for NBA: matchup (over needs opponent rank 21+, under needs 10 or lower), hit rate 7/10+, median past the line, minutes (lowest of last 5 at least 75% of average). ★ = passes all 4 and the price is between -200 and +137. Role, supporting cast and game script still need a human look.",
         "NBA games: " + '; '.join(f"{g['away']} @ {g['home']} {g['tip']}" for g in sim['games']),
         ("NHL games: " + '; '.join(f"{g['away']} @ {g['home']} {g['time']}" for g in nhl['games'])) if nhl else '']
