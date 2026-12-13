@@ -1,9 +1,11 @@
-# 2026-12-13 00:02 ET odds refresh
-✅ 7/7 NBA: Scottie Barnes Over 24.5 Points -117 Kalshi · 66% hit · ROI +22% · 3:30 PM
-✅ 6/6 NFL: Quentin Johnston Under 1.5 Receptions +122 Kalshi · 55% hit · ROI +22% · 4:05 PM
-✅ 7/7 NBA: Immanuel Quickley Over 2.5 Threes -138 Kalshi · 63% hit · ROI +9% · 3:30 PM
-🥅 Confirmed: VGK Adin Hill, UTA Karel Vejmelka, CHI Spencer Knight, ANA Ville Husso, BUF Ukko-Pekka Luukkonen, WSH Logan Thompson, COL Ilya Nabokov, SEA Philipp Grubauer, VAN Kevin Lankinen, LAK Anton Forsberg
-☑️ 5/6 NFL: Mitchell Evans Over 14.5 Rec Yds +113 Kalshi · 59% hit · ROI +25% · 1:00 PM · missing: Role
-☑️ 5/6 NFL: Bo Nix Under 9.5 Rush Yds -122 Kalshi · 68% hit · ROI +24% · 1:00 PM · missing: Matchup
-☑️ 5/6 NFL: Darius Cooper Under 2.5 Receptions -144 Kalshi · 71% hit · ROI +20% · 1:00 PM · missing: Supporting cast
-
+# 2026-12-13 11:02 ET odds refresh
+✅ 7/7 NBA: Andrew Nembhard Under 12.5 Points -123 DraftKings · 61% hit · ROI +10% · 5:00 PM
+✅ 7/7 NBA: Zion Williamson Over 23.5 Points -110 ESPN BET · 54% hit · ROI +2% · 9:00 PM
+🥅 Goalie switch: BOS now Michael DiPietro (was Jeremy Swayman, Projected)
+🥅 Goalie switch: CBJ now Jet Greaves (was Cam Talbot, Projected)
+🥅 Goalie switch: ANA now Lukas Dostal (was Ville Husso, Projected)
+🥅 Goalie switch: TOR now Sergei Bobrovsky (was Anthony Stolarz, Projected)
+🥅 Goalie switch: TBL now Dennis Hildeby (was Andrei Vasilevskiy, Projected)
+🥅 Goalie switch: STL now Jordan Binnington (was Joel Hofer, Projected)
+☑️ 5/6 NFL: Rashee Rice Over 39.5 Rec Yds -122 Kalshi · 66% hit · ROI +21% · 1:00 PM · missing: Matchup
+☑️ 6/7 NBA: Immanuel Quickley Over 6.5 Assists -115 Bovada · 64% hit · ROI +20% · 3:30 PM · missing: Matchup
