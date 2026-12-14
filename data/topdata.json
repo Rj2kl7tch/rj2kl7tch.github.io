@@ -424,5 +424,65 @@
    "VJ Edgecombe"
   ],
   "res": "W"
+ },
+ {
+  "id": 8,
+  "date": "2026-12-14",
+  "game": "2026-12-14",
+  "sp": "nba",
+  "player": "Tyler Herro",
+  "team": "MIL",
+  "opp": "DAL",
+  "home": false,
+  "mkt": "Threes",
+  "side": "Over",
+  "line": 2.5,
+  "odds": "-123",
+  "time": "Mon 8:00 PM ET",
+  "chips": [
+   [
+    "DAL threes allowed",
+    "#29"
+   ],
+   [
+    "DAL vs G threes",
+    "#25"
+   ],
+   [
+    "L10",
+    "8/10"
+   ],
+   [
+    "Sim chance",
+    "61%"
+   ],
+   [
+    "Game total",
+    "231.5"
+   ],
+   [
+    "Odds",
+    "-123 DK"
+   ]
+  ],
+  "discord": "Tyler Herro Over 2.5 Threes\ud83d\udd25\n@everyone\n\ud83d\udcca Why I Like It:\n\u2022 Dallas ranks 29th in threes allowed and 25th against guards, so Herro gets one of the softest matchups on the board tonight.\n\u2022 He's hit this in 8 of his last 10 and 4 of his last 5, with a median of 3.5 threes on 34.7 minutes a night.\n\u2022 The total sits at 231.5 and Bucks games have gone over 10-2 against Western teams, so there should be plenty of shots to go around.\n\ud83d\udcc8 Upside: The 10,000-run sim hits about 61% of the time with a median of 3 threes.",
+  "pics": [
+   {
+    "c": "Matchup: DAL #29 in threes allowed, #25 vs guards",
+    "u": "tp/herro-1214-1.jpg"
+   },
+   {
+    "c": "Hit 8 of his last 10 vs the 2.5 line",
+    "u": "tp/herro-1214-2.jpg"
+   },
+   {
+    "c": "7 of 7 steps pass, sim about 61%",
+    "u": "tp/herro-1214-3.jpg"
+   }
+  ],
+  "watch": [
+   "Tyler Herro"
+  ],
+  "res": "pending"
  }
 ]
