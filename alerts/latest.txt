@@ -1,9 +1,2 @@
-# 2026-12-14 15:02 ET odds refresh
-✅ 7/7 NBA: Tyler Herro Over 2.5 Threes -108 Kalshi · 63% hit · ROI +21% · 8:00 PM
-✅ 6/6 NHL: M. Celebrini Over 0.5 Assists -178 Kalshi · 71% hit · ROI +10% · 10:00 PM
-✅ 7/7 NBA: Anfernee Simons Under 9.5 Points -117 Kalshi · 59% hit · ROI +9% · 7:00 PM
-✅ 7/7 NBA: Anfernee Simons Under 1.5 Assists -163 Kalshi · 67% hit · ROI +8% · 7:00 PM
-✅ 6/6 NHL: I. Stenberg Over 0.5 Points -178 Kalshi · 68% hit · ROI +7% · 10:00 PM
-☑️ 6/7 NBA: AJ Dybantsa Over 7.5 Rebounds +113 Kalshi · 60% hit · ROI +28% · 7:30 PM · missing: Game total
-☑️ 6/7 NBA: Brandin Podziemski Over 2.5 Threes +127 Kalshi · 54% hit · ROI +23% · 8:00 PM · missing: Matchup
-☑️ 6/7 NBA: Buddy Hield Over 9.5 Points -100 Kalshi · 61% hit · ROI +22% · 8:00 PM · missing: Role
+# 2026-12-14 18:02 ET odds refresh
+✅ 7/7 NBA: Immanuel Quickley Under 19.5 Points -178 Kalshi · 72% hit · ROI +13% · 7:00 PM
