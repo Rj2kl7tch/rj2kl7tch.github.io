@@ -1,6 +1,9 @@
-# 2026-12-16 00:02 ET odds refresh
-🥅 Confirmed: BUF Ukko-Pekka Luukkonen, TBL Andrei Vasilevskiy, CAR Pyotr Kochetkov, NJD Connor Hellebuyck, LAK Darcy Kuemper, SEA Philipp Grubauer, WPG Stuart Skinner, UTA Sebastian Cossa
-✅ 6/6 NFL: Pat Bryant Over 39.5 Rec Yds -127 Kalshi · 67% hit · ROI +20% · 4:25 PM
-☑️ 6/7 NBA: Deni Avdija Over 5.5 Rebounds -108 Kalshi · 68% hit · ROI +32% · 11:00 PM · missing: Matchup
-☑️ 6/7 NBA: Christian Braun Under 5.5 Rebounds -138 Kalshi · 68% hit · ROI +17% · 11:00 PM · missing: Matchup
-☑️ 5/6 NFL: Tyler Higbee Under 39.5 Rec Yds -138 Kalshi · 67% hit · ROI +15% · 4:25 PM · missing: Game total
+# 2026-12-16 15:02 ET odds refresh
+✅ 7/7 NBA: Brandin Podziemski Over 2.5 Threes +117 Kalshi · 58% hit · ROI +25% · 7:00 PM
+✅ 7/7 NBA: Alperen Sengun Over 7.5 Assists -100 Kalshi · 56% hit · ROI +12% · 8:30 PM
+✅ 7/7 NBA: Julian Champagnie Under 2.5 Threes -156 Kalshi · 67% hit · ROI +11% · 7:30 PM
+🥅 Goalie switch: NYR now Dylan Garand (was Joonas Korpisalo, Likely)
+🥅 Goalie switch: NYI now Semyon Varlamov (was Ilya Sorokin, Likely)
+☑️ 6/7 NBA: Julian Champagnie Under 9.5 Points +127 Kalshi · 57% hit · ROI +29% · 7:30 PM · missing: Matchup
+☑️ 6/7 NBA: Desmond Bane Under 3.5 Rebounds +122 Kalshi · 57% hit · ROI +27% · 7:00 PM · missing: Matchup
+☑️ 6/7 NBA: Desmond Bane Over 3.5 Threes -104 Kalshi · 63% hit · ROI +25% · 7:00 PM · missing: Game total
