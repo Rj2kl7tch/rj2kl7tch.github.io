@@ -1,0 +1,280 @@
+/* =====================================================================
+   RJ2KLTCH Luxe: premium dark layout (black, gold, champagne)
+   Loaded after the main <style> block in index.html, so it wins ties.
+   Colors come from the theme tokens (--bg, --card, --red = accent ...)
+   that XT.theme() sets, so the theme picker in Settings keeps working.
+   ===================================================================== */
+
+/* ---------- tokens ---------- */
+:root{
+  --lx-gold:var(--red);
+  --lx-gold2:color-mix(in srgb,var(--red) 70%,#fff);
+  --lx-gold-soft:color-mix(in srgb,var(--red) 14%,transparent);
+  --lx-hair:color-mix(in srgb,var(--red) 22%,var(--line));
+  --lx-serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --lx-radius:20px;
+  --lx-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -18px rgba(0,0,0,.7);
+  --lx-rail:248px;
+  --lx-top:76px;
+  --mono:'Manrope',system-ui,sans-serif;
+  /* re-point the old hard-coded dashboard palette at the active theme */
+  --rk-bg:var(--bg);--rk-2:var(--card2);--rk-card:var(--card);
+  --rk-o:var(--lx-gold);--rk-b:var(--lx-gold);
+  --rk-t:var(--fg);--rk-m:var(--muted);
+  --rk-line:var(--lx-hair);
+  --acc:var(--lx-gold);--info:var(--blue);
+}
+
+/* ---------- page ---------- */
+body{
+  background:
+    radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--red) 9%,transparent),transparent 60%),
+    radial-gradient(900px 420px at -10% 0%,color-mix(in srgb,var(--blue) 5%,transparent),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:color-mix(in srgb,var(--red) 35%,transparent)}
+a{color:var(--lx-gold2)}
+
+/* headings: editorial serif */
+h1,h2,.dash .dh h3,.dchh b,.rjm-h,.brief h3{
+  font-family:var(--lx-serif)!important;font-weight:700!important;letter-spacing:-.01em!important;text-transform:none!important;
+}
+h1{font-size:clamp(30px,5.4vw,46px)!important;line-height:1.05!important;margin:14px 0 6px!important}
+h1 span{
+  background:linear-gradient(100deg,var(--lx-gold2),var(--lx-gold) 55%,color-mix(in srgb,var(--red) 70%,#000));
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;font-style:italic;
+}
+h2{font-size:24px!important;margin:28px 0 10px!important}
+.lead,.sub{font-size:14px!important;color:var(--muted)!important}
+
+/* small-caps eyebrow labels */
+th,.dhero .hstats span,.hedge small,.rjlogo small,.dchh small{
+  text-transform:uppercase;letter-spacing:.14em!important;font-size:10.5px!important;font-weight:700!important;
+}
+th{color:color-mix(in srgb,var(--red) 55%,var(--muted))!important}
+
+/* ---------- header ---------- */
+.rjhd{padding:18px 0 12px!important;border-bottom:1px solid var(--lx-hair);margin-bottom:14px}
+.rjlogo{gap:12px!important}
+.rjlogo svg{
+  width:44px!important;height:44px!important;padding:9px;border-radius:50%;
+  fill:var(--bg)!important;filter:none!important;
+  background:radial-gradient(circle at 30% 25%,var(--lx-gold2),var(--lx-gold) 60%,color-mix(in srgb,var(--red) 60%,#000));
+  box-shadow:0 0 0 1px var(--lx-hair),0 6px 18px -6px color-mix(in srgb,var(--red) 60%,transparent);
+}
+.rjlogo b{font-family:var(--lx-serif);font-style:normal!important;font-weight:700!important;font-size:24px!important;letter-spacing:.04em!important;color:var(--fg)}
+.rjlogo small{color:var(--lx-gold)!important;margin-top:5px!important;letter-spacing:.38em!important;font-size:9px!important}
+.rji{border-radius:50%!important;border:1px solid transparent}
+.rji:hover{background:var(--lx-gold-soft)!important;border-color:var(--lx-hair)}
+.rjcta{
+  border:1px solid var(--lx-gold)!important;color:var(--lx-gold2)!important;background:transparent;
+  letter-spacing:.12em;text-transform:uppercase;font-size:11px!important;padding:8px 14px!important;
+}
+.rjcta:hover{background:var(--lx-gold-soft)}
+
+/* sport switch: one segmented control instead of three big pills */
+.rjchips{
+  gap:4px!important;padding:4px!important;margin:0 0 18px;border-radius:999px;
+  background:var(--card);border:1px solid var(--lx-hair);overflow:visible!important;
+}
+.rjchips button{
+  min-width:0!important;padding:10px 12px!important;border:0!important;background:transparent!important;box-shadow:none!important;
+  font-size:13px!important;font-weight:800!important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)!important;
+}
+.rjchips button svg{width:18px!important;height:18px!important;color:currentColor!important}
+.rjchips button.on{
+  color:var(--bg)!important;
+  background:linear-gradient(180deg,var(--lx-gold2),var(--lx-gold))!important;
+  box-shadow:0 6px 18px -8px color-mix(in srgb,var(--red) 80%,transparent)!important;
+}
+.rjchips button.on svg{color:var(--bg)!important}
+
+/* ---------- cards ---------- */
+.pc,.simbox,.chart,.tw,.leg,.zc,.tpc,.tkc,.tkbig,.trc,.mrow,.gm,.stat3 div,.empty,.dchk,.dash .dk,.pfh,.brief,.scorebox,.rjm-i{
+  border-radius:var(--lx-radius)!important;
+  border:1px solid var(--lx-hair)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--card) 100%,#fff 2%),var(--card))!important;
+  box-shadow:var(--lx-shadow)!important;
+}
+.dash{gap:18px!important}
+.dash .dk{padding:20px!important}
+.dash .dh{margin-bottom:14px!important}
+.dash .dh h3{font-size:22px!important}
+.dash .dh>svg{stroke:var(--lx-gold)!important}
+.dash .dh a,.dash .gcb{color:var(--lx-gold2)!important;font-size:12px!important;letter-spacing:.12em;text-transform:uppercase}
+.dstrip{color:var(--fg)!important}
+.dstrip .sep{background:var(--lx-hair)!important}
+
+/* feature play: gold-framed hero */
+.dhero{
+  padding:24px!important;border:1px solid color-mix(in srgb,var(--red) 55%,transparent)!important;
+  background:
+    radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--red) 18%,transparent),transparent 55%),
+    linear-gradient(160deg,var(--card2),var(--card) 60%)!important;
+}
+.dhero .hglow{display:none}
+.dhero .hbadge{
+  background:transparent!important;color:var(--lx-gold2)!important;border:1px solid var(--lx-hair);
+  border-radius:999px!important;letter-spacing:.16em!important;font-size:10.5px!important;text-transform:uppercase;padding:5px 12px!important;
+}
+.dhero .hbadge svg{fill:var(--lx-gold)!important}
+.dhero .hr h2{font-size:clamp(22px,4.2vw,30px)!important;margin:4px 0 2px!important;line-height:1.15}
+.dhero .hedge{
+  border:1px solid var(--lx-gold)!important;background:var(--lx-gold-soft)!important;box-shadow:none!important;border-radius:16px!important;padding:8px 14px!important;
+}
+.dhero .hedge b{color:var(--lx-gold2)!important;font-family:var(--lx-serif);font-size:26px!important}
+.dhero .hstats{border-top:1px solid var(--lx-hair)!important;padding-top:14px!important;margin-top:4px}
+.dhero .hstats div{border-left:1px solid var(--lx-hair)!important}
+.dhero .hstats b{font-size:20px!important;font-weight:800!important}
+.pav{border-color:var(--lx-hair)!important;background:var(--card2)!important;color:var(--lx-gold2)!important;font-family:var(--lx-serif)}
+.pav.big{border:2px solid var(--lx-gold)!important;box-shadow:0 0 0 4px var(--lx-gold-soft)!important}
+.pfh{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--red) 16%,transparent),transparent 60%),var(--card)!important}
+
+/* checklist */
+.dchk{padding:18px 18px 8px!important}
+.dchh b{font-size:21px!important}
+.dci{border-color:var(--lx-hair)!important}
+.dct{border:1px solid var(--lx-gold)!important;background:transparent!important;color:var(--lx-gold2)!important;font-family:var(--lx-serif)}
+.dci.done .dct{background:var(--lx-gold)!important;color:var(--bg)!important}
+
+/* tables */
+table{border-collapse:separate;border-spacing:0}
+td{border-color:var(--lx-hair)!important}
+tr:hover td,.dtab tr[data-open]:hover td,.ptab tr:hover td{background:var(--lx-gold-soft)!important}
+.ptab td:first-child{background:var(--card)!important}
+
+/* ---------- controls ---------- */
+.btn,.cta,.aifab{
+  background:linear-gradient(180deg,var(--lx-gold2),var(--lx-gold))!important;color:var(--bg)!important;
+  border:0!important;border-radius:999px!important;font-weight:800!important;letter-spacing:.06em;
+  box-shadow:0 10px 24px -12px color-mix(in srgb,var(--red) 90%,transparent)!important;
+}
+.btn.alt{background:transparent!important;color:var(--fg)!important;border:1px solid var(--lx-hair)!important;box-shadow:none!important}
+.aifab svg{fill:var(--bg)!important}
+.mk,.seg,.fchip,.snb{border-radius:999px!important;border-color:var(--lx-hair)!important}
+.mk.on,.seg.on,.fchip.on,.snb.on{
+  background:linear-gradient(180deg,var(--lx-gold2),var(--lx-gold))!important;border-color:var(--lx-gold)!important;color:var(--bg)!important;
+}
+.lc-tabs button.on{background:var(--lx-gold-soft)!important}
+.lc-g.on{box-shadow:0 0 0 1px var(--lx-gold)!important}
+.lo-warn{background:var(--lx-gold-soft)!important;border-color:var(--lx-hair)!important}
+.prsh,.pfadd,.gcb{border-color:var(--lx-hair)!important;color:var(--lx-gold2)!important}
+.mir{border-left-color:var(--lx-gold)!important}
+input,select,textarea{border-radius:12px!important;border-color:var(--lx-hair)!important;background:var(--card2)!important;color:var(--fg)!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lx-gold)!important;box-shadow:0 0 0 3px var(--lx-gold-soft)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--lx-gold)!important;outline-offset:2px}
+.subnav{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;border-bottom:1px solid var(--lx-hair)}
+
+/* scoreboard tiles */
+.sb .sc,.scbox,.sct{border-color:var(--lx-hair)!important}
+
+/* game sim card (was navy) */
+.gscard{background:linear-gradient(180deg,var(--card2),var(--card))!important;border-color:var(--lx-hair)!important;color:var(--fg)!important}
+.gsclk,.gslast,.gsspd{background:var(--card2)!important;border-color:var(--lx-hair)!important;color:var(--fg)!important}
+.gsplay{background:var(--lx-gold)!important;color:var(--bg)!important}
+.gsmid small,.gsclk small,.gswp small{color:var(--muted)!important}
+
+/* ---------- phone: floating gold-trim dock ---------- */
+.rjbar{
+  left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  border:1px solid var(--lx-hair)!important;border-radius:26px!important;
+  background:color-mix(in srgb,var(--card) 86%,transparent)!important;backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:0 18px 40px -14px rgba(0,0,0,.8)!important;padding:6px!important;
+}
+.rjbar button{position:relative;border-radius:20px!important;min-height:54px!important;font-size:10px!important;letter-spacing:.12em!important}
+.rjbar button.on{color:var(--lx-gold2)!important;background:var(--lx-gold-soft)!important}
+.rjbar button.on::before{
+  content:""!important;top:auto!important;bottom:5px!important;left:50%!important;right:auto!important;
+  width:5px!important;height:5px!important;border-radius:50%!important;transform:translateX(-50%);
+  background:var(--lx-gold)!important;box-shadow:0 0 8px var(--lx-gold)!important;
+}
+.aifab{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+.rjm-sheet{border-radius:26px 26px 0 0!important;border-top:1px solid var(--lx-hair)!important}
+.rjm-i svg{stroke:var(--lx-gold)!important}
+.rjm-i.on{border-color:var(--lx-gold)!important}
+
+/* ---------- desktop: top bar + left rail ---------- */
+@media (min-width:1000px){
+  body{padding-top:var(--lx-top)!important;padding-left:calc(var(--lx-rail) + 36px)!important;padding-right:36px!important}
+  .w{max-width:1240px!important}
+
+  /* full-width top bar */
+  .rjhd{
+    position:fixed;top:0;left:0;right:0;z-index:40;height:var(--lx-top);margin:0!important;
+    padding:0 32px!important;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);
+  }
+  /* sport switch sits in the middle of the top bar */
+  .rjchips{
+    position:fixed;z-index:41;top:16px;left:50%;transform:translateX(-50%);
+    width:360px;margin:0!important;
+  }
+  /* page nav becomes a vertical rail */
+  .rjtop{
+    position:fixed!important;top:var(--lx-top)!important;left:0;bottom:0;width:var(--lx-rail);z-index:35;
+    display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:2px!important;
+    margin:0!important;padding:24px 16px!important;
+    background:color-mix(in srgb,var(--card) 70%,var(--bg))!important;backdrop-filter:none!important;
+    border-bottom:0!important;border-right:1px solid var(--lx-hair);
+  }
+  .rjtop::before{
+    content:"Navigate";display:block;padding:0 14px 10px;
+    font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--lx-gold);
+  }
+  .rjtop button{
+    text-align:left;width:100%;position:relative;
+    padding:12px 14px!important;border-radius:14px!important;font-size:14.5px!important;font-weight:700!important;color:var(--muted)!important;
+  }
+  .rjtop button:hover{color:var(--fg)!important;background:var(--lx-gold-soft)!important}
+  .rjtop button.on{
+    color:var(--lx-gold2)!important;
+    background:linear-gradient(90deg,var(--lx-gold-soft),transparent)!important;
+  }
+  .rjtop button.on::before{
+    content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--lx-gold);
+  }
+  .rjtop::after{
+    content:"Research and entertainment only.";margin-top:auto;padding:14px;
+    font-size:11px;color:var(--muted);border-top:1px solid var(--lx-hair);
+  }
+  .subnav{top:var(--lx-top)!important}
+
+  /* home dashboard: two-column board, hero across the top */
+  .dash{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .dash>.dstrip,.dash>.dhero{grid-column:1/-1}
+  .dash>section.dk:first-of-type{grid-column:1/-1}
+  .dchkw{max-width:none}
+  .dchk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 10px;padding:20px!important}
+  .dchk .dchh{grid-column:1/-1;margin-bottom:12px!important}
+  .dchk .dci{flex-direction:column;align-items:flex-start!important;gap:10px!important;border:0!important;border-left:1px solid var(--lx-hair)!important;padding:4px 14px 8px!important}
+  .dchk .dci:nth-child(2){border-left:0!important;padding-left:0!important}
+
+  .aifab{bottom:24px!important;right:32px!important}
+}
+
+/* ---------- light theme (Settings > Light) ---------- */
+:root[data-theme="light"]{--lx-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 30px -18px rgba(60,45,10,.35)}
+:root[data-theme="light"] .rjchips button.on,
+:root[data-theme="light"] .btn,:root[data-theme="light"] .aifab,:root[data-theme="light"] .mk.on{color:#fff!important}
+
+@media (prefers-reduced-motion:no-preference){
+  .dash .dk,.pc,.rjtop button,.rjbar button,.rjchips button{transition:background .18s,border-color .18s,color .18s,transform .18s}
+  button.dk:hover,.trc:hover,.pc:hover{transform:translateY(-1px)}
+}
+
+/* phone header: keep the wordmark on one line */
+@media (max-width:999px){
+  .rjlogo b{font-size:21px!important}
+  .rjlogo small{white-space:nowrap;letter-spacing:.24em!important;font-size:8.5px!important}
+  .rjlogo svg{width:40px!important;height:40px!important;padding:8px}
+  .rjcta{padding:7px 11px!important;font-size:10px!important}
+}
+@media (max-width:400px){.rjcta{display:none!important}}
+
+/* section headings: ivory serif with a short gold rule */
+h2{color:var(--fg)!important;border-bottom:0!important;padding-bottom:0!important}
+h2::after{content:"";display:block;width:36px;height:2px;margin-top:10px;border-radius:2px;background:var(--lx-gold)}
+.dhero h2::after,.dash h2::after{display:none}
