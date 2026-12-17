@@ -1083,9 +1083,11 @@ table.gsbx td,table.gsbx th{padding:7px 5px;font-size:13px}
 .dkb{display:inline-block;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:inherit;text-decoration:none;font-weight:600}
 a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-size:11px}.dkp small{opacity:.5;margin-left:auto}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="nightdesk.css?v=1">
 <script src="nightdesk.js?v=1" defer></script>
+<link rel="stylesheet" href="classic.css?v=1">
+<script src="classic.js?v=1" defer></script>
 <div class="w">
 <div class="top"><div class="tl"><button type="button" id="menubtn" class="menu" hidden aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="pardot" id="pardot" hidden></i></button><div class="brand">RJ2KL7TCH</div></div><select id="sportsel" class="sportsel" aria-label="Sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option></select><div class="tr"><a class="cta" href="https://dubclub.win/af/afl-bgmtj/" target="_blank" rel="noopener">Join <span class="lg">the </span>Discord</a><button type="button" class="gearbtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
 
@@ -1944,14 +1946,15 @@ const THEMES=[["RJ2KLTCH Terminal", "#050B14", "#101C2C", "#0B1422", "#FFFFFF", 
 const LIGHT=['Light','#f7f3ea','#fffdf8','#f1ebdd','#16130d','#6b6354','#e2d8c3','#a8801c','#12804a','#8a6a1f'];
 const LUXE=['RJ2KLTCH Luxe','#08080a','#121115','#1a181d','#f6f1e7','#a39b8b','#2a2620','#d4af37','#5cc98a','#e8cf8a'];
 const NIGHT=['RJ2KLTCH Night desk','#141415','#19191b','#232325','#ededed','#a1a1a6','#2a2a2d','#4cc38a','#4cc38a','#a1a1a6'];
-const ALL=THEMES.concat([LIGHT,LUXE,NIGHT]);
+const CLASSIC=['RJ2KLTCH Classic','#060a17','#0c1328','#131c38','#f3f6ff','#8d97b5','#1b2547','#2f7bff','#22c55e','#2f7bff'];
+const ALL=THEMES.concat([LIGHT,LUXE,NIGHT,CLASSIC]);
 const TK=['--bg','--card','--card2','--fg','--muted','--line','--red','--g','--blue'];
 XT.theme=i=>{const t=ALL[i]||ALL[0],r=document.documentElement;r.setAttribute('data-theme',t===LIGHT?'light':'dark');TK.forEach((k,j)=>r.style.setProperty(k,t[j+1]));r.style.colorScheme=t===LIGHT?'light':'dark';
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t[1]};
 const SB=THEMES.findIndex(t=>t[0]==='RJ2KLTCH Terminal');
 const LX=ALL.indexOf(LUXE);
-const ND=ALL.indexOf(NIGHT);
-XT.themeIdx=()=>{try{if(!localStorage.getItem('skin_v5')){['skin_v3','skin_v4','skin_v5'].forEach(k=>localStorage.setItem(k,'1'));localStorage.setItem('theme_idx',String(ND));return ND}const v=parseInt(localStorage.getItem('theme_idx'));return v>=0&&v<ALL.length?v:ND}catch(e){return ND}};
+const ND=ALL.indexOf(CLASSIC);
+XT.themeIdx=()=>{try{if(!localStorage.getItem('skin_v6')){['skin_v3','skin_v4','skin_v5','skin_v6'].forEach(k=>localStorage.setItem(k,'1'));localStorage.setItem('theme_idx',String(ND));return ND}const v=parseInt(localStorage.getItem('theme_idx'));return v>=0&&v<ALL.length?v:ND}catch(e){return ND}};
 XT.theme(XT.themeIdx());
 XT.renderSet=()=>{const cur=XT.themeIdx();$('setout').innerHTML=`<div class="thgrid">${ALL.map((t,i)=>`<button type="button" class="thb${i===cur?' on':''}" data-th="${i}" aria-pressed="${i===cur}" style="background:${t[1]};border-color:${i===cur?t[7]:t[6]};color:${t[4]}"><span class="thp"><i style="background:${t[2]};border:1px solid ${t[6]}"></i><i style="background:${t[7]}"></i><i style="background:${t[8]}"></i><i style="background:${t[9]}"></i></span><b>${i+1}. ${t[0]}</b>${i===cur?'<em style="color:'+t[7]+'">Selected</em>':''}</button>`).join('')}</div>`;
   $('setout').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{const i=+b.dataset.th;try{localStorage.setItem('theme_idx',i)}catch(e){}XT.theme(i);XT.renderSet()})};
