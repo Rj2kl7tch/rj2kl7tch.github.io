@@ -1,0 +1,238 @@
+/* =====================================================================
+   RJ2KLTCH Classic dashboard
+   Navy surfaces, electric blue for active things, green for money.
+   Loaded after nightdesk.css and reuses its side menu layout.
+   ===================================================================== */
+:root{
+  --cd-blue:#2f7bff;--cd-blue2:#5b9bff;--cd-up:#22c55e;--cd-dn:#ef4444;--cd-gold:#f5b742;--cd-purple:#7c4dff;
+  --cd-line:color-mix(in srgb,var(--cd-blue) 22%,transparent);
+  --cd-card:linear-gradient(180deg,color-mix(in srgb,var(--card) 100%,#1b2a55 0%),var(--card));
+  --nd-acc:var(--cd-up);
+}
+html,body{font-family:'Geist',system-ui,-apple-system,sans-serif!important}
+body{background:radial-gradient(1200px 600px at 70% -10%,color-mix(in srgb,var(--cd-blue) 10%,transparent),transparent 60%),var(--bg)!important;background-attachment:fixed!important}
+
+/* hide the original home blocks; .cd replaces them */
+body.has-cd .page.hasdash>.dash,body.has-cd .page.hasdash>.dchkw,body.has-cd .page.hasdash>h2.dmore{display:none!important}
+
+/* ---------- side menu ---------- */
+.rjlogo b{font:800 20px/1 'Geist',sans-serif!important;font-style:italic!important;letter-spacing:-.01em!important}
+.rjlogo small{display:block!important;font:500 10px/1.2 'Geist',sans-serif!important;color:var(--muted)!important;margin-top:3px;letter-spacing:.06em!important;text-transform:uppercase!important}
+.rjlogo span{display:flex!important;flex-direction:column}
+.rjlogo svg{background:var(--cd-blue)!important;fill:#fff!important;width:24px!important;height:24px!important;padding:3px!important;border-radius:7px!important}
+.rjchips{background:color-mix(in srgb,var(--card) 80%,transparent)!important;border-color:var(--cd-line)!important}
+.rjchips button.on{background:var(--cd-blue)!important;color:#fff!important}
+.rjtop button.on{background:linear-gradient(90deg,var(--cd-blue),color-mix(in srgb,var(--cd-blue) 70%,#1b3a8f))!important;color:#fff!important;box-shadow:0 6px 20px -8px color-mix(in srgb,var(--cd-blue) 80%,transparent)!important}
+.rjtop button.on svg{stroke:#fff!important}
+.rjtop button{font-weight:500!important}
+#cdpromo{display:none}
+@media (min-width:1000px){
+  body::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 60%,#000),var(--bg))!important;border-right:1px solid var(--cd-line)!important}
+  .rjlogo{top:16px!important}
+  .rjtop::before{content:"Menu"!important}
+  .rjtop::after{display:none!important}
+  #cdpromo{
+    display:flex;flex-direction:column;justify-content:flex-start;gap:6px;position:fixed;z-index:32;left:12px;bottom:16px;width:calc(var(--nd-side) - 24px);height:250px;
+    padding:18px 16px;border-radius:14px;border:1px solid var(--cd-line);text-decoration:none;color:#fff!important;text-align:center;
+    background:linear-gradient(180deg,rgba(6,10,23,.15),rgba(6,10,23,.0) 40%,rgba(6,10,23,.85)),url(assets/promo.jpg) center 30%/cover;
+    box-shadow:0 0 0 1px rgba(47,123,255,.08),0 12px 40px -16px rgba(47,123,255,.6)!important;
+  }
+  #cdpromo b{font:800 20px/1.15 'Geist',sans-serif;text-shadow:0 2px 10px rgba(0,0,0,.6)!important}
+  #cdpromo span{margin-top:auto;align-self:center;font:600 13px 'Geist',sans-serif;background:var(--cd-blue);padding:8px 14px;border-radius:9px}
+  @media (max-height:760px){#cdpromo{display:none}}
+
+  /* top bar: wide search on the left, icons and avatar on the right */
+  .rjhd{height:72px!important}
+  .rjic{width:100%;justify-content:flex-end}
+  .rjic [data-rj=search]{order:-1;margin-right:auto;width:min(520px,50%)!important;justify-content:flex-start!important;gap:10px;padding:0 14px!important;height:42px!important;border-radius:12px!important;
+    background:color-mix(in srgb,var(--card) 85%,transparent)!important;border:1px solid var(--cd-line)!important}
+  .rjic [data-rj=search]:hover{border-color:color-mix(in srgb,var(--cd-blue) 45%,transparent)!important}
+  .cd-sq{font:400 14px 'Geist',sans-serif;color:var(--muted)}
+}
+.cd-sq{display:none}
+@media (min-width:1000px){.cd-sq{display:inline}}
+.rjcta{background:var(--cd-blue)!important;border-color:transparent!important;color:#fff!important}
+.cd-me{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;margin-left:6px;text-decoration:none;font:700 13px 'Geist',sans-serif;color:#fff!important;
+  background:linear-gradient(135deg,#1d3c8a,var(--cd-blue));box-shadow:0 0 0 2px color-mix(in srgb,var(--cd-blue) 35%,transparent)!important}
+.rjdot{background:var(--cd-dn)!important;color:#fff!important}
+
+/* buttons pick up the blue */
+.btn,.cta,.aifab,.gsplay{background:var(--cd-blue)!important;color:#fff!important}
+.aifab svg{fill:#fff!important}
+.btn.alt{background:var(--card2)!important;color:var(--fg)!important}
+.mk.on,.seg.on,.fchip.on,.snb.on,.lc-tabs button.on{background:color-mix(in srgb,var(--cd-blue) 18%,var(--card))!important;border-color:color-mix(in srgb,var(--cd-blue) 55%,transparent)!important;color:#fff!important}
+.pc,.simbox,.chart,.tw,.leg,.zc,.tpc,.tkc,.tkbig,.trc,.mrow,.gm,.stat3 div,.empty,.pfh,.brief,.scorebox,.rjm-i,.gscard,.lc-g{border-color:var(--cd-line)!important}
+.rjbar{background:color-mix(in srgb,var(--bg) 85%,#000)!important;border-top-color:var(--cd-line)!important}
+.rjbar button.on{color:var(--cd-blue2)!important}
+.rjbar button.on svg{stroke:var(--cd-blue2)!important}
+
+/* ---------- dashboard grid ---------- */
+.cd{display:grid;gap:14px;margin:4px 0 28px;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"ban" "play" "chk" "bank" "trend" "sim" "qa" "res" "opp"}
+.cd-ban{grid-area:ban}.cd-chk{grid-area:chk}.cd-bank{grid-area:bank}.cd-play{grid-area:play}.cd-trend{grid-area:trend}.cd-sim{grid-area:sim}.cd-qa{grid-area:qa}.cd-res{grid-area:res}.cd-opp{grid-area:opp}
+@media (min-width:700px){
+  .cd{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"ban ban" "play play" "chk bank" "trend sim" "trend qa" "res opp"}
+}
+@media (min-width:1180px){
+  .cd{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"ban ban ban" "chk bank play" "trend sim res" "trend qa opp";align-items:stretch}
+}
+
+body .cd .cd-card{
+  position:relative;min-width:0;padding:18px 20px;border-radius:16px;border:1px solid var(--cd-line);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--cd-blue) 8%),var(--card) 70%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 30px -18px rgba(0,0,0,.8)!important;display:flex;flex-direction:column;
+}
+.cd ul{list-style:none;margin:0;padding:0}
+.cd button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.cd .up{color:var(--cd-up)!important}.cd .dn{color:var(--cd-dn)!important}
+.cd svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cd-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cd-h h3{margin:0!important;font:700 17px/22px 'Geist',sans-serif!important;color:var(--fg)}
+.cd-hi{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;flex:none;background:color-mix(in srgb,var(--cd-blue) 16%,transparent);color:var(--cd-blue2)}
+.cd-hi svg{width:16px;height:16px}
+.cd-hi.gold{background:color-mix(in srgb,var(--cd-gold) 15%,transparent);color:var(--cd-gold)}
+.cd-hi.fire{background:color-mix(in srgb,#ff6a3d 16%,transparent);color:#ff7a45}
+.cd-hi.red{background:color-mix(in srgb,var(--cd-dn) 15%,transparent);color:#ff6b6b}
+.cd-more{margin-left:auto;display:inline-flex;align-items:center;gap:4px;color:var(--cd-blue2)!important;font:500 13px 'Geist',sans-serif;text-decoration:none;white-space:nowrap}
+.cd-more svg,.cd-all svg,.cd-go svg{width:14px;height:14px}
+.cd-cnt{margin-left:auto;font:600 15px 'Geist Mono',monospace;color:var(--cd-blue2)}
+.cd-h .cd-cnt+.cd-more{margin-left:12px}
+.cd-note{margin:auto 0 0;padding-top:10px;color:var(--muted);font-size:12px;line-height:16px}
+.cd-all{margin-top:auto;padding-top:12px;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--muted)!important;font-size:13px;text-decoration:none}
+.cd-all:hover{color:var(--fg)!important}
+.cd-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cd-kpi small{display:block;color:var(--muted);font-size:12px}
+.cd-kpi b{font:600 16px/22px 'Geist Mono',monospace}
+
+/* banner */
+body .cd .cd-ban{
+  position:relative;overflow:hidden;min-height:200px;border-radius:18px;border:1px solid color-mix(in srgb,var(--cd-blue) 40%,transparent);
+  background:linear-gradient(90deg,rgba(5,9,22,.92) 0%,rgba(5,9,22,.55) 38%,rgba(5,9,22,0) 62%),url(assets/banner.jpg) right 30%/cover,#060a17!important;
+  box-shadow:0 0 0 1px rgba(47,123,255,.08),0 18px 50px -24px rgba(47,123,255,.7)!important;display:flex;align-items:center;
+}
+.cd-bant{padding:28px 32px;max-width:62%}
+body .cd .cd-ban h1{margin:0!important;font:900 clamp(44px,6.2vw,84px)/.95 'Geist',sans-serif!important;font-style:italic!important;letter-spacing:-.03em!important;color:#fff!important;
+  text-shadow:0 0 30px rgba(47,123,255,.45),0 4px 0 rgba(0,0,0,.35)!important;-webkit-text-stroke:1px rgba(255,255,255,.2)}
+body .cd .cd-ban h1 span{color:var(--cd-blue2)!important;background:none!important}
+body .cd .cd-ban p{margin:10px 0 0!important;font:700 clamp(15px,1.6vw,21px)/1.3 'Geist',sans-serif!important;font-style:italic!important;color:#e9efff!important;text-shadow:0 2px 12px rgba(0,0,0,.7)!important}
+
+/* checklist */
+.cd-chk ul{display:flex;flex-direction:column;gap:4px}
+.cd-chk li{display:flex;align-items:center;gap:12px}
+.cd-ck{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%!important;border:2px solid color-mix(in srgb,var(--fg) 40%,transparent)!important}
+.cd-chk li.on .cd-ck{background:var(--cd-up)!important;border-color:var(--cd-up)!important;color:#05210f}
+.cd-ck svg{width:14px;height:14px;stroke-width:3}
+.cd-cg{flex:1;min-width:0;padding:6px 0!important;display:flex;flex-direction:column}
+.cd-cg b{font:500 15px/20px 'Geist',sans-serif;color:var(--fg)}
+.cd-cg small{color:var(--muted);font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-chk li.on .cd-cg small{display:none}
+
+/* bankroll */
+.cd-bkv{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cd-bkv b{font:700 34px/40px 'Geist',sans-serif;letter-spacing:-.02em!important;color:var(--fg)}
+.cd-bkv span{font:600 15px 'Geist Mono',monospace}
+.cd-bkc{height:70px;margin:8px 0 12px}
+.cd-spark{display:block;width:100%;height:100%;overflow:visible}
+.cd-stroke{stroke:var(--cd-up);stroke-width:2.2;fill:none;vector-effect:non-scaling-stroke}
+.cd-fill{fill:color-mix(in srgb,var(--cd-up) 18%,transparent);stroke:none}
+.cd-ln{stroke:color-mix(in srgb,var(--fg) 30%,transparent);stroke-dasharray:3 3;stroke-width:1;vector-effect:non-scaling-stroke}
+
+/* today's play */
+body .cd .cd-play{overflow:hidden;border-color:color-mix(in srgb,var(--cd-purple) 55%,transparent);
+  background:radial-gradient(120% 90% at 100% 100%,color-mix(in srgb,var(--cd-purple) 40%,transparent),transparent 60%),linear-gradient(160deg,#1a1240,#0e0f2a 70%)!important;
+  box-shadow:0 14px 40px -20px rgba(124,77,255,.8)!important}
+.cd-play .cd-hi.gold{background:var(--cd-purple);color:#fff}
+.cd-play .cd-more{color:#c9b8ff!important}
+.cd-pl{position:relative;flex:1;display:flex;flex-direction:column;gap:14px;padding-right:96px}
+.cd-plt{display:flex;align-items:flex-start;gap:10px}
+.cd-plt>div{display:flex;flex-direction:column;min-width:0}
+.cd-plt b{font:700 18px/23px 'Geist',sans-serif;color:#fff}
+.cd-lg{flex:none;display:inline-grid;place-items:center;height:22px;padding:0 6px;margin-top:2px;border-radius:6px;font:700 10px 'Geist Mono',monospace;color:#fff;background:#c8102e}
+.cd-lg.sm{height:20px;margin:0}
+.cd-play .cd-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cd-play .cd-kpi b{color:#fff}
+.cd-odds{flex:none;margin-left:auto;padding:4px 10px;border-radius:9px;font:600 14px 'Geist Mono',monospace;color:#fff;background:color-mix(in srgb,var(--fg) 10%,transparent);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.cd-play .cd-odds{background:var(--cd-purple);border-color:transparent}
+body .cd .pav.cd-big{position:absolute;right:-6px;bottom:-4px;width:88px!important;height:88px!important;border-radius:50%!important;font-size:22px!important;border:2px solid color-mix(in srgb,var(--cd-purple) 70%,#fff)!important;overflow:hidden}
+.cd .pav img{width:100%;height:100%;object-fit:cover}
+.cd-go{margin-top:14px;display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;border-radius:11px!important;text-decoration:none;
+  font:600 14px 'Geist',sans-serif!important;color:#fff!important;background:linear-gradient(90deg,#6d3cff,#8b5cff)!important;text-align:center!important}
+
+/* trending */
+.cd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;margin:0 0 10px;border-radius:10px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--cd-line)}
+.cd-tabs button{height:28px;border-radius:7px!important;text-align:center!important;font:600 12px 'Geist',sans-serif!important;color:var(--muted)!important}
+.cd-tabs button.on{background:var(--cd-blue)!important;color:#fff!important}
+.cd-trend li+li{border-top:1px solid var(--cd-line)}
+.cd-trend li button,.cd-opp li button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0!important}
+.cd-trend .pav{width:38px!important;height:38px!important;border-radius:50%!important;flex:none;overflow:hidden}
+.cd-tn{display:flex;flex-direction:column;min-width:0;flex:1}
+.cd-tn b{font:600 14px/19px 'Geist',sans-serif;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-tn small{color:var(--muted);font-size:12px}
+.cd-trend .cd-odds{margin-left:0}
+.cd-trend .cd-spark{width:92px;height:32px;flex:none}
+
+/* game sim */
+.cd-live{margin-left:auto;padding:2px 8px;border-radius:6px;font:700 11px 'Geist',sans-serif;color:#05210f;background:var(--cd-up)}
+.cd-sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:14px}
+.cd-st{display:flex;align-items:center;gap:10px}.cd-st.r{justify-content:flex-end;text-align:right}
+.cd-st span{display:flex;flex-direction:column}.cd-st b{font:700 16px 'Geist',sans-serif}.cd-st em{font:700 26px/1 'Geist Mono',monospace;color:var(--fg)}
+.cd-tm{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;font:700 11px 'Geist',sans-serif;color:#fff;overflow:hidden}
+.cd-sm{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cd-clk{font:600 15px 'Geist Mono',monospace;color:var(--fg)}.cd-sm small{color:var(--muted);font-size:12px}
+.cd-wp small{display:block;text-align:center;color:var(--muted);font-size:12px;margin-bottom:6px}
+.cd-bar{position:relative;display:flex;height:22px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.cd-bar i{display:flex;align-items:center;padding-left:10px;font:600 12px 'Geist Mono',monospace;font-style:normal!important;color:#fff;background:linear-gradient(90deg,#1d5bff,var(--cd-blue2))}
+.cd-bar span{margin-left:auto;padding-right:10px;align-self:center;font:600 12px 'Geist Mono',monospace;color:var(--fg)}
+.cd-run{margin:14px auto 0;display:inline-flex!important;align-items:center;gap:8px;height:36px;padding:0 14px!important;border-radius:10px!important;font:600 13px 'Geist',sans-serif!important;
+  background:color-mix(in srgb,var(--fg) 8%,transparent)!important;border:1px solid var(--cd-line)!important}
+.cd-run svg{width:16px;height:16px}
+
+/* quick actions */
+.cd-qg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cd-qg button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:10px 6px!important;border-radius:12px!important;text-align:center!important;
+  background:color-mix(in srgb,var(--cd-blue) 9%,var(--card))!important;border:1px solid var(--cd-line)!important;font:500 12px/15px 'Geist',sans-serif!important}
+.cd-qg button:hover{border-color:color-mix(in srgb,var(--cd-blue) 55%,transparent)!important}
+.cd-qg svg{width:22px;height:22px;color:var(--cd-blue2)}
+
+/* results + opportunities */
+.cd-res li,.cd-opp li{border-top:1px solid var(--cd-line)}.cd-res li:first-child,.cd-opp li:first-child{border-top:0}
+.cd-res li{display:flex;align-items:center;gap:10px;padding:9px 0}
+.cd-ri{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none}
+.cd-ri svg{width:12px;height:12px;stroke-width:3}
+.cd-ri.w{background:var(--cd-up);color:#05210f}.cd-ri.l{background:var(--cd-dn);color:#fff}
+.cd-rn{flex:1;min-width:0;font:500 13px/18px 'Geist',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg)}
+.cd-ro{font:500 13px 'Geist Mono',monospace;color:var(--muted)}
+.cd-res b{min-width:52px;text-align:right;font:600 13px 'Geist Mono',monospace}
+.cd-opp li button{padding:9px 0!important;gap:10px}
+.cd-edge{font:600 12px 'Geist Mono',monospace;color:var(--cd-up)}
+.cd-opp .cd-ro{min-width:44px;text-align:right;color:#c9b8ff}
+
+@media (prefers-reduced-motion:no-preference){
+  .cd-trend li button,.cd-opp li button,.cd-qg button,.cd-go,.cd-run{transition:background-color .15s,border-color .15s,transform .15s}
+  .cd-qg button:active,.cd-go:active,.cd-run:active{transform:scale(.98)}
+}
+@media (max-width:699px){
+  body .cd .cd-ban{min-height:170px;background:linear-gradient(90deg,rgba(5,9,22,.9),rgba(5,9,22,.35) 60%,rgba(5,9,22,0)),url(assets/banner.jpg) 72% 30%/cover,#060a17!important}
+  .cd-bant{padding:20px;max-width:75%}
+  .cd-qg{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cd-qg button{min-height:76px;font-size:11px!important}
+}
+
+/* fixes after first render */
+.cd .plink{text-decoration:none!important;border-bottom:0!important;background-image:none!important}
+@media (min-width:1000px){.rjic [data-rj=search]{display:flex!important;flex-direction:row!important;align-items:center!important}}
+.cd-tm{font-size:0!important;color:transparent!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)!important}
+.cd-qa .cd-qg{margin:auto 0}
+@media (max-width:999px){
+  .rjlogo small{display:none!important}
+  .cd-me{width:32px;height:32px;font-size:12px}
+}
+@media (max-width:699px){
+  body .cd .cd-ban{min-height:150px;background:linear-gradient(90deg,rgba(5,9,22,.95) 0%,rgba(5,9,22,.7) 50%,rgba(5,9,22,0) 80%),url(assets/banner.jpg) 80% 25%/cover,#060a17!important}
+  body .cd .cd-ban h1{font-size:38px!important}
+  body .cd .cd-ban p{font-size:14px!important;max-width:200px}
+  .cd-bant{padding:18px;max-width:70%}
+  .cd-pl{padding-right:0}
+  .cd-plt b{font-size:17px}
+  body .cd .pav.cd-big{width:60px!important;height:60px!important;font-size:16px!important;right:0;bottom:0}
+}
