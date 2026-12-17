@@ -1,0 +1,23 @@
+/* RJ2KLTCH Night desk: side-menu icons + home section tags for the layout */
+(function(){
+  var KEYS=[['top opportunities','top'],['game center','games'],['matchup','match'],['trending','trend'],['research feed','feed']];
+  function icons(){
+    var top=document.getElementById('rjtop');if(!top)return;
+    top.querySelectorAll('button[data-g]').forEach(function(b){
+      if(b.querySelector('svg'))return;
+      var src=document.querySelector('#rjbar [data-g="'+b.dataset.g+'"] svg,#rjmore [data-g="'+b.dataset.g+'"] svg');
+      if(src){var s=src.cloneNode(true);s.setAttribute('aria-hidden','true');b.insertBefore(s,b.firstChild)}
+    });
+  }
+  function tag(){
+    document.querySelectorAll('.dash>section.dk').forEach(function(s){
+      if(s.dataset.nd)return;var h=s.querySelector('h3');if(!h)return;var t=h.textContent.trim().toLowerCase();
+      for(var i=0;i<KEYS.length;i++)if(t.indexOf(KEYS[i][0])===0){s.dataset.nd=KEYS[i][1];break}
+    });
+  }
+  function run(){icons();tag()}
+  var pending=false;
+  new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})})
+    .observe(document.body,{childList:true,subtree:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();

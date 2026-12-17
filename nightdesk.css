@@ -1,0 +1,224 @@
+/* =====================================================================
+   RJ2KLTCH Night desk
+   Graphite surfaces, hairline borders, one green accent for edges.
+   Loaded after the main <style> block, so it wins ties. Colors come from
+   the theme tokens XT.theme() sets, so Settings > theme still works.
+   ===================================================================== */
+
+:root{
+  --nd-deep:color-mix(in srgb,var(--bg) 70%,#000);
+  --nd-raised:var(--card2);
+  --nd-hair:color-mix(in srgb,var(--fg) 8%,transparent);
+  --nd-hair2:color-mix(in srgb,var(--fg) 12%,transparent);
+  --nd-t2:var(--muted);
+  --nd-t3:color-mix(in srgb,var(--muted) 82%,var(--bg));
+  --nd-acc:var(--red);
+  --nd-side:248px;
+  --nd-ease:cubic-bezier(.22,1,.36,1);
+  --mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --neg:#e5484d;
+  /* old hard-coded dashboard palette follows the active theme */
+  --rk-bg:var(--bg);--rk-2:var(--card2);--rk-card:var(--card);
+  --rk-o:var(--nd-acc);--rk-b:var(--fg);--rk-g:var(--g);--rk-r:var(--neg);
+  --rk-t:var(--fg);--rk-m:var(--muted);--rk-line:var(--nd-hair);
+  --acc:var(--nd-acc);--info:var(--muted);
+}
+:root[data-theme="light"]{--nd-deep:color-mix(in srgb,var(--bg) 94%,#000);--neg:#dc2626}
+
+/* ---------- base: quiet type, no effects ---------- */
+html,body{font-family:'Geist',system-ui,-apple-system,sans-serif!important}
+body{background:var(--bg)!important;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+body *{letter-spacing:normal!important;font-style:normal!important;text-transform:none!important}
+body *:not(svg):not(svg *){text-shadow:none!important;box-shadow:none!important}
+body svg:not(.bars){filter:none!important}
+.hglow,.lh-bar i:after{display:none!important}
+a{color:var(--fg)}
+::selection{background:color-mix(in srgb,var(--nd-acc) 30%,transparent)}
+h1{font:500 28px/36px 'Geist',system-ui,sans-serif!important;margin:8px 0 4px!important}
+h1 span{color:var(--fg)!important;background:none!important}
+h2{font:500 17px/24px 'Geist',system-ui,sans-serif!important;color:var(--fg)!important;border:0!important;padding:0!important;margin:32px 0 8px!important}
+h3,h4{font-weight:500!important}
+.lead,.sub,.note{color:var(--nd-t2)!important;font-size:13px!important}
+b,strong,th{font-weight:500!important}
+.num,td,.hstats b,.hedge b,.kpi b,.prl,.odds,.sc{font-variant-numeric:tabular-nums}
+.hstats b,.hedge b,td.r,.dtab td,.ptab td,.prl{font-family:var(--mono)!important}
+
+/* ---------- surfaces ---------- */
+.pc,.simbox,.chart,.tw,.leg,.zc,.tpc,.tkc,.tkbig,.trc,.mrow,.gm,.stat3 div,.empty,.dchk,.dash .dk,.pfh,.brief,.scorebox,.rjm-i,.gscard,.lc-g{
+  background:var(--card)!important;background-image:none!important;
+  border:1px solid var(--nd-hair)!important;border-radius:14px!important;
+}
+.trc,.lc-g,.gm,.rjm-i,.leg,.mrow{border-radius:12px!important}
+.dash{gap:12px!important}
+.dash .dk{padding:20px 24px!important}
+.dash .dh{margin-bottom:16px!important;gap:10px!important}
+.dash .dh h3{font:500 15px/20px 'Geist',sans-serif!important;margin:0!important}
+.dash .dh>svg{width:16px!important;height:16px!important;stroke:var(--nd-t3)!important;stroke-width:1.5!important}
+.dash .dh a,.dash .gcb{color:var(--nd-t2)!important;font-size:13px!important;font-weight:500!important}
+.dash .dh a:hover{color:var(--fg)!important}
+.dash .dnote,.dash .dsub{color:var(--nd-t3)!important;font-size:12px!important}
+
+/* status strip */
+.dstrip{padding:12px 20px!important;color:var(--nd-t2)!important;font-size:13px!important}
+.dstrip .lvb{color:var(--fg)!important;font-weight:500!important}
+.dstrip .lvb i{width:6px!important;height:6px!important;background:var(--g)!important}
+.dstrip .sep{background:var(--nd-hair2)!important}
+
+/* top edge card */
+.dhero{padding:24px!important;border-color:var(--nd-hair)!important}
+.dhero .hbadge{background:none!important;color:var(--nd-t3)!important;padding:0!important;font:400 12px var(--mono)!important;border:0!important}
+.dhero .hbadge svg{display:none!important}
+.dhero .hr h2{font:500 20px/28px 'Geist',sans-serif!important;margin:0!important}
+.dhero .hsub{color:var(--nd-t2)!important;font-size:13px!important}
+.dhero .hedge{border:0!important;background:none!important;padding:0!important;text-align:right}
+.dhero .hedge b{color:var(--g)!important;font:500 28px/32px var(--mono)!important}
+.dhero .hedge small{color:var(--nd-t3)!important;font-size:12px!important;font-weight:400!important}
+.dhero .hstats{border-top:1px solid var(--nd-hair)!important;padding-top:16px!important}
+.dhero .hstats div{border-left:0!important;text-align:left!important;padding:0 16px 0 0!important}
+.dhero .hstats span{color:var(--nd-t3)!important;font-size:12px!important;justify-content:flex-start!important;min-height:0!important}
+.dhero .hstats b{font-size:15px!important;font-weight:500!important}
+.dhero .hfoot{color:var(--nd-t3)!important;font-size:12px!important}
+.dhero svg path,.dhero svg polyline{stroke:var(--fg)}
+.pav{background:var(--nd-raised)!important;border:0!important;border-radius:8px!important;color:var(--nd-t2)!important;font:500 12px var(--mono)!important}
+.pav.big{width:48px!important;height:48px!important;border-radius:12px!important;font-size:14px!important}
+.pfh{padding:20px!important}
+
+/* checklist */
+.dchk{padding:16px 20px 8px!important}
+.dchh b{font:500 15px/20px 'Geist',sans-serif!important}
+.dchh small{color:var(--nd-t3)!important;font:400 12px var(--mono)!important}
+.dci{border-color:var(--nd-hair)!important}
+.dct{width:24px!important;height:24px!important;border:1px solid var(--nd-hair2)!important;background:none!important;color:var(--nd-t2)!important;font:500 12px var(--mono)!important}
+.dci.done .dct{background:var(--g)!important;border-color:var(--g)!important;color:var(--bg)!important}
+.dcg b{font-size:14px!important;font-weight:500!important}.dcg small{color:var(--nd-t3)!important;font-weight:400!important}
+
+/* tables */
+th{color:var(--nd-t3)!important;font-size:12px!important;font-weight:400!important;background:none!important}
+td{border-color:var(--nd-hair)!important}
+tr:hover td,.dtab tr[data-open]:hover td,.ptab tr:hover td{background:var(--nd-raised)!important}
+.ptab td:first-child{background:var(--card)!important}
+
+/* grades and edges keep meaning, lose glow */
+.mg b,.prg{font-family:var(--mono)!important;font-weight:500!important}
+.mvs,.h2vs{color:var(--nd-t3)!important}
+.mir{border-left-color:var(--nd-hair2)!important}
+.oc.r{background:color-mix(in srgb,var(--neg) 12%,transparent)!important}
+
+/* ---------- controls ---------- */
+.btn,.cta,.aifab{
+  background:var(--fg)!important;color:var(--bg)!important;border:0!important;border-radius:8px!important;font-weight:500!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.btn.alt{background:var(--nd-raised)!important;color:var(--fg)!important;border:1px solid var(--nd-hair)!important}
+.aifab{padding:10px 14px!important;font-size:13px!important}
+.aifab svg{fill:var(--bg)!important;width:16px!important;height:16px!important}
+.mk,.seg,.fchip,.snb{border-radius:8px!important;border:1px solid var(--nd-hair)!important;background:var(--card)!important;color:var(--nd-t2)!important;font-weight:500!important}
+.mk.on,.seg.on,.fchip.on,.snb.on{background:var(--nd-raised)!important;border-color:var(--nd-hair2)!important;color:var(--fg)!important}
+.mk:hover,.seg:hover,.fchip:hover,.snb:hover{color:var(--fg)!important}
+.lc-tabs button.on{background:var(--nd-raised)!important;color:var(--fg)!important;border-color:var(--nd-hair2)!important}
+.lc-g.on{border-color:var(--nd-hair2)!important;background:var(--nd-raised)!important}
+.lo-warn{background:color-mix(in srgb,var(--nd-acc) 10%,transparent)!important;border-color:var(--nd-hair)!important;color:var(--fg)!important}
+.prsh,.pfadd,.gcb,.wlx,.pfstar{border:1px solid var(--nd-hair)!important;border-radius:8px!important;color:var(--fg)!important;background:var(--card)!important}
+input,select,textarea{border-radius:8px!important;border:1px solid var(--nd-hair)!important;background:var(--card)!important;color:var(--fg)!important;font-family:inherit!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--nd-hair2)!important;background:var(--nd-raised)!important}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--fg)!important;outline-offset:2px}
+.subnav{background:var(--bg)!important;backdrop-filter:none!important;border-bottom:1px solid var(--nd-hair)}
+.gsplay{background:var(--fg)!important;color:var(--bg)!important}
+.gsclk,.gslast,.gsspd{background:var(--nd-raised)!important;border-color:var(--nd-hair)!important;color:var(--fg)!important}
+.gsmid small,.gsclk small,.gswp small{color:var(--nd-t3)!important}
+
+/* ---------- header ---------- */
+.rjhd{padding:12px 0!important;margin:0!important;border:0}
+.rjlogo{gap:8px!important;color:var(--fg)!important}
+.rjlogo svg{width:20px!important;height:20px!important;padding:0;border-radius:5px;fill:var(--bg)!important;background:var(--fg)}
+.rjlogo b{font:500 16px/1 'Geist',sans-serif!important;color:var(--fg)!important}
+.rjlogo small{display:none!important}
+.rji{width:36px!important;height:36px!important;border-radius:8px!important;color:var(--nd-t2)!important}
+.rji:hover{background:var(--nd-raised)!important;color:var(--fg)!important}
+.rji svg{width:18px!important;height:18px!important;stroke-width:1.5!important}
+.rjdot{background:var(--neg)!important;font-family:var(--mono)!important;font-weight:500!important}
+.rjcta{border:1px solid var(--nd-hair)!important;border-radius:8px!important;color:var(--fg)!important;background:var(--card)!important;font-size:13px!important;font-weight:500!important;padding:6px 12px!important}
+.rjcta:hover{background:var(--nd-raised)!important}
+
+/* sport switch: segmented control */
+.rjchips{
+  display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;padding:2px!important;margin:0 0 16px!important;
+  background:var(--card);border:1px solid var(--nd-hair);border-radius:10px;overflow:visible!important;
+}
+.rjchips button{
+  min-width:0!important;padding:0!important;height:30px;border:0!important;border-radius:8px!important;background:none!important;
+  font:500 13px/30px 'Geist',sans-serif!important;color:var(--nd-t2)!important;gap:6px!important;
+}
+.rjchips button svg{display:none!important}
+.rjchips button.on{background:var(--nd-raised)!important;color:var(--fg)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+
+/* ---------- phone: flat tab bar ---------- */
+.rjbar{
+  left:0!important;right:0!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:1px solid var(--nd-hair)!important;
+  background:var(--nd-deep)!important;backdrop-filter:none!important;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;
+}
+.rjbar button{min-height:48px!important;font:500 11px/14px 'Geist',sans-serif!important;color:var(--nd-t3)!important;border-radius:8px!important;background:none!important}
+.rjbar svg{width:20px!important;height:20px!important;stroke-width:1.5!important}
+.rjbar button.on{color:var(--fg)!important}
+.rjbar button.on::before{display:none!important}
+.aifab{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+.rjm-sheet{background:var(--card)!important;border-radius:16px 16px 0 0!important;border-top:1px solid var(--nd-hair)!important}
+.rjm-i{background:var(--card)!important}
+.rjm-i svg{stroke:var(--nd-t2)!important;width:18px!important;height:18px!important;stroke-width:1.5!important}
+.rjm-i b{font-size:15px!important;font-weight:500!important}
+.rjm-i.on{background:var(--nd-raised)!important;border-color:var(--nd-hair2)!important}
+
+/* ---------- desktop: side menu ---------- */
+@media (min-width:1000px){
+  body{padding:0 32px 48px calc(var(--nd-side) + 32px)!important}
+  body::before{content:"";position:fixed;z-index:30;top:0;bottom:0;left:0;width:var(--nd-side);background:var(--nd-deep);border-right:1px solid var(--nd-hair)}
+  .w{max-width:1440px!important}
+  .rjhd{position:static;height:64px;padding:0!important;justify-content:flex-end!important}
+  .rjlogo{position:fixed;z-index:31;top:20px;left:20px}
+  .rjic{gap:4px!important}
+  .rjchips{position:fixed;z-index:31;top:56px;left:12px;width:calc(var(--nd-side) - 24px);margin:0!important}
+  .rjtop{
+    position:fixed!important;z-index:31;top:112px!important;left:0;bottom:0;width:var(--nd-side);
+    display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:2px!important;
+    margin:0!important;padding:0 12px 16px!important;background:none!important;backdrop-filter:none!important;border:0!important;
+  }
+  .rjtop::before{content:"Research";display:block;font-size:12px;color:var(--nd-t3);padding:0 8px 8px}
+  .rjtop button{
+    display:flex!important;align-items:center;gap:10px;width:100%;height:34px;padding:0 8px!important;border-radius:8px!important;
+    font:400 14px/20px 'Geist',sans-serif!important;color:var(--nd-t2)!important;text-align:left;background:none!important;
+  }
+  .rjtop button svg{width:16px;height:16px;flex:none;stroke:var(--nd-t3);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .rjtop button:hover{background:var(--card)!important;color:var(--fg)!important}
+  .rjtop button.on{background:var(--nd-raised)!important;color:var(--fg)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+  .rjtop button.on svg{stroke:var(--fg)}
+  .rjtop::after{content:"Research and entertainment only";margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--nd-hair);font-size:12px;color:var(--nd-t3)}
+  .subnav{top:0!important}
+
+  /* home: wide top-edge card with games beside it, plays full width */
+  .dash{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .dash>*{grid-column:span 1;min-width:0}
+  .dash>.dstrip{grid-column:1/-1}
+  .dash>.dhero{grid-column:span 2}
+  .dash>[data-nd="games"]{grid-column:3;grid-row:2}
+  .dash>[data-nd="top"]{grid-column:1/-1}
+  .dash>[data-nd="feed"],.dash>[data-nd="trend"]{grid-column:span 2}
+  .dchk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 16px;padding:16px 20px!important}
+  .dchk .dchh{grid-column:1/-1;margin-bottom:12px!important}
+  .dchk .dci{flex-direction:column;align-items:flex-start!important;gap:8px!important;border:0!important;padding:0 0 8px!important}
+  .aifab{bottom:24px!important;right:32px!important}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .rjtop button,.rjbar button,.rjchips button,.mk,.seg,.fchip,.btn,.rji,tr td{transition:background-color .15s var(--nd-ease),color .15s var(--nd-ease),border-color .15s var(--nd-ease)}
+}
+
+/* Game Center in the narrow right column: stacked rows */
+@media (min-width:1000px){
+  .dash [data-nd=games] .gcr{grid-template-columns:auto 1fr!important;grid-template-areas:"t b" "m m" "o o"!important;gap:10px 12px!important;padding:14px 0!important}
+  .dash [data-nd=games] .gcb{justify-self:end!important;padding:5px 10px!important}
+  .dash [data-nd=games] .gco{gap:18px!important;flex-wrap:nowrap!important}
+  .dash [data-nd=games] .gco b{white-space:nowrap;font-family:'Geist Mono',ui-monospace,monospace;font-size:13px!important}
+  .dash [data-nd=games] .gcl{max-height:460px;overflow:auto}
+  .dash [data-nd=games] .dnote{display:none}
+}
+.dash .dstrip,.dash .hedge,.dash .hb,.dash .hbadge{text-transform:none!important}
