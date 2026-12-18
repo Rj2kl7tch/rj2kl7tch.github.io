@@ -9,7 +9,7 @@ Free (Amateur) plan: 2,500 objects a month, 1 object = 1 game (event). Each run 
 games starting in the next HOURS hours, caps itself at MAX_EVENTS games, and keeps a monthly
 tally in data/sgousage.json so it stops before the monthly cap.
 """
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -170,7 +170,14 @@ def main():
             if not cursor:
                 break
             time.sleep(7)   # stay well under 10 requests a minute
-    except Exception as e:   # keep last good file
+    except urllib.error.HTTPError as e:   # keep last good file
+        try:
+            body = e.read().decode('utf-8', 'replace')[:400]
+        except Exception:
+            body = ''
+        print('SportsGameOdds request failed, keeping last saved lines:', e.code, body.replace(key, '***'))
+        return 0
+    except Exception as e:
         print('SportsGameOdds request failed, keeping last saved lines:', str(e)[:200])
         return 0
     usage['events'] += len(events)
