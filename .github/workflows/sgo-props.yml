@@ -1,0 +1,33 @@
+name: Live prop lines (SportsGameOdds)
+# Pulls tonight's NBA / NFL / NHL player prop lines (DraftKings, Fanatics when posted) twice a day
+# and saves them to data/sgoprops.json for the "DK lines" page and the player cards.
+# The API key lives only in the repo secret SPORTSGAMEODDS_API_KEY. With no secret, it does nothing.
+# Budget: ~15-30 games a run, 2 runs a day = about 900 of the free plan's 2,500 a month.
+on:
+  schedule:
+    - cron: '40 15 * * *'   # 10:40 AM Eastern
+    - cron: '40 22 * * *'   # 5:40 PM Eastern
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: sgo-props, cancel-in-progress: false }
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Pull prop lines
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+        run: python3 tools/sgo_props.py
+      - name: Commit lines
+        run: |
+          git config user.name "props-bot"
+          git config user.email "props-bot@users.noreply.github.com"
+          git add data/sgoprops.json data/sgousage.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Prop lines $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
