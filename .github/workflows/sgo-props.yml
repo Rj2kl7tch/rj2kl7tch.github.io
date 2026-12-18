@@ -8,6 +8,10 @@ on:
     - cron: '40 15 * * *'   # 10:40 AM Eastern
     - cron: '40 22 * * *'   # 5:40 PM Eastern
   workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Pull games starting in the next N hours'
+        default: '16'
 permissions:
   contents: write
 concurrency: { group: sgo-props, cancel-in-progress: false }
@@ -21,6 +25,7 @@ jobs:
       - name: Pull prop lines
         env:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+          SGO_HOURS: ${{ github.event.inputs.hours || '16' }}
         run: python3 tools/sgo_props.py
       - name: Commit lines
         run: |
