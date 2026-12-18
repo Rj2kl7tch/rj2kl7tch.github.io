@@ -25,7 +25,7 @@ function render(){const box=$('dklout');if(!box)return;const s=sport();
   if(!D){box.innerHTML='<div class="empty">Loading lines…</div>';return}
   if(!D.ts){box.innerHTML='<div class="empty">Live lines start showing here once the SportsGameOdds key is added to the site.</div>';return}
   const games=(D.g&&D.g[s])||[];
-  const head=`<p class="mu">${games.length} game${games.length===1?'':'s'} · updated ${esc(ago(D.ts))} · DraftKings lines (Fanatics when DraftKings has none). Times are Eastern.</p>`;
+  const head=`<p class="mu">${games.length} game${games.length===1?'':'s'} · updated ${esc(ago(D.ts))} · DraftKings lines. Times are Eastern.</p>`;
   if(!games.length){box.innerHTML=head+`<div class="empty">No ${s.toUpperCase()} player props posted yet for the next slate. Lines refresh around 10:40 AM and 5:40 PM Eastern.</div>`;return}
   if(UI.g&&!games.some(g=>g.id===UI.g))UI.g='';
   const pool=games.filter(g=>!UI.g||g.id===UI.g);

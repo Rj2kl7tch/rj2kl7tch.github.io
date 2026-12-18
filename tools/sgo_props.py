@@ -17,7 +17,10 @@ OUT = os.path.join(ROOT, 'data', 'sgoprops.json')
 USAGE = os.path.join(ROOT, 'data', 'sgousage.json')
 API = 'https://api.sportsgameodds.com/v2/events'
 LEAGUES = ['NBA', 'NHL', 'NFL']
-BOOKS = {'draftkings': 'dk', 'fanatics': 'fn'}
+ALL_BOOKS = {'draftkings': 'dk', 'fanatics': 'fn'}
+# Fanatics isn't on the free plan (API says "unavailable at your current subscription tier").
+# Add it with SGO_BOOKS=draftkings,fanatics after an upgrade.
+BOOKS = {b: ALL_BOOKS[b] for b in os.environ.get('SGO_BOOKS', 'draftkings').split(',') if b in ALL_BOOKS}
 HOURS = float(os.environ.get('SGO_HOURS', '16'))
 MAX_EVENTS = int(os.environ.get('SGO_MAX_EVENTS', '40'))   # hard cap per run
 MONTH_CAP = int(os.environ.get('SGO_MONTH_CAP', '2200'))   # stop before the 2,500 plan limit
