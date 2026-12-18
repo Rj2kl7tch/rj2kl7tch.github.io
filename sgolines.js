@@ -18,7 +18,7 @@ function fresh(){return D&&D.ts&&(Date.now()-new Date(D.ts))/36e5<30}
 /* feed the player cards (same reader as the Paste lines page) */
 function feed(){if(!fresh()||typeof window.PLPARSE!=='function'||!window.PL)return;
   try{if(localStorage.getItem('plines_text'))return}catch(e){}
-  const rows=[];['nba','nfl'].forEach(s=>(D.g[s]||[]).forEach(g=>g.p.forEach(r=>{const b=r.dk||r.fn;if(b&&b[0]!=null)rows.push(`${r.n}, ${r.m}, ${b[0]}`)})));
+  const rows=[];['nba','nfl'].forEach(s=>(D.g[s]||[]).forEach(g=>g.p.forEach(r=>{const b=r.dk||r.fn;if(b&&b[0]!=null)rows.push(`${r.n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')}, ${r.m}, ${b[0]}`)})));
   if(!rows.length)return;try{const r=window.PLPARSE(rows.join('\n'));window.PL.nba=r.out.nba;window.PL.nfl=r.out.nfl;window.dispatchEvent(new Event('plines'))}catch(e){}}
 
 function render(){const box=$('dklout');if(!box)return;const s=sport();
@@ -48,6 +48,7 @@ function render(){const box=$('dklout');if(!box)return;const s=sport();
 
 const run=()=>{if(location.hash==='#dklines')render()};
 addEventListener('hashchange',run);const ss=$('sportsel');if(ss)ss.addEventListener('change',()=>{UI.g='';UI.m='';setTimeout(run,80)});
-fetch('data/sgoprops.json?v='+Math.floor(Date.now()/6e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{D=j||{g:{}};window.SGO=D;feed();run()}).catch(()=>{D={g:{}};run()});
+if(window.SGO){D=window.SGO;feed();run()}
+else fetch('data/sgoprops.json?v='+Math.floor(Date.now()/6e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{D=j||{g:{}};window.SGO=D;feed();run()}).catch(()=>{D={g:{}};run()});
 run();
 })();

@@ -1086,6 +1086,7 @@ a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-s
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="nightdesk.css?v=1">
 <script src="nightdesk.js?v=1" defer></script>
+<script src="data/sgoprops.js"></script>
 <div class="w">
 <div class="top"><div class="tl"><button type="button" id="menubtn" class="menu" hidden aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="pardot" id="pardot" hidden></i></button><div class="brand">RJ2KL7TCH</div></div><select id="sportsel" class="sportsel" aria-label="Sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option></select><div class="tr"><a class="cta" href="https://dubclub.win/af/afl-bgmtj/" target="_blank" rel="noopener">Join <span class="lg">the </span>Discord</a><button type="button" class="gearbtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
 
@@ -3980,7 +3981,22 @@ function find(sp,name,mk){const c=MAPM[sp]&&MAPM[sp][mk];if(!c||!(OD.p[sp]))retu
   const w=norm(name).split(' ');if(!w.length)return null;const k=ix(sp)[w[0][0]+' '+w[w.length-1]+'|'+c];if(!k||k.length!==1)return null;
   /* initial + last name fallback only when the first names can be the same person (abbreviated "R." or one is a short form of the other), so Davion Mitchell never gets Donovan Mitchell's line */
   const f=w[0],bf=k[0].split('|')[0].split(' ')[0];return(f.length===1||bf.length===1||bf.startsWith(f)||f.startsWith(bf))?OD.p[sp][k[0]]:null}
-X.bookFor=(...a)=>ODDS_OFF?null:find(...a);
+/* DraftKings lines from SportsGameOdds (data/sgoprops.js, refreshed twice a day). RJ bets DraftKings and Fanatics only, so book boxes show these and never Kalshi. */
+const SGO=window.SGO||null;
+const sgoFresh=()=>{try{return !!(SGO&&SGO.ts&&(Date.now()-new Date(SGO.ts))/36e5<30)}catch(e){return false}};
+const SGK={nba:{pts:'points',reb:'rebounds',ast:'assists',tpm:'threePointersMade',pra:'points+rebounds+assists',pr:'points+rebounds',pa:'points+assists',ra:'rebounds+assists',stl:'steals',blk:'blocks',stocks:'blocks+steals'},
+  nfl:{py:'passing_yards',ptd:'passing_touchdowns',cmp:'passing_completions',ry:'rushing_yards',car:'rushing_attempts',rcy:'receiving_yards',rec:'receiving_receptions',rr:'rushing+receiving_yards'},
+  nhl:{sog:'shots_onGoal',pts:'points',a:'assists',sv:'goalie_saves'}};
+const SGI={};
+function sgoIx(sp){if(SGI[sp])return SGI[sp];const m=SGI[sp]={};((SGO&&SGO.g&&SGO.g[sp])||[]).forEach(g=>g.p.forEach(r=>{const k=norm(r.n)+'|'+r.s;if(!m[k]||(sp==='nhl'&&r.s==='points'))m[k]=Object.assign({gm:g},r)}));
+  if(sp==='nhl')((SGO&&SGO.g&&SGO.g.nhl)||[]).forEach(g=>g.p.forEach(r=>{if(r.s==='goals+assists'){const k=norm(r.n)+'|points';if(!m[k])m[k]=Object.assign({gm:g},r)}}));return m}
+const sgoRow=(sp,name,mk)=>{if(!sgoFresh())return null;const st=SGK[sp]&&SGK[sp][mk];if(!st)return null;const m=sgoIx(sp),n=norm(name);if(m[n+'|'+st])return m[n+'|'+st];
+  const w=n.split(' ');if(w.length<2)return null;const hits=Object.keys(m).filter(k=>{const[nm,s]=k.split('|');if(s!==st)return false;const v=nm.split(' ');return v[v.length-1]===w[w.length-1]&&v[0][0]===w[0][0]&&(v[0].startsWith(w[0])||w[0].startsWith(v[0]))});return hits.length===1?m[hits[0]]:null};
+X.sgoRow=sgoRow;X.sgoFresh=sgoFresh;
+const DKURL={nba:'https://sportsbook.draftkings.com/leagues/basketball/nba',nfl:'https://sportsbook.draftkings.com/leagues/football/nfl',nhl:'https://sportsbook.draftkings.com/leagues/hockey/nhl'};
+const dkLink=(sp,r,k)=>{const u=(r.lk||{})[k];try{const x=new URL(u);if(x.protocol==='https:'&&/(^|\.)draftkings\.com$/.test(x.hostname))return x.href}catch(e){}return DKURL[sp]||''};
+const sgoEntry=r=>{const k=r.dk?'dk':'fn',b=r[k],bn=k==='dk'?'DraftKings':'Fanatics';return{l:b[0],o:b[1],u:b[2],ob:bn,ub:bn,bk:[[bn,b[1],b[2]]],n:1,alt:[]}};
+X.bookFor=(sp,name,mk)=>{if(ODDS_OFF)return null;const r=sgoRow(sp,name,mk);return r?sgoEntry(r):find(sp,name,mk)};
 const fp=p=>p==null?'–':(p>0?'+'+p:''+p);
 const age=()=>{try{const t=new Date(OD.ts),m=Math.round((Date.now()-t)/60000);return m<90?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}catch(e){return ''}};
 const imp=p=>p==null?null:p>0?100/(p+100):-p/(-p+100);
@@ -3988,18 +4004,28 @@ let DKP={};try{DKP=JSON.parse(document.getElementById('dkpicks').textContent)||{
 const dkAge=()=>{try{return(Date.now()-new Date(DKP.ts))/36e5}catch(e){return 99}};
 const dkHTML=(sp,name,mk,line,lean,e)=>{const x=DKP.picks&&dkAge()<20&&DKP.picks[sp+'|'+norm(name)+'|'+mk];if(!x||line==null||Math.abs(+line-x.line)>.01)return'';
   const sd=lean||x.side,key=sd==='Under'?'u':'o',ab=sd==='Under'?'U':'O',cells=[];
-  for(const [bn,b] of Object.entries(x.books)){const pr=Math.abs(b.l-x.line)<.01?b[key]:null;
+  for(const [bn,b] of Object.entries(x.books)){if(!/draftkings|fanatics/i.test(bn))continue;const pr=Math.abs(b.l-x.line)<.01?b[key]:null;
     if(pr==null)cells.push(`<span class="dkn">${bn.replace('DraftKings','DK').replace('FanDuel','FD')} ${Math.abs(b.l-x.line)<.01?ab+' not offered at '+x.line+' (other side only)':'no '+x.line+' line (posts '+b.l+')'}</span>`);
     else{const lk=b.lk&&/^https:\/\//.test(b.lk)?b.lk:(b.blk&&/^https:\/\//.test(b.blk)?b.blk:'');cells.push(lk?`<a class="dkb" href="${lk}" target="_blank" rel="noopener">${bn==='DraftKings'?'DK':bn==='FanDuel'?'FD':bn} ${ab} ${fp(pr)}</a>`:`<span class="dkb">${bn} ${ab} ${fp(pr)}</span>`)}}
   if(e&&e.lad&&e.lad[String(+line)]){const r=e.lad[String(+line)],pr=sd==='Under'?r[1]:r[0];if(pr!=null)cells.push(`<span class="dkb dkk">Kalshi ${ab} ${fp(pr)}</span>`)}
   return`<div class="dkp"><span class="dkl">PRICES AT ${x.line}</span>${cells.join('')}<small>${Math.max(1,Math.round(dkAge()*60))} min ago</small></div>`};
-const bk0=(sp,name,mk,line,lean)=>{if(ODDS_OFF)return'';let e=find(sp,name,mk);if(!e)return'';if(line!=null&&e.lad&&e.lad[String(+line)]&&Math.abs(+line-e.l)>.01){const r=e.lad[String(+line)];if(r[0]!=null&&r[1]!=null)e=Object.assign({},e,{l:+line,o:r[0],u:r[1],bk:[[e.ob||'Kalshi',r[0],r[1]]]})}
+const bk0=(sp,name,mk,line,lean,only)=>{if(ODDS_OFF)return'';let e=find(sp,name,mk);if(!e)return'';if(only){const r=only.slice().sort((x,y)=>(y[1]||-999)-(x[1]||-999))[0];e=Object.assign({},e,{bk:only,n:only.length,o:r[1],u:r[2],ob:r[0],ub:r[0],lad:null})}if(line!=null&&e.lad&&e.lad[String(+line)]&&Math.abs(+line-e.l)>.01){const r=e.lad[String(+line)];if(r[0]!=null&&r[1]!=null)e=Object.assign({},e,{l:+line,o:r[0],u:r[1],bk:[[e.ob||'Kalshi',r[0],r[1]]]})}
   let imps='';{const ps=e.bk.filter(r=>r[1]!=null&&r[2]!=null).map(r=>{const o=imp(r[1]),u=imp(r[2]);return o/(o+u)});if(ps.length&&lean){const po=ps.reduce((a,b)=>a+b,0)/ps.length,v=lean==='Under'?1-po:po;imps=`<span class="bki">books ${Math.round(v*100)}%</span>`}}
   const same=line!=null&&Math.abs(+line-e.l)<.01,diff=line!=null&&!same;
   const side=(lean==='Under')?`<span class="bku">U ${fp(e.u)}<i>${e.ub||''}</i></span>`:(lean==='Over')?`<span class="bko">O ${fp(e.o)}<i>${e.ob||''}</i></span>`:`<span class="bko">O ${fp(e.o)}<i>${e.ob||''}</i></span><span class="bku">U ${fp(e.u)}<i>${e.ub||''}</i></span>`;
   const rows=e.bk.map(r=>`<div><span>${r[0]}</span><b>O ${fp(r[1])}</b><b>U ${fp(r[2])}</b></div>`).join('');
   return`<details class="bkx"><summary><span class="bkl">BOOK LINE</span><b class="bkn">${e.l}</b>${side}${imps}${diff?`<em class="bkd">your line ${line}</em>`:''}<small>${e.n} books ▾</small></summary><div class="bkt">${rows}${(e.alt&&e.alt.length)?`<p>Other lines posted: ${e.alt.join(', ')}</p>`:''}<p>Best price shown. Updated ${age()}.</p></div></details>`};
-X.bk=(sp,name,mk,line,lean)=>{const a=bk0(sp,name,mk,line,lean);let e=null;try{e=find(sp,name,mk)}catch(x){}return a+dkHTML(sp,name,mk,line,lean,e)};
+const sgoAge=()=>{try{const m=Math.round((Date.now()-new Date(SGO.ts))/6e4);return m<90?m+' min ago':Math.round(m/60)+' h ago'}catch(e){return ''}};
+X.bk=(sp,name,mk,line,lean)=>{if(ODDS_OFF)return'';
+  if(sgoFresh()&&SGK[sp]&&SGK[sp][mk]){const r=sgoRow(sp,name,mk);
+    if(!r)return`<div class="bkx bknone"><span class="bkl">DK LINE</span> <span class="mu">No DraftKings line right now. DK hasn't posted this prop or the game already started.</span></div>`;
+    const k=r.dk?'dk':'fn',b=r[k],bn=k==='dk'?'DK':'Fanatics',lk=k==='dk'?dkLink(sp,r,k):'',diff=line!=null&&Math.abs(+line-b[0])>.01;
+    return`<details class="bkx"><summary><span class="bkl">${bn==='DK'?'DK LINE':'FANATICS LINE'}</span><b class="bkn">${b[0]}</b><span class="bko">O ${fp(b[1])}<i>${bn}</i></span><span class="bku">U ${fp(b[2])}<i>${bn}</i></span>${diff?`<em class="bkd">your line ${line}</em>`:''}<small>▾</small></summary><div class="bkt"><div><span>${bn==='DK'?'DraftKings':'Fanatics'}</span><b>O ${fp(b[1])}</b><b>U ${fp(b[2])}</b></div><p>${lk?`<a href="${lk}" target="_blank" rel="noopener">Open in DraftKings</a> · `:''}Updated ${sgoAge()}.</p></div></details>`}
+  /* DK feed not loaded or this market isn't in it: show only DraftKings/Fanatics prices from the older feeds, never Kalshi */
+  let e=null;try{e=find(sp,name,mk)}catch(x){}
+  const keep=e&&(e.bk||[]).filter(r=>/draftkings|fanatics/i.test(r[0]));
+  const a=keep&&keep.length?bk0(sp,name,mk,line,lean,keep):'';
+  return a+dkHTML(sp,name,mk,line,lean,null)};
 const TN={nba:{ATL:'Hawks',BOS:'Celtics',BKN:'Nets',BK:'Nets',CHA:'Hornets',CHI:'Bulls',CLE:'Cavaliers',DAL:'Mavericks',DEN:'Nuggets',DET:'Pistons',GS:'Warriors',GSW:'Warriors',HOU:'Rockets',IND:'Pacers',LAC:'Clippers',LAL:'Lakers',MEM:'Grizzlies',MIA:'Heat',MIL:'Bucks',MIN:'Timberwolves',NO:'Pelicans',NOP:'Pelicans',NY:'Knicks',NYK:'Knicks',OKC:'Thunder',ORL:'Magic',PHI:'76ers',PHX:'Suns',POR:'Trail Blazers',SAC:'Kings',SA:'Spurs',SAS:'Spurs',TOR:'Raptors',UTA:'Jazz',UTAH:'Jazz',WAS:'Wizards',WSH:'Wizards'},
 nfl:{ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panthers',CHI:'Bears',CIN:'Bengals',CLE:'Browns',DAL:'Cowboys',DEN:'Broncos',DET:'Lions',GB:'Packers',HOU:'Texans',IND:'Colts',JAX:'Jaguars',KC:'Chiefs',LV:'Raiders',LAC:'Chargers',LAR:'Rams',LA:'Rams',MIA:'Dolphins',MIN:'Vikings',NE:'Patriots',NO:'Saints',NYG:'Giants',NYJ:'Jets',PHI:'Eagles',PIT:'Steelers',SF:'49ers',SEA:'Seahawks',TB:'Buccaneers',TEN:'Titans',WAS:'Commanders',WSH:'Commanders'},
 nhl:{ANA:'Ducks',BOS:'Bruins',BUF:'Sabres',CGY:'Flames',CAR:'Hurricanes',CHI:'Blackhawks',COL:'Avalanche',CBJ:'Blue Jackets',DAL:'Stars',DET:'Red Wings',EDM:'Oilers',FLA:'Panthers',LAK:'Kings',LA:'Kings',MIN:'Wild',MTL:'Canadiens',NSH:'Predators',NJD:'Devils',NJ:'Devils',NYI:'Islanders',NYR:'Rangers',OTT:'Senators',PHI:'Flyers',PIT:'Penguins',SEA:'Kraken',SJS:'Sharks',SJ:'Sharks',STL:'Blues',TBL:'Lightning',TB:'Lightning',TOR:'Maple Leafs',UTA:'Mammoth',VAN:'Canucks',VGK:'Golden Knights',VEG:'Golden Knights',WSH:'Capitals',WPG:'Jets'}};
@@ -6538,6 +6564,6 @@ const run=()=>{if(location.hash==='#cards')build()};
 addEventListener('hashchange',run);const s=$('sportsel');if(s)s.addEventListener('change',()=>{built='';setTimeout(run,50)});run();
 })();
 </script>
-<script src="sgolines.js?v=2"></script>
+<script src="sgolines.js?v=3"></script>
 <script>XT.init()</script>
 </body></html>

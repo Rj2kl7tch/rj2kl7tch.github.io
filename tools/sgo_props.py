@@ -140,6 +140,13 @@ def parse_event(ev, league):
             'hl': ((home.get('names') or {}).get('long') or ''), 't': starts, 'p': out}
 
 
+def write_js(data):
+    """Same data as a script the site loads before it draws the player cards."""
+    txt = json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
+    with open(OUT[:-5] + '.js', 'w') as f:
+        f.write('window.SGO=' + txt + ';\n')
+
+
 def main():
     key = os.environ.get('SPORTSGAMEODDS_API_KEY', '').strip()
     if not key:
@@ -205,6 +212,7 @@ def main():
                 'g': games}
         with open(OUT, 'w') as f:
             json.dump(data, f, separators=(',', ':'))
+        write_js(data)
         print(f'Saved {n} props from {len(events)} games.')
     with open(USAGE, 'w') as f:
         json.dump(usage, f, indent=1)
