@@ -1,0 +1,13 @@
+name: Kalshi probe (debug)
+on:
+  workflow_dispatch:
+    inputs:
+      series:
+        description: 'Series tickers to sample, space separated'
+        default: ''
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/kalshi_props.py --probe ${{ github.event.inputs.series }}
