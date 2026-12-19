@@ -22,6 +22,7 @@ ALL_BOOKS = {'draftkings': 'dk', 'fanatics': 'fn'}
 # Add it with SGO_BOOKS=draftkings,fanatics after an upgrade.
 BOOKS = {b: ALL_BOOKS[b] for b in os.environ.get('SGO_BOOKS', 'draftkings').split(',') if b in ALL_BOOKS}
 HOURS = float(os.environ.get('SGO_HOURS', '16'))
+KEEP_HOURS = float(os.environ.get('SGO_KEEP_HOURS', '10'))
 MAX_EVENTS = int(os.environ.get('SGO_MAX_EVENTS', '40'))   # hard cap per run
 MONTH_CAP = int(os.environ.get('SGO_MONTH_CAP', '2200'))   # stop before the 2,500 plan limit
 
@@ -96,7 +97,12 @@ def parse_event(ev, league):
     tmap = {home.get('teamID'): team_short(home), away.get('teamID'): team_short(away)}
     players = ev.get('players') or {}
     props = {}
+    gl = {}
     for odd in (ev.get('odds') or {}).values():
+        ent = odd.get('statEntityID')
+        if odd.get('periodID') == 'game' and odd.get('statID') == 'points' and ent in ('home', 'away', 'all'):
+            game_line(odd, gl)
+            continue
         if odd.get('periodID') != 'game' or odd.get('betTypeID') != 'ou':
             continue
         side = odd.get('sideID')
@@ -137,7 +143,31 @@ def parse_event(ev, league):
     starts = ((ev.get('status') or {}).get('startsAt')) or ''
     return {'id': ev.get('eventID'), 'a': team_short(away), 'h': team_short(home),
             'al': ((away.get('names') or {}).get('long') or ''),
-            'hl': ((home.get('names') or {}).get('long') or ''), 't': starts, 'p': out}
+            'hl': ((home.get('names') or {}).get('long') or ''), 't': starts, 'p': out, 'gl': gl}
+
+
+def game_line(odd, gl):
+    """DraftKings moneyline, spread and total for the game.
+    gl = {'ml': {'a': price, 'h': price}, 'sp': {'a': [line, price], 'h': [line, price]}, 'tot': {'o': [line, price], 'u': [line, price]}}"""
+    bt, side = odd.get('betTypeID'), odd.get('sideID')
+    for bk in BOOKS:
+        b = (odd.get('byBookmaker') or {}).get(bk)
+        if not b or b.get('available') is False:
+            continue
+        pr = price(b.get('odds'))
+        if pr is None:
+            continue
+        if bt == 'ml' and side in ('home', 'away'):
+            gl.setdefault('ml', {})[side[0]] = pr
+        elif bt == 'sp' and side in ('home', 'away'):
+            ln = num(b.get('spread'))
+            if ln is not None:
+                gl.setdefault('sp', {})[side[0]] = [ln, pr]
+        elif bt == 'ou' and side in ('over', 'under') and odd.get('statEntityID') == 'all':
+            ln = num(b.get('overUnder'))
+            if ln is not None:
+                gl.setdefault('tot', {})[side[0]] = [ln, pr]
+        break   # first book in BOOKS wins (DraftKings)
 
 
 def write_js(data):
@@ -157,6 +187,14 @@ def main():
     usage = load(USAGE, {})
     if usage.get('month') != month:
         usage = {'month': month, 'events': 0, 'runs': 0}
+    gap = float(os.environ.get('SGO_MIN_GAP_MIN', '90'))
+    try:
+        since = (now - datetime.strptime(usage.get('last', ''), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)).total_seconds() / 60
+    except ValueError:
+        since = 1e9
+    if since < gap and os.environ.get('SGO_FORCE', '') not in ('1', 'true'):
+        print(f'Last pull was {since:.0f} min ago (under {gap:.0f}). Skipping to save the monthly budget.')
+        return 0
     room = min(MAX_EVENTS, MONTH_CAP - usage['events'])
     if room <= 0:
         print(f"Monthly safety cap reached ({usage['events']} games this month). Skipping.")
@@ -198,16 +236,32 @@ def main():
         lg = (ev.get('leagueID') or '').upper()
         if lg.lower() in games:
             g = parse_event(ev, lg)
-            if g['p']:
+            if g['p'] or g['gl']:
                 games[lg.lower()].append(g)
+    n = sum(len(g['p']) for v in games.values() for g in v)
+    fresh = n + sum(1 for v in games.values() for g in v if g['gl'])
+    # Keep the last lines for games this pull didn't return (already started, or DK pulled the market),
+    # until 10 hours after their start, so nothing disappears at tip-off.
+    old = load(OUT, {})
+    keep_after = now - timedelta(hours=KEEP_HOURS)
+    kept = 0
+    for sp, v in (old.get('g') or {}).items():
+        have = {g['id'] for g in games.get(sp, [])}
+        for g in v:
+            try:
+                t = datetime.fromisoformat(g['t'].replace('Z', '+00:00'))
+            except (KeyError, ValueError):
+                continue
+            if g.get('id') not in have and t > keep_after and sp in games:
+                g.setdefault('gl', {})
+                games[sp].append(g)
+                kept += 1
     for v in games.values():
         v.sort(key=lambda g: g['t'])
-    n = sum(len(g['p']) for v in games.values() for g in v)
-    old = load(OUT, {})
-    if n == 0 and old.get('g'):
-        # Props not posted yet: keep the last file but don't wipe it.
-        print(f'{len(events)} games pulled, no player props posted yet. Keeping last saved lines.')
+    if fresh == 0 and old.get('g') and not kept:
+        print(f'{len(events)} games pulled, nothing posted yet. Keeping last saved lines.')
     else:
+        print(f'Kept last lines for {kept} games this pull did not return.')
         data = {'ts': usage['last'], 'src': 'SportsGameOdds', 'books': {'dk': 'DraftKings', 'fn': 'Fanatics'},
                 'g': games}
         with open(OUT, 'w') as f:

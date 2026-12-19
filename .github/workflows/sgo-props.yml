@@ -1,17 +1,24 @@
 name: Live prop lines (SportsGameOdds)
-# Pulls tonight's NBA / NFL / NHL player prop lines (DraftKings, Fanatics when posted) twice a day
-# and saves them to data/sgoprops.json for the "DK lines" page and the player cards.
+# Pulls the next slate's NBA / NFL / NHL DraftKings player props and game lines (moneyline, spread, total)
+# and saves them to data/sgoprops.json + data/sgoprops.js for the "DK lines" page, player cards and game lines.
 # The API key lives only in the repo secret SPORTSGAMEODDS_API_KEY. With no secret, it does nothing.
-# Budget: ~15-30 games a run, 2 runs a day = about 900 of the free plan's 2,500 a month.
+# On time: a Cloudflare Worker ("rjbetz-odds-timer") starts this at 10:30 AM, 3:30 PM and 6:30 PM Eastern.
+# The GitHub schedule below is only a backup (GitHub often runs it hours late); a run within 90 minutes
+# of the last pull skips itself, so the two never double up.
+# Budget: ~20 games a pull, 3 pulls a day = about 1,800 of the free plan's 2,500 a month (self-cap 2,200).
 on:
   schedule:
-    - cron: '40 15 * * *'   # 10:40 AM Eastern
-    - cron: '40 22 * * *'   # 5:40 PM Eastern
+    - cron: '30 15 * * *'   # backup, 10:30 AM Eastern
+    - cron: '30 20 * * *'   # backup, 3:30 PM Eastern
+    - cron: '30 23 * * *'   # backup, 6:30 PM Eastern
   workflow_dispatch:
     inputs:
       hours:
         description: 'Pull games starting in the next N hours'
         default: '16'
+      force:
+        description: 'Pull even if the last pull was under 90 minutes ago'
+        default: 'false'
 permissions:
   contents: write
 concurrency: { group: sgo-props, cancel-in-progress: false }
@@ -26,6 +33,7 @@ jobs:
         env:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
           SGO_HOURS: ${{ github.event.inputs.hours || '16' }}
+          SGO_FORCE: ${{ github.event.inputs.force || 'false' }}
         run: python3 tools/sgo_props.py
       - name: Commit lines
         run: |

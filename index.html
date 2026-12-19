@@ -3951,7 +3951,7 @@ function render(){if(!window.NBAD||!window.NFLH||!window.NHLH||!window.ROI)retur
   setTimeout(()=>{let L=[];try{L=props(s)}catch(e){}
     const parts=[()=>liveStrip(s),()=>hero(s,L),()=>topOpp(s,L),()=>matchup(s,L),()=>trending(s),()=>gameCenter(s),()=>feed()];
     d.innerHTML=parts.map(f=>{try{return f()}catch(e){console.warn('dash',e);return''}}).join('')
-      +`<p class="dnote dsrc">Prices: Kalshi${s==='nhl'?', Polymarket and FanDuel/DraftKings/Caesars via SportsGameOdds':''}. Player data through ${esc(s==='nba'?NBAD.asof:s==='nfl'?NFLH.ND.asof:NHLH.HD.asof)}. Research only, not a guarantee.</p>`;
+      +`<p class="dnote dsrc">Prices: DraftKings via SportsGameOdds. Player data through ${esc(s==='nba'?NBAD.asof:s==='nfl'?NFLH.ND.asof:NHLH.HD.asof)}. Research only, not a guarantee.</p>`;
     bell()},30);
   liveCount(s)}
 function bell(){let n=0;try{n=window.ALERTCOUNT?ALERTCOUNT(sp()):ROI.checklist(sp()).filter(x=>x.score===(x.max||5)).length}catch(e){}const d=document.querySelector('#rjhd .rjdot');if(d){d.hidden=!n;d.textContent=n>9?'9+':n||''}}
@@ -4091,7 +4091,7 @@ function renderTable(){const o=$('ptout');if(!o||!ready())return;const s=sp();o.
      <div class="ptw"><table class="ptab"><thead><tr><th>Player</th><th>Line</th><th>O / U</th><th>L5</th><th>L10</th><th>L15</th><th>Avg</th><th>H / A</th><th>BE O</th><th>Model O</th><th>Best EV</th><th>Grade</th></tr></thead><tbody>
      ${R.slice(0,250).map(r=>{const b=r.best||[];return`<tr data-pid="${esc(r.P.t+'|'+r.P.n)}"><td><span class="ptn"><span class="pav sm" data-pk="${s}|${esc(r.P.n)}" style="${avs(s,r.P.t)}">${esc(ini(r.P.n))}</span><span><b>${esc(r.P.n)}</b><small>${esc(r.P.t)} · ${esc(r.lab)}</small></span></span></td><td>${r.line}</td><td>${fo(r.o)} / ${fo(r.u)}</td><td>${pc(r.h5)}</td><td>${pc(r.h10)}</td><td>${pc(r.h15)}</td><td>${f1(r.sea)}</td><td>${f1(r.hm)} / ${f1(r.aw)}</td><td>${pc(r.beo)}</td><td>${pc(r.po)}</td>
        <td class="${b[1]>=0?'gt':'rt'}">${b[1]!=null?`${b[0][0]} ${b[1]>=0?'+':''}${(b[1]*100).toFixed(1)}%`:'–'}</td><td><span class="prg g${grade(b[1])[0]}">${grade(b[1])}</span></td></tr>`}).join('')}</tbody></table></div>
-     <p class="note">Posted lines from Kalshi${s==='nhl'?', Polymarket and SportsGameOdds':''}. Tap a row for the player's profile.</p>`;
+     <p class="note">Posted lines from DraftKings when posted. Tap a row for the player's profile.</p>`;
     $('ptmk').onchange=e=>{TS.mk=e.target.value;renderTable()};$('ptsort').onchange=e=>{TS.sort=e.target.value;renderTable()};
     const q=$('ptq');q.oninput=()=>{clearTimeout(q._t);q._t=setTimeout(()=>{TS.q=q.value;renderTable();setTimeout(()=>{const n=$('ptq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},0)},300)};
     o.querySelectorAll('tr[data-pid]').forEach(t=>t.onclick=()=>PROFILE.open(s,t.dataset.pid))},20)}
@@ -4399,6 +4399,17 @@ const X=window.XT=window.XT||{};let OD={g:{},p:{}};try{OD=JSON.parse(document.ge
 /* Sportsbook odds switched off until the odds feed is back: set ODDS_OFF to false to turn every book line back on */
 const ODDS_OFF=false;X.ODDS_OFF=ODDS_OFF;
 if(ODDS_OFF){const G={};for(const sp in (OD.g||{}))G[sp]=(OD.g[sp]||[]).map(g=>({id:g.id,a:g.a,h:g.h,t:g.t}));OD={g:G,p:{}}}
+/* DraftKings game lines (moneyline, spread, total) from data/sgoprops.js replace the old Kalshi game prices. RJ bets DraftKings and Fanatics only. */
+try{const S=window.SGO;if(!ODDS_OFF&&S&&S.ts&&(Date.now()-new Date(S.ts))/36e5<30){const lw=n=>String(n||'').trim().split(/\s+/).pop().toLowerCase();
+  for(const sp of ['nba','nfl','nhl']){const L=(OD.g[sp]||[]).map(g=>{const c=Object.assign({},g);delete c.ml;delete c.sp;delete c.tot;return c});
+    ((S.g&&S.g[sp])||[]).forEach(s=>{const gl=s.gl||{};if(!gl.ml&&!gl.sp&&!gl.tot)return;const t=new Date(s.t).getTime();
+      let e=L.find(g=>Math.abs(new Date(g.t)-t)<12*36e5&&(g.a===s.al||lw(g.a)===lw(s.al))&&(g.h===s.hl||lw(g.h)===lw(s.hl)));
+      if(!e){e={id:s.id,a:s.al,h:s.hl,t:s.t};L.push(e)}
+      if(gl.ml&&gl.ml.a!=null&&gl.ml.h!=null)e.ml={a:[gl.ml.a,'DraftKings'],h:[gl.ml.h,'DraftKings']};
+      if(gl.sp&&gl.sp.a&&gl.sp.h)e.sp={a:[gl.sp.a[0],gl.sp.a[1],'DraftKings',1],h:[gl.sp.h[0],gl.sp.h[1],'DraftKings',1]};
+      if(gl.tot&&gl.tot.o&&gl.tot.u)e.tot={o:[gl.tot.o[0],gl.tot.o[1],'DraftKings',1],u:[gl.tot.u[0],gl.tot.u[1],'DraftKings',1]};
+      e.dk=1});
+    OD.g[sp]=L}}}catch(e){console.warn('dk game lines',e)}
 X.OD=OD;
 const norm=n=>String(n||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[.'`]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean).join(' ');
 const idx={};
@@ -6991,6 +7002,6 @@ const run=()=>{if(location.hash==='#cards')build()};
 addEventListener('hashchange',run);const s=$('sportsel');if(s)s.addEventListener('change',()=>{built='';setTimeout(run,50)});run();
 })();
 </script>
-<script src="sgolines.js?v=3"></script>
+<script src="sgolines.js?v=4"></script>
 <script>XT.init()</script>
 </body></html>
