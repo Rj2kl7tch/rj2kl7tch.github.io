@@ -6993,4 +6993,39 @@ addEventListener('hashchange',run);const s=$('sportsel');if(s)s.addEventListener
 <script src="propline.js?v=2"></script>
 <script src="today-games.js?v=20261220c"></script>
 <script>XT.init()</script>
+
+<style id="RJHQ-SPORTS-ARENA-HERO">
+/* RJ HQ Sports Arena home treatment */
+#rjhq-arena-hero{position:relative;isolation:isolate;overflow:hidden;margin:10px 0 18px;border:1px solid rgba(56,151,255,.55);border-radius:20px;min-height:230px;padding:clamp(20px,4vw,34px);display:flex;align-items:center;background:radial-gradient(ellipse at 78% 42%,rgba(0,105,255,.38),transparent 34%),radial-gradient(ellipse at 15% 110%,rgba(0,73,180,.45),transparent 48%),linear-gradient(115deg,#030712 0%,#07152b 48%,#020713 100%);box-shadow:0 0 28px rgba(0,104,255,.18),inset 0 0 35px rgba(0,87,255,.13)}
+#rjhq-arena-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background:repeating-linear-gradient(115deg,transparent 0 42px,rgba(95,170,255,.11) 43px 45px,transparent 46px 86px),radial-gradient(ellipse at 50% -25%,rgba(255,255,255,.2),transparent 55%)}
+#rjhq-arena-hero:after{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:-76px;height:135px;border:2px solid rgba(0,132,255,.5);border-radius:50%;box-shadow:0 0 22px rgba(0,132,255,.5),inset 0 0 22px rgba(0,132,255,.22)}
+#rjhq-arena-hero .rah-copy{max-width:66%;position:relative;z-index:2}
+#rjhq-arena-hero .rah-kicker{font:800 10px/1.2 'Chakra Petch',sans-serif;letter-spacing:.2em;color:#68baff;text-transform:uppercase;margin-bottom:9px}
+#rjhq-arena-hero .rah-title{font:900 clamp(36px,7vw,68px)/.95 'Barlow Condensed','Inter',sans-serif;letter-spacing:-.035em;color:#fff;text-shadow:0 3px 18px rgba(0,95,255,.35);margin:0}
+#rjhq-arena-hero .rah-title span{color:#168bff}
+#rjhq-arena-hero .rah-sub{font-weight:800;font-size:clamp(13px,2vw,18px);line-height:1.25;color:#e9f3ff;margin:12px 0 15px}
+#rjhq-arena-hero .rah-sub em{font-style:normal;color:#45a9ff}
+#rjhq-arena-hero .rah-tags{display:flex;flex-wrap:wrap;gap:7px}
+#rjhq-arena-hero .rah-tags span{border:1px solid rgba(100,177,255,.42);background:rgba(2,17,42,.72);border-radius:999px;padding:5px 10px;color:#d9ecff;font-size:10px;font-weight:900;letter-spacing:.08em}
+#rjhq-arena-hero .rah-art{position:absolute;right:3%;top:50%;transform:translateY(-50%);width:34%;height:88%;display:flex;align-items:center;justify-content:center;gap:3px;filter:drop-shadow(0 0 18px rgba(0,113,255,.5))}
+#rjhq-arena-hero .rah-ball{font-size:clamp(48px,9vw,100px);line-height:1;transform:rotate(-12deg)}
+#rjhq-arena-hero .rah-ring{position:absolute;width:82%;aspect-ratio:1;border:2px solid rgba(42,153,255,.55);border-radius:50%;box-shadow:0 0 20px rgba(0,122,255,.45),inset 0 0 20px rgba(0,122,255,.25)}
+#rjhq-arena-hero .rah-ring:before,#rjhq-arena-hero .rah-ring:after{content:"";position:absolute;inset:12%;border:1px solid rgba(113,192,255,.3);border-radius:50%}
+#rjhq-arena-hero .rah-ring:after{inset:25%}
+@media(max-width:520px){#rjhq-arena-hero{min-height:180px;padding:18px 15px;border-radius:15px}#rjhq-arena-hero .rah-copy{max-width:72%}#rjhq-arena-hero .rah-art{right:-2%;width:36%;opacity:.88}#rjhq-arena-hero .rah-title{font-size:42px}#rjhq-arena-hero .rah-sub{font-size:12px;margin:9px 0 11px}#rjhq-arena-hero .rah-tags span{font-size:9px;padding:4px 7px}}
+</style>
+<script>
+(function(){
+ function mount(){
+  const wrap=document.querySelector('.w'),top=wrap&&wrap.querySelector('.top');
+  if(!top||document.getElementById('rjhq-arena-hero'))return;
+  const hero=document.createElement('section');hero.id='rjhq-arena-hero';hero.setAttribute('aria-label','RJ HQ Sports Arena');
+  hero.innerHTML='<div class="rah-copy"><div class="rah-kicker">THE SPORTS RESEARCH HQ</div><h1 class="rah-title">RJ <span>HQ</span></h1><p class="rah-sub">EVERY TOOL YOU NEED<br>TO FIND A PLAY, <em>IN ONE PLACE.</em></p><div class="rah-tags"><span>NBA</span><span>NFL</span><span>NHL</span><span>ANALYZE · RESEARCH · BET SMARTER</span></div></div><div class="rah-art" aria-hidden="true"><div class="rah-ring"></div><span class="rah-ball">🏈</span><span class="rah-ball">🏀</span></div>';
+  top.after(hero);
+  function sync(){const h=(location.hash||'#home').slice(1);hero.hidden=!['home','nhhome','nfhome'].includes(h)}
+  addEventListener('hashchange',sync);sync();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+</script>
 </body></html>
