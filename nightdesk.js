@@ -1,5 +1,13 @@
-/* RJ2KLTCH Night desk: side-menu icons + home section tags for the layout */
+/* RJ2KL7TCH Night desk: side-menu icons + home section tags for the layout */
 (function(){
+  function loadArenaTheme(){
+    if(document.querySelector('link[data-rjhq-arena]'))return;
+    var link=document.createElement('link');
+    link.rel='stylesheet';
+    link.href='sports-arena.css?v=1';
+    link.setAttribute('data-rjhq-arena','');
+    document.head.appendChild(link);
+  }
   var KEYS=[['top opportunities','top'],['game center','games'],['matchup','match'],['trending','trend'],['research feed','feed']];
   function icons(){
     var top=document.getElementById('rjtop');if(!top)return;
@@ -15,7 +23,7 @@
       for(var i=0;i<KEYS.length;i++)if(t.indexOf(KEYS[i][0])===0){s.dataset.nd=KEYS[i][1];break}
     });
   }
-  function run(){icons();tag()}
+  function run(){loadArenaTheme();icons();tag()}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})})
     .observe(document.body,{childList:true,subtree:true});
