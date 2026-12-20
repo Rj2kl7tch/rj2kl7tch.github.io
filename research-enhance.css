@@ -73,3 +73,39 @@
 @media(prefers-reduced-motion:reduce){
  .mk,.seg,.lk,.pill,.btn{transition:none!important}
 }
+
+/* NFL Blitz Splits — existing charted 2026 data, including the non-blitz beneficiary panel */
+#nblitzout{display:grid;gap:12px}
+#nblitzout>.pc{padding:15px!important}
+#nblitzout .podw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#nblitzout .cvu{background:rgba(40,239,139,.045);border:1px solid rgba(40,239,139,.16);border-radius:12px;padding:10px;margin:10px 0}
+#nblitzout .cvbar{display:flex;overflow:hidden;border-radius:999px;height:26px;background:#13251b;border:1px solid rgba(255,255,255,.08)}
+#nblitzout .cvbar i{display:flex;align-items:center;justify-content:center;min-width:0;font-size:10px;font-style:normal;font-weight:900;white-space:nowrap}
+#nblitzout .cvbar .man{background:linear-gradient(90deg,#21dc7d,#0c8e4b);color:#001b0d}
+#nblitzout .cvbar .zone{background:#21372a;color:#d5eadc}
+#nblitzout .frm.cvr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(3,16,9,.56);border:1px solid rgba(40,239,139,.15);border-radius:11px;padding:10px 12px;margin:7px 0}
+#nblitzout .frm.cvr>span{font-size:13px}
+#nblitzout .frm.cvr>span:first-child{min-width:105px}
+#nblitzout .frm.cvr small{color:#9bb9a8;font-size:11px}
+#nblitzout .oc.g{background:#20e879!important;color:#001b0d!important}
+#nblitzout .oc.r{background:#ff6477!important;color:#26040a!important}
+#nblitzout .oc.y{background:#f0c83c!important;color:#201900!important}
+#nblitzout .dvr{display:grid;grid-template-columns:28px 42px minmax(50px,1fr) 44px;align-items:center;gap:9px;padding:7px 9px;border-bottom:1px solid rgba(40,239,139,.12)}
+#nblitzout .dvr .bar{height:9px;background:#183222;border-radius:99px;overflow:hidden}
+#nblitzout .dvr .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#168d4f,#43f79b)}
+#nblitzout .dvr>span:last-child{font-variant-numeric:tabular-nums;text-align:right;font-weight:900}
+#nblitzout .dvr .rk{background:#102b1d;color:#b9e8ca;border:1px solid rgba(40,239,139,.2);border-radius:7px;text-align:center;padding:3px}
+#nblitzout h5{color:#68f5a9;margin-top:18px}
+#nblitzout .tw{margin-top:8px}
+#nblitzout .tw table{min-width:440px}
+#nblitzout .mu{line-height:1.5}
+.evgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.evgrid>div{background:rgba(40,239,139,.055);border:1px solid rgba(40,239,139,.15);border-radius:10px;padding:9px 10px}
+.evgrid>div span{display:block;color:#9bb9a8;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.evgrid>div b{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+@media(max-width:420px){
+ #nblitzout .frm.cvr{align-items:flex-start;flex-direction:column;gap:4px}
+ #nblitzout .tw table{min-width:400px}
+ .evgrid{gap:6px}
+ .evgrid>div{padding:8px}
+}
