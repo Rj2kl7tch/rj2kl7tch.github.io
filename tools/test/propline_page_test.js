@@ -1,0 +1,27 @@
+// Page test for propline.js with made-up odds (test only, never served). Run in the "Site check" Action.
+const {chromium}=require('playwright');
+(async()=>{
+ const b=await chromium.launch();const errs=[];
+ for (const mode of ['nokey','data']){
+ const ctx=await b.newContext();const p=await ctx.newPage();
+ p.on('pageerror',e=>errs.push(mode+': '+e.message));
+ const root=process.cwd();const fs=require('fs');
+ await p.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());
+   if(u.pathname.startsWith('/api/odds')){
+     if(mode==='nokey')return r.fulfill({status:503,contentType:'application/json',body:JSON.stringify({ok:false,error:'no_key'})});
+     const sp=u.searchParams.get('sport');
+     const g=sp==='nba'?[{id:'e1',al:'Portland Trail Blazers',hl:'Charlotte Hornets',t:new Date(Date.now()+3600e3).toISOString(),live:false,gl:{dk:{ml:{a:150,h:-180},sp:{a:[4.5,-110],h:[-4.5,-110]},tot:{o:[228.5,-110],u:[228.5,-110]}},fd:{ml:{a:155,h:-185}}},
+       p:[{n:'Brandon Miller',m:'player_points',bk:{dk:[18.5,-125,-102,new Date().toISOString(),{'20.5':[150,-190]}],fd:[18.5,-118,-108,null,null],kal:[19.5,105,-120,null,null]}}]}]:[];
+     return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sport:sp,fetched_at:new Date().toISOString(),ttl:45,markets:['player_points'],g})});}
+   let f=root+(u.pathname==='/'?'/index.html':u.pathname);
+   if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
+   const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':'text/html';
+   return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)});});
+ await p.goto('https://rjbetzhq.com/#odds');await p.waitForTimeout(3000);
+ console.log(mode,'board:',(await p.$eval('#oddsout',e=>e.innerText)).slice(0,500).replace(/\n/g,' | '));
+ const bf=await p.evaluate(()=>JSON.stringify(XT.bookFor('nba','Brandon Miller','pts')));console.log(mode,'bookFor:',bf);
+ const bk=await p.evaluate(()=>XT.bk('nba','Brandon Miller','pts',19.5,'Over').replace(/<[^>]+>/g,' ').replace(/\s+/g,' '));console.log(mode,'bk:',bk.slice(0,400));
+ await p.goto('https://rjbetzhq.com/#props');await p.waitForTimeout(2500);
+ console.log(mode,'props page cards:',await p.$$eval('#pg-props article',a=>a.length).catch(()=>'?'));
+ await ctx.close();}
+ console.log('ERRORS',errs.slice(0,10));await b.close();})();

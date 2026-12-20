@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Daily Sports Research by RJ2KL7TCH: NBA, NFL and NHL props, matchups, simulators and records."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>RJ2KLTCH Sports Research</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Daily Sports Research by RJ2KL7TCH: NBA, NFL and NHL props, matchups, simulators and records."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.plbest{color:#16E77A!important;font-weight:800}.plwarn{color:#ffb020}.plold summary{opacity:.75}.plf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.plf select,.plf input{background:var(--card2,#15151c);color:inherit;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 8px;font-size:13px}.plscroll{overflow-x:auto}.pltab{border-collapse:collapse;width:100%;font-size:12px;margin:6px 0}.pltab th,.pltab td{padding:4px 6px;border-top:1px solid rgba(255,255,255,.07);text-align:left;white-space:nowrap}.pltab th{font-size:10px;letter-spacing:.06em;color:var(--muted)}</style></head><body><title>RJ2KLTCH Sports Research</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@500;700;800;900&family=Space+Grotesk:wght@500;700&family=Manrope:wght@500;700;800&family=Sora:wght@500;700;800&family=Outfit:wght@500;700;800;900&family=Rubik:wght@500;700;800;900&family=Montserrat:wght@500;700;800;900&family=Barlow+Condensed:wght@500;700;800;900&family=Oswald:wght@500;700&display=swap">
 <style>:root{--bg:#0e0e12;--card:#17171e;--card2:#1e1e27;--fg:#f3f3f6;--muted:#9a9aa8;--line:#2a2a35;--red:#ee3a4e;--g:#2fd57f;--y:#f0c83c;--o:#f0963c;--l:#8ac96e;--blue:#3b6cf0;--font:'Inter',system-ui,-apple-system,sans-serif;color-scheme:dark}
@@ -1103,6 +1103,7 @@ a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-s
 <div id="plmsg" aria-live="polite"></div><div id="plmiss"></div>
 <p class="note">Markets I understand. NFL: pass yds, pass TDs, completions, rush yds, carries, rec yds, receptions, rush+rec, targets, anytime TD. NBA: points, rebounds, assists, threes, pts+reb+ast, pts+reb, pts+ast, reb+ast, steals, blocks, turnovers. Nicknames and "J. Cook" style names work when they match one player. Lines you change with the + and - buttons still override these for that player.</p>
 </main>
+<main id="pg-odds" class="page" hidden><h1>Odds <span>Board</span></h1><p class="lead">Every book side by side: DraftKings, FanDuel, Fanatics, BetMGM and Kalshi. Best price in green. Live games marked.</p><div id="oddsout"></div></main>
 <main id="pg-dklines" class="page" hidden>
 <h1>DK <span>Lines</span></h1><p class="lead">Tonight's player prop lines straight from DraftKings, pulled automatically twice a day. They also fill the lines on the NBA and NFL player cards unless you pasted your own.</p>
 <div id="dklout"></div>
@@ -3744,9 +3745,9 @@ const G={
  home:{l:'Home',...T3([['home','Today'],['ai','Ask AI'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']],
        [['nhome','Today'],['ai','Ask AI'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']],
        [['nhhome','Today'],['ai','Ask AI'],['start','Start here'],['brief','Briefing'],['alerts','Alerts'],['three',"Tonight's 3"],['topplays','Top Plays']])},
- props:{l:'Props',...T3([['props','All props'],['find','Find a play'],['ptable','Props table'],['dklines','DK lines'],['lines','Paste lines'],...OLDP,['trends','Trending','find']],
-        [['nprops','All props'],['find','Find a play'],['ptable','Props table'],['td','TD Finder'],['dklines','DK lines'],['lines','Paste lines'],...OLDP,['ntrend','Trending','find']],
-        [['nhprops','All props'],['find','Find a play'],['ptable','Props table'],['dklines','DK lines'],['lines','Paste lines'],...OLDP.filter(x=>x[0]!=='roi'),['nhroi','Best ROI','find']])},
+ props:{l:'Props',...T3([['props','All props'],['find','Find a play'],['ptable','Props table'],['odds','Odds board'],['dklines','DK lines'],['lines','Paste lines'],...OLDP,['trends','Trending','find']],
+        [['nprops','All props'],['find','Find a play'],['ptable','Props table'],['td','TD Finder'],['odds','Odds board'],['dklines','DK lines'],['lines','Paste lines'],...OLDP,['ntrend','Trending','find']],
+        [['nhprops','All props'],['find','Find a play'],['ptable','Props table'],['odds','Odds board'],['dklines','DK lines'],['lines','Paste lines'],...OLDP.filter(x=>x[0]!=='roi'),['nhroi','Best ROI','find']])},
  games:{l:'Games',...T3([['game','Game pages'],['gsim','Game sim'],['matchups','Matchups'],['h2h','Side by side'],['slate','Slate'],['pace','Pace & totals'],['sim','Simulator']],
         [['game','Game pages'],['gsim','Game sim'],['nmatch','Matchups'],['h2h','Side by side'],['wx','Weather & wind'],['nsim','Simulator'],['ndeep','Deep data'],['nblitz','Blitz']],
         [['game','Game pages'],['gsim','Game sim'],['nhmatch','Matchups'],['h2h','Side by side'],['pace','Pace & totals'],['nhsim','Simulator']])},
@@ -4527,7 +4528,7 @@ const hrCls=(h,n)=>n?(h/n>=.6?'h':h/n>=.4?'m':'l'):'m';
 const fmtO=p=>{const a=S.amer(p);return a==null?'—':(a>0?'+'+a:''+a)};
 const moe=(p,n)=>(1.96*Math.sqrt(Math.max(p*(1-p),.0001)/n)*100).toFixed(1);
 /* nav */
-const GONE=['wnhome','mlhome'],SHP=['dklines','gsim','f3','stake','wx','qh','find','game','ladder','ladplays','start','ai','alerts','brief','injimp','watch','board','player','ptable','h2h','evcalc','compare','lines','plays','pod','record','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','topplays','backtest','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
+const GONE=['wnhome','mlhome'],SHP=['odds','dklines','gsim','f3','stake','wx','qh','find','game','ladder','ladplays','start','ai','alerts','brief','injimp','watch','board','player','ptable','h2h','evcalc','compare','lines','plays','pod','record','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','topplays','backtest','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
 const PAGES=[...new Set(NBAP.concat(NFLP,NHLP,WNP,MLP,GONE))].filter(p=>document.getElementById('pg-'+p));
 let SPORT='nba';try{SPORT=SPOK(localStorage.getItem('sport'))}catch(e){}
 const DR=$('drawer'),SC=$('scrim'),MB=$('menubtn');
@@ -7003,5 +7004,6 @@ addEventListener('hashchange',run);const s=$('sportsel');if(s)s.addEventListener
 })();
 </script>
 <script src="sgolines.js?v=4"></script>
+<script src="propline.js?v=1"></script>
 <script>XT.init()</script>
 </body></html>
