@@ -1112,8 +1112,6 @@ a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-s
 
 <main id="pg-nhhome" class="page" hidden>
 <h1>NHL <span>Research</span></h1><p class="sub">Skater props and matchups for <b id="nhday"></b>. Times are Eastern.</p><div class="scorebox"></div>
-<div class="stat3" id="nhstats"></div>
-<h2>Games</h2><p class="lead">Tap Props to see that game's skater props.</p><div class="slate" id="nhslate"></div>
 </main>
 <main id="pg-nhprops" class="page" hidden>
 <div id="nhwrap">
@@ -3746,7 +3744,7 @@ const G={
           [['player','Profile'],['injimp','Injury impact'],['teammate','Teammate out'],['compare','Compare'],['milestones','Milestones']],
           [['player','Profile'],['injimp','Injury impact'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare'],['milestones','Milestones']])},
  early:{l:'Early Game',...T3([['f3','First 3 min'],['fb','1st Basket'],['qh','1Q & 1H']],[['f3','First 3 min (NBA)'],['fb','1st Basket (NBA)'],['qh','1Q & 1H (NBA)']],[['f3','First 3 min (NBA)'],['fb','1st Basket (NBA)'],['qh','1Q & 1H (NBA)']])},
- research:{l:'Research',...T3(...[0,0,0].map(()=>[['moves','Line moves'],['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['ladplays','Ladder plays'],['evcalc','EV calculator'],['cards','Cards & videos']]))},
+ research:{l:'Research',...T3(...[0,0,0].map(()=>[['moves','Line moves'],['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']]))},
  parlay:{l:'My Parlay',...T3(...[0,0,0].map(()=>[['parlay','My Parlay']]))}};
 const ORDER=['home','props','games','players','early','research','parlay'],BOTTOM=['home','props','games','parlay'];
 if(location.hash==='#live'||location.hash==='#pod')location.replace('#home');addEventListener('hashchange',()=>{if(location.hash==='#live'||location.hash==='#pod')location.replace('#home')});
@@ -4518,7 +4516,7 @@ const hrCls=(h,n)=>n?(h/n>=.6?'h':h/n>=.4?'m':'l'):'m';
 const fmtO=p=>{const a=S.amer(p);return a==null?'—':(a>0?'+'+a:''+a)};
 const moe=(p,n)=>(1.96*Math.sqrt(Math.max(p*(1-p),.0001)/n)*100).toFixed(1);
 /* nav */
-const GONE=['wnhome','mlhome'],SHP=['odds','dklines','gsim','f3','wx','qh','find','game','ladplays','start','brief','injimp','player','ptable','h2h','evcalc','compare','lines','pod','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
+const GONE=['wnhome','mlhome'],SHP=['odds','dklines','gsim','f3','wx','qh','find','game','start','brief','injimp','player','ptable','h2h','evcalc','compare','lines','pod','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
 const PAGES=[...new Set(NBAP.concat(NFLP,NHLP,WNP,MLP,GONE))].filter(p=>document.getElementById('pg-'+p));
 let SPORT='nba';try{SPORT=SPOK(localStorage.getItem('sport'))}catch(e){}
 const DR=$('drawer'),SC=$('scrim'),MB=$('menubtn');
@@ -5339,9 +5337,9 @@ const legProb=(l,info,N)=>{const r=simP(info.P,M[l.m],N||2000,l.line),dn=1-r.pus
 const newLeg=(id,m)=>{const P=HD.players.find(p=>p.t+'|'+p.n===id),line=lineOf(P,M[m]);return{k:window.PAR.key('nhl',id,m),sp:'nhl',id,m,line,side:proj(P,M[m])>=line?'Over':'Under',odds:-110}};
 /* ---- home ---- */
 const NS={m:'sog',game:'all',q:'',shown:30,open:null,sort:'match'};
-function setHome(){$('nhstats').innerHTML=`<div><span>Games</span><b>${HD.games.length}</b></div><div><span>Skaters</span><b>${HD.players.length}</b></div><div><span>Data thru</span><b>${HD.asof.slice(5)}</b></div>`;
-  $('nhslate').innerHTML=HD.games.map((x,i)=>`<div class="gm"><span class="t">${x.time}</span><b>${x.away}</b><em>@</em><b>${x.home}</b><span class="go"><button type="button" class="lk" data-g="${i}">Props</button></span></div>`).join('');
-  $('nhslate').querySelectorAll('.lk').forEach(b=>b.onclick=()=>{NS.game=b.dataset.g;$('nhgame').value=NS.game;NS.shown=30;NS.open=null;renderProps();location.hash='nhprops'});
+function setHome(){if($('nhstats'))$('nhstats').innerHTML=`<div><span>Games</span><b>${HD.games.length}</b></div><div><span>Skaters</span><b>${HD.players.length}</b></div><div><span>Data thru</span><b>${HD.asof.slice(5)}</b></div>`;
+  if($('nhslate'))$('nhslate').innerHTML=HD.games.map((x,i)=>`<div class="gm"><span class="t">${x.time}</span><b>${x.away}</b><em>@</em><b>${x.home}</b><span class="go"><button type="button" class="lk" data-g="${i}">Props</button></span></div>`).join('');
+  if($('nhslate'))$('nhslate').querySelectorAll('.lk').forEach(b=>b.onclick=()=>{NS.game=b.dataset.g;$('nhgame').value=NS.game;NS.shown=30;NS.open=null;renderProps();location.hash='nhprops'});
   $('nhday').textContent=HD.day.slice(5)}
 function inGame(P){if(NS.game==='all')return true;const g=HD.games[+NS.game];return P.t===g.away||P.t===g.home}
 function chart(P,m,line){const v=vals(P,m).slice(-10),W=340,H=120,bw=W/Math.max(v.length,1),mx=Math.max(line*1.4,...v,1);
