@@ -7,7 +7,7 @@ const out=process.argv[2]||'shots';fs.mkdirSync(out,{recursive:true});
   p.on('pageerror',e=>errs.push(e.message));
   await p.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());
    if(u.pathname.startsWith('/api/'))return r.fulfill({status:503,contentType:'application/json',body:'{"ok":false,"error":"no_key"}'});
-   let f=root+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname));
+   let f=root+(u.pathname==='/'?'/'+(process.env.HTML||'index.html'):decodeURIComponent(u.pathname));
    if(!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});
    const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':f.endsWith('.png')?'image/png':'text/html';
    return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)});});
@@ -47,5 +47,5 @@ const out=process.argv[2]||'shots';fs.mkdirSync(out,{recursive:true});
   await ctx.close();}
  const res={R,errs:[...new Set(errs)].slice(0,30)};
  fs.writeFileSync(`${out}/report.json`,JSON.stringify(res,null,1));
- console.log('REPORT'+JSON.stringify(res));
+ console.log((process.env.HTML||'index.html')+'REPORT'+JSON.stringify(res));
  await b.close();})();

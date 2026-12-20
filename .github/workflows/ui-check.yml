@@ -5,7 +5,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,9 +15,6 @@ jobs:
         run: |
           npm i --no-save playwright@latest >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-          node .uicheck/render.js shots
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: shots
-          path: shots
+          git show HEAD~2:index.html > index.orig.html
+          HTML=index.orig.html node .uicheck/render.js shots-before
+          node .uicheck/render.js shots-after

@@ -3154,7 +3154,7 @@ function card(sp,g){const fav=g.mm>=0?g.h:g.a,by=Math.abs(g.mm);
 function render(sp){const host=$(PG[sp][0]);if(!host)return;const out=host.querySelector('.gpout');if(!out)return;
   const L=rows(sp);if(DT.sp===sp&&DT.k){const g=L.find(x=>x.a+'|'+x.h===DT.k);if(g){out.innerHTML=detail(sp,g);wireD(sp,out,g);return}DT.k=null}
   out.innerHTML=(L.length?L.map(g=>card(sp,g)).join(''):'<div class="empty">No games on the slate right now.</div>')
-   +`<p class="note">${sp==='nfl'?'NFL lines are the posted spread and total from the schedule.':'Lines are the model\'s projected margin and total'+(sp==='nhl'?' (puck line ±1.5)':'')+'.'} Tap any side to save it to My Bets, then change the line and odds to your book's. Model: each team's scoring and what the opponent allows${sp==='nba'?', with pace':''}.</p>`}
+   +`<p class="note">${sp==='nfl'?'NFL lines are the posted spread and total from the schedule.':'Lines are the model\'s projected margin and total'+(sp==='nhl'?' (puck line ±1.5)':'')+'.'} Model: each team's scoring and what the opponent allows${sp==='nba'?', with pace':''}.</p>`}
 function set(sp,on){ON[sp]=on;const host=$(PG[sp][0]);if(!host)return;host.classList.toggle('gpon',on);
   host.querySelectorAll('[data-gpv]').forEach(b=>{const v=b.dataset.gpv==='g';b.classList.toggle('on',v===on);b.setAttribute('aria-pressed',v===on)});
   if(on)render(sp)}
@@ -5598,7 +5598,7 @@ function cmpRes(){const sp=SP(),A=AD[sp],k=CP.k,out=$('cmpres'),find=n=>A.pl().f
   const x=S(a),y=S(b),row=(lab,fa,fb,va,vb,lo)=>{const w=va===vb?0:((va>vb)!==!!lo?1:-1);return`<tr><td class="${w===1?'gd':''}">${fa}</td><td class="lb">${lab}</td><td class="${w===-1?'gd':''}">${fb}</td></tr>`};
   out.innerHTML=`<div class="tw"><table class="cmp"><thead><tr><th>${esc(a.n)}<small>${a.t} ${x.i.home?'vs':'@'} ${x.i.opp}</small></th><th></th><th>${esc(b.n)}<small>${b.t} ${y.i.home?'vs':'@'} ${y.i.opp}</small></th></tr></thead><tbody>
    ${row('Line',x.line,y.line,0,0)}${row('Projection',f1(x.pr),f1(y.pr),x.pr,y.pr)}${row('Lean',x.side,y.side,0,0)}${row('Sim chance',(x.p*100).toFixed(0)+'%',(y.p*100).toFixed(0)+'%',x.p,y.p)}${row('Last 10 hit',x.h+'/'+x.n,y.h+'/'+y.n,x.n?x.h/x.n:0,y.n?y.h/y.n:0)}${row('Season avg',f1(x.sea),f1(y.sea),x.sea,y.sea)}${row('L10 avg',f1(x.l10a),f1(y.l10a),x.l10a,y.l10a)}${row('L5 avg',f1(x.l5),f1(y.l5),x.l5,y.l5)}${row('Matchup grade',x.g,y.g,A.match(a,k),A.match(b,k))}</tbody></table></div>
-   <div class="row2">${star(sp,a,k)}<span class="mu" style="align-self:center">Tap the save icon on either one to save it to My Bets</span>${star(sp,b,k)}</div><p class="note">Green marks the better number in each row. Sim chance is for each player's own lean (over or under).</p>`}
+   <div class="row2">${star(sp,a,k)}<span class="mu" style="align-self:center">Tap the save icon on either one to save it to My Parlay</span>${star(sp,b,k)}</div><p class="note">Green marks the better number in each row. Sim chance is for each player's own lean (over or under).</p>`}
 /* ---------- Slate ---------- */
 const SL={g:'0',sp:null};
 function renderSlate(){const sp=SP(),box=$('slout');if((sp==='wnba'||sp==='mlb'))return offs(box);const A=AD[sp],gs=A.games();if(SL.sp!==sp){SL.sp=sp;SL.g='0'}
