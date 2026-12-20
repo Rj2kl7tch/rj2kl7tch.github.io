@@ -33,12 +33,13 @@ const out=process.argv[2]||'shots';fs.mkdirSync(out,{recursive:true});
    const home=s==='nba'?'home':s==='nfl'?'nhome':'nhhome';
    await p.evaluate(x=>{location.hash=x},home);await p.waitForTimeout(4500);
    R.home.push({tag,s,...await p.evaluate(snap)});
+   if(tag==='phone'){try{await p.click('#rjbar [data-g="more"]',{timeout:2000});await p.waitForTimeout(500);R.home.push({tag,s,moreSheet:await p.evaluate(()=>[...document.querySelectorAll('#rjmore .rjm-i')].filter(e=>!e.hidden).map(e=>e.textContent.trim().slice(0,20)))});await p.click('#rjmore [data-close].rjm-x');await p.waitForTimeout(300)}catch(e){R.home.push({tag,s,moreErr:String(e).slice(0,100)})}}
    await p.screenshot({path:`${out}/${tag}-${s}-today.png`,fullPage:true});
    if(tag==='phone'){
     const G=await p.evaluate(x=>{const G=window.NAV2.G;return Object.keys(G).flatMap(g=>(G[g][x]||[]).map(i=>[g,i[0],i[1]]))},s);
     R.nav.push({s,groups:G});
     for(const [g,h,l] of G){if(h===home)continue;await p.evaluate(x=>{location.hash=x},h);await p.waitForTimeout(900);const i=await p.evaluate(snap);R.pages.push({s,g,h,l,page:i.page,hash:i.hash,words:i.words,links:i.links,fab:i.fab,top:i.top.slice(0,6)})}
-    for(const h of ['ai','alerts','topplays','plays','record','ladder','stake','watch','board','backtest','pod','ptable','odds','dklines','lines']){await p.evaluate(x=>{location.hash=x},h);await p.waitForTimeout(700);R.redirects.push({s,h,to:await p.evaluate(()=>location.hash),page:await p.evaluate(()=>{const pg=[...document.querySelectorAll('main.page')].find(m=>!m.hidden);return pg&&pg.id})})}
+    for(const h of ['ai','alerts','topplays','plays','record','ladder','stake','watch','board','backtest','pod','ptable','odds','dklines','lines','f3','qh','fb']){await p.evaluate(x=>{location.hash=x},h);await p.waitForTimeout(700);R.redirects.push({s,h,to:await p.evaluate(()=>location.hash),page:await p.evaluate(()=>{const pg=[...document.querySelectorAll('main.page')].find(m=>!m.hidden);return pg&&pg.id})})}
     await p.evaluate(()=>{location.hash='parlay'});await p.waitForTimeout(900);await p.screenshot({path:`${out}/${tag}-${s}-parlay.png`,fullPage:true});
    }
   }
