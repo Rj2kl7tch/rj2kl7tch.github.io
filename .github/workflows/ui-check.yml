@@ -17,6 +17,6 @@ jobs:
         run: |
           npm i --no-save playwright@latest >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-          git fetch -q --depth=3 origin main && git show 023e427:index.html > index.orig.html
+          git fetch -q --depth=5 origin main && git show ade5384:index.html > index.orig.html
           HTML=index.orig.html node .uicheck/render.js shots-before
           node .uicheck/render.js shots-after
