@@ -4,8 +4,17 @@
     if(document.querySelector('link[data-rjhq-arena]'))return;
     var link=document.createElement('link');
     link.rel='stylesheet';
-    link.href='sports-arena.css?v=1';
+    link.href='sports-arena.css?v=2';
     link.setAttribute('data-rjhq-arena','');
+    document.head.appendChild(link);
+  }
+
+  function loadResearchPolish(){
+    if(document.querySelector('link[data-rjhq-research]'))return;
+    var link=document.createElement('link');
+    link.rel='stylesheet';
+    link.href='research-enhance.css?v=1';
+    link.setAttribute('data-rjhq-research','');
     document.head.appendChild(link);
   }
   var KEYS=[['top opportunities','top'],['game center','games'],['matchup','match'],['trending','trend'],['research feed','feed']];
@@ -23,7 +32,7 @@
       for(var i=0;i<KEYS.length;i++)if(t.indexOf(KEYS[i][0])===0){s.dataset.nd=KEYS[i][1];break}
     });
   }
-  function run(){loadArenaTheme();icons();tag()}
+  function run(){loadArenaTheme();loadResearchPolish();icons();tag()}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})})
     .observe(document.body,{childList:true,subtree:true});
