@@ -6158,7 +6158,10 @@ function scan(){if(!MAP)MAP=build();if(!MAP.size)return;const sp=cur();
     let e=pick(t,el.dataset.plsp||(el.closest('[data-plsp]')||{dataset:{}}).dataset.plsp||sp);if(!e&&t.length<60){const w=t.split(/\s+/);for(let n=Math.min(4,w.length-1);n>=2&&!e;n--)e=pick(w.slice(0,n).join(' '),el.dataset.plsp||sp)}if(!e)return;el.dataset.pl=e.id;el.dataset.ps=e.sp;el.classList.add('plink')})}
 let tm=null;const sched=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{scan()}catch(e){}},200)};
 new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',sched);
-document.addEventListener('click',e=>{const el=e.target.closest('[data-pl]');if(!el||e.target.closest('button,a,label,input'))return;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-pl]');if(!el||e.target.closest('a,label,input,select,option'))return;
+  // Player names can be rendered as buttons inside an auto-linked player label.
+  // Let those taps reach the player profile instead of filtering out every button.
+  const btn=e.target.closest('button');if(btn&&!btn.matches('.lname,[data-player-open]')&&!btn.closest('.plink'))return;
   const id=el.dataset.pl,sp=el.dataset.ps,L=(MAP&&MAP.get(id.split('|')[1]))||[],ent=L.find(x=>x.id===id)||{pos:''};
   let m=(el.dataset.plm||"")||(el.closest('[data-plm]')||{dataset:{}}).dataset.plm||dm(ent,sp);
   e.preventDefault();e.stopPropagation();if(window.XT&&window.XT.openPlayer)window.XT.openPlayer(sp,id,m)},true);
