@@ -1,0 +1,75 @@
+/* RJ2KL7TCH research experience polish — visual-only, uses existing live data/components. */
+:root{
+ --arena-accent:#28ef8b;--arena-glow:rgba(40,239,139,.18);
+}
+.pc,.simbox,.chart,.tw,.stat3>div,.gm,.ob,.stats>div{
+ border-color:rgba(40,239,139,.24)!important;
+ box-shadow:inset 0 1px 0 rgba(230,255,241,.045),0 8px 24px rgba(0,0,0,.2)!important;
+}
+.pc{position:relative;overflow:hidden}
+.pc:before,.simbox:before,.chart:before{
+ content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+ background:linear-gradient(180deg,#58ffad,#087b43);opacity:.8;pointer-events:none
+}
+.pc.open{border-color:rgba(40,239,139,.48)!important;box-shadow:0 0 0 1px rgba(40,239,139,.08),0 12px 28px rgba(0,0,0,.24)!important}
+.av{border-color:#28ef8b!important;box-shadow:0 0 14px rgba(40,239,139,.16)}
+.gr.g,.rk.g,.hr.h{color:#001b0d!important}
+.pill.e{border-color:#28ef8b!important;color:#54f5a2!important;background:rgba(40,239,139,.07)!important}
+.lnbox{border:1px solid rgba(40,239,139,.13)!important}
+.hit .sq i.h{background:#28ef8b!important}
+.ex{border-top-color:rgba(40,239,139,.2)!important}
+.grid4>div,.grid4>span{min-width:0}
+.grid4 b{color:#f3fff7}
+.stat3 b,.stats b,.ob strong{font-variant-numeric:tabular-nums}
+.mk,.seg,.lk,.pill,.btn{transition:transform .16s ease,border-color .16s ease,filter .16s ease}
+.mk:active,.seg:active,.lk:active,.btn:active{transform:scale(.98)}
+/* Game Center / 10,000-simulation workspace */
+.gswp,.gswho,.gspp,.gspr,.gspc,.gstyp,.gsfb,.gspe,.gpi{
+ border-color:rgba(40,239,139,.18)!important
+}
+.gswb i,.gswb u{box-shadow:0 0 10px rgba(40,239,139,.18)}
+.gspc.on,.gstyp:hover,.gsfb:hover{border-color:#28ef8b!important;background:rgba(40,239,139,.09)!important}
+.gspn b,.gswho b,.gswin b{font-variant-numeric:tabular-nums}
+.gspn b{color:#eafff1}
+.gspc b{color:#4df5a0}
+.gspc em.u,.gsdf.u{color:#4df5a0!important}
+.gspc em.d,.gsdf.d{color:#ff8793!important}
+/* Player research and matchup detail */
+.dh .back{border-color:rgba(40,239,139,.25)!important}
+.chart{position:relative;overflow:hidden}
+.chart .ln{stroke:#ffe078!important}
+.chart .bg{fill:#28ef8b!important}
+.chart .br{fill:#ff687b!important}
+.stepper button{border-color:rgba(40,239,139,.25)!important}
+.stepper button:active{background:rgba(40,239,139,.14)!important}
+/* Odds and live market tables */
+.bkx,.bkt,.plf,.pltab{border-color:rgba(40,239,139,.18)!important}
+.plbest{color:#4df5a0!important}
+.plwarn{color:#ffd16c!important}
+.bko{color:#4df5a0!important}
+.bku{color:#ff9aa5!important}
+.pltab th{color:#9ccab0!important}
+.pltab td{border-top-color:rgba(40,239,139,.13)!important}
+.pltab tr:hover td{background:rgba(40,239,139,.035)!important}
+/* Home hero: override the previous blue concept to match Sports Arena */
+#rjhq-arena-hero{
+ border-color:rgba(48,235,132,.5)!important;
+ background:radial-gradient(ellipse at 78% 42%,rgba(18,190,95,.34),transparent 35%),radial-gradient(ellipse at 15% 110%,rgba(0,110,52,.46),transparent 48%),linear-gradient(115deg,#020805 0%,#0b2618 48%,#020805 100%)!important;
+ box-shadow:0 0 28px rgba(32,232,121,.15),inset 0 0 35px rgba(32,232,121,.10)!important
+}
+#rjhq-arena-hero:before{background:repeating-linear-gradient(115deg,transparent 0 42px,rgba(95,255,165,.10) 43px 45px,transparent 46px 86px),radial-gradient(ellipse at 50% -25%,rgba(255,255,255,.12),transparent 55%)!important}
+#rjhq-arena-hero:after{border-color:rgba(32,232,121,.45)!important;box-shadow:0 0 22px rgba(32,232,121,.3),inset 0 0 22px rgba(32,232,121,.16)!important}
+#rjhq-arena-hero .rah-kicker{color:#61f5a5!important}
+#rjhq-arena-hero .rah-title span{color:#28ef8b!important}
+#rjhq-arena-hero .rah-sub em{color:#61f5a5!important}
+#rjhq-arena-hero .rah-tags span{border-color:rgba(100,255,170,.35)!important;background:rgba(2,27,13,.76)!important}
+#rjhq-arena-hero .rah-art{filter:drop-shadow(0 0 18px rgba(32,232,121,.34))!important}
+#rjhq-arena-hero .rah-ring{border-color:rgba(42,255,146,.5)!important;box-shadow:0 0 20px rgba(32,232,121,.34),inset 0 0 20px rgba(32,232,121,.18)!important}
+@media(max-width:520px){
+ .grid4{gap:9px 6px}
+ .grid4 b{font-size:16px}
+ .pc{border-radius:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .mk,.seg,.lk,.pill,.btn{transition:none!important}
+}
