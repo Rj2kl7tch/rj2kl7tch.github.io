@@ -3734,9 +3734,9 @@ const G={
  home:{l:'Home',...T3([['home','Today'],['start','Start here'],['brief','Briefing'],['three',"Tonight's 3"]],
        [['nhome','Today'],['start','Start here'],['brief','Briefing'],['three',"Tonight's 3"]],
        [['nhhome','Today'],['start','Start here'],['brief','Briefing'],['three',"Tonight's 3"]])},
- props:{l:'Props',...T3([['props','All props'],['find','Find a play'],['ptable','Props table'],['odds','Odds board'],['dklines','DK lines'],['lines','Paste lines'],...OLDP,['trends','Trending','find']],
-        [['nprops','All props'],['find','Find a play'],['ptable','Props table'],['td','TD Finder'],['odds','Odds board'],['dklines','DK lines'],['lines','Paste lines'],...OLDP,['ntrend','Trending','find']],
-        [['nhprops','All props'],['find','Find a play'],['ptable','Props table'],['odds','Odds board'],['dklines','DK lines'],['lines','Paste lines'],...OLDP.filter(x=>x[0]!=='roi'),['nhroi','Best ROI','find']])},
+ props:{l:'Props',...T3([['props','All props'],['find','Find a play'],...OLDP,['trends','Trending','find']],
+        [['nprops','All props'],['find','Find a play'],['td','TD Finder'],...OLDP,['ntrend','Trending','find']],
+        [['nhprops','All props'],['find','Find a play'],...OLDP.filter(x=>x[0]!=='roi'),['nhroi','Best ROI','find']])},
  games:{l:'Games',...T3([['game','Game pages'],['gsim','Game sim'],['matchups','Matchups'],['h2h','Side by side'],['slate','Slate'],['pace','Pace & totals'],['sim','Simulator']],
         [['game','Game pages'],['gsim','Game sim'],['nmatch','Matchups'],['h2h','Side by side'],['wx','Weather & wind'],['nsim','Simulator'],['ndeep','Deep data'],['nblitz','Blitz']],
         [['game','Game pages'],['gsim','Game sim'],['nhmatch','Matchups'],['h2h','Side by side'],['pace','Pace & totals'],['nhsim','Simulator']])},
@@ -4516,7 +4516,7 @@ const hrCls=(h,n)=>n?(h/n>=.6?'h':h/n>=.4?'m':'l'):'m';
 const fmtO=p=>{const a=S.amer(p);return a==null?'—':(a>0?'+'+a:''+a)};
 const moe=(p,n)=>(1.96*Math.sqrt(Math.max(p*(1-p),.0001)/n)*100).toFixed(1);
 /* nav */
-const GONE=['wnhome','mlhome'],SHP=['odds','dklines','gsim','f3','wx','qh','find','game','start','brief','injimp','player','ptable','h2h','evcalc','compare','lines','pod','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
+const GONE=['wnhome','mlhome'],SHP=['gsim','f3','wx','qh','find','game','start','brief','injimp','player','h2h','evcalc','compare','pod','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
 const PAGES=[...new Set(NBAP.concat(NFLP,NHLP,WNP,MLP,GONE))].filter(p=>document.getElementById('pg-'+p));
 let SPORT='nba';try{SPORT=SPOK(localStorage.getItem('sport'))}catch(e){}
 const DR=$('drawer'),SC=$('scrim'),MB=$('menubtn');
