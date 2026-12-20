@@ -2,6 +2,8 @@
 // The key lives only in the Worker secret PROPLINE_API_KEY. Odds are fetched here, cached for everyone,
 // and sent to the site in a small per-sport shape. Nothing from PropLine is written to the public repo.
 const API = 'https://api.prop-line.com/v1';
+// The key's secret name as typed in Cloudflare (PROPLINE_API_KEY; the lower-case "key" spelling works too).
+const KEY = env => env.PROPLINE_API_KEY || env.PROPLINE_API_key || '';
 const SPORTS = { nba: 'basketball_nba', nhl: 'hockey_nhl', nfl: 'football_nfl', mlb: 'baseball_mlb', wnba: 'basketball_wnba', ncaab: 'basketball_ncaab', ncaaf: 'americanfootball_ncaaf' };
 const BOOKS = { draftkings: 'dk', fanduel: 'fd', fanatics: 'fn', betmgm: 'mgm', kalshi: 'kal' };
 const GAME = ['h2h', 'spreads', 'totals'];
@@ -20,7 +22,7 @@ function usageOf(h) {
 async function pl(env, path, q = {}) {
   const u = new URL(API + path);
   for (const [k, v] of Object.entries(q)) if (v != null && v !== '') u.searchParams.set(k, v);
-  const r = await fetch(u, { headers: { 'X-API-Key': env.PROPLINE_API_KEY, 'Accept-Encoding': 'gzip', 'Accept': 'application/json' } });
+  const r = await fetch(u, { headers: { 'X-API-Key': KEY(env), 'Accept-Encoding': 'gzip', 'Accept': 'application/json' } });
   const usage = usageOf(r.headers);
   if (usage.limit != null) await cput('usage', { ...usage, at: new Date().toISOString() }, 86400);
   if (!r.ok) {
@@ -145,7 +147,7 @@ export default {
     const onSite = /(^|\.)rjbetzhq\.com$/.test(url.hostname);
     // Public test address (workers.dev): only the status summary, never odds.
     if (!onSite && p !== '/api/status') return json({ ok: false, error: 'not found' }, 404);
-    if (!env.PROPLINE_API_KEY) return json({ ok: false, error: 'no_key', note: 'Add PROPLINE_API_KEY to this Worker.' }, 503);
+    if (!KEY(env)) return json({ ok: false, error: 'no_key', note: 'Add PROPLINE_API_KEY to this Worker.' }, 503);
     const sport = (url.searchParams.get('sport') || 'nba').toLowerCase();
     if (p === '/api/status') {
       const out = { ok: true, usage: await cget('usage'), ttl: await ttlSec(), sports: {} };
