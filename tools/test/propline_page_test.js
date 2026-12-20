@@ -11,7 +11,7 @@ const {chromium}=require('playwright');
      if(mode==='nokey')return r.fulfill({status:503,contentType:'application/json',body:JSON.stringify({ok:false,error:'no_key'})});
      const sp=u.searchParams.get('sport');
      const g=sp==='nba'?[{id:'e1',al:'Portland Trail Blazers',hl:'Charlotte Hornets',t:new Date(Date.now()+3600e3).toISOString(),live:false,gl:{dk:{ml:{a:150,h:-180},sp:{a:[4.5,-110],h:[-4.5,-110]},tot:{o:[228.5,-110],u:[228.5,-110]}},fd:{ml:{a:155,h:-185}}},
-       p:[{n:'Brandon Miller',m:'player_points',bk:{dk:[18.5,-125,-102,new Date().toISOString(),{'20.5':[150,-190]}],fd:[18.5,-118,-108,null,null],kal:[19.5,105,-120,null,null]}}]}]:[];
+       p:[{n:'Brandon Miller',m:'player_points',bk:{dk:[18.5,-125,-102,new Date().toISOString(),{'20.5':[150,-190]}],fd:[18.5,-118,-108,null,null],kal:[19.5,105,-120,null,null]}}]},{id:'e2',al:'Chicago Bulls',hl:'Dallas Mavericks',t:new Date(Date.now()-3600e3).toISOString(),live:true,gl:{dk:{ml:{a:-140,h:120},sp:{a:[-2.5,-110],h:[2.5,-110]},tot:{o:[221.5,-112],u:[221.5,-108]}},fn:{ml:{a:-135,h:115}}},p:[{n:'Josh Giddey',m:'player_assists',bk:{dk:[7.5,-110,-110,null,null]}}]}]:[];
      return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sport:sp,fetched_at:new Date().toISOString(),ttl:45,markets:['player_points'],g})});}
    let f=root+(u.pathname==='/'?'/index.html':u.pathname);
    if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
@@ -21,6 +21,7 @@ const {chromium}=require('playwright');
  console.log(mode,'board:',(await p.$eval('#oddsout',e=>e.innerText)).slice(0,500).replace(/\n/g,' | '));
  const bf=await p.evaluate(()=>JSON.stringify(XT.bookFor('nba','Brandon Miller','pts')));console.log(mode,'bookFor:',bf);
  const bk=await p.evaluate(()=>XT.bk('nba','Brandon Miller','pts',19.5,'Over').replace(/<[^>]+>/g,' ').replace(/\s+/g,' '));console.log(mode,'bk:',bk.slice(0,400));
+ await p.goto('https://rjbetzhq.com/#live');await p.waitForTimeout(2500);console.log(mode,'live box:',(await p.$eval('#plliveout',e=>e.innerText)).replace(/\n/g,' | ').slice(0,400));
  await p.goto('https://rjbetzhq.com/#props');await p.waitForTimeout(2500);
  console.log(mode,'props page cards:',await p.$$eval('#pg-props article',a=>a.length).catch(()=>'?'));
  await ctx.close();}

@@ -136,14 +136,25 @@ function board(){const box=$('oddsout');if(!box)return;const sp=UI.sp||sportSel(
   on('plb','change',e=>{UI.b=e.target.value;board()});on('pllive','change',e=>{UI.live=e.target.checked;board()});
   on('plq','input',e=>{UI.q=e.target.value;clearTimeout(board.t);board.t=setTimeout(()=>{board();const i=$('plq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)})}
 
+
+/* 5) Live Signals page: in-game odds from each book, above the live signals */
+function liveBox(){const box=$('plliveout');if(!box)return;const sp=sportSel(),d=PL[sp];
+  if(!ON||!d||!d.ok){box.innerHTML='';return}
+  const G=(d.g||[]).filter(g=>g.live);if(!G.length){box.innerHTML='';return}
+  const cell=(gl,f)=>{try{return f(gl)}catch(e){return'–'}};
+  box.innerHTML=`<article class="pc"><div class="nm">Live odds <span class="mu">updated ${esc(ago(d.fetched_at))}${!fresh(sp)?' · <b class="plwarn">old, the feed hasn\'t refreshed</b>':''}</span></div><div class="plscroll">`+G.map(g=>{const bs=ORDER.filter(b=>g.gl[b]);
+    const row=(lab,f)=>`<tr><td>${esc(lab)}</td>${bs.map(b=>`<td>${cell(g.gl[b],f)}</td>`).join('')}</tr>`;const A=g.al.split(' ').pop(),H=g.hl.split(' ').pop();
+    return`<table class="pltab"><tr><th>${esc(A)} @ ${esc(H)} <span class="plwarn">LIVE</span></th>${bs.map(b=>`<th>${BS[b]}</th>`).join('')}</tr>`+
+      row('ML '+A,l=>fp(l.ml.a))+row('ML '+H,l=>fp(l.ml.h))+row('Spread '+A,l=>`${l.sp.a[0]>0?'+':''}${l.sp.a[0]} (${fp(l.sp.a[1])})`)+row('Total',l=>`${l.tot.o[0]} O ${fp(l.tot.o[1])} / U ${fp(l.tot.u[1])}`)+
+      `<tr><td colspan="${bs.length+1}" class="mu">${g.p.length} live player props posted</td></tr></table>`}).join('')+'</div></article>'}
 /* loading: one shared cache on the Worker, refreshed for everyone; this page checks it every minute */
 const inflight={};
 function load(sp){if(!ON)return Promise.resolve(null);if(inflight[sp])return inflight[sp];
   return inflight[sp]=fetch('/api/odds?sport='+sp,{credentials:'same-origin',cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&(d.ok||!PL[sp])){PL[sp]=d;if(d.ok){index(sp);gameLines(sp)}}return d})
     .catch(()=>null).finally(()=>{delete inflight[sp]})}
-function redraw(){const h=location.hash;if(h==='#odds')return board();if(h==='#cards'){const s=$('sportsel');if(s)s.dispatchEvent(new Event('change'));return}window.dispatchEvent(new HashChangeEvent('hashchange'))}
-async function all(){const before=SP.map(fresh).join();await Promise.all(SP.map(load));if(SP.map(fresh).join()!==before||location.hash==='#odds')redraw()}
-addEventListener('hashchange',()=>{if(location.hash==='#odds')board()});
+function redraw(){const h=location.hash;liveBox();if(h==='#odds')return board();if(h==='#cards'){const s=$('sportsel');if(s)s.dispatchEvent(new Event('change'));return}window.dispatchEvent(new HashChangeEvent('hashchange'))}
+async function all(){const before=SP.map(fresh).join();await Promise.all(SP.map(load));liveBox();if(SP.map(fresh).join()!==before||location.hash==='#odds')redraw()}
+addEventListener('hashchange',()=>{if(location.hash==='#odds')board();if(location.hash==='#live')liveBox()});{const s0=$('sportsel');if(s0)s0.addEventListener('change',()=>setTimeout(liveBox,60))}
 if(ON){all();setInterval(()=>{if(!document.hidden)all()},60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)all()})}
 if(location.hash==='#odds')board();
 })();

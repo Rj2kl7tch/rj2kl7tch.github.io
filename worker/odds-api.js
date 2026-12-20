@@ -30,7 +30,7 @@ async function pl(env, path, q = {}) {
   }
   return { data: await r.json(), usage };
 }
-// Refresh gap from the plan's daily limit: Free (1,000/day) about 6 min, Pro (25,000/day) 45 s.
+// Refresh gap from the plan's daily limit (X-Daily-Limit): Free 1,000/day about 6 min, Hobby 5,000/day about 65 s, Pro 25,000/day 45 s.
 async function ttlSec() {
   const u = await cget('usage');
   const lim = u && u.limit;
@@ -76,7 +76,7 @@ function normalize(sport, events) {
           L.u = upd;
         } else if (m.key === 'totals') {
           const L = G.gl[bk] = G.gl[bk] || {};
-          for (const o of outs) { if (o.team || o.description) continue; const s = /^over/i.test(o.name) ? 'o' : /^under/i.test(o.name) ? 'u' : null; if (s) (L.tot = L.tot || {})[s] = [num(o.point), price(o)]; }
+          for (const o of outs) { const s = /^over/i.test(o.name) ? 'o' : /^under/i.test(o.name) ? 'u' : null; if (!s) continue; if (o.team || o.description) { const tm = o.team || o.description, side = tm === e.home_team || tm === e.home_team_key ? 'h' : tm === e.away_team || tm === e.away_team_key ? 'a' : null; if (side) { L.tt = L.tt || {}; (L.tt[side] = L.tt[side] || {})[s] = [num(o.point), price(o)]; } continue; } (L.tot = L.tot || {})[s] = [num(o.point), price(o)]; }
           L.u = upd;
         } else if (/^player_/.test(m.key)) {
           for (const o of outs) {
@@ -108,9 +108,17 @@ function normalize(sport, events) {
   }
   return g;
 }
+// Busy sports refresh faster: live games about every 45-50 s, games today at the plan's normal pace, nothing soon every 30 min.
+function sportTtl(base, c) {
+  if (!c || !c.g) return base;
+  if (c.g.some(x => x.live)) return Math.max(45, Math.round(base * 0.75));
+  const now = Date.now(), next = c.g.map(x => Date.parse(x.t)).filter(t => t > now).sort((a, b) => a - b)[0];
+  if (!next || next - now > 12 * 3600e3) return Math.max(base, 1800);
+  return base;
+}
 async function getOdds(env, sport, force) {
-  const k = 'odds-' + sport, ttl = await ttlSec();
-  const c = await cget(k);
+  const k = 'odds-' + sport;
+  const c = await cget(k), ttl = sportTtl(await ttlSec(), c);
   const age = c ? (Date.now() - Date.parse(c.fetched_at)) / 1000 : 1e9;
   if (c && age < ttl && !force) return { ...c, age_s: Math.round(age), ttl, stale: false, cached: true };
   if (inflight.has(k)) return inflight.get(k);
