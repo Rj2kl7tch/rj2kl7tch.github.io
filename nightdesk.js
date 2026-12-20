@@ -13,7 +13,7 @@
     if(document.querySelector('link[data-rjhq-research]'))return;
     var link=document.createElement('link');
     link.rel='stylesheet';
-    link.href='research-enhance.css?v=1';
+    link.href='research-enhance.css?v=2';
     link.setAttribute('data-rjhq-research','');
     document.head.appendChild(link);
   }
