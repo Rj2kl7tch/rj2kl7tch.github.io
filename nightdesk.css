@@ -222,3 +222,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   .dash [data-nd=games] .dnote{display:none}
 }
 .dash .dstrip,.dash .hedge,.dash .hb,.dash .hbadge{text-transform:none!important}
+
+/* a section with nothing for the picked sport is hidden (Early Game is NBA only) */
+.rjtop button[hidden],.rjbar button[hidden],.rjm-i[hidden]{display:none!important}

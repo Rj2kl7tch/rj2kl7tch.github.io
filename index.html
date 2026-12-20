@@ -1084,7 +1084,7 @@ table.gsbx td,table.gsbx th{padding:7px 5px;font-size:13px}
 a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-size:11px}.dkp small{opacity:.5;margin-left:auto}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="nightdesk.css?v=1">
+<link rel="stylesheet" href="nightdesk.css?v=2">
 <script src="nightdesk.js?v=1" defer></script>
 <script src="data/sgoprops.js"></script>
 <div class="w">
@@ -3743,7 +3743,7 @@ const G={
  players:{l:'Players',...T3([['player','Profile'],['injimp','Injury impact'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare'],['psplit','Splits'],['milestones','Milestones']],
           [['player','Profile'],['injimp','Injury impact'],['teammate','Teammate out'],['compare','Compare'],['milestones','Milestones']],
           [['player','Profile'],['injimp','Injury impact'],['teammate','Teammate out'],['role','Minutes & usage'],['compare','Compare'],['milestones','Milestones']])},
- early:{l:'Early Game',...T3([['f3','First 3 min'],['fb','1st Basket'],['qh','1Q & 1H']],[['f3','First 3 min (NBA)'],['fb','1st Basket (NBA)'],['qh','1Q & 1H (NBA)']],[['f3','First 3 min (NBA)'],['fb','1st Basket (NBA)'],['qh','1Q & 1H (NBA)']])},
+ early:{l:'Early Game',...T3([['f3','First 3 min'],['fb','1st Basket'],['qh','1Q & 1H']],[],[])},
  research:{l:'Research',...T3(...[0,0,0].map(()=>[['moves','Line moves'],['dvp','Defense vs pos'],['corr','Correlated'],['builder','Parlay ideas'],['evcalc','EV calculator'],['cards','Cards & videos']]))},
  parlay:{l:'My Parlay',...T3(...[0,0,0].map(()=>[['parlay','My Parlay']]))}};
 const ORDER=['home','props','games','players','early','research','parlay'],BOTTOM=['home','props','games','parlay'];
@@ -3784,7 +3784,7 @@ function potd(){let T=[];try{T=JSON.parse($('topdata').textContent)}catch(e){}if
    <div class="potdr"><span class="pbad ${r[1]}">${r[0]}</span><span class="rec">${w}-${l} · ${pr>=0?'+':'−'}$${Math.abs(pr).toFixed(2)}</span></div></button>`}
 function paint(){const h=(location.hash||'#').slice(1),s=sp(),g=groupOf(h,s);
   if(g){last[s+'|'+g]=h;try{localStorage.setItem('navlast',JSON.stringify(last))}catch(e){}}
-  const mark=(root)=>root.querySelectorAll('[data-g]').forEach(b=>{const on=b.dataset.g===g||(b.dataset.g==='more'&&g&&!BOTTOM.includes(g));b.classList.toggle('on',on);if(b.closest('#rjmore'))return;b.setAttribute('aria-current',on?'page':'false')});
+  const mark=(root)=>root.querySelectorAll('[data-g]').forEach(b=>{if(G[b.dataset.g])b.hidden=!(G[b.dataset.g][s]||[]).length;const on=b.dataset.g===g||(b.dataset.g==='more'&&g&&!BOTTOM.includes(g));b.classList.toggle('on',on);if(b.closest('#rjmore'))return;b.setAttribute('aria-current',on?'page':'false')});
   mark(bn);mark(tn);mark(sh);
   if(!g)return;const pg=$('pg-'+h);if(!pg)return;
   let sn=pg.querySelector(':scope > .subnav');if(!sn){sn=document.createElement('div');sn.className='subnav';sn.setAttribute('role','tablist');pg.prepend(sn)}
@@ -4516,7 +4516,7 @@ const hrCls=(h,n)=>n?(h/n>=.6?'h':h/n>=.4?'m':'l'):'m';
 const fmtO=p=>{const a=S.amer(p);return a==null?'—':(a>0?'+'+a:''+a)};
 const moe=(p,n)=>(1.96*Math.sqrt(Math.max(p*(1-p),.0001)/n)*100).toFixed(1);
 /* nav */
-const GONE=['wnhome','mlhome'],SHP=['gsim','f3','wx','qh','find','game','start','brief','injimp','player','h2h','evcalc','compare','pod','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','milestones','td'],NBAP=['home','props','fb','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
+const GONE=['wnhome','mlhome'],SHP=['gsim','wx','find','game','start','brief','injimp','player','h2h','evcalc','compare','pod','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','milestones','td'],NBAP=['home','props','fb','f3','qh','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
 const PAGES=[...new Set(NBAP.concat(NFLP,NHLP,WNP,MLP,GONE))].filter(p=>document.getElementById('pg-'+p));
 let SPORT='nba';try{SPORT=SPOK(localStorage.getItem('sport'))}catch(e){}
 const DR=$('drawer'),SC=$('scrim'),MB=$('menubtn');
