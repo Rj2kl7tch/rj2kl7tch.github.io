@@ -648,6 +648,7 @@ nav.bar{display:none!important}
 th{color:var(--muted)}tr:hover td{background:color-mix(in srgb,var(--card2) 70%,transparent)}
 .mk.on,.seg.on,.fchip.on,.snb.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#0b0b0b!important}
 .btn{background:var(--acc);color:#0b0b0b}.btn.alt{background:var(--card2);color:var(--fg)}
+.page>h1{scroll-margin-top:72px}
 .subnav{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);margin-inline:-4px;padding:8px 4px}
 /* bottom bar (phones) */
 .rjbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
@@ -2443,18 +2444,21 @@ XT.scan=sp=>{const F=window.NFLH,NH=window.NBAH,cands=[];
   else if(sp==='nhl'){const H=window.NHLH;H.MK.forEach(k=>{const m=H.M[k];H.HD.players.filter(P=>H.avg(H.vals(P,m))>=H.PMIN[k]).forEach(P=>{const v=H.vals(P,m);if(v.length<8)return;const line=H.lineOf(P,m),pr=H.proj(P,m),sd=Math.max(.6,Math.sqrt(avg(v.map(x=>(x-avg(v))**2))));cands.push({sp,P,m:k,id:P.t+'|'+P.n,line,pr,z:Math.abs(pr-line)/sd,v,lean:pr>=line?'Over':'Under',sc:H.oppRank(P,m),lab:m.l})})})}
   else{F.MK.filter(k=>!F.M[k].td).forEach(k=>{const m=F.M[k];F.ND.players.filter(P=>m.pos.includes(P.pos)&&avg(F.vals(P,m))>=(m.st>=2?5:.9)).forEach(P=>{const v=F.vals(P,m);if(v.length<5)return;const line=F.lineOf(P,m),pr=F.proj(P,m),sd=Math.max(1,Math.sqrt(avg(v.map(x=>(x-avg(v))**2))));cands.push({sp,P,m:k,id:P.t+'|'+P.n,line,pr,z:Math.abs(pr-line)/sd,v,lean:pr>=line?'Over':'Under',sc:F.oppRank(P,m),lab:m.l})})})}
   return cands.filter(c=>!XT.hasOdds||XT.hasOdds(sp,c.P.n,c.m)).sort((a,b)=>b.z-a.z)};
-XT.pod=sp=>{const F=window.NFLH,top=XT.scan(sp).slice(0,16);
-  top.forEach(c=>{const leg={k:'x',sp:c.sp,id:c.id,m:c.m,line:c.line,side:c.lean,odds:-110},info=F.legInfo(leg);c.p=F.legProb(leg,info,1500);const l10=c.v.slice(-10),h=l10.filter(x=>c.lean==='Over'?x>c.line:x<c.line).length;c.h=h;c.n=l10.length;
-    const fit=c.lean==='Over'?c.sc/32:1-c.sc/32;c.fit=fit;c.score=Math.round(100*(.6*clamp((c.p-.4)/.4,0,1)+.25*(c.n?h/c.n:0)+.15*clamp(fit,0,1)));c.info=info});
+XT.pod=sp=>{const F=window.NFLH;
+  /* RJ Dec 21: grade every play at the real DraftKings/Fanatics line. A play with no DK or Fanatics line is skipped. */
+  const grade=c=>{const leg={k:'x',sp:c.sp,id:c.id,m:c.m,line:c.line,side:c.lean,odds:-110};c.info=F.legInfo(leg);c.p=F.legProb(leg,c.info,1500);const l10=c.v.slice(-10),h=l10.filter(x=>c.lean==='Over'?x>c.line:x<c.line).length;c.h=h;c.n=l10.length;
+    c.fit=c.lean==='Over'?c.sc/32:1-c.sc/32;c.score=Math.round(100*(.6*clamp((c.p-.4)/.4,0,1)+.25*(c.n?h/c.n:0)+.15*clamp(c.fit,0,1)));return c};
+  const atBook=(c,keep)=>{const bl=XT.bookLine?XT.bookLine(c.sp,c.P.n,c.m):null;if(XT.ODDS_OFF)return keep?c:grade(c);if(!bl)return null;c=Object.assign({},c);c.bl=bl;
+    if(Math.abs(bl.l-c.line)>.01){c.line=bl.l;c.lean=c.pr>=c.line?'Over':'Under';return grade(c)}return keep?c:grade(c)};
+  const top=[];for(const c of XT.scan(sp)){if(top.length>=16)break;const g=atBook(c,false);if(g)top.push(g)}
   const live=top.sort((a,b)=>b.score-a.score).slice(0,5);
-  /* locked picks: the 11:58 PM run fixes each sport's Prop of the Day and Tonight's 3 for the whole day */
+  /* locked picks: the morning run fixes each sport's Tonight's 3 for the day; if the book line differs from the locked line, the play is re-graded at the book line */
   try{const H=JSON.parse(document.getElementById('pickhist').textContent),et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),
     ds=[...new Set(H.filter(x=>x.sp===sp&&x.d>=et).map(x=>x.d))].sort(),d=ds[0];
     if(d){const E=H.filter(x=>x.sp===sp&&x.d===d),pe=E.find(x=>x.kind==='pod'),te=E.filter(x=>x.kind==='three').sort((a,b)=>a.rank-b.rank),all=XT.scan(sp);
       const mk=e=>{let c=live.concat(top).find(c=>c.P.n===e.name&&c.m===e.m&&c.P.t===e.team)||all.find(c=>c.P.n===e.name&&c.m===e.m&&c.P.t===e.team);if(!c)return null;c=Object.assign({},c);
-        c.line=e.line;c.lean=e.side;const leg={k:'x',sp:c.sp,id:c.id,m:c.m,line:c.line,side:c.lean,odds:-110};c.info=F.legInfo(leg);c.p=e.p!=null?e.p:F.legProb(leg,c.info,1500);
-        const l10=c.v.slice(-10),h=l10.filter(x=>c.lean==='Over'?x>c.line:x<c.line).length;c.h=h;c.n=l10.length;c.fit=c.lean==='Over'?c.sc/32:1-c.sc/32;c.score=e.score!=null?e.score:Math.round(100*(.6*clamp((c.p-.4)/.4,0,1)+.25*(c.n?h/c.n:0)+.15*clamp(c.fit,0,1)));c.locked=d;return c};
-      const ls=[];if(pe){const c=mk(pe);if(c)ls.push(c)}te.forEach(e=>{const c=mk(e);if(c&&!ls.some(z=>z.id===c.id))ls.push(c)});
+        c.line=e.line;c.lean=e.side;grade(c);if(e.p!=null)c.p=e.p;if(e.score!=null)c.score=e.score;c.locked=d;return atBook(c,true)};
+      const ls=[];if(pe){const c=mk(pe);if(c)ls.push(c)}te.forEach(e=>{const c=mk(e);if(c&&!ls.some(z=>z.id===c.id))ls.push(c)});ls.sort((a,b)=>b.score-a.score);
       if(ls.length){const ids=new Set(ls.map(c=>c.id));return ls.concat(live.filter(c=>!ids.has(c.id))).slice(0,5)}}}catch(e){}
   return live};
 function podWhy(c){const F=window.NFLH,opp=c.info.opp;
@@ -3793,7 +3797,7 @@ function paint(){const h=(location.hash||'#').slice(1),s=sp(),g=groupOf(h,s);
   let sn=pg.querySelector(':scope > .subnav');if(!sn){sn=document.createElement('div');sn.className='subnav';sn.setAttribute('role','tablist');pg.prepend(sn)}
   const L=G[g][s].filter(x=>!x[2]),cur=(G[g][s].find(x=>x[0]===h)||[])[2]||h;sn.hidden=L.length<2;
   sn.innerHTML=L.map(([p,l])=>`<button type="button" class="snb${p===cur?' on':''}" data-go2="${p}" role="tab" aria-selected="${p===cur}">${esc(l)}</button>`).join('');
-  const on=sn.querySelector('.on');if(on)try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
+  const on=sn.querySelector('.on');/* center the active tab sideways only; scrollIntoView on this sticky bar moved the whole page on iPhone and hid the page title */if(on)try{sn.scrollLeft=Math.max(0,on.offsetLeft-(sn.clientWidth-on.offsetWidth)/2)}catch(e){}
   if(h===HOMEP[s]){const sb=pg.querySelector(':scope > .scorebox');if(sb&&sn.nextElementSibling!==sb)sn.after(sb)}}
 addEventListener('hashchange',()=>setTimeout(paint,0));
 const ss=$('sportsel');if(ss)ss.addEventListener('change',()=>setTimeout(paint,30));
@@ -4428,6 +4432,8 @@ const dkLink=(sp,r,k)=>{const u=(r.lk||{})[k];try{const x=new URL(u);if(x.protoc
 const sgoEntry=r=>{const k=r.dk?'dk':'fn',b=r[k],bn=k==='dk'?'DraftKings':'Fanatics';return{l:b[0],o:b[1],u:b[2],ob:bn,ub:bn,bk:[[bn,b[1],b[2]]],n:1,alt:[]}};
 X.bookFor=(sp,name,mk)=>{if(ODDS_OFF)return null;const r=sgoRow(sp,name,mk);return r?sgoEntry(r):find(sp,name,mk)};
 /* RJ Dec 21: only list props that have a posted sportsbook price (they show up on their own once books post them). With odds off, nothing is hidden. */
+/* the DraftKings (or Fanatics) line for a prop, the only books RJ bets; null when neither has posted it */
+X.bookLine=(sp,name,mk)=>{if(ODDS_OFF)return null;let e=null;try{e=X.bookFor(sp,name,mk)}catch(_){}if(!e||e.l==null)return null;const rows=(e.bk||[]).filter(r=>r[0]==='DraftKings'||r[0]==='Fanatics');if(!rows.length)return null;const r=rows.find(r=>r[0]==='DraftKings')||rows[0];return{l:e.l,o:r[1],u:r[2],b:r[0]}};
 X.hasOdds=(sp,name,mk)=>{if(ODDS_OFF)return true;let e=null;try{e=X.bookFor(sp,name,mk)}catch(_){}return!!(e&&e.l!=null&&(e.o!=null||e.u!=null))};
 const fp=p=>p==null?'–':(p>0?'+'+p:''+p);
 const age=()=>{try{const t=new Date(OD.ts),m=Math.round((Date.now()-t)/60000);return m<90?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}catch(e){return ''}};
@@ -5646,7 +5652,7 @@ const DEF=()=>({mk:[],games:[],q:'',sides:['Over','Under'],mat:[],win:10,min:0,s
 let S=null,SPN=null,CANDS=[],ROWS=[];
 const key=sp=>'finder_'+sp;
 function load(sp){S=DEF();try{const t=JSON.parse(localStorage.getItem(key(sp))||'null');if(t)Object.assign(S,t,{shown:30,open:{}})}catch(e){}}
-function build(sp){const a=A[sp];CANDS=[];const mk=a.mk();a.pl().forEach(P=>mk.forEach(m=>{const v=a.vals(P,m.k);if(!a.ok(P,m.k,v))return;if(window.XT.hasOdds&&!window.XT.hasOdds(sp,P.n,m.k))return;const line=a.line(P,m.k);CANDS.push({P,m,v,line,pr:a.proj(P,m.k),sc:a.match(P,m.k),opp:a.opp(P)})}))}
+function build(sp){const a=A[sp];CANDS=[];const mk=a.mk();a.pl().forEach(P=>mk.forEach(m=>{const v=a.vals(P,m.k);if(!a.ok(P,m.k,v))return;let line=a.line(P,m.k);if(!window.XT.ODDS_OFF){const bl=window.XT.bookLine&&window.XT.bookLine(sp,P.n,m.k);if(!bl)return;line=bl.l}CANDS.push({P,m,v,line,pr:a.proj(P,m.k),sc:a.match(P,m.k),opp:a.opp(P)})}))}
 const cat=(sc,side)=>{const soft=sc>=21?1:sc<=11?-1:0;const x=side==='Over'?soft:-soft;return x>0?'fav':x<0?'unf':'neu'};
 const hr=(v,line,side,w)=>{const l=v.slice(-w);return l.length?l.filter(x=>side==='Over'?x>line:x<line).length/l.length:0};
 function rows(){const sp=SP(),a=A[sp],gs=a.games(),gset=new Set(S.games.map(i=>gs[i]).filter(Boolean).flatMap(g=>[g.away,g.home]));const q=S.q.trim().toLowerCase();

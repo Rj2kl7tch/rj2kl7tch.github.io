@@ -28,6 +28,10 @@ const {chromium}=require('playwright');
    try{const pl=H.HD.players.filter(P=>H.HD.games.some(g=>g.away===P.t||g.home===P.t));o.nhl=H.MK.map(k=>k+' '+pl.filter(P=>XT.hasOdds('nhl',P.n,k)).length+'/'+pl.length).join(', ')}catch(e){o.nhl='err '+e.message}
    try{o.scan=['nba','nhl','nfl'].map(sp=>sp+' '+XT.scan(sp).length).join(', ')}catch(e){o.scan='err '+e.message}return o});
  console.log(mode,'odds coverage:',JSON.stringify(cov));
+ const pods=await p.evaluate(()=>['nba','nfl','nhl'].map(sp=>{try{return sp+': '+XT.pod(sp).slice(0,3).map(c=>c.P.n+' '+c.lean+' '+c.line+' '+c.m+' (book '+(c.bl?c.bl.b+' '+c.bl.l:'none')+', score '+c.score+(c.locked?', locked':'')+')').join(' | ')}catch(e){return sp+' err '+e.message}}));
+ console.log(mode,'tonights3:',JSON.stringify(pods));
+ await p.setViewportSize({width:390,height:844});await p.goto('https://rjbetzhq.com/#three');await p.waitForTimeout(2500);
+ console.log(mode,'three page scrollY:',await p.evaluate(()=>scrollY),'title top:',await p.evaluate(()=>{const h=document.querySelector('#pg-three>h1');const sn=document.querySelector('#pg-three>.subnav');return h?Math.round(h.getBoundingClientRect().top)+' subnav bottom '+(sn?Math.round(sn.getBoundingClientRect().bottom):'none'):'none'}));
  console.log(mode,'props count text:',await p.evaluate(()=>[...document.querySelectorAll('[id$=count]')].map(e=>e.id+'='+e.textContent).join(' | ')));
  await ctx.close();}
  console.log('ERRORS',errs.slice(0,10));await b.close();})();
