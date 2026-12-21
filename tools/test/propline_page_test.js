@@ -24,5 +24,10 @@ const {chromium}=require('playwright');
  await p.goto('https://rjbetzhq.com/#live');await p.waitForTimeout(2500);console.log(mode,'live box:',(await p.$eval('#plliveout',e=>e.innerText)).replace(/\n/g,' | ').slice(0,400));
  await p.goto('https://rjbetzhq.com/#props');await p.waitForTimeout(2500);
  console.log(mode,'props page cards:',await p.$$eval('#pg-props article',a=>a.length).catch(()=>'?'));
+ const cov=await p.evaluate(()=>{const o={};const D=window.NBAD,H=window.NHLH,F=window.NFLH;try{const pl=D.players.filter(P=>P.mp>=18&&D.games.some(g=>g.away===P.t||g.home===P.t));o.nba=['pts','reb','ast','tpm','blk','tov'].map(m=>m+' '+pl.filter(P=>XT.hasOdds('nba',P.n,m)).length+'/'+pl.length).join(', ')}catch(e){o.nba='err '+e.message}
+   try{const pl=H.HD.players.filter(P=>H.HD.games.some(g=>g.away===P.t||g.home===P.t));o.nhl=H.MK.map(k=>k+' '+pl.filter(P=>XT.hasOdds('nhl',P.n,k)).length+'/'+pl.length).join(', ')}catch(e){o.nhl='err '+e.message}
+   try{o.scan=['nba','nhl','nfl'].map(sp=>sp+' '+XT.scan(sp).length).join(', ')}catch(e){o.scan='err '+e.message}return o});
+ console.log(mode,'odds coverage:',JSON.stringify(cov));
+ console.log(mode,'props count text:',await p.evaluate(()=>[...document.querySelectorAll('[id$=count]')].map(e=>e.id+'='+e.textContent).join(' | ')));
  await ctx.close();}
  console.log('ERRORS',errs.slice(0,10));await b.close();})();
