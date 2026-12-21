@@ -2442,7 +2442,7 @@ XT.scan=sp=>{const F=window.NFLH,NH=window.NBAH,cands=[];
   if(sp==='nba'){const D=window.NBAD;['pts','reb','ast','tpm','pra'].forEach(m=>D.players.filter(P=>P.mp>=22).forEach(P=>{const line=NH.lineOf(P,m),v=NH.logsOf(P,m,40).map(x=>x.v);if(v.length<6||avg(v)<({tpm:1.5,reb:2.5,ast:2.5,pts:8,pra:12}[m]||2.5)||line<1.5)return;const pr=NH.projOf(P,m),sd=Math.max(1,Math.sqrt(avg(v.map(x=>(x-avg(v))**2))));cands.push({sp,P,m,id:P.t+'|'+P.n,line,pr,z:Math.abs(pr-line)/sd,v,lean:pr>=line?'Over':'Under',sc:NH.mscore(P,m),lab:NH.SHORT[m]||m})}))}
   else if(sp==='nhl'){const H=window.NHLH;H.MK.forEach(k=>{const m=H.M[k];H.HD.players.filter(P=>H.avg(H.vals(P,m))>=H.PMIN[k]).forEach(P=>{const v=H.vals(P,m);if(v.length<8)return;const line=H.lineOf(P,m),pr=H.proj(P,m),sd=Math.max(.6,Math.sqrt(avg(v.map(x=>(x-avg(v))**2))));cands.push({sp,P,m:k,id:P.t+'|'+P.n,line,pr,z:Math.abs(pr-line)/sd,v,lean:pr>=line?'Over':'Under',sc:H.oppRank(P,m),lab:m.l})})})}
   else{F.MK.filter(k=>!F.M[k].td).forEach(k=>{const m=F.M[k];F.ND.players.filter(P=>m.pos.includes(P.pos)&&avg(F.vals(P,m))>=(m.st>=2?5:.9)).forEach(P=>{const v=F.vals(P,m);if(v.length<5)return;const line=F.lineOf(P,m),pr=F.proj(P,m),sd=Math.max(1,Math.sqrt(avg(v.map(x=>(x-avg(v))**2))));cands.push({sp,P,m:k,id:P.t+'|'+P.n,line,pr,z:Math.abs(pr-line)/sd,v,lean:pr>=line?'Over':'Under',sc:F.oppRank(P,m),lab:m.l})})})}
-  return cands.sort((a,b)=>b.z-a.z)};
+  return cands.filter(c=>!XT.hasOdds||XT.hasOdds(sp,c.P.n,c.m)).sort((a,b)=>b.z-a.z)};
 XT.pod=sp=>{const F=window.NFLH,top=XT.scan(sp).slice(0,16);
   top.forEach(c=>{const leg={k:'x',sp:c.sp,id:c.id,m:c.m,line:c.line,side:c.lean,odds:-110},info=F.legInfo(leg);c.p=F.legProb(leg,info,1500);const l10=c.v.slice(-10),h=l10.filter(x=>c.lean==='Over'?x>c.line:x<c.line).length;c.h=h;c.n=l10.length;
     const fit=c.lean==='Over'?c.sc/32:1-c.sc/32;c.fit=fit;c.score=Math.round(100*(.6*clamp((c.p-.4)/.4,0,1)+.25*(c.n?h/c.n:0)+.15*clamp(fit,0,1)));c.info=info});
@@ -4427,6 +4427,8 @@ const DKURL={nba:'https://sportsbook.draftkings.com/leagues/basketball/nba',nfl:
 const dkLink=(sp,r,k)=>{const u=(r.lk||{})[k];try{const x=new URL(u);if(x.protocol==='https:'&&/(^|\.)draftkings\.com$/.test(x.hostname))return x.href}catch(e){}return DKURL[sp]||''};
 const sgoEntry=r=>{const k=r.dk?'dk':'fn',b=r[k],bn=k==='dk'?'DraftKings':'Fanatics';return{l:b[0],o:b[1],u:b[2],ob:bn,ub:bn,bk:[[bn,b[1],b[2]]],n:1,alt:[]}};
 X.bookFor=(sp,name,mk)=>{if(ODDS_OFF)return null;const r=sgoRow(sp,name,mk);return r?sgoEntry(r):find(sp,name,mk)};
+/* RJ Dec 21: only list props that have a posted sportsbook price (they show up on their own once books post them). With odds off, nothing is hidden. */
+X.hasOdds=(sp,name,mk)=>{if(ODDS_OFF)return true;let e=null;try{e=X.bookFor(sp,name,mk)}catch(_){}return!!(e&&e.l!=null&&(e.o!=null||e.u!=null))};
 const fp=p=>p==null?'–':(p>0?'+'+p:''+p);
 const age=()=>{try{const t=new Date(OD.ts),m=Math.round((Date.now()-t)/60000);return m<90?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}catch(e){return ''}};
 const imp=p=>p==null?null:p>0?100/(p+100):-p/(-p+100);
@@ -4614,6 +4616,7 @@ function list(){
   const m=ST.mk,q=ST.q.trim().toLowerCase();
   let pl=D.players.filter(p=>q?p.n.toLowerCase().includes(q):p.mp>=18);
   if(ST.game!=='all'){const g=D.games[+ST.game];pl=pl.filter(p=>p.t===g.away||p.t===g.home)}
+  if(!q&&window.XT&&window.XT.hasOdds)pl=pl.filter(P=>window.XT.hasOdds('nba',P.n,m));
   const rows=pl.map(P=>{const line=lineOf(P,m),h=hitOf(P,m,line),sc=mscore(P,m),pr=projOf(P,m);return{P,line,h,sc,edge:pr-line,pr}});
   const key={grade:r=>-r.sc,edge:r=>-Math.abs(r.edge),hit:r=>-(r.h.n?r.h.h/r.h.n:0),line:r=>-r.line}[ST.sort];
   rows.sort((a,b)=>key(a)-key(b)||b.P.mp-a.P.mp);return rows}
@@ -4989,6 +4992,7 @@ function inGame(P){if(NS.game==='all')return true;const g=ND.games[+NS.game];ret
 function renderProps(){const m=M[NS.m];$('nmseg').querySelectorAll('.mk').forEach(b=>b.classList.toggle('on',b.dataset.m===NS.m));
   let ps=ND.players.filter(P=>m.pos.includes(P.pos)&&inGame(P)&&(NS.q===''||P.n.toLowerCase().includes(NS.q)));
   ps=ps.filter(P=>avg(vals(P,m))>=(m.td?0:m.st>=2?5:.9));
+  if(NS.q===''&&window.XT&&window.XT.hasOdds)ps=ps.filter(P=>window.XT.hasOdds('nfl',P.n,NS.m));
   const rows=ps.map(P=>({P,sc:oppRank(P,m),pj:proj(P,m)}));
   rows.sort((a,b)=>NS.sort==='proj'?b.pj-a.pj:b.sc-a.sc);
   $('ncount').textContent=rows.length+' players · '+m.l;
@@ -5350,6 +5354,7 @@ function chart(P,m,line){const v=vals(P,m).slice(-10),W=340,H=120,bw=W/Math.max(
 function renderProps(){const m=M[NS.m];$('nhmseg').innerHTML=MK.map(k=>`<button class="mk${k===NS.m?' on':''}" data-m="${k}" type="button">${M[k].l}</button>`).join('');
   $('nhmseg').querySelectorAll('.mk').forEach(b=>b.onclick=()=>{NS.m=b.dataset.m;NS.shown=30;NS.open=null;renderProps()});
   let ps=HD.players.filter(P=>inGame(P)&&(NS.q===''||P.n.toLowerCase().includes(NS.q))&&avg(vals(P,m))>=MIN[NS.m]);
+  if(NS.q===''&&window.XT&&window.XT.hasOdds)ps=ps.filter(P=>window.XT.hasOdds('nhl',P.n,NS.m));
   const rows=ps.map(P=>({P,sc:oppRank(P,m),pj:proj(P,m)}));rows.sort((a,b)=>NS.sort==='proj'?b.pj-a.pj:b.sc-a.sc||b.pj-a.pj);
   $('nhcount').textContent=rows.length+' players · '+m.l;
   $('nhlist').innerHTML=rows.slice(0,NS.shown).map(({P,sc,pj})=>{const g=grade(sc),line=lineOf(P,m),v=vals(P,m).slice(-10),h=v.filter(x=>x>line).length,open=NS.open===P.t+'|'+P.n,opp=oppOf(P.t),home=gameOf(P.t).home===P.t,lean=pj>line?'Over':'Under',diff=Math.abs(pj-line);
@@ -5641,7 +5646,7 @@ const DEF=()=>({mk:[],games:[],q:'',sides:['Over','Under'],mat:[],win:10,min:0,s
 let S=null,SPN=null,CANDS=[],ROWS=[];
 const key=sp=>'finder_'+sp;
 function load(sp){S=DEF();try{const t=JSON.parse(localStorage.getItem(key(sp))||'null');if(t)Object.assign(S,t,{shown:30,open:{}})}catch(e){}}
-function build(sp){const a=A[sp];CANDS=[];const mk=a.mk();a.pl().forEach(P=>mk.forEach(m=>{const v=a.vals(P,m.k);if(!a.ok(P,m.k,v))return;const line=a.line(P,m.k);CANDS.push({P,m,v,line,pr:a.proj(P,m.k),sc:a.match(P,m.k),opp:a.opp(P)})}))}
+function build(sp){const a=A[sp];CANDS=[];const mk=a.mk();a.pl().forEach(P=>mk.forEach(m=>{const v=a.vals(P,m.k);if(!a.ok(P,m.k,v))return;if(window.XT.hasOdds&&!window.XT.hasOdds(sp,P.n,m.k))return;const line=a.line(P,m.k);CANDS.push({P,m,v,line,pr:a.proj(P,m.k),sc:a.match(P,m.k),opp:a.opp(P)})}))}
 const cat=(sc,side)=>{const soft=sc>=21?1:sc<=11?-1:0;const x=side==='Over'?soft:-soft;return x>0?'fav':x<0?'unf':'neu'};
 const hr=(v,line,side,w)=>{const l=v.slice(-w);return l.length?l.filter(x=>side==='Over'?x>line:x<line).length/l.length:0};
 function rows(){const sp=SP(),a=A[sp],gs=a.games(),gset=new Set(S.games.map(i=>gs[i]).filter(Boolean).flatMap(g=>[g.away,g.home]));const q=S.q.trim().toLowerCase();
