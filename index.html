@@ -2449,7 +2449,7 @@ XT.pod=sp=>{const F=window.NFLH;
   const grade=c=>{const leg={k:'x',sp:c.sp,id:c.id,m:c.m,line:c.line,side:c.lean,odds:-110};c.info=F.legInfo(leg);c.p=F.legProb(leg,c.info,1500);const l10=c.v.slice(-10),h=l10.filter(x=>c.lean==='Over'?x>c.line:x<c.line).length;c.h=h;c.n=l10.length;
     c.fit=c.lean==='Over'?c.sc/32:1-c.sc/32;c.score=Math.round(100*(.6*clamp((c.p-.4)/.4,0,1)+.25*(c.n?h/c.n:0)+.15*clamp(c.fit,0,1)));return c};
   const atBook=(c,keep)=>{const bl=XT.bookLine?XT.bookLine(c.sp,c.P.n,c.m):null;if(XT.ODDS_OFF)return keep?c:grade(c);if(!bl)return null;c=Object.assign({},c);c.bl=bl;
-    if(Math.abs(bl.l-c.line)>.01){c.line=bl.l;c.lean=c.pr>=c.line?'Over':'Under';return grade(c)}return keep?c:grade(c)};
+    if(Math.abs(bl.l-c.line)>.01){c.line=bl.l;c.lean=c.pr>=c.line?'Over':'Under';c.relined=1;return grade(c)}return keep?c:grade(c)};
   const top=[];for(const c of XT.scan(sp)){if(top.length>=16)break;const g=atBook(c,false);if(g)top.push(g)}
   const live=top.sort((a,b)=>b.score-a.score).slice(0,5);
   /* locked picks: the morning run fixes each sport's Tonight's 3 for the day; if the book line differs from the locked line, the play is re-graded at the book line */
@@ -2459,7 +2459,8 @@ XT.pod=sp=>{const F=window.NFLH;
       const mk=e=>{let c=live.concat(top).find(c=>c.P.n===e.name&&c.m===e.m&&c.P.t===e.team)||all.find(c=>c.P.n===e.name&&c.m===e.m&&c.P.t===e.team);if(!c)return null;c=Object.assign({},c);
         c.line=e.line;c.lean=e.side;grade(c);if(e.p!=null)c.p=e.p;if(e.score!=null)c.score=e.score;c.locked=d;return atBook(c,true)};
       const ls=[];if(pe){const c=mk(pe);if(c)ls.push(c)}te.forEach(e=>{const c=mk(e);if(c&&!ls.some(z=>z.id===c.id))ls.push(c)});ls.sort((a,b)=>b.score-a.score);
-      if(ls.length){const ids=new Set(ls.map(c=>c.id));return ls.concat(live.filter(c=>!ids.has(c.id))).slice(0,5)}}}catch(e){}
+      /* locked plays still at the book line stay on top; ones the book moved compete with tonight's other plays on score */
+      if(ls.length){const ids=new Set(ls.map(c=>c.id)),keep=ls.filter(c=>!c.relined),rest=ls.filter(c=>c.relined).concat(live.filter(c=>!ids.has(c.id))).sort((a,b)=>b.score-a.score);return keep.concat(rest).slice(0,5)}}}catch(e){}
   return live};
 function podWhy(c){const F=window.NFLH,opp=c.info.opp;
   const b=[`Model projection <b>${c.pr.toFixed(1)}</b> vs a line of <b>${c.line}</b> (${c.lean}).`,`Simulator chance: <b>${(c.p*100).toFixed(0)}%</b> over 1,500 sims.`,`Last ${c.n} games: ${c.lean} hit <b>${c.h} of ${c.n}</b>.`];
