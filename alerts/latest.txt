@@ -1,5 +1,6 @@
-# 2026-12-17 00:02 ET odds refresh
-🥅 Confirmed: NYI Semyon Varlamov, VGK Adin Hill
-☑️ 5/6 NFL: Tyler Higbee Under 39.5 Rec Yds -122 Kalshi · 67% hit · ROI +21% · 4:25 PM · missing: Game total
-☑️ 5/6 NFL: Rico Dowdle Under 9.5 Rec Yds -150 Kalshi · 65% hit · ROI +9% · 1:00 PM · missing: Supporting cast
-☑️ 5/6 NFL: Jared Goff Over 224.5 Pass Yds -127 Kalshi · 59% hit · ROI +5% · 8:20 PM · missing: Matchup
+# 2026-12-21 15:02 ET odds refresh
+✅ 6/6 NFL: Patrick Mahomes Over 224.5 Pass Yds -113 Kalshi · 61% hit · ROI +16% · 8:15 PM
+✅ 6/6 NHL: L. Cooley Over 0.5 Points -194 Kalshi · 67% hit · ROI +2% · 9:00 PM
+☑️ 6/7 NBA: Austin Reaves Over 24.5 Points +122 Kalshi · 55% hit · ROI +21% · 10:00 PM · missing: Matchup
+☑️ 5/6 NFL: Emmett Johnson Over 14.5 Rec Yds +104 Kalshi · 59% hit · ROI +20% · 8:15 PM · missing: Role
+☑️ 6/7 NBA: Tyrese Maxey Under 2.5 Threes -122 Kalshi · 66% hit · ROI +19% · 7:00 PM · missing: Matchup
