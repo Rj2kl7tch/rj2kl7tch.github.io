@@ -1119,7 +1119,7 @@ a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-s
 <div class="scroll" id="nhmseg"></div>
 <div class="ctl" style="grid-template-columns:1fr 1fr"><select id="nhgame" aria-label="Game"></select><select id="nhsort" aria-label="Sort"></select><input id="nhsearch" class="srch" type="search" placeholder="Search player" aria-label="Search player" style="grid-column:1/-1"></div>
 <div id="nhlist"></div><div class="row2"><button class="btn alt" id="nhmore" type="button" hidden>Show more</button></div>
-<p class="note">Lines are Kalshi or sportsbook lines when posted, otherwise each player's blended average. Projections blend season, last-10 and last-5 form and adjust for how many shots, points, hits or blocks the opponent allows per game. Skaters only; goalies are not included yet.</p>
+<p class="note">Only props with a posted sportsbook or Kalshi line are listed; more show up as the books post them. Projections blend season, last-10 and last-5 form and adjust for how many shots, points, hits or blocks the opponent allows per game. Skaters only; goalies are not included yet.</p>
 </div>
 <div id="nhdetail" hidden></div>
 </main>
@@ -4632,7 +4632,7 @@ function renderProps(){
   if(ST.detail){renderDetail();return}
   $('plist').hidden=false;$('pdetail').hidden=true;$('pctl').hidden=false;$('phead').hidden=false;
   mktBar($('mkts'),ST.mk,k=>{ST.mk=k;ST.shown=30;renderProps()});
-  const rows=list();$('pcount').textContent=`${rows.length} players · lines are Kalshi or sportsbook lines when posted, otherwise each player's blended average (edit with − / +).`;
+  const rows=list();$('pcount').textContent=`${rows.length} players · only props with a posted sportsbook or Kalshi line (edit with − / +).`;
   const sh=rows.slice(0,ST.shown);
   $('plist').innerHTML=sh.length?sh.map(cardHTML).join('')+(rows.length>ST.shown?'<button class="btn alt more" type="button" id="more">Show more</button>':''):'<div class="empty">No players match.</div>';
   const mo=$('more');if(mo)mo.onclick=()=>{ST.shown+=30;renderProps()};
