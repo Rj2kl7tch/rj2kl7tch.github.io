@@ -19,6 +19,10 @@
     ["MIA","GB","13:00"],["NO","TB","13:00"],["NYJ","ARI","16:05"],
     ["DAL","LA","16:25"],["DEN","LV","16:25"],["DET","MIN","20:20"]
   ];
+  // Only use this hand-checked list on its own day (Eastern). On any other day the
+  // site keeps the schedule from the daily data refresh.
+  const TODAY=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date());
+  if(TODAY!==DAY) return;
   if(window.NBAD) window.NBAD.games=NBA.map(([away,home,tip])=>({away,home,tip,day:DAY}));
   if(window.NHLH&&window.NHLH.HD) {
     window.NHLH.HD.day=DAY;
