@@ -18,4 +18,4 @@ jobs:
       - name: Odds Worker status (counts only)
         if: always()
         run: |
-          curl -s --max-time 60 "https://rjbetz-odds-api.rjbetzhq.workers.dev/api/status?sports=nba,nhl,nfl" | python3 -c "import sys,json;d=json.load(sys.stdin);print(json.dumps(d,indent=1)[:4000])" || true
+          curl -s --max-time 60 "https://rjbetz-odds-api.rjbetzhq.workers.dev/api/status?sports=nba,nhl,nfl" | python3 -c "import sys,json;d=json.load(sys.stdin);print(json.dumps(d,indent=1)[:15000])" || true
