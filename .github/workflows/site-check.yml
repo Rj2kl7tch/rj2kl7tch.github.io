@@ -15,6 +15,9 @@ jobs:
           npm i --no-save playwright@latest >/dev/null
           npx playwright install chromium >/dev/null || npx playwright install --with-deps chromium >/dev/null
           node tools/test/propline_page_test.js
+      - name: Tonight's 3 lock dry run (nothing is saved)
+        if: always()
+        run: node tools/lock_picks.js && head -c 1500 data/locks.json && node tools/test/propline_page_test.js 2>&1 | grep -E "tonights3|ERRORS"
       - name: Odds Worker status (counts only)
         if: always()
         run: |

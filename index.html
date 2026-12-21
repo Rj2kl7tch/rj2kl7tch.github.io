@@ -2453,11 +2453,13 @@ XT.pod=sp=>{const F=window.NFLH;
   const top=[];for(const c of XT.scan(sp)){if(top.length>=16)break;const g=atBook(c,false);if(g)top.push(g)}
   const live=top.sort((a,b)=>b.score-a.score).slice(0,5);
   /* locked picks: the morning run fixes each sport's Tonight's 3 for the day; if the book line differs from the locked line, the play is re-graded at the book line */
-  try{const H=JSON.parse(document.getElementById('pickhist').textContent),et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),
+  /* DraftKings-line locks (data/locks.js, made by the Live prop lines Action once DK posts) replace the older morning locks for the same day and sport */
+  if(!window.XT_NOLOCK)try{const H0=JSON.parse(document.getElementById('pickhist').textContent),RL=Array.isArray(window.RJLOCKS)?window.RJLOCKS:[],rk=new Set(RL.map(x=>x.d+'|'+x.sp)),
+    H=H0.filter(x=>!(x.kind==='three'&&rk.has(x.d+'|'+x.sp))).concat(RL),et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),
     ds=[...new Set(H.filter(x=>x.sp===sp&&x.d>=et).map(x=>x.d))].sort(),d=ds[0];
     if(d){const E=H.filter(x=>x.sp===sp&&x.d===d),pe=E.find(x=>x.kind==='pod'),te=E.filter(x=>x.kind==='three').sort((a,b)=>a.rank-b.rank),all=XT.scan(sp);
       const mk=e=>{let c=live.concat(top).find(c=>c.P.n===e.name&&c.m===e.m&&c.P.t===e.team)||all.find(c=>c.P.n===e.name&&c.m===e.m&&c.P.t===e.team);if(!c)return null;c=Object.assign({},c);
-        c.line=e.line;c.lean=e.side;grade(c);if(e.p!=null)c.p=e.p;if(e.score!=null)c.score=e.score;c.locked=d;return atBook(c,true)};
+        c.line=e.line;c.lean=e.side;grade(c);if(e.p!=null)c.p=e.p;if(e.score!=null)c.score=e.score;c.locked=d;if(e.book){c.bl=XT.bookLine?XT.bookLine(c.sp,c.P.n,c.m):null;return c}return atBook(c,true)};
       const ls=[];if(pe){const c=mk(pe);if(c)ls.push(c)}te.forEach(e=>{const c=mk(e);if(c&&!ls.some(z=>z.id===c.id))ls.push(c)});ls.sort((a,b)=>b.score-a.score);
       /* locked plays still at the book line stay on top; ones the book moved compete with tonight's other plays on score */
       if(ls.length){const ids=new Set(ls.map(c=>c.id)),keep=ls.filter(c=>!c.relined),rest=ls.filter(c=>c.relined).concat(live.filter(c=>!ids.has(c.id))).sort((a,b)=>b.score-a.score);return keep.concat(rest).slice(0,5)}}}catch(e){}
@@ -7001,6 +7003,7 @@ const run=()=>{if(location.hash==='#cards')build()};
 addEventListener('hashchange',run);const s=$('sportsel');if(s)s.addEventListener('change',()=>{built='';setTimeout(run,50)});run();
 })();
 </script>
+<script src="data/locks.js"></script>
 <script src="sgolines.js?v=4"></script>
 <script src="propline.js?v=2"></script>
 <script src="today-games.js?v=20261221a"></script>
