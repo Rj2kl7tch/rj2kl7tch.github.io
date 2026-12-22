@@ -124,7 +124,7 @@
       if(/day-to-day/i.test(s1))s1='Day-to-day';return{s:s1,c:/out|suspen/i.test(s1)?'r':/doubt/i.test(s1)?'o':'y'}}catch(e){return null}};
     var rank=function(T){var i=inj(T);return i?(i.c==='r'?0:i.c==='o'?1:2):3};
     var src=function(){try{if(o.sp==='nfl'){var w=JSON.parse(document.getElementById('injdata').textContent).wk;return'NFL injury report'+(w?', week '+w:'')}
-      var ts=X.news&&X.news().ts;if(!ts)return'Injury status from ESPN';var d=new Date(ts);return'Injury status from ESPN, updated '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return'Injury status from ESPN'}};
+      var ts=X.news&&X.news().ts;if(!ts)return'Injury status from ESPN';var d=new Date(ts);return'Injury status from ESPN, updated '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}catch(e){return'Injury status from ESPN'}};
     var draw=function(){var cur=X.tm&&X.tm.pid===pid?X.tm:null,sel=cur?ms.find(function(x){return x.n===cur.n}):null;
       var list=ms.slice().sort(function(a,b){return rank(a)-rank(b)});var ql=q.trim().toLowerCase();if(ql)list=list.filter(function(x){return x.n.toLowerCase().indexOf(ql)>=0});
       var rows=function(w){return list.length?list.map(function(T){var i=inj(T),on=sel&&cur.w===w&&T.n===sel.n,pos=T.pos&&T.pos!=='nan'?T.pos:'';
