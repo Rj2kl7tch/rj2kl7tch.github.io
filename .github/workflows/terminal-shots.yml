@@ -22,6 +22,7 @@ jobs:
           if [ "$TARGETS" != "none" ]; then node tools/test/terminal_shots.js; fi
           if [ -n "$VW2" ]; then VW=$VW2 VH=$VH2 DSF=1 TAG=desk- node tools/test/terminal_shots.js; fi
           if [ -n "$DETAIL" ]; then node tools/test/detail_test.js; fi
+          if [ -n "$MUF" ]; then node tools/test/mufilter_test.js; fi
           if [ -n "$DELAY" ]; then node tools/test/delay_test.js; fi
           if [ -n "$UPG" ]; then node tools/test/upgrades_test.js; if [ -n "$UPGVW" ]; then VW=$UPGVW VH=$UPGVH DSF=1 TAG=desk- node tools/test/upgrades_test.js; fi; fi
       - name: Save shots on the branch
