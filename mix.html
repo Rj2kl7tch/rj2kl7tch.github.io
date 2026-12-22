@@ -6,7 +6,7 @@
 /* Preview of the pro board look: loads the live page (same data, same features) and adds mix.css + mix.js. The live site (index.html) is not changed. */
 (function(){
   fetch('index.html?tv='+Date.now(),{cache:'no-store',credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(h){
-    var css='<link rel="stylesheet" href="mix.css?v=1">',js='<script src="mix.js?v=1" defer><\/script>';
+    var css='<link rel="stylesheet" href="mix.css?v=2">',js='<script src="mix.js?v=2" defer><\/script>';
     if(/<link rel="stylesheet" href="nightdesk\.css[^"]*">/.test(h))h=h.replace(/(<link rel="stylesheet" href="nightdesk\.css[^"]*">)/,'$1'+css);else h=h.replace('</head>',css+'</head>');
     var k=h.lastIndexOf('</body>');h=k>=0?h.slice(0,k)+js+h.slice(k):h+js;
     h=h.replace('<title>RJ2KLTCH Sports Research</title>','<title>RJ2KLTCH pro board preview</title>');
