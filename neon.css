@@ -123,3 +123,12 @@ svg.nxb{display:block;width:100%;height:auto;overflow:visible}
 #nxtm .ww button:disabled{color:#6b6f78;cursor:default}
 #nxtm p{margin:7px 0 0;font:500 11.5px/16px Inter,sans-serif;color:#a7abb4}
 #nxtm p b{color:#fff;font-weight:600}
+
+/* ---- Player photos OFF (RJ, Dec 22: "take off the picture parts until we can get and pay for actual headshots").
+   Hides the profile photo square + Photo upload, the big initials on player pages, the Settings photo list,
+   and any saved photo laid over a badge. Saved photos stay on the device. To turn photos back on, delete this block. ---- */
+.pfh .pfph,.dh>.av,.dhead>.av,#pimgset{display:none!important}
+img.pimg{display:none!important}
+[data-pk].hasimg{color:inherit!important}
+.pfh{min-height:0!important}
+.pfh .pfold,.pfold{padding:6px 12px!important;line-height:1.2!important;white-space:nowrap}
