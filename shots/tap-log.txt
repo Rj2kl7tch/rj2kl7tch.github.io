@@ -1,24 +1,24 @@
-nba list {"chev":0,"mu":"Good","tab":"Points","n":13}
-nba stepper tap: page opened? false line 19.5 Pts -> 
-nba tapped {"name":"Trae Young","line":"19.0 Pts"} => {"open":true,"y":0,"nm":"Trae Young G","tab":"Points","line":"19.0","ql":{"bt":"Backtest Under 19 hit 14 of 20 games (70%)","alert":"Alerts\n\nAlso on WSH's injury report: Tristan Vukcevic · Out, Justin Champagnie · Out, Jamir Watkins · Out, Will Riley · Day-To-Day.\n\nInjury status from ESPN, updated Dec 22, 8:15 AM ET. Who missed the last game comes from box scores.","cells":["Season avg 17.4","L10 avg 18.2","L5 avg 16.8","Pts allowed rk #15","TOR DefRtg rk #18","Pace rk #16","DVP vs G #21","Usage 22.6%","Minutes 34.1"]}}
-nba before back y 1693 saved {"nba":0}
-nba scroll trace scrollTo(0,2971) ;; 52:1510 ;; 71:2774 ;; 124:2971
-nba back: y before 2971 {"list":"list","y":2971,"mu":"Good","tab":"Points","cardInView":"Trae Young top 233 (was 233)"}
-nba table row Cooper Flagg => {"open":true,"nm":"Cooper Flagg F"}
+nba list {"chev":0,"mu":"Good","tab":"Points","n":16}
+nba stepper tap: page opened? false line 10.5 Pts -> 
+nba tapped {"name":"Jakob Poeltl","line":"10.0 Pts"} => {"open":true,"y":0,"nm":"Jakob Poeltl C","tab":"Points","line":"10.0","ql":{"bt":"Backtest Over 10 hit 10 of 20 games (50%)","alert":"Alerts\n\nJakob Poeltl is listed Day-To-Day on the injury report.\n\nMissing from TOR's last game (12-20): Scottie Barnes · Out. Check the status before betting, since usage and minutes can shift.\n\nAlso on TOR's injury report: Trayce Jackson-Davis · Out, Kawhi Leonard · Out.\n\nInjury status from ESPN, updated Dec 22, 8:15 AM ET. Who missed the last game comes from box scores.","cells":["Season avg 10.6","L10 avg 13.4","L5 avg 13.2","Pts allowed rk #19","WSH DefRtg rk #20","Pace rk #25","DVP vs C #30","Usage 16.2%","Minutes 25.9"]}}
+nba before back y 1669 saved {"nba":0}
+nba scroll trace scrollTo(0,258) ;; 32:176 ;; 90:258
+nba back: y before 258 {"list":"list","y":258,"mu":"Good","tab":"Points","cardInView":"Jakob Poeltl top 223 (was 223)"}
+nba table row Jakob Poeltl => {"open":true,"nm":"Jakob Poeltl C"}
 nba page errors none
-nhl list {"chev":0,"mu":"All","tab":"Shots on Goal","n":25}
+nhl list {"chev":0,"mu":"All","tab":"Shots on Goal","n":30}
 nhl stepper tap: page opened? false line 1.5 Shots on Goal -> 
-nhl tapped {"name":"K. Johnson","line":"0.5 Shots on Goal"} => {"open":true,"y":0,"nm":"K. Johnson C","tab":"Shots on Goal","line":"0.5 Shots on Goal","ql":{"bt":"Backtest Over 0.5 hit 26 of 30 games (87%)","alert":"Alerts\n\nMissing from CBJ's last game (12-21): M. Olivier · not on the injury report. Check the status before betting, since ice time and power-play chances can shift.\n\nInjury status from ESPN, updated Dec 22, 8:15 AM ET. Who missed the last game comes from box scores.","cells":["Season avg 2.0","L10 avg 1.8","L5 avg 2.0","MTL allows rk #16","TOI/game 18.6","Sim Over 88%"]}}
-nhl before back y 2108 saved {"nba":0}
-nhl scroll trace scrollTo(0,1828) ;; 40:932 ;; 65:1626 ;; 108:1828
-nhl back: y before 1828 {"list":"list","y":1828,"mu":"All","tab":"Shots on Goal","cardInView":"K. Johnson top 222 (was 222)"}
-nhl table row Z. Werenski => {"open":true,"nm":"Z. Werenski D"}
+nhl tapped {"name":"L. Cagnoni","line":"0.5 Shots on Goal"} => {"open":true,"y":0,"nm":"L. Cagnoni D","tab":"Shots on Goal","line":"0.5 Shots on Goal","ql":{"bt":"Backtest Over 0.5 hit 18 of 21 games (86%)","alert":"Alerts\n\nMissing from SJS's last game (12-19): E. Pohlkamp · not on the injury report, N. Allan · not on the injury report. Check the status before betting, since ice time and power-play chances can shift.\n\nAlso on SJS's injury report: Yaroslav Askarov · Injured Reserve, Igor Chernyshov · Injured Reserve, Quentin Musty · Injured Reserve.\n\nInjury status from ESPN, updated Dec 22, 8:15 AM ET. Who missed the last game comes from box scores.","cells":["Season avg 1.8","L10 avg 1.8","L5 avg 1.6","SEA allows rk #32","TOI/game 17.6","Sim Over 89%"]}}
+nhl before back y 2240 saved {"nba":0}
+nhl scroll trace scrollTo(0,1828) ;; 97:932 ;; 140:1626 ;; 157:1828
+nhl back: y before 1828 {"list":"list","y":1828,"mu":"All","tab":"Shots on Goal","cardInView":"L. Cagnoni top 222 (was 222)"}
+nhl table row M. Celebrini => {"open":true,"nm":"M. Celebrini C"}
 nhl page errors none
-nfl list {"chev":0,"mu":"All","tab":"Pass Yds","n":11}
-nfl stepper tap: page opened? false line 249.5 Pass Yds -> 
-nfl tapped {"name":"Josh Allen","line":"244.5 Pass Yds"} => {"open":true,"y":0,"nm":"Josh Allen QB","tab":"Pass Yds","line":"244.5","ql":{"bt":"Backtest Under 244.5 hit 6 of 14 games (43%)","alert":"Alerts\n\nAlso on BUF's injury report: Greg Rousseau · Questionable, Keleki Latu · Questionable, Landon Jackson · Questionable, Joshua Palmer · Injured Reserve.\n\nInjury status from ESPN, updated Dec 22, 10:13 AM ET. Who missed the last game comes from box scores.","cells":["Season avg 241.2","Last 5 230.8","DVP rank vs QB 12th","Pass att / g L5 31.8","Team pass plays L5 33.6","Season games 14"]}}
-nfl before back y 1575 saved {"nba":0}
-nfl scroll trace scrollTo(0,1854) ;; 11:946 ;; 29:1628 ;; 76:1854
-nfl back: y before 1854 {"list":"list","y":1854,"mu":"All","tab":"Pass Yds","cardInView":"Josh Allen top 232 (was 232)"}
+nfl list {"chev":0,"mu":"All","tab":"Pass Yds","n":9}
+nfl stepper tap: page opened? false line 174.5 Pass Yds -> 
+nfl tapped {"name":"Tanner McKee","line":"169.5 Pass Yds"} => {"open":true,"y":0,"nm":"Tanner McKee QB","tab":"Pass Yds","line":"169.5","ql":{"bt":"Backtest Under 169.5 hit 2 of 5 games (40%)","alert":"Alerts\n\nAlso on PHI's injury report: Joe Milton III · Doubtful, Riq Woolen · Questionable, Kelee Ringo · Questionable, Dallas Goedert · Questionable.\n\nInjury status from ESPN, updated Dec 22, 10:13 AM ET. Who missed the last game comes from box scores.","cells":["Season avg 140.8","Last 5 140.8","DVP rank vs QB 11th","Pass att / g L5 25.6","Team pass plays L5 37.6","Season games 5"]}}
+nfl before back y 1531 saved {"nba":0}
+nfl scroll trace scrollTo(0,1834) ;; 11:954 ;; 26:1636 ;; 75:1834
+nfl back: y before 1834 {"list":"list","y":1834,"mu":"All","tab":"Pass Yds","cardInView":"Tanner McKee top 232 (was 232)"}
 nfl table row Kirk Cousins => {"open":true,"nm":"Kirk Cousins QB"}
 nfl page errors none
