@@ -24,6 +24,7 @@ jobs:
           if [ -n "$DETAIL" ]; then node tools/test/detail_test.js; fi
           if [ -n "$TMT" ]; then node tools/test/tm_test.js; fi
           if [ -n "$TAP" ]; then node tools/test/tap_test.js; fi
+          if [ -n "$TMD" ]; then node tools/test/tmdrop_test.js; fi
           if [ -n "$MUF" ]; then node tools/test/mufilter_test.js; fi
           if [ -n "$DELAY" ]; then node tools/test/delay_test.js; fi
           if [ -n "$UPG" ]; then node tools/test/upgrades_test.js; if [ -n "$UPGVW" ]; then VW=$UPGVW VH=$UPGVH DSF=1 TAG=desk- node tools/test/upgrades_test.js; fi; fi
