@@ -2651,7 +2651,7 @@ function drift(el){if(RM||el.dataset.dr)return;el.dataset.dr='1';
   requestAnimationFrame(t=>{last=t;tick(t)})}
 function render(){if(!D||!D.games||!D.games.length)return;
   const ds=days(),today=etDate();
-  if(!ST.d){ST.d=ds.includes(today)?today:(ds.find(x=>x>=today)||ds[ds.length-1])}
+  if(!ST.d){const yd=(()=>{const x=new Date(today+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-1);return x.toISOString().slice(0,10)})();ST.d=ds.includes(today)?today:ds.includes(yd)?yd:(ds.find(x=>x>=today)||ds[ds.length-1])}
   const all=D.games.filter(g=>g.d===ST.d),cnt=s=>all.filter(g=>s==='all'||g.sp===s).length;
   const list=all.filter(g=>ST.sp==='all'||g.sp===ST.sp),nf=list.filter(g=>g.st==='final').length,nl=list.filter(g=>g.st==='live').length,nu=list.length-nf-nl;
   const i=ds.indexOf(ST.d);
