@@ -5,7 +5,7 @@
    Only stats with 5+ games with him and 3+ games without him are shown. Lines and prices are
    the books' posted lines (XT.bookFor); nothing is made up when no book has a line. */
 (function(){
-  var MINW=5,MINWO=3;
+  var MINW=5,MINWO=3,MINWOS={nhl:5};var minwo=function(sp){return MINWOS[sp]||MINWO};
   var f1=function(x){return x==null||isNaN(x)?'-':(Math.round(x*10)/10).toFixed(1)};
   var avg=function(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -25,12 +25,18 @@
     if(sp==='nba'){var H=window.NBAH;return['pts','reb','ast','tpm','pra'].map(function(k){return{k:k,l:(H.SHORT&&H.SHORT[k])||k,v:function(l){return H.logsOf({logs:[l]},k,1)[0].v},line:function(){return H.lineOf(P,k)}}})}
     var F=sp==='nfl'?window.NFLH:window.NHLH;
     return F.MK.filter(function(k){var m=F.M[k];return!m.td&&(sp!=='nfl'||!m.pos||m.pos.indexOf(P.pos)>=0)}).map(function(k){var m=F.M[k];return{k:k,l:m.l,v:function(l){return m.g(l)},line:function(){return F.lineOf(P,m)}}})}
+  /* whole-season logs where the page has them (NBA keeps 20 games, NHL 30 on the page) */
+  function full(sp,P){try{var f=window.RBFULL&&window.RBFULL(sp,P);if(f&&f.length)return{logs:f,full:true}}catch(e){}return{logs:P.logs,full:window.RBTM.K[sp].full(P)}}
+  /* same rule as the graph's teammate filter: 'w' he played, 'wo' team played and he has no log, '?' older than his logs */
+  function stateFn(sp,O){var K=window.RBTM.K[sp],F=full(sp,O),have={},first=Infinity;
+    F.logs.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});
+    return function(l){if(have[K.key(l)])return'w';if(!F.full&&K.ord(l)<first)return'?';return'wo'}}
   function book(sp,n,k){try{var e=window.XT.bookFor(sp,n,k);return e&&e.l!=null?e:null}catch(e){return null}}
 
   /* how many of the team's latest games in a row he has missed (0 = he played the last one) */
   function streak(sp,team,O){var K=window.RBTM.K[sp],have={},first=Infinity,all={};
-    O.logs.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});
-    team.forEach(function(p){(p.logs||[]).forEach(function(l){all[K.key(l)]=K.ord(l)})});
+    full(sp,O).logs.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});
+    team.forEach(function(p){(full(sp,p).logs||[]).forEach(function(l){all[K.key(l)]=K.ord(l)})});
     var ks=Object.keys(all).sort(function(a,b){return all[b]-all[a]}),n=0;
     for(var i=0;i<ks.length;i++){if(have[ks[i]]||all[ks[i]]<first)break;n++}return n}
 
@@ -40,13 +46,13 @@
       var isOut=function(p){return rows.some(function(r){return OUT.test(r[2]||'')&&same(r[0],p.n)})};
       rows.filter(function(r){return OUT.test(r[2]||'')}).forEach(function(r){
         var O=team.find(function(p){return same(p.n,r[0])});if(!O)return;
-        var K=R.K[sp],played=O.logs.filter(function(l){return K.play(l)}).length;if(played<3)return;
+        var K=R.K[sp],played=full(sp,O).logs.filter(function(l){return K.play(l)}).length;if(played<3)return;
         var mates=[];
-        team.forEach(function(M){if(M===O||isOut(M))return;var st=R.state(sp,M,O),play=R.K[sp].play;
+        team.forEach(function(M){if(M===O||isOut(M))return;var st=stateFn(sp,O),play=R.K[sp].play;
           stats(sp,M).forEach(function(S){var w=[],wo=[];
-            M.logs.forEach(function(l){if(!play(l))return;var s=st(l),v=S.v(l);if(v==null||isNaN(v))return;if(s==='w')w.push(+v);else if(s==='wo')wo.push(+v)});
-            if(w.length<MINW||wo.length<MINWO)return;var aw=avg(w),awo=avg(wo),d=awo-aw;if(d<=0)return;
-            var floor=sp==='nba'?({pts:1.5,reb:1,ast:1,tpm:.5,pra:2.5}[S.k]||1):sp==='nhl'?.15:(S.k.indexOf('yd')>=0||/yds|yard/i.test(S.l)?8:.5);
+            full(sp,M).logs.forEach(function(l){if(!play(l))return;var s=st(l),v=S.v(l);if(v==null||isNaN(v))return;if(s==='w')w.push(+v);else if(s==='wo')wo.push(+v)});
+            if(w.length<MINW||wo.length<minwo(sp))return;var aw=avg(w),awo=avg(wo),d=awo-aw;if(d<=0)return;
+            var floor=sp==='nba'?({pts:1.5,reb:1,ast:1,tpm:.5,pra:2.5}[S.k]||1):sp==='nhl'?.15:(/yds|yard/i.test(S.l)?8:1);
             if(d<floor)return;
             var b=book(sp,M.n,S.k),line=b?b.l:null,hit=line==null?null:wo.filter(function(x){return x>line}).length;
             mates.push({P:M,k:S.k,lab:S.l,w:aw,wo:awo,nw:w.length,nwo:wo.length,d:d,pct:aw>0?d/aw:1,line:line,o:b?b.o:null,ob:b?b.ob:'',hit:hit})})});
@@ -68,7 +74,7 @@
       '<span class="ibs">'+m.nwo+' games without him \u00B7 '+m.nw+' with</span><span class="ibp">'+pr+'</span></button>'}
   function card(x){return'<section class="ibx'+(x.isNew?' new':'')+'"><div class="ibh"><b>'+esc(x.O.n)+'</b> <small>'+esc(x.t)+' vs '+esc(x.opp)+'</small><span class="ibst">'+esc(x.st)+'</span></div>'+
       '<p class="ibw">'+when(x)+'</p>'+x.mates.map(function(m){return mateBtn(x,m)}).join('')+'</section>'}
-  function foot(sp){var ts=injTs(sp);return'<p class="note">Injury status from ESPN'+(ts?', updated '+esc(ago(ts)):'')+'. Averages are this season: games he played vs games he missed. Only stats with '+MINW+'+ games with him and '+MINWO+'+ without him. Small samples can swing. Tap a player to open his graph with the "without" filter on.</p>'}
+  function foot(sp){var ts=injTs(sp);return'<p class="note">Injury status from ESPN'+(ts?', updated '+esc(ago(ts)):'')+'. Averages are this season: games he played vs games he missed. Only stats with '+MINW+'+ games with him and '+minwo(sp)+'+ without him. Small samples can swing. Tap a player to open his graph with the "without" filter on'+(sp==='nfl'?'':' (the graph holds his last '+(sp==='nba'?20:30)+' games, so it can show fewer of them)')+'.</p>'}
 
   function page(sp){var R=list(sp);
     return(R.length?R.map(card).join(''):'<div class="empty">Nobody listed out tonight has missed enough games to measure what his teammates do without him.</div>')+foot(sp)}
@@ -82,7 +88,7 @@
     var box=pg.querySelector('.ibhomebox');if(!box){box=document.createElement('div');box.className='ibhomebox';var sb=pg.querySelector('.scorebox');if(sb)sb.after(box);else pg.appendChild(box)}
     var h='';try{h=home(sp)}catch(e){h=''}if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}box.hidden=!h}
   var tq=null;function later(){clearTimeout(tq);tq=setTimeout(drawHome,250)}
-  addEventListener('hashchange',later);addEventListener('rjinj',function(){later();if(location.hash==='#injimp'){var o=document.getElementById('injout');if(o)try{o.innerHTML=page(sport())}catch(e){}}});addEventListener('load',function(){later();setTimeout(drawHome,2500);setTimeout(drawHome,6000)});
+  addEventListener('hashchange',later);addEventListener('rbsl',function(){later();if(location.hash==='#injimp'){var o=document.getElementById('injout');if(o)try{o.innerHTML=page(sport())}catch(e){}}});addEventListener('rjinj',function(){later();if(location.hash==='#injimp'){var o=document.getElementById('injout');if(o)try{o.innerHTML=page(sport())}catch(e){}}});addEventListener('load',function(){later();setTimeout(drawHome,2500);setTimeout(drawHome,6000)});
   document.addEventListener('change',function(e){if(e.target&&e.target.id==='sportsel')later()});
 
   document.addEventListener('click',function(e){var b=e.target.closest('[data-ib]');if(!b)return;e.preventDefault();e.stopPropagation();

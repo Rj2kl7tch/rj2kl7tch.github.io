@@ -164,8 +164,8 @@
      data/seasonlogs.json (built by a GitHub Action from the same source) holds every game; we use the games
      older than the page's own logs, plus the page's logs, and only when the two agree game for game. */
   var SL=null,mmd2=function(d){var a=String(d).split('-');return(+a[0]<8?12+ +a[0]:+a[0])*100+ +a[1]};
-  try{fetch('data/seasonlogs.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.nba){SL=d;document.querySelectorAll('[data-rbs]').forEach(function(x){x.removeAttribute('data-rbs')});var o=document.getElementById('rbbd');if(o)o.dataset.sig='';run()}}).catch(function(){})}catch(e){}
-  var SLC={};
+  try{fetch('data/seasonlogs.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.nba){SL=d;try{dispatchEvent(new Event('rbsl'))}catch(_){}document.querySelectorAll('[data-rbs]').forEach(function(x){x.removeAttribute('data-rbs')});var o=document.getElementById('rbbd');if(o)o.dataset.sig='';run()}}).catch(function(){})}catch(e){}
+  var SLC={};window.RBFULL=function(sp,P){return fullLogs(sp,P)};
   function fullLogs(sp,P){if(!SL||!SL[sp]||!P||!P.logs||!P.logs.length)return null;var ck=sp+'|'+P.t+'|'+P.n+'|'+P.logs.length;if(ck in SLC)return SLC[ck];
     var L=SL[sp][P.t+'|'+P.n],di=sp==='nba'?11:0,oi=sp==='nba'?9:1,res=null;
     if(L&&L.length){var first=mmd2(P.logs[0][di]),last=mmd2(P.logs[P.logs.length-1][di]);
