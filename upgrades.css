@@ -110,3 +110,11 @@
 .rbbdt td{font-weight:600!important}
 .rbt th{border-top:0!important}
 .rbbdt tr.rbmg th{padding-left:16px!important}
+
+/* every book, best price per line (Dec 22) */
+.rblines .rbbk{flex-wrap:wrap}
+.rblines .rbbk>i{color:#fff;font-weight:800;min-width:30px}
+.rblines .rbbk b i{font-style:normal;font-size:10px;font-weight:800;opacity:.85;margin-left:2px}
+.rblines .rbbk em{font-style:normal;font-size:10.5px;color:#8a8a96}
+.rblines .rbbk.mine{border-color:rgba(57,255,136,.55)}
+.rbbdbk{margin:8px 0 2px}.rbbdbk>b{display:block;font-size:12px;color:#9a9aa6;margin-bottom:2px}

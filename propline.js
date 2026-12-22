@@ -12,6 +12,19 @@ const ON=/(^|\.)rjbetzhq\.com$/.test(location.hostname);
 const SP=['nba','nhl','nfl'];
 const BN={dk:'DraftKings',fd:'FanDuel',fn:'Fanatics',mgm:'BetMGM',kal:'Kalshi'},BS={dk:'DK',fd:'FD',fn:'Fanatics',mgm:'MGM',kal:'Kalshi'};
 const ORDER=['dk','fn','fd','mgm','kal'];
+/* Dec 22 (RJ: show every sportsbook PropLine has): the Worker now sends every book. The odds math (X.bookFor: EV, scans,
+   Find a Play) still uses only the five books above, so the numbers behind those don't change. The book box, the props
+   table and the player page show every sportsbook, grouped by line: best Over and best Under for each line, books on
+   different lines never compared. Kalshi and Polymarket stay hidden (RJ bets DraftKings and Fanatics). */
+Object.assign(BN,{betrivers:'BetRivers',bovada:'Bovada',pinnacle:'Pinnacle',unibet:'Unibet',betonlineag:'BetOnline',lowvig:'LowVig',novig:'Novig',prophetx:'ProphetX',smarkets:'Smarkets',
+  espnbet:'ESPN BET',thescore:'theScore Bet',hardrockbet:'Hard Rock',ballybet:'Bally Bet',betparx:'betPARX',fliff:'Fliff',caesars:'Caesars',williamhill_us:'Caesars',betway:'Betway',
+  pointsbetus:'PointsBet',superbook:'SuperBook',wynnbet:'WynnBET',betus:'BetUS',mybookieag:'MyBookie',betanysports:'BetAnySports',circasports:'Circa',si:'SI Sportsbook',fanatics:'Fanatics',draftkings:'DraftKings',fanduel:'FanDuel',betmgm:'BetMGM'});
+Object.assign(BS,{betrivers:'BetRivers',bovada:'Bovada',pinnacle:'Pinnacle',unibet:'Unibet',betonlineag:'BetOnline',lowvig:'LowVig',novig:'Novig',prophetx:'ProphetX',smarkets:'Smarkets',
+  espnbet:'ESPN',thescore:'theScore',hardrockbet:'Hard Rock',ballybet:'Bally',betparx:'betPARX',fliff:'Fliff',caesars:'Caesars',williamhill_us:'Caesars',betway:'Betway',pointsbetus:'PointsBet',
+  superbook:'SuperBook',wynnbet:'WynnBET',betus:'BetUS',mybookieag:'MyBookie',betanysports:'BASports',circasports:'Circa',si:'SI'});
+const HIDEB=new Set(['kal','kalshi','polymarket','poly','prizepicks','underdog','dabble','betr','sleeper','parlayplay','chalkboard','boom']);
+const bnm=b=>BN[b]||String(b).replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+const bsh=b=>BS[b]||bnm(b);
 const MK={nba:{pts:['player_points'],reb:['player_rebounds'],ast:['player_assists'],tpm:['player_threes','player_threes_made','player_3pt_made'],pra:['player_points_rebounds_assists','player_pra'],pr:['player_points_rebounds'],pa:['player_points_assists'],ra:['player_rebounds_assists'],stl:['player_steals'],blk:['player_blocks'],stocks:['player_blocks_steals','player_steals_blocks'],tov:['player_turnovers']},
   nhl:{sog:['player_shots_on_goal','player_shots'],pts:['player_points'],g:['player_goals','player_goal_scorer_anytime'],a:['player_assists'],blk:['player_blocked_shots'],sv:['player_total_saves','player_saves'],hits:['player_hits']},
   nfl:{py:['player_pass_yds'],ptd:['player_pass_tds'],cmp:['player_pass_completions'],att:['player_pass_attempts'],int:['player_pass_interceptions'],ry:['player_rush_yds'],car:['player_rush_attempts'],rcy:['player_reception_yds','player_receiving_yds'],rec:['player_receptions'],rr:['player_rush_reception_yds'],td:['player_anytime_td','player_td_anytime']}};
@@ -49,6 +62,22 @@ function atLine(R,line){const out=[];for(const b of ORDER){const r=R.bk[b];if(!r
 function refLine(R){for(const b of ORDER){const r=R.bk[b];if(r)return r[0]}return null}
 function bestOf(rows,i){let b=null;rows.forEach(r=>{if(r[i]!=null&&(b==null||r[i]>b[i]))b=r});return b}
 function fair(rows){const ps=rows.filter(r=>r[2]!=null&&r[3]!=null).map(r=>{const o=imp(r[2]),u=imp(r[3]);return o/(o+u)});return ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:null}
+/* every shown book, DraftKings and Fanatics first */
+function shown(R){const k=Object.keys(R.bk).filter(b=>!HIDEB.has(b));const pri=['dk','fn','fd','mgm'];return pri.filter(b=>k.includes(b)).concat(k.filter(b=>!pri.includes(b)).sort((a,b)=>bnm(a).localeCompare(bnm(b))))}
+/* one group per line: each book's main line, plus the card's own line from alt lines; best price per side inside each line only */
+function groups(R,line){const G={},add=(l,b,o,u,t)=>{if(o==null&&u==null)return;const k=l==null?'y':String(+l);const g=G[k]=G[k]||{l:l==null?null:+l,rows:[]};if(!g.rows.find(r=>r[0]===b))g.rows.push([b,o,u,t])};
+  const bs=shown(R);bs.forEach(b=>{const r=R.bk[b];add(r[0],b,r[1],r[2],r[3])});
+  if(line!=null&&!G[String(+line)])bs.forEach(b=>{const r=R.bk[b];if(r[4]&&r[4][String(+line)]){const a=r[4][String(+line)];add(+line,b,a[0],a[1],r[3])}});
+  const out=Object.values(G).map(g=>{const bo=g.rows.filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1])[0]||null,bu=g.rows.filter(r=>r[2]!=null).sort((a,b)=>b[2]-a[2])[0]||null;return{l:g.l,rows:g.rows,o:bo,u:bu,n:g.rows.length}});
+  const ref=line!=null?+line:(out.length?out.slice().sort((a,b)=>b.n-a.n)[0].l:null);
+  out.sort((a,b)=>(a.l===ref?-1:b.l===ref?1:0)||(b.n-a.n)||Math.abs((a.l||0)-(ref||0))-Math.abs((b.l||0)-(ref||0)));return{groups:out,books:bs.length,first:bs[0]||null}}
+X.plLines=(sp,name,mk,line)=>{if(X.ODDS_OFF||!PL[sp]||!PL[sp].ok)return null;const R=row(sp,name,mk);if(!R)return null;const r=groups(R,line);r.old=!fresh(sp);return r};
+function stripHTML(r,line){if(!r||!r.groups.length)return'';if(r.books===1)return'';
+  return`<div class="rbbooks rblines" aria-label="Best price at each line">`+r.groups.map(g=>{const two=g.n>1,mine=line!=null&&g.l!=null&&Math.abs(g.l-line)<.01;
+    const side=(x,i,t)=>x?`<b class="${two?'best':''}">${t} ${fp(x[i])} <i>${esc(bsh(x[0]))}</i></b>`:'';
+    return`<span class="rbbk${mine?' mine':''}"><i>${g.l==null?'Yes':g.l}</i>${side(g.o,1,'O')}${side(g.u,2,'U')}<em>${g.n} book${g.n===1?'':'s'}</em></span>`}).join('')+`<span class="rbbl">Best price at each line</span></div>`}
+X.plName=b=>bsh(b);
+X.plStrip=(sp,name,mk,line)=>{const r=X.plLines(sp,name,mk,line);return r?stripHTML(r,line):''};
 
 /* 1) book entry used by Find a Play, the EV board and the scans */
 const bookFor0=X.bookFor;
@@ -60,19 +89,18 @@ X.bookFor=(sp,name,mk)=>{if(X.ODDS_OFF)return null;if(fresh(sp)){const R=row(sp,
 /* 2) book box on the cards */
 const bk0=X.bk;
 X.bk=(sp,name,mk,line,lean)=>{if(X.ODDS_OFF)return'';const R=PL[sp]&&PL[sp].ok?row(sp,name,mk):null;if(!R)return bk0?bk0(sp,name,mk,line,lean):'';
-  const l=refLine(R),rows=atLine(R,l),bo=bestOf(rows,2),bu=bestOf(rows,3),f=fair(rows),old=!fresh(sp);
-  const mine=line!=null&&l!=null&&Math.abs(+line-l)>.01?atLine(R,+line).filter(r=>r[1]!=null&&Math.abs(r[1]-line)<.01):[];
-  const side=lean==='Under'?`<span class="bku">U ${fp(bu&&bu[3])}<i>${bu?BS[bu[0]]:''}</i></span>`:lean==='Over'?`<span class="bko">O ${fp(bo&&bo[2])}<i>${bo?BS[bo[0]]:''}</i></span>`:
-    `<span class="bko">O ${fp(bo&&bo[2])}<i>${bo?BS[bo[0]]:''}</i></span><span class="bku">U ${fp(bu&&bu[3])}<i>${bu?BS[bu[0]]:''}</i></span>`;
-  const fv=f==null?'':`<span class="bki">fair ${Math.round((lean==='Under'?1-f:f)*100)}% ${lean==='Under'?'U':'O'}</span>`;
-  const others=Object.keys(R.bk).filter(b=>!rows.find(r=>r[0]===b)).map(b=>{const r=R.bk[b];return`<div><span>${BN[b]} <i class="mu">line ${r[0]}</i></span><b>O ${fp(r[1])}</b><b>U ${fp(r[2])}</b></div>`}).join('');
-  const tr=rows.map(r=>`<div><span>${BN[r[0]]}${r[4]?` <i class="mu">${esc(ago(r[4]))}</i>`:''}</span><b${bo&&r===bo?' class="plbest"':''}>O ${fp(r[2])}</b><b${bu&&r===bu?' class="plbest"':''}>U ${fp(r[3])}</b></div>`).join('');
-  const my=mine.length?`<p>At your line ${line}: ${mine.map(r=>`${BS[r[0]]} O ${fp(r[2])} / U ${fp(r[3])}`).join(' · ')}</p>`:'';
-  const dkl=(()=>{try{const S=window.SGO;if(!S||!S.g)return'';for(const G of S.g[sp]||[])for(const p of G.p)if(norm(p.n)===norm(name)&&p.lk&&p.lk.dk&&/^https:\/\/sportsbook\.draftkings\.com\//.test(p.lk.dk))return p.lk.dk}catch(e){}return''})();
-  return`<details class="bkx${old?' plold':''}"><summary><span class="bkl">LINE</span><b class="bkn">${l==null?'Yes':l}</b>${side}${fv}${line!=null&&l!=null&&Math.abs(+line-l)>.01?`<em class="bkd">your line ${line}</em>`:''}${old?'<em class="bkd">old</em>':''}<small>${rows.length} book${rows.length===1?'':'s'} ▾</small></summary>`+
-    `<div class="bkt">${tr}${others}${my}${f!=null?`<p>No-vig fair chance: Over ${Math.round(f*100)}%, Under ${Math.round((1-f)*100)}%.</p>`:''}`+
-    `<p>${dkl?`<a href="${dkl}" target="_blank" rel="noopener">Open in DraftKings</a> · `:''}Best price in green. Odds from PropLine, updated ${esc(ago(PL[sp].fetched_at))}.${old?' <b class="plwarn">These odds are old, so check the book before you bet.</b>':''}</p>`+
-    `<p><button type="button" class="seg plmove" data-sp="${sp}" data-ev="${esc(R.G.id)}" data-mk="${esc(R.m)}" data-n="${esc(R.n)}">Line moves</button></p><div class="plmv"></div></div></details>`};
+  const old=!fresh(sp),A=groups(R,line),G=A.groups;if(!G.length)return bk0?bk0(sp,name,mk,line,lean):'';
+  const g0=G[0],l=g0.l,two=g0.n>1,bo=g0.o,bu=g0.u;
+  const f=fair(g0.rows.map(r=>[r[0],l,r[1],r[2]]));
+  const side=lean==='Under'?`<span class="bku">U ${fp(bu&&bu[2])}<i>${bu?esc(bsh(bu[0])):''}</i></span>`:lean==='Over'?`<span class="bko">O ${fp(bo&&bo[1])}<i>${bo?esc(bsh(bo[0])):''}</i></span>`:
+    `<span class="bko">O ${fp(bo&&bo[1])}<i>${bo?esc(bsh(bo[0])):''}</i></span><span class="bku">U ${fp(bu&&bu[2])}<i>${bu?esc(bsh(bu[0])):''}</i></span>`;
+  const fv=f==null||!two?'':`<span class="bki">fair ${Math.round((lean==='Under'?1-f:f)*100)}% ${lean==='Under'?'U':'O'}</span>`;
+  const tr=G.map(g=>g.rows.map(r=>`<div><span>${esc(bnm(r[0]))} <i class="mu">line ${g.l==null?'Yes':g.l}${r[3]?' · '+esc(ago(r[3])):''}</i></span><b${g.n>1&&g.o&&r===g.o?' class="plbest"':''}>O ${fp(r[1])}</b><b${g.n>1&&g.u&&r===g.u?' class="plbest"':''}>U ${fp(r[2])}</b></div>`).join('')).join('');
+  const dkl=(()=>{try{const S=window.SGO;if(!S||!S.g)return'';for(const G2 of S.g[sp]||[])for(const p of G2.p)if(norm(p.n)===norm(name)&&p.lk&&p.lk.dk&&/^https:\/\/sportsbook\.draftkings\.com\//.test(p.lk.dk))return p.lk.dk}catch(e){}return''})();
+  const only=A.books===1?`<em class="rbonly">${esc(bsh(A.first))} only</em>`:'';
+  return`<details class="bkx plx${old?' plold':''}"><summary><span class="bkl">LINE</span><b class="bkn">${l==null?'Yes':l}</b>${side}${fv}${line!=null&&l!=null&&Math.abs(+line-l)>.01?`<em class="bkd">your line ${line}</em>`:''}${old?'<em class="bkd">old</em>':''}${only}<small>${A.books} book${A.books===1?'':'s'} ▾</small></summary>`+
+    `<div class="bkt">${tr}${f!=null&&two?`<p>No-vig fair chance at ${l}: Over ${Math.round(f*100)}%, Under ${Math.round((1-f)*100)}%.</p>`:''}`+
+    `<p>${dkl?`<a href="${dkl}" target="_blank" rel="noopener">Open in DraftKings</a> · `:''}Best price at each line in green. Odds from PropLine, updated ${esc(ago(PL[sp].fetched_at))}.${old?' <b class="plwarn">These odds are old, so check the book before you bet.</b>':''}</p></div></details>`+stripHTML(A,line)};
 
 /* line movement (PropLine history, Hobby plan and up) */
 document.addEventListener('click',async e=>{const b=e.target.closest('.plmove');if(!b)return;const box=b.parentElement.nextElementSibling;box.innerHTML='<div class="mu">Loading line moves…</div>';
