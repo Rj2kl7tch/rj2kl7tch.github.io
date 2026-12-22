@@ -115,17 +115,33 @@
     var pid=o.P.t+'|'+o.P.n,ex=document.getElementById('nxtm');if(ex&&ex.dataset.pid===pid&&ex.previousElementSibling===dsp)return;if(ex)ex.remove();
     var ms=mates(o.sp,o.P);if(!ms.length)return;var tm=X.tm&&X.tm.pid===pid?X.tm:null;
     var el=document.createElement('div');el.id='nxtm';el.dataset.pid=pid;
-    var draw=function(){var cur=X.tm&&X.tm.pid===pid?X.tm:null,T=cur?ms.find(function(x){return x.n===cur.n}):null,sel=T||null;
-      var opts='<option value="">Pick a teammate</option>'+ms.map(function(x){return'<option'+(sel&&x.n===sel.n?' selected':'')+'>'+x.n.replace(/[&<>"]/g,'')+'</option>'}).join('');
+    /* Dec 22 (RJ): look like a filter sheet: "Games without player" and "Games with player", each a searchable teammate list
+       with the injury status from the site's own injury feed (ESPN for NBA and NHL, the weekly NFL report). No photos. */
+    var q='',open={wo:true,w:false};
+    var esc1=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var inj=function(T){try{if(o.sp==='nfl'){var s0=X.injStatus?X.injStatus(T.t,T.n):'';return s0?{s:s0,c:/out|reserve/i.test(s0)?'r':/doubt/i.test(s0)?'o':'y'}:null}
+      var r=X.injOf?X.injOf(o.sp,T.t,T.n):null;if(!r)return null;var s1=r[2]||'';if(/out/i.test(s1)&&/remainder of the season|season-ending|rest of the season|out for the season/i.test(r[3]||''))s1='Out for season';
+      if(/day-to-day/i.test(s1))s1='Day-to-day';return{s:s1,c:/out|suspen/i.test(s1)?'r':/doubt/i.test(s1)?'o':'y'}}catch(e){return null}};
+    var rank=function(T){var i=inj(T);return i?(i.c==='r'?0:i.c==='o'?1:2):3};
+    var src=function(){try{if(o.sp==='nfl'){var w=JSON.parse(document.getElementById('injdata').textContent).wk;return'NFL injury report'+(w?', week '+w:'')}
+      var ts=X.news&&X.news().ts;if(!ts)return'Injury status from ESPN';var d=new Date(ts);return'Injury status from ESPN, updated '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return'Injury status from ESPN'}};
+    var draw=function(){var cur=X.tm&&X.tm.pid===pid?X.tm:null,sel=cur?ms.find(function(x){return x.n===cur.n}):null;
+      var list=ms.slice().sort(function(a,b){return rank(a)-rank(b)});var ql=q.trim().toLowerCase();if(ql)list=list.filter(function(x){return x.n.toLowerCase().indexOf(ql)>=0});
+      var rows=function(w){return list.length?list.map(function(T){var i=inj(T),on=sel&&cur.w===w&&T.n===sel.n,pos=T.pos&&T.pos!=='nan'?T.pos:'';
+        return'<button type="button" class="tmr'+(on?' on':'')+'" data-n="'+esc1(T.n)+'" data-w="'+w+'" aria-pressed="'+(on?'true':'false')+'"><span class="tmn"><b>'+esc1(T.n)+'</b>'+(pos?'<i>'+esc1(pos)+'</i>':'')+'</span>'+
+          (i?'<span class="tms '+i.c+'"><em></em>'+esc1(i.s)+'</span>':'<span class="tms ok">Not on report</span>')+(on?'<span class="tmk">\u2713</span>':'')+'</button>'}).join(''):'<p class="tme">No teammate matches.</p>'};
+      var sec=function(w,label){var isOpen=open[w]||(cur&&cur.w===w);return'<div class="tmsec'+(isOpen?' open':'')+'" data-sec="'+w+'"><button type="button" class="tmh" data-tog="'+w+'" aria-expanded="'+(isOpen?'true':'false')+'"><span>'+label+(cur&&cur.w===w&&sel?' <small>'+esc1(sel.n)+'</small>':'')+'</span><i>'+(isOpen?'\u25B4':'\u25BE')+'</i></button>'+
+        (isOpen?'<div class="tmb"><div class="tml">'+esc1(o.P.t)+' \u00B7 Teammates</div>'+rows(w)+'</div>':'')+'</div>'};
       var cnt='';if(sel){var st=tmState(o.sp,o.P,sel),c={w:0,wo:0,'?':0};o.P.logs.forEach(function(l){c[st(l)]++});
-        cnt='<p>With him <b>'+c.w+'</b> games · without him <b>'+c.wo+'</b>'+(c['?']?' · '+c['?']+' older games left out (no log for him back then)':'')+'.</p>'}
-      else cnt='<p>Pick a teammate to see only the games he played in, or only the games he missed.</p>';
-      el.innerHTML='<div class="th"><b>With or without a teammate</b>'+(cur?'<button type="button" data-clr="1">Clear</button>':'')+'</div><div class="tr"><select aria-label="Teammate">'+opts+'</select><div class="ww" role="group" aria-label="With or without">'+
-        '<button type="button" data-w="w" class="'+(cur&&cur.w==='w'?'on':'')+'"'+(sel?'':' disabled')+'>With</button><button type="button" data-w="wo" class="'+(cur&&cur.w==='wo'?'on':'')+'"'+(sel?'':' disabled')+'>Without</button></div></div>'+cnt};
+        cnt='<p>With '+esc1(sel.n)+' <b>'+c.w+'</b> games \u00B7 without <b>'+c.wo+'</b>'+(c['?']?' \u00B7 '+c['?']+' older games left out (no log for him back then)':'')+'. Showing games '+(cur.w==='w'?'with':'without')+' him.</p>'}
+      else cnt='<p>Tap a teammate to see only the games he missed, or only the games he played.</p>';
+      el.innerHTML='<div class="th"><b>With or without a teammate</b>'+(cur?'<button type="button" data-clr="1">Clear</button>':'')+'</div>'+
+        '<input type="search" class="tmq" placeholder="Search teammates" aria-label="Search teammates" value="'+esc1(q)+'">'+sec('wo','Games without player')+sec('w','Games with player')+cnt+'<p class="tmsrc">'+esc1(src())+'. Statuses change up to game time.</p>'};
     var redraw=function(){var on=dsp.querySelector('.seg.on')||dsp.querySelector('[data-sp]');if(on)on.click()};
-    el.addEventListener('change',function(e){if(e.target.tagName!=='SELECT')return;var n=e.target.value;if(!n){X.tm=null}else{X.tm={sp:o.sp,pid:pid,n:n,w:(X.tm&&X.tm.pid===pid&&X.tm.w)||'w'}}draw();redraw()});
+    el.addEventListener('input',function(e){if(!e.target.classList.contains('tmq'))return;q=e.target.value;var pos=e.target.selectionStart;draw();var i2=el.querySelector('.tmq');if(i2){i2.focus();try{i2.setSelectionRange(pos,pos)}catch(_){}}});
     el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.clr){X.tm=null;draw();redraw();return}
-      if(b.dataset.w&&X.tm&&X.tm.pid===pid){X.tm.w=b.dataset.w;draw();redraw()}});
+      if(b.dataset.tog){var w0=b.dataset.tog,isOpen=open[w0]||(X.tm&&X.tm.pid===pid&&X.tm.w===w0);open[w0]=!isOpen;if(isOpen&&X.tm&&X.tm.pid===pid&&X.tm.w===w0)open[w0]=false;draw();return}
+      if(b.dataset.n){var n=b.dataset.n,w=b.dataset.w;if(X.tm&&X.tm.pid===pid&&X.tm.n===n&&X.tm.w===w)X.tm=null;else X.tm={sp:o.sp,pid:pid,n:n,w:w};open[w]=true;draw();redraw()}});
     draw();dsp.after(el)}
   function run(){try{wrapSplit()}catch(e){}try{minis()}catch(e){}try{others()}catch(e){}try{big()}catch(e){}try{tmUI()}catch(e){}}
   var pending=false;
