@@ -126,8 +126,8 @@
     var NI=o.sp==='nfl'?nflInj():null;
     var inj=function(T){try{var r=null;if(o.sp==='nfl'){if(NI&&NI.teams){r=(NI.teams[T.t]||[]).find(function(x){return samePl(x[0],T.n)})||null}else{var s0=X.injStatus?X.injStatus(T.t,T.n):'';return s0?{s:s0,c:/out|reserve/i.test(s0)?'r':/doubt/i.test(s0)?'o':'y'}:null}}
       else r=X.injOf?X.injOf(o.sp,T.t,T.n):null;if(!r)return null;var s1=r[2]||'';if(/out/i.test(s1)&&/remainder of the season|season-ending|rest of the season|out for the season/i.test(r[3]||''))s1='Out for season';
-      if(/day-to-day/i.test(s1))s1='Day-to-day';return{s:s1,c:/out|suspen/i.test(s1)?'r':/doubt/i.test(s1)?'o':'y'}}catch(e){return null}};
-    var rank=function(T){var i=inj(T);return i?(i.c==='r'?0:i.c==='o'?1:2):3};
+      if(/day-to-day/i.test(s1))s1='Day-to-day';if(/^active$/i.test(s1))return{s:'Active',c:'a'};return{s:s1,c:/out|suspen|reserve/i.test(s1)?'r':/doubt/i.test(s1)?'o':'y'}}catch(e){return null}};
+    var rank=function(T){var i=inj(T);return i?(i.c==='r'?0:i.c==='o'?1:i.c==='a'?3:2):3};
     var src=function(){try{if(o.sp==='nfl'&&!(NI&&NI.ts)){var w=JSON.parse(document.getElementById('injdata').textContent).wk;return'NFL injury report'+(w?', week '+w:'')}
       var ts=o.sp==='nfl'?NI.ts:X.news&&X.news().ts;if(!ts)return'Injury status from ESPN';var d=new Date(ts);return'Injury status from ESPN, updated '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}catch(e){return'Injury status from ESPN'}};
     var draw=function(){var cur=X.tm&&X.tm.pid===pid?X.tm:null,sel=cur?ms.find(function(x){return x.n===cur.n}):null;
