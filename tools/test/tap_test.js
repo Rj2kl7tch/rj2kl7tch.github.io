@@ -10,7 +10,7 @@ const OUT=process.cwd()+'/shots';const log=[];const L=(...a)=>{const s=a.join(' 
    let f=root+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
    const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':f.endsWith('.css')?'text/css':'text/html';return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)})});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
-  await p.addInitScript(s=>{try{localStorage.setItem('sport',s);localStorage.setItem('rjb_props_view','cards');localStorage.setItem('rjb_mu_filter','good')}catch(e){}},sp);
+  await p.addInitScript(s=>{try{localStorage.setItem('sport',s);localStorage.setItem('rjb_props_view','cards');localStorage.setItem('rjb_mu_filter','g')}catch(e){}},sp);
   await p.goto('https://rjbetzhq.com/#'+hash);await p.waitForTimeout(3500);
   // pick a stat tab
   if(stat){await p.evaluate(s=>{const b=[...document.querySelectorAll('.mk')].find(x=>x.offsetParent&&x.textContent.trim()===s);if(b)b.click()},stat);await p.waitForTimeout(1200)}
@@ -33,7 +33,10 @@ const OUT=process.cwd()+'/shots';const log=[];const L=(...a)=>{const s=a.join(' 
   L(sp,'tapped',JSON.stringify(card),'=>',JSON.stringify(d));
   await p.evaluate(dd=>{const q=document.querySelector('#'+dd+' .rbql');if(q)q.scrollIntoView({block:'start'})},det);await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/tap-${sp}-page.png`});
   // Back
-  await p.evaluate(dd=>{const e=document.getElementById(dd);const bk=e.querySelector('#dback,#ndback,#nhback');bk.click()},det);await p.waitForTimeout(1200);
+  await p.evaluate(()=>{window.__ys=[];const t0=performance.now();addEventListener('scroll',()=>window.__ys.push(Math.round(performance.now()-t0)+':'+Math.round(scrollY)+(new Error().stack.split('\n').slice(2,4).join('|').replace(/https:\/\/rjbetzhq.com\//g,'').slice(0,160))))});
+  L(sp,'before back y',await p.evaluate(()=>scrollY),'saved',await p.evaluate(()=>{try{return JSON.stringify({nba:window.NBAH&&0})}catch(e){return''}}));
+  await p.evaluate(dd=>{const e=document.getElementById(dd);const bk=e.querySelector('#dback,#ndback,#nhback');window.__oy=scrollY;const o=window.scrollTo;window.scrollTo=function(a,b){window.__ys.push('scrollTo('+a+','+b+')');return o.apply(window,arguments)};bk.click()},det);await p.waitForTimeout(1200);
+  L(sp,'scroll trace',await p.evaluate(()=>window.__ys.slice(0,14).join(' ;; ')));
   const back=await p.evaluate(([l,dd])=>({list:!document.getElementById(dd).hidden?'detail still open':'list',y:scrollY,mu:(document.querySelector('.rbmf button.on')||{}).textContent,tab:(([...document.querySelectorAll('.mk.on')].find(x=>x.offsetParent)||{}).textContent),cardInView:(()=>{const c=document.querySelector('#'+l+' article.pc[data-tt]')||[...document.querySelectorAll('#'+l+' article.pc')].find(x=>x.querySelector('.nm')&&x.querySelector('.nm').innerText===window.__nm);if(!c)return'card gone';const r=c.getBoundingClientRect();return Math.round(r.top)+'..'+Math.round(r.bottom)})()}),[list,det]);
   L(sp,'back: y before',y0,JSON.stringify(back));await p.screenshot({path:`${OUT}/tap-${sp}-back.png`});
   // Table view row
