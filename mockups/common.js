@@ -9,7 +9,7 @@ M.tc=function(t){return TC[t]||['#3a3f47','#fff']};
 M.pct=function(h){return h&&h[1]?Math.round(h[0]/h[1]*100):null};
 M.tone=function(p){return p==null?'n':p>=60?'g':p>=40?'y':'r'};
 M.rkTone=function(r){return r==null?'n':r>=21?'g':r>=11?'y':'r'};
-M.odds=function(x){return x==null?'–':(x>0?'+':'')+x};
+M.odds=function(x){return x==null?'–':(x>0?'+':'\u2212')+Math.abs(x)};
 M.ini=function(n){var p=n.replace(/[.']/g,'').split(' ');return (p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase()};
 M.last=function(n){var p=n.split(' ');return p.length>1?p[0][0]+'. '+p.slice(1).join(' '):n};
 M.badge=function(t,cls){var c=M.tc(t);return '<span class="tb '+(cls||'')+'" style="background:'+c[0]+';--tb2:'+c[1]+'">'+t+'</span>'};
@@ -24,7 +24,7 @@ M.bars=function(L,line,o){o=o||{};var W=o.w||340,H=o.h||120,top=o.top||16,bot=o.
   if(o.labels){g+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot+12)+'" class="bl" text-anchor="middle">'+(x.home?'':'@')+x.opp+'</text><text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot+23)+'" class="bd" text-anchor="middle">'+M.md(x.d)+'</text>'}});
  var ly=y(line);g+='<line x1="0" x2="'+W+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" class="bline"/>';
  if(o.lineTag)g+='<rect x="'+(W-34)+'" y="'+(ly-8).toFixed(1)+'" width="34" height="16" rx="3" class="ltag"/><text x="'+(W-17)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="middle" class="ltt">'+line+'</text>';
- return '<svg class="bars" viewBox="0 0 '+W+' '+H+'" width="100%" preserveAspectRatio="none" role="img" aria-label="Last '+n+' games vs the '+line+' line">'+g+'</svg>'};
+ return '<svg class="bars" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Last '+n+' games vs the '+line+' line">'+g+'</svg>'};
 M.ico={search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',filter:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
  sort:'<svg viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
  ball:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>',

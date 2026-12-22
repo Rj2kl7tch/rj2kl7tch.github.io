@@ -22,7 +22,7 @@ const TARGETS=(process.env.TARGETS||'index.html').split(',');
      await p.evaluate(h=>{location.hash=h},pgx);await p.waitForTimeout(1500)}
    await p.evaluate(()=>window.scrollTo(0,0));await p.waitForTimeout(300);
    const h=Math.min(+(process.env.MAXH||2400),await p.evaluate(()=>document.documentElement.scrollHeight));
-   await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`,fullPage:true,clip:{x:0,y:0,width:390,height:h}});
+   if(process.env.VIEWPORT)await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`});else await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`,fullPage:true,clip:{x:0,y:0,width:390,height:h}});
    const vis=await p.evaluate(()=>{const m=[...document.querySelectorAll('main.page')].find(x=>!x.hidden);return m?m.id+' chars='+m.innerText.length:'none'});console.log(tag,pg,'ok h='+h,vis);
   }
   if(process.env.MORE){await p.goto('https://rjbetzhq.com/'+tgt+'#home');await p.waitForTimeout(2500);

@@ -6,7 +6,7 @@
 :root{--bg:#0a0d16;--panel:#111624;--row:#0e1320;--line:#1e2536;--tx:#eef1f6;--mu:#98a1b2;--ac:#3b6cf6;--ac2:#2a55d6}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--tx);font:13px/1.3 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg:not(.bars){width:18px;height:18px;}svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .top{background:linear-gradient(180deg,#1b2a6b 0%,#121b3f 100%);padding:12px 14px 0;border-bottom:1px solid #26326a}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:16px}
 .brand .lg{width:26px;height:20px;fill:#fff;stroke:none}
@@ -31,21 +31,21 @@ table{border-collapse:separate;border-spacing:0;width:max-content}
 th{position:sticky;top:0;background:#0f1422;color:var(--mu);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-align:center;padding:8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
 th.sorted{color:#fff}th.sorted:after{content:" ▾";color:var(--ac)}
 td{height:58px;border-bottom:1px solid #0a0d16;text-align:center;padding:0;white-space:nowrap}
-td.c{width:52px;color:#fff;font-weight:700;font-size:13px;border-left:1px solid #0a0d16}
+td.c{width:50px;color:#fff;font-weight:700;font-size:13px;border-left:1px solid #0a0d16}
 td.c small{display:block;font-size:10px;font-weight:500;opacity:.85;margin-top:1px}
-.pc{position:sticky;left:0;z-index:2;background:var(--row);text-align:left;padding:0 8px 0 10px;width:158px;border-right:1px solid var(--line)}
+.pc{position:sticky;left:0;z-index:2;background:var(--row);text-align:left;padding:0 6px 0 10px;width:150px;border-right:1px solid var(--line)}
 th.pc{z-index:3;text-align:left;padding-left:12px;background:#0f1422}
 .pw{display:flex;gap:8px;align-items:center}
 .tb{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;letter-spacing:.02em;box-shadow:inset 0 -2px 0 var(--tb2)}
-.pn{font-weight:700;font-size:13px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;max-width:112px}
+.pn{font-weight:700;font-size:13px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;max-width:104px}
 .pl{font-size:12px;color:#dfe4ee;margin-top:1px}.pl b{color:#fff}
-.pm{font-size:10.5px;color:var(--mu);margin-top:1px}
+.oo{color:#9fc0ff;font-weight:600;font-size:11.5px;margin-left:2px}.pm{font-size:10.5px;color:var(--mu);margin-top:1px}
 td.od{width:60px;background:var(--row);font-size:11.5px;line-height:1.35;color:#dfe4ee}
 td.od i{font-style:normal;color:var(--mu);margin-right:3px;font-size:10.5px}
-td.gd{width:54px;background:var(--row)}
-.gb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:36px;border-radius:7px;font-weight:800;font-size:13px;color:#fff}
+td.gd{width:48px;background:var(--row)}
+.gb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:38px;height:36px;border-radius:7px;font-weight:800;font-size:13px;color:#fff}
 .gb small{font-size:9.5px;font-weight:600;opacity:.9}
-td.av{width:54px;background:var(--row);font-weight:700}
+td.av{width:46px;background:var(--row);font-weight:700}
 td.av small{display:block;font-size:10px;font-weight:600;color:#5fd08f;margin-top:1px}
 td.av small.neg{color:#ff8a80}
 tr:nth-child(even) .pc,tr:nth-child(even) td.od,tr:nth-child(even) td.gd,tr:nth-child(even) td.av{background:#0c111c}
@@ -77,6 +77,7 @@ td.mk b{display:block;font-size:13px;font-weight:700}td.mk span{font-size:11px;c
 .lg tr:nth-child(even) td.dt,.lg tr:nth-child(even) td.mn{background:#0c111c}
 .lg th{font-size:10px}
 .note{padding:10px 14px 110px;color:var(--mu);font-size:11.5px}
+svg.bars{display:block;width:100%;height:auto;overflow:visible;stroke:none}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js"></script><script src="common.js"></script>
@@ -90,11 +91,10 @@ function list(){
  var h=head()+'<div class="bar"><div class="srch">'+I.search+'Search players</div><span class="btn">'+I.filter+'Filters</span><span class="btn pr">'+I.sort+'Sort</span></div>'+
  '<div class="chips">'+mk.map(function(m,i){return '<span class="'+(i==0?'on':'')+'">'+m[0]+' <b>'+m[1]+'</b></span>'}).join('')+'</div>'+
  '<div class="meta"><span><b>'+tot+'</b> DraftKings props · '+D.games.length+' games tonight</span><span>Sorted by L10</span></div>'+
- '<div class="tw"><table><thead><tr><th class="pc">Prop</th><th>Odds</th><th>Def</th><th>Avg L10</th><th class="sorted">L10</th><th>L5</th><th>L20</th><th>H2H</th><th>Szn</th><th>Strk</th></tr></thead><tbody>';
+ '<div class="tw"><table><thead><tr><th class="pc">Prop</th><th>Def</th><th>Avg</th><th class="sorted">L10</th><th>L5</th><th>L20</th><th>H2H</th><th>Szn</th><th>Strk</th></tr></thead><tbody>';
  var L=D.list.slice().sort(function(a,b){return M.pct(b.hit.l10)-M.pct(a.hit.l10)});
  L.forEach(function(p){var d=(p.avg.l10-p.line);
-  h+='<tr><td class="pc"><div class="pw">'+M.badge(p.t)+'<div><div class="pn">'+M.esc(M.last(p.n))+'</div><div class="pl">o<b>'+p.line+'</b> '+p.lab+'</div><div class="pm">'+p.t+(p.home?' vs ':' @ ')+p.opp+' · '+p.tip+'</div></div></div></td>'+
-  '<td class="od"><i>O</i>'+M.odds(p.o)+'<br><i>U</i>'+M.odds(p.u)+'</td>'+
+  h+='<tr><td class="pc"><div class="pw">'+M.badge(p.t)+'<div><div class="pn">'+M.esc(M.last(p.n))+'</div><div class="pl">o<b>'+p.line+'</b> '+p.sh+' <span class="oo">'+M.odds(p.o)+'</span></div><div class="pm">'+(p.home?'vs ':'@ ')+p.opp+' · '+p.tip+'</div></div></div></td>'+
   '<td class="gd"><span class="gb '+M.gradeHeat(p.def.grade)+'">'+p.def.grade+'<small>'+M.ord(p.def.rk)+'</small></span></td>'+
   '<td class="av">'+p.avg.l10.toFixed(1)+'<small class="'+(d<0?'neg':'')+'">'+(d>=0?'+':'')+d.toFixed(1)+'</small></td>'+
   pctCell(p.hit.l10)+pctCell(p.hit.l5)+pctCell(p.hit.l20)+pctCell(p.hit.h2h)+pctCell(p.hit.sea)+

@@ -6,7 +6,7 @@
 :root{--bg:#07080b;--card:#111318;--card2:#161920;--line:#23272f;--tx:#f1f3f6;--mu:#99a0ab;--ac:#22c55e}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--tx);font:13px/1.3 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg:not(.bars){width:18px;height:18px;}svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .top{position:sticky;top:0;z-index:5;background:rgba(7,8,11,.96);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;padding:11px 12px;font-weight:800;font-size:16px;letter-spacing:-.02em}
 .brand .lg{width:24px;height:19px;fill:var(--ac);stroke:none}.brand .sp{flex:1}
@@ -36,7 +36,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .chart{margin-top:9px;background:#0c0e12;border:1px solid #1d2027;border-radius:8px;padding:6px 6px 2px}
 .chart .cl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mu);font-weight:600;margin:0 2px 3px}
 .chart .cl b{color:#dfe3e9}
-.bars{display:block;height:64px}
+
 .bars .bo{fill:#22a35a}.bars .bu{fill:#b4382f}.bars .bv{fill:#e9edf2;font-size:9px;font-weight:700}.bars .bv.in{fill:#fff}
 .bars .bline{stroke:#e9edf2;stroke-width:1;stroke-dasharray:3 3;opacity:.7}
 .pills{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
@@ -53,6 +53,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .kv div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 8px}
 .kv small{display:block;font-size:10px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.03em}.kv b{font-size:15px;font-weight:700}
+svg.bars{display:block;width:100%;height:auto;overflow:visible;stroke:none}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js"></script><script src="common.js"></script>
@@ -68,9 +69,9 @@ function card(p,showName){
  tile('Szn',p.hit.sea)+tile('H2H',p.hit.h2h)+tile('L5',p.hit.l5)+tile('L10',p.hit.l10,1)+tile('L20',p.hit.l20)+'</div>'+
  '<div class="chart"><div class="cl"><span>Last '+L.length+' · line '+p.line+'</span><b>'+p.hit.l10[0]+' of '+p.hit.l10[1]+' over</b></div>'+M.bars(L,p.line,{w:340,h:64,top:12,inside:true,gap:4})+'</div>'+
  '<div class="pills">'+avg(p.avg.l5,'L5')+avg(p.avg.l10,'L10')+avg(p.avg.ha,p.home?'Home':'Away')+avg(p.avg.h2h,'vs '+p.opp)+'</div></article>'}
-function top(sub){return '<header class="top"><div class="brand"><svg class="lg" viewBox="0 0 40 32"><path d="M2 30l7-10v10zM11 30l7-16v16zM20 30l7-24v24zM29 30l9-28v28z"/></svg>RJ2KLTCH<span class="sp"></span><span class="vip">VIP</span><span class="ib">'+I.star+'</span></div>'+sub+'</header>'}
+function topbar(sub){return '<header class="top"><div class="brand"><svg class="lg" viewBox="0 0 40 32"><path d="M2 30l7-10v10zM11 30l7-16v16zM20 30l7-24v24zM29 30l9-28v28z"/></svg>RJ2KLTCH<span class="sp"></span><span class="vip">VIP</span><span class="ib">'+I.star+'</span></div>'+sub+'</header>'}
 function list(){
- var h=top('<div class="row"><div class="srch">'+I.search+'Search player</div><span class="btn">Popular</span><span class="btn">Filters</span></div>'+
+ var h=topbar('<div class="row"><div class="srch">'+I.search+'Search player</div><span class="btn">Popular</span><span class="btn">Filters</span></div>'+
  '<div class="tabs"><span class="on">Grade</span><span>L10</span><span>Streak</span><span>Matchup</span><span>Season</span><span>H2H</span><span>L5</span></div>');
  h+='<div class="list">'+D.list.map(function(p){return card(p,1)}).join('')+'</div>'+M.tabbar('Props');app.innerHTML=h}
 function player(){var P=D.player,p0=P.props[0];
