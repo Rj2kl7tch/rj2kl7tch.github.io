@@ -16,7 +16,7 @@ const VW=+(process.env.VW||390),VH=+(process.env.VH||844),TAG=process.env.TAG||'
  // 1) before/after numbers on cards must match
  for(const [sp,pg,id] of SP){const base={},up={};
   for(const [tgt,store] of [['base.html',base],['index.html',up]]){const ctx=await ctxOf();const p=await ctx.newPage();p.on('pageerror',e=>errs.push(tgt+' '+sp+': '+e.message));
-   if(tgt==='index.html')await p.addInitScript(()=>{try{localStorage.setItem('rjb_props_view','cards')}catch(e){}});
+   if(tgt==='index.html')await p.addInitScript(()=>{try{if(!sessionStorage.getItem('t0')){sessionStorage.setItem('t0','1');localStorage.setItem('rjb_props_view','cards')}}catch(e){}});
    await go(p,tgt,sp,pg);store.d=await p.evaluate(cardData,id);
    if(tgt==='base.html')await p.screenshot({path:`${OUT}/${TAG}up-${sp}-0before.png`});
    else{await p.screenshot({path:`${OUT}/${TAG}up-${sp}-1cards.png`});
@@ -43,8 +43,8 @@ const VW=+(process.env.VW||390),VH=+(process.env.VH||844),TAG=process.env.TAG||'
     const bt=await p.$(`.rbview[data-sp="${sp}"] button[data-v="cards"]`);if(bt){await bt.click();await p.waitForTimeout(1500)}
     const back=await p.evaluate(id=>[...document.querySelectorAll('#'+id+' article.pc')].filter(c=>c.offsetParent).length,id);L(sp,'cards visible after switching back',back)}
    await ctx.close()}
-  const same=base.d.length===up.d.length&&base.d.every((x,i)=>x.replace(/(Good|Average|Tough) matchup vs [A-Z]+/,'')===up.d[i].replace(/(Good|Average|Tough) matchup vs [A-Z]+/,''));
-  L(sp,'cards compared',base.d.length,'same numbers:',same);if(!same){for(let i=0;i<Math.min(3,base.d.length);i++){L(' base',base.d[i]);L(' up  ',up.d[i])}}}
+  const nz=x=>x.replace(/(Good|Average|Tough) matchup vs [A-Z]+/g,'').replace(/\b(DK|Fanatics|FD|MGM|Kalshi|One book) only/g,'').replace(/\s+/g,' ').trim();const same=base.d.length===up.d.length&&base.d.every((x,i)=>nz(x)===nz(up.d[i]));
+  L(sp,'cards compared',base.d.length,'same numbers:',same);if(!same){let k=0;for(let i=0;i<base.d.length&&k<3;i++){if(nz(base.d[i])!==nz(up.d[i])){k++;L(' base',JSON.stringify(base.d[i]));L(' up  ',JSON.stringify(up.d[i]))}}}}
  // 3) player page breakdown
  {const ctx=await ctxOf();const p=await ctx.newPage();p.on('pageerror',e=>errs.push('player: '+e.message));
   for(const sp of ['nba','nfl','nhl']){await p.goto('about:blank');await go(p,'index.html',sp,'player');await p.waitForTimeout(1500);
@@ -65,6 +65,8 @@ const VW=+(process.env.VW||390),VH=+(process.env.VH||844),TAG=process.env.TAG||'
    const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':f.endsWith('.css')?'text/css':'text/html';return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)})});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push('mock: '+e.message));await p.addInitScript(()=>{try{localStorage.setItem('rjb_props_view','cards')}catch(e){}});
   await go(p,'index.html','nba','props');await p.waitForTimeout(1500);
+  L('mock state',JSON.stringify(await p.evaluate(()=>({pl:!!(window.XT.PL&&window.XT.PL.nba),ok:window.XT.PL&&window.XT.PL.nba&&window.XT.PL.nba.ok,fresh:window.XT.plFresh&&window.XT.plFresh('nba'),n:window.XT.PL&&window.XT.PL.nba&&window.XT.PL.nba.g&&window.XT.PL.nba.g.length,bk:(()=>{const c=document.querySelector('#plist article.pc .nm');return c?window.XT.bk('nba',c.textContent,'pts',null,null).slice(0,300):''})()}))));
+  await p.click('#mkts .mk:nth-child(2)');await p.waitForTimeout(800);await p.click('#mkts .mk:nth-child(1)');await p.waitForTimeout(1500);
   const info=await p.evaluate(()=>{const c=[...document.querySelectorAll('#plist article.pc')];return{cards:c.length,strips:document.querySelectorAll('#plist .rbbooks').length,only:document.querySelectorAll('#plist .rbonly').length,
     bestInStrips:document.querySelectorAll('#plist .rbbooks b.best').length,bestInOnly:[...document.querySelectorAll('#plist details.bkx')].filter(d=>d.querySelector('.rbonly')&&d.querySelector('.plbest')).length,lineMoveBtnsVisible:[...document.querySelectorAll('.plmove')].filter(x=>x.offsetParent).length,
     sample:[...document.querySelectorAll('#plist .rbbooks')].slice(0,3).map(x=>x.innerText.replace(/\s+/g,' '))}});L('mock books',JSON.stringify(info));

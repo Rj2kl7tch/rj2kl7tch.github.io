@@ -81,3 +81,20 @@
 .rbbdt tr.mg th::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%}
 .rbbdt tr.mg.g th::before{background:#39ff88}.rbbdt tr.mg.y th::before{background:#ffd23f}.rbbdt tr.mg.r th::before{background:#ff4d6d}
 #rbbd .rbmu{margin:0;padding:0 6px;font-size:11px}
+
+/* 6) computer screens only (phone layout unchanged) */
+@media (min-width:1100px){
+  #plist:not(.rbtbl),#nlist:not(.rbtbl),#nhlist:not(.rbtbl){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #plist:not(.rbtbl)>article.pc,#nlist:not(.rbtbl)>article.pc,#nhlist:not(.rbtbl)>article.pc{margin:0!important}
+  #plist>#more,#plist>.empty,#nlist>.empty,#nhlist>.empty{grid-column:1/-1}
+  #plist article.pc.open,#nlist article.pc.open,#nhlist article.pc.open{grid-column:1/-1}
+  #profout.nxon{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0 14px;grid-auto-flow:row dense;align-items:start}
+  #profout.nxon>*{grid-column:1/-1;min-width:0}
+  #profout.nxon>#nxbig{grid-column:1}
+  #profout.nxon>#rbbd{grid-column:2;margin-top:0}
+  .rbt{font-size:13.5px}
+}
+
+/* 7) one look across sections: the Scores box heading and text match the other cards */
+.scorebox .sbtt{font-size:18px!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important}
+.scorebox .sbd,.scorebox .sbcnt,.scorebox .sbfoot{letter-spacing:0!important}
