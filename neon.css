@@ -1,0 +1,99 @@
+/* =====================================================================
+   RJ2KLTCH "Neon black" (preview look). Loaded after mix.css + polish.css.
+   True black, flat surfaces, neon green / red / yellow for signal only.
+   Every text color here was checked at 4.5:1 or better on its surface.
+   ===================================================================== */
+:root,:root[data-theme]{
+  --bg:#000!important;--card:#0b0b0d!important;--card2:#141418!important;
+  --fg:#f3f4f6!important;--muted:#9da1aa!important;--line:#1f1f25!important;
+  --red:#39ff88!important;--g:#39ff88!important;--y:#ffd23f!important;--o:#ffa53f!important;--l:#9dffc4!important;--blue:#5cc8ff!important;
+  --mx-acc:#39ff88;--mx-b:#1f1f25;--mx-b2:#2c2c34;--mx-t2:#c4c7ce;--mx-t3:#9da1aa!important;
+  --mx-g:#2ee57d;--mx-y:#ffd23f;--mx-r:#ff4d6d;
+  --mx-gbg:#0d2a1b;--mx-ybg:#2b2408;--mx-rbg:#2e0c14;--mx-nbg:#151519;
+  --nd-deep:#000!important;--nd-raised:#141418!important;--neg:#ff4d6d!important;--acc:#39ff88!important;
+  --nx-g:#39ff88;--nx-r:#ff4d6d;--nx-y:#ffd23f;--mx-btn:#39ff88;
+}
+html,body{background:#000!important}
+::selection{background:rgba(57,255,136,.3)!important;color:#fff!important}
+html{scrollbar-color:#2c2c34 #000}
+
+/* header and bottom bar */
+.rjhd{background:#000!important;border-bottom:1px solid var(--mx-b)!important}
+.rjlogo svg{background:#39ff88!important;fill:#000!important}
+.rjbar{background:#000!important;border-top:1px solid var(--mx-b)!important}
+.rjbar button.on{color:#fff!important}.rjbar button.on svg{stroke:#39ff88!important}
+.rjchips button.on{color:#000!important;background:#39ff88!important;box-shadow:none!important}
+
+/* buttons: black text on neon green (16:1) */
+.btn,.cta,.aifab,.gsplay{background:#39ff88!important;color:#000!important}
+.aifab svg{fill:#000!important}
+@media (hover:hover) and (pointer:fine){.btn:not(.alt):hover{background:#6bffa6!important}}
+.btn.alt{background:transparent!important;color:var(--fg)!important;border:1px solid var(--mx-b2)!important}
+.fchip.on,.lc-g.on,.sbchip.on,.lk:last-child{border-color:#39ff88!important}
+.snb.on,.mk.on{border-bottom-color:#39ff88!important}
+input,select,textarea{background:#0b0b0d!important;border-color:var(--mx-b2)!important;color:var(--fg)!important}
+
+/* cards */
+.pc,.simbox,.chart,.tw,.leg,.zc,.tpc,.tkc,.tkbig,.trc,.mrow,.gm,.stat3 div,.empty,.dchk,.dash .dk,.brief,.scorebox,.rjm-i,.gscard,.lc-g,.prc,.chc,.pavg,.pfh{
+  background:#0b0b0d!important;border-color:#1f1f25!important}
+
+/* hit-rate tiles: dark tint, neon edge, white numbers */
+.mxt>div{background:#151519;border:1px solid #24242b}
+.mxt>.g{background:var(--mx-gbg);border-color:rgba(57,255,136,.45)}
+.mxt>.y{background:var(--mx-ybg);border-color:rgba(255,210,63,.45)}
+.mxt>.r{background:var(--mx-rbg);border-color:rgba(255,77,109,.5)}
+.mxt>.g em{color:#8dffbb!important;opacity:1!important}
+.mxt>.y em{color:#ffe28a!important;opacity:1!important}
+.mxt>.r em{color:#ff9fb1!important;opacity:1!important}
+.mxt>.sel{box-shadow:0 0 0 1.5px #39ff88,0 0 8px rgba(57,255,136,.35)!important}
+.mxa>div{border-color:#2c2c34}
+.mxa>.g{border-color:rgba(57,255,136,.5);color:#5dff9e}
+.mxa>.r{border-color:rgba(255,77,109,.55);color:#ff7a92}
+td.mxh-g{background:rgba(57,255,136,.13)!important;color:#7dffb3!important}
+td.mxh-y{background:rgba(255,210,63,.13)!important;color:#ffe08a!important}
+td.mxh-r{background:rgba(255,77,109,.14)!important;color:#ff97a9!important}
+.prgrid>div.mxh-g{background:var(--mx-gbg)!important;box-shadow:inset 0 0 0 1px rgba(57,255,136,.4)}
+.prgrid>div.mxh-y{background:var(--mx-ybg)!important;box-shadow:inset 0 0 0 1px rgba(255,210,63,.4)}
+.prgrid>div.mxh-r{background:var(--mx-rbg)!important;box-shadow:inset 0 0 0 1px rgba(255,77,109,.45)}
+.gr.g,.gr.l{background:#39ff88!important;color:#000!important}.gr.r{background:#ff4d6d!important;color:#000!important}
+.pill.e{border-color:#39ff88!important;color:#39ff88!important}.pill.n{border-color:#ff4d6d!important;color:#ff4d6d!important}
+.lbars>div.o i{background:#2ee57d!important}.lbars>div.u i{background:#ff4d6d!important}
+
+/* mini chart on each NBA prop card */
+.nxmini{margin-top:5px;border:1px solid #1f1f25;border-radius:6px;padding:4px 5px 2px;background:#050506}
+.nxmini .cl{display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:var(--mx-t3);text-transform:uppercase;letter-spacing:.04em;margin:0 1px 2px}
+.nxmini .cl b{color:#5dff9e;font-weight:600}
+svg.nxb{display:block;width:100%;height:auto;overflow:visible}
+.nxb .o{fill:#2ee57d}.nxb .u{fill:#ff4d6d}
+.nxb .v{fill:#fff;font:700 10px Inter,sans-serif;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round}
+.nxb .ln{stroke:#fff;stroke-width:1;stroke-dasharray:3 3;opacity:.75}
+.nxb .xo{fill:#e6e7ea;font:600 9.5px Inter,sans-serif}.nxb .xd{fill:#9da1aa;font:500 9px Inter,sans-serif}
+.nxb .lt{fill:#39ff88}.nxb .ltt{fill:#000;font:800 10px Inter,sans-serif}
+
+/* big chart on the player page */
+#profout.nxon #mxbars{display:none}
+#nxbig{margin:12px 0;background:#0b0b0d;border:1px solid #1f1f25;border-radius:10px;overflow:hidden}
+#nxbig .nt{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #1f1f25;padding:0 6px}
+#nxbig .nt::-webkit-scrollbar{display:none}
+#nxbig .nt button{flex:none;display:flex;align-items:center;gap:5px;background:none;border:0;border-bottom:2px solid transparent;color:#a7abb4;font:700 12px/1 Inter,sans-serif;padding:11px 8px 9px;cursor:pointer}
+#nxbig .nt button b{font:700 10px/16px Inter,sans-serif;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#1c1c22;color:#e6e7ea}
+#nxbig .nt button.on{color:#fff;border-bottom-color:#39ff88}
+#nxbig .nt button.on b{background:#39ff88;color:#000}
+#nxbig .nb{padding:10px 10px 8px}
+#nxbig .nh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#nxbig .nh h3{margin:0!important;font:700 17px/22px Inter,sans-serif!important;letter-spacing:-.01em;color:#fff}
+#nxbig .nh small{display:block;font:500 11.5px/15px Inter,sans-serif;color:#a7abb4;margin-top:1px}
+#nxbig .nh small span.o{color:#5dff9e}#nxbig .nh small span.u{color:#ff7a92}
+#nxbig .ns{display:flex;align-items:center;border:1px solid #2c2c34;border-radius:8px;overflow:hidden;flex:none}
+#nxbig .ns button{width:34px;height:34px;background:#0b0b0d;border:0;color:#e6e7ea;font:600 18px/1 Inter,sans-serif;cursor:pointer}
+#nxbig .ns b{min-width:46px;text-align:center;font:700 15px Inter,sans-serif;color:#fff}
+#nxbig .nr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin-top:10px;background:#1f1f25;border:1px solid #1f1f25;border-radius:8px;overflow:hidden}
+#nxbig .nr div{background:#0b0b0d;padding:6px 6px}
+#nxbig .nr div.on{background:#10241a}
+#nxbig .nr small{display:block;font:700 10px/13px Inter,sans-serif;color:#e6e7ea;text-transform:uppercase;letter-spacing:.03em}
+#nxbig .nr span{display:block;font:700 11.5px/15px Inter,sans-serif;margin-top:1px}
+#nxbig .nr span.g{color:#5dff9e}#nxbig .nr span.y{color:#ffd23f}#nxbig .nr span.r{color:#ff7a92}#nxbig .nr span.n{color:#9da1aa}
+#nxbig .nr em{display:block;font:500 10.5px/14px Inter,sans-serif;font-style:normal;color:#a7abb4}
+#nxbig .nc{margin-top:10px}
+#nxbig .nf{display:flex;justify-content:space-between;margin-top:6px;font:500 11.5px Inter,sans-serif;color:#a7abb4}#nxbig .nf b{color:#fff}
+@media (prefers-reduced-motion:no-preference){#nxbig .nt button,#nxbig .ns button{transition:transform 160ms cubic-bezier(.23,1,.32,1)}#nxbig .ns button:active{transform:scale(.94)}}
