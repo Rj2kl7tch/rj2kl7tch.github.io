@@ -67,7 +67,7 @@ svg.nxb{display:block;width:100%;height:auto;overflow:visible}
 .nxb .o{fill:#2ee57d}.nxb .u{fill:#ff4d6d}
 .nxb .v{fill:#fff;font:700 10px Inter,sans-serif;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round}
 .nxb .ln{stroke:#fff;stroke-width:1;stroke-dasharray:3 3;opacity:.75}
-.nxb .xo{fill:#e6e7ea;font:600 9.5px Inter,sans-serif}.nxb .xd{fill:#9da1aa;font:500 9px Inter,sans-serif}
+.nxb .xo{fill:#e6e7ea;font:600 8.5px Inter,sans-serif;letter-spacing:-.02em}.nxb .xd{fill:#9da1aa;font:500 9px Inter,sans-serif}
 .nxb .lt{fill:#39ff88}.nxb .ltt{fill:#000;font:800 10px Inter,sans-serif}
 
 /* big chart on the player page */
@@ -97,3 +97,13 @@ svg.nxb{display:block;width:100%;height:auto;overflow:visible}
 #nxbig .nc{margin-top:10px}
 #nxbig .nf{display:flex;justify-content:space-between;margin-top:6px;font:500 11.5px Inter,sans-serif;color:#a7abb4}#nxbig .nf b{color:#fff}
 @media (prefers-reduced-motion:no-preference){#nxbig .nt button,#nxbig .ns button{transition:transform 160ms cubic-bezier(.23,1,.32,1)}#nxbig .ns button:active{transform:scale(.94)}}
+
+/* Scores box on home: room inside the border, site font */
+.scorebox{padding:12px 12px 10px!important}
+.scorebox,.scorebox *{font-family:'Inter',system-ui,sans-serif!important}
+/* line stepper on cards keeps the line and its label on one row */
+.lnrow{flex-wrap:nowrap!important}
+.lnbox{min-width:0}
+.lnbox span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lnbox small{font-size:11px!important}
+.lnrow .pill{white-space:nowrap!important;flex:none;font-size:12px!important;padding:6px 8px!important}
