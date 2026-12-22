@@ -2435,7 +2435,10 @@ XT.alerts=(sp,P)=>{const a=[],bad=x=>x&&x[2]&&!/^active$/i.test(x[2]),sev=x=>/ou
   let ft='Inferred from box scores, not an official injury report.';if(src){let w='';try{if(ts)w=', updated '+new Date(ts).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}catch(_){}ft='Injury status from ESPN'+w+'. Who missed the last game comes from box scores.'}else if(sp==='nfl')ft='Status from the NFL weekly injury report. Who missed the last game comes from box scores.';
   return a.length?`<div class="alrt"><b>Alerts</b>${a.map(x=>`<p>${x}</p>`).join('')}<small>${ft}</small></div>`:''};
 XT.spl='all';
-window.RBBACK=S=>{const y=S._ly||0;S._ly=0;window.scrollTo(0,y);[60,250,700].forEach(t=>setTimeout(()=>{if(Math.abs(scrollY-y)>40&&scrollY<40)window.scrollTo(0,y)},t))};
+window.RBMARK=(S,id)=>{S._ly=scrollY;S._lc=null;const c=[...document.querySelectorAll('article.pc')].find(x=>x.dataset.id===id&&x.offsetParent);if(c)S._lc=[id,c.getBoundingClientRect().top]};
+window.RBBACK=S=>{const y=S._ly||0,lc=S._lc;S._ly=0;S._lc=null;let stop=false;const st=()=>{stop=true};['touchstart','wheel','keydown'].forEach(e=>addEventListener(e,st,{once:true,passive:true}));
+  const fix=()=>{if(stop)return;const c=lc&&[...document.querySelectorAll('article.pc')].find(x=>x.dataset.id===lc[0]&&x.offsetParent);if(c){const d=c.getBoundingClientRect().top-lc[1];if(Math.abs(d)>2)window.scrollBy(0,d)}else window.scrollTo(0,y)};
+  window.scrollTo(0,y);fix();[60,250,700,1200].forEach(t=>setTimeout(fix,t))};
 XT.splitOf=(L,opp,io,ih)=>XT.spl==='home'?L.filter(l=>l[ih]):XT.spl==='away'?L.filter(l=>!l[ih]):XT.spl==='h2h'?L.filter(l=>l[io]===opp):L;
 XT.splitBar=(L,opp,io,ih,id)=>{const c={all:L.length,home:L.filter(l=>l[ih]).length,away:L.filter(l=>!l[ih]).length,h2h:L.filter(l=>l[io]===opp).length};
   return`<div class="segs" id="${id}" style="margin:6px 4px 4px" role="group" aria-label="Player splits">${[['all','All games'],['home','Home only'],['away','Away only'],['h2h','H2H vs '+opp]].map(([k,l])=>`<button class="seg${XT.spl===k?' on':''}" type="button" data-sp="${k}" aria-pressed="${XT.spl===k}">${l} <small>${c[k]}</small></button>`).join('')}</div>`};
@@ -4650,9 +4653,9 @@ function renderProps(){
   $('plist').innerHTML=sh.length?sh.map(cardHTML).join('')+(rows.length>ST.shown?'<button class="btn alt more" type="button" id="more">Show more</button>':''):'<div class="empty">No players match.</div>';
   const mo=$('more');if(mo)mo.onclick=()=>{ST.shown+=30;renderProps()};
   $('plist').querySelectorAll('.pc').forEach(c=>{const id=c.dataset.id,P=D.players.find(p=>p.t+'|'+p.n===id);
-    c.querySelector('.ph').onclick=()=>{ST._ly=scrollY;ST.detail=id;ST.sres=null;resetFlt();renderProps();window.scrollTo(0,0)};
+    c.querySelector('.ph').onclick=()=>{window.RBMARK(ST,id);ST.detail=id;ST.sres=null;resetFlt();renderProps();window.scrollTo(0,0)};
     c.querySelectorAll('.st').forEach(b=>b.onclick=e=>{e.stopPropagation();setLine(P,ST.mk,lineOf(P,ST.mk)+parseFloat(b.dataset.d));const open=c.classList.contains('open');const r=list().find(x=>x.P===P);c.outerHTML=cardHTML(r);bind(P.t+'|'+P.n,open)});
-    c.querySelector('.open').onclick=()=>{ST._ly=scrollY;ST.detail=id;ST.sres=null;resetFlt();renderProps();window.scrollTo(0,0)}})}
+    c.querySelector('.open').onclick=()=>{window.RBMARK(ST,id);ST.detail=id;ST.sres=null;resetFlt();renderProps();window.scrollTo(0,0)}})}
 function bind(id,open){/* rebind after single-card refresh */renderPropsKeep(id,open)}
 function renderPropsKeep(id,open){const y=scrollY;renderProps();const c=[...$('plist').querySelectorAll('.pc')].find(x=>x.dataset.id===id);if(c&&open){c.classList.add('open');c.querySelector('.ph').setAttribute('aria-expanded','true')}scrollTo(0,y)}
 $('pgame').onchange=e=>{ST.game=e.target.value;ST.shown=30;renderProps()};$('psort').onchange=e=>{ST.sort=e.target.value;renderProps()};$('psearch').oninput=e=>{ST.q=e.target.value;ST.shown=30;renderProps()};
@@ -5019,9 +5022,9 @@ function renderProps(){const m=M[NS.m];$('nmseg').querySelectorAll('.mk').forEac
     <div class="lnrow"><div class="lnbox"><button class="seg st" data-d="-1" type="button" aria-label="Lower line">−</button><span>${line} <small>${m.l}</small></span><button class="seg st" data-d="1" type="button" aria-label="Raise line">+</button></div><span class="pill ${diff<m.st*.4?'':lean==='Over'?'e':'n'}">Proj ${f1(pj)}${diff<m.st*.4?' · even':' · '+lean+' '+f1(diff)}</span></div>${window.XT.bk('nfl',P.n,m.k,line,lean)}${window.XT.bt(vals(P,m),line,lean)}${open?window.XT.alerts('nfl',P)+detail(P,m,line,pj,g):''}</article>`}).join('')||'<div class="empty">No players match.</div>';
   $('nmore').hidden=rows.length<=NS.shown;
   $('nlist').querySelectorAll('.pc').forEach(c=>{const id=c.dataset.id,P=ND.players.find(x=>x.t+'|'+x.n===id);
-    c.querySelector('.ph').onclick=()=>{NS._ly=scrollY;D2.m=NS.m;openDet(P)};
+    c.querySelector('.ph').onclick=()=>{window.RBMARK(NS,id);D2.m=NS.m;openDet(P)};
     c.querySelectorAll('.lnbox .st').forEach(b=>b.onclick=()=>{LN[P.t+'|'+P.n+'|'+m.k]=Math.max(0,lineOf(P,m)+(+b.dataset.d)*m.st);renderProps()});
-    const op=c.querySelector('.nopen');if(op)op.onclick=()=>{NS._ly=scrollY;D2.m=NS.m;openDet(P)}})}
+    const op=c.querySelector('.nopen');if(op)op.onclick=()=>{window.RBMARK(NS,id);D2.m=NS.m;openDet(P)}})}
 function detail(P,m,line,pj,g){const rk=Math.round(oppRank(P,m)),L=P.logs,l5=L.slice(-5),sum=(a,i)=>a.reduce((x,l)=>x+l[i],0);
   const cells=P.pos==='QB'?[['Season avg',f1(avg(vals(P,m)))],['Last 5',f1(avg(vals(P,m).slice(-5)))],['DVP rank vs QB',ord(rk)],['Pass att / g L5',f1(avg(l5.map(l=>l[6])))],['Team pass plays L5',f1(avg(l5.map(l=>l[20])))],['Season games',L.length]]
    :[['Season avg',f1(avg(vals(P,m)))],['Last 5',f1(avg(vals(P,m).slice(-5)))],['DVP rank vs '+P.pos,ord(rk)],['Target share L5',(avg(l5.map(l=>l[15]))*100).toFixed(0)+'%'],['Red zone tgts L5',sum(l5,16)],['Red zone carries L5',sum(l5,17)]];
@@ -5380,8 +5383,8 @@ function renderProps(){const m=M[NS.m];$('nhmseg').innerHTML=MK.map(k=>`<button 
     <div class="lnrow"><div class="lnbox"><button class="seg st" data-d="-1" type="button" aria-label="Lower line">−</button><span>${line} <small>${m.l}</small></span><button class="seg st" data-d="1" type="button" aria-label="Raise line">+</button></div><span class="pill ${diff<.25?'':lean==='Over'?'e':'n'}">Proj ${f1(pj)}${diff<.25?' · even':' · '+lean+' '+f1(diff)}</span></div>${window.XT.bk('nhl',P.n,m.k,line,lean)}${window.XT.bt(vals(P,m),line,lean)}${ex}</article>`}).join('')||'<div class="empty">No players match.</div>';
   $('nhmore').hidden=rows.length<=NS.shown;
   $('nhlist').querySelectorAll('.pc').forEach(c=>{const id=c.dataset.id,P=HD.players.find(x=>x.t+'|'+x.n===id);
-    const op=c.querySelector('.nhopen');if(op)op.onclick=()=>{NS._ly=scrollY;openDet(id,NS.m)};
-    c.querySelector('.ph').onclick=()=>{NS._ly=scrollY;openDet(id,NS.m)};
+    const op=c.querySelector('.nhopen');if(op)op.onclick=()=>{window.RBMARK(NS,id);openDet(id,NS.m)};
+    c.querySelector('.ph').onclick=()=>{window.RBMARK(NS,id);openDet(id,NS.m)};
     c.querySelectorAll('.lnbox .st').forEach(b=>b.onclick=()=>{LN[P.t+'|'+P.n+'|'+m.k]=Math.max(.5,lineOf(P,m)+(+b.dataset.d));renderProps()})})}
 const open=(id,m)=>openDet(id,m);
 
