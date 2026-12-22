@@ -108,3 +108,8 @@ td.mxh-r{background:linear-gradient(180deg,rgba(239,68,68,.38),rgba(185,28,28,.5
   .rjtop button.on{background:rgba(63,107,255,.18)!important;color:#fff!important}
   .rjtop button.on svg{stroke:#7b9bff!important}
 }
+.sbc{background:var(--card2)!important;border-color:var(--mx-hair2)!important}
+/* player page: the recent-games bar chart sits right under the averages */
+#pfch{margin:12px 0}
+.chc .chh b{color:#fff!important}
+.lbars{min-height:180px}

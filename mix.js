@@ -43,7 +43,8 @@
     document.querySelectorAll('.prgrid>div').forEach(function(d){var l=d.querySelector('span'),b=d.querySelector('b');if(!l||!b||d.dataset.hx===b.textContent)return;d.dataset.hx=b.textContent;
       d.classList.remove('mxh-g','mxh-y','mxh-r');if(!/^(l5|l10|l15|l20)$/i.test(l.textContent.trim()))return;var v=pct(b.textContent);if(v==null)return;d.classList.add(v>=60?'mxh-g':v>=40?'mxh-y':'mxh-r')})
   }
-  function run(){try{cards()}catch(e){}try{heat()}catch(e){}}
+  function chartUp(){var c=document.getElementById('pfch'),a=document.querySelector('#profout .pavg');if(c&&a&&a.nextElementSibling!==c)a.after(c)}
+  function run(){try{cards()}catch(e){}try{heat()}catch(e){}try{chartUp()}catch(e){}}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.body,{childList:true,subtree:true});
   var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content='#1e3cff';
