@@ -1,2 +1,3 @@
 TARGETS=index.html
-PAGES=props,player,game,parlay,home,nfl:nprops,nfl:player,nfl:game,nhl:nhprops,nhl:player,nhl:game
+PAGES=home,alerts,dvp,corr,builder,moves,evcalc,cards,nfl:nhome,nhl:nhhome,start
+MORE=1
