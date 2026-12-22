@@ -74,9 +74,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #phead .sub{order:3;flex:1 1 100%;margin:0!important}
 #phead .fbtn{order:2;padding:6px 10px!important;font-size:12px!important;border-radius:6px!important}
 #mkts{border-bottom:1px solid var(--mx-b);margin:6px 0 8px!important;gap:0!important}
-#pctl .ctl{display:grid!important;grid-template-columns:minmax(0,1fr) 84px 108px!important;gap:6px!important;margin-bottom:10px}
-#pctl .ctl>*{grid-column:auto!important;width:100%!important;min-width:0!important;margin:0!important}
-#pctl .ctl #psearch{order:-1}
+#pctl .ctl{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;margin-bottom:10px}
+#pctl .ctl>*{width:100%!important;min-width:0!important;margin:0!important}
+#pctl .ctl #psearch{order:-1;grid-column:1/-1!important}
 #pctl .ctl select{font-size:12px!important}
 
 /* prop cards */
@@ -108,7 +108,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .mxa>.g{border-color:rgba(63,183,103,.55);color:#6fd391}.mxa>.r{border-color:rgba(224,85,79,.55);color:#ef8a85}
 
 /* team badges in place of plain initials (team color, team code) */
-.mxbadge{border:0!important;border-radius:6px!important;color:#fff!important;text-shadow:none!important;font-weight:700!important;letter-spacing:.02em!important;font-size:10.5px!important}
+.mxbadge{border:1px solid rgba(255,255,255,.16)!important;border-radius:6px!important;color:#fff!important;text-shadow:none!important;font-weight:700!important;letter-spacing:.02em!important;font-size:10.5px!important}
 .pfav.mxbadge{font-size:20px!important;border-radius:10px!important}
 
 /* ---------- player page ---------- */
