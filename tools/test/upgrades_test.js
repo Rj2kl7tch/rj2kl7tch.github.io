@@ -39,10 +39,28 @@ const VW=+(process.env.VW||390),VH=+(process.env.VH||844),TAG=process.env.TAG||'
     const opened=await p.evaluate(()=>{const d=['pdetail','ndetail','nhdetail'].map(i=>document.getElementById(i)).find(x=>x&&x.offsetParent);const m=[...document.querySelectorAll('main.page')].find(x=>!x.hidden);return(d?d.id+':'+d.innerText.slice(0,60).replace(/\s+/g,' '):'no-detail')+' page='+(m&&m.id)+' tables visible='+[...document.querySelectorAll('.rbtab')].filter(x=>x.offsetParent).length});
     L(sp,'open row',nm,'->',opened);await p.screenshot({path:`${OUT}/${TAG}up-${sp}-4open.png`});
     // back to cards
-    await p.goBack().catch(()=>{});await p.waitForTimeout(1500);await p.evaluate(h=>{location.hash=h},pg);await p.waitForTimeout(1500);
+    await go(p,'index.html',sp,pg);const stillTable=await p.evaluate(sp=>{const t=document.querySelector('.rbtab[data-sp="'+sp+'"]');return!!(t&&t.offsetParent)},sp);L(sp,'table remembered after reload',stillTable);
     const bt=await p.$(`.rbview[data-sp="${sp}"] button[data-v="cards"]`);if(bt){await bt.click();await p.waitForTimeout(1500)}
     const back=await p.evaluate(id=>[...document.querySelectorAll('#'+id+' article.pc')].filter(c=>c.offsetParent).length,id);L(sp,'cards visible after switching back',back)}
    await ctx.close()}
   const same=base.d.length===up.d.length&&base.d.every((x,i)=>x.replace(/(Good|Average|Tough) matchup vs [A-Z]+/,'')===up.d[i].replace(/(Good|Average|Tough) matchup vs [A-Z]+/,''));
   L(sp,'cards compared',base.d.length,'same numbers:',same);if(!same){for(let i=0;i<Math.min(3,base.d.length);i++){L(' base',base.d[i]);L(' up  ',up.d[i])}}}
+ // 2) book box with several books: TEST ONLY mock of the PropLine feed built from the DK lines in data/sgoprops.json (FD priced 5 cents apart on every other player).
+ if(process.env.MOCKPL){const S=JSON.parse(fs.readFileSync(root+'/data/sgoprops.json','utf8'));const now=new Date().toISOString();
+  const mk={points:'player_points',rebounds:'player_rebounds',assists:'player_assists'};
+  const g=(S.g.nba||[]).map(G=>({id:G.id,t:G.t,al:G.al,hl:G.hl,gl:{},p:G.p.filter(r=>mk[r.s]&&r.dk).map((r,i)=>{const bk={dk:[r.dk[0],r.dk[1],r.dk[2]==null?-110:r.dk[2],now]};if(i%2===0)bk.fd=[r.dk[0],(r.dk[1]||-110)+5,(r.dk[2]==null?-110:r.dk[2])-5,now];return{n:r.n,m:mk[r.s],bk}})}));
+  const body=JSON.stringify({ok:true,fetched_at:now,ttl:300,markets:Object.values(mk),g});
+  const ctx=await b.newContext({viewport:{width:VW,height:VH},deviceScaleFactor:+(process.env.DSF||2),isMobile:VW<700,hasTouch:VW<700});
+  await ctx.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());if(u.pathname==='/api/odds')return r.fulfill({status:200,contentType:'application/json',body:u.searchParams.get('sport')==='nba'?body:'{"ok":false}'});
+   if(u.pathname.startsWith('/api/'))return r.fulfill({status:503,contentType:'application/json',body:'{"ok":false}'});
+   let f=root+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
+   const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':f.endsWith('.css')?'text/css':'text/html';return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)})});
+  const p=await ctx.newPage();p.on('pageerror',e=>errs.push('mock: '+e.message));await p.addInitScript(()=>{try{localStorage.setItem('rjb_props_view','cards')}catch(e){}});
+  await go(p,'index.html','nba','props');await p.waitForTimeout(1500);
+  const info=await p.evaluate(()=>{const c=[...document.querySelectorAll('#plist article.pc')];return{cards:c.length,strips:document.querySelectorAll('#plist .rbbooks').length,only:document.querySelectorAll('#plist .rbonly').length,
+    bestInStrips:document.querySelectorAll('#plist .rbbooks b.best').length,bestInOnly:[...document.querySelectorAll('#plist details.bkx')].filter(d=>d.querySelector('.rbonly')&&d.querySelector('.plbest')).length,lineMoveBtnsVisible:[...document.querySelectorAll('.plmove')].filter(x=>x.offsetParent).length,
+    sample:[...document.querySelectorAll('#plist .rbbooks')].slice(0,3).map(x=>x.innerText.replace(/\s+/g,' '))}});L('mock books',JSON.stringify(info));
+  const el=await p.$('#plist .rbbooks');if(el){await el.scrollIntoViewIfNeeded();await p.evaluate(()=>window.scrollBy(0,-260))}await p.waitForTimeout(400);await p.screenshot({path:`${OUT}/${TAG}up-books-mock.png`});
+  await p.click('.rbview[data-sp="nba"] button[data-v="table"]');await p.waitForTimeout(2500);await p.screenshot({path:`${OUT}/${TAG}up-books-mock-table.png`});
+  await ctx.close()}
  fs.writeFileSync(OUT+'/'+TAG+'up-log.txt',log.join('\n')+'\nERRORS '+(errs.join(' || ')||'none'));console.log('ERRORS',errs.length?errs.join(' || '):'none');await b.close()})();

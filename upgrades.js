@@ -85,7 +85,24 @@
     hid(tw,false);if(box.dataset.rbsig===sig)return;box.dataset.rbsig=sig;
     tw.innerHTML=rows.length?tableHTML(sp,rows,lab):'<div class="empty">No players match.</div>'})}
 
-  function run(){try{mlabels()}catch(e){}try{tables()}catch(e){}}
+
+  /* ---------- 5) sportsbook box: say when only one book posted, mark best only when 2+ books price the same line,
+     and show every book in one line on the card. Line-move buttons stay off (RJ took line moves out Dec 21). ---------- */
+  var SH=function(n){return String(n||'').replace('DraftKings','DK').replace('FanDuel','FD').replace('BetMGM','MGM')};
+  function books(){document.querySelectorAll('details.bkx').forEach(function(d){var sm=d.querySelector('summary'),bt=d.querySelector('.bkt');if(!sm||!bt)return;
+    var rows=Array.prototype.filter.call(bt.children,function(r){return r.tagName==='DIV'&&r.querySelectorAll('b').length>=2});
+    var priced=rows.filter(function(r){return Array.prototype.some.call(r.querySelectorAll('b'),function(b){return/[+\u2212-]\d/.test(b.textContent)})});
+    var key=priced.map(function(r){return r.textContent}).join('|');if(d.dataset.rbk===key)return;d.dataset.rbk=key;
+    if(priced.length<2)d.querySelectorAll('.plbest').forEach(function(b){b.classList.remove('plbest')});
+    var old=d.querySelector('.rbonly');if(old)old.remove();var st=d.nextElementSibling;if(st&&st.classList.contains('rbbooks'))st.remove();
+    if(priced.length===1){var nm=priced[0].querySelector('span');var t=document.createElement('em');t.className='rbonly';t.textContent=SH(nm?nm.childNodes[0].textContent.trim():'One book')+' only';
+      var sma=sm.querySelector('small');if(sma)sma.before(t);else sm.appendChild(t);return}
+    if(priced.length>=2){var strip=document.createElement('div');strip.className='rbbooks';strip.setAttribute('aria-label','Prices by book at this line');
+      strip.innerHTML=priced.map(function(r){var nm=r.querySelector('span'),bs=r.querySelectorAll('b');var n=SH(nm?nm.childNodes[0].textContent.trim():'');
+        return'<span class="rbbk"><i>'+esc(n)+'</i>'+Array.prototype.map.call(bs,function(b){return'<b class="'+(b.classList.contains('plbest')?'best':'')+'">'+esc(b.textContent)+'</b>'}).join('')+'</span>'}).join('')+'<span class="rbbl">Green = best price</span>';
+      d.after(strip)}})}
+
+  function run(){try{mlabels()}catch(e){}try{books()}catch(e){}try{tables()}catch(e){}}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
