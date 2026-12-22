@@ -122,3 +122,15 @@
 /* Dec 22: book name readable on the green best pill; an old best price says so */
 .rblines .rbbk b.best i{color:#05210f!important;opacity:1}
 .bkt .plbest.plbold::after{content:" best (old)"}
+
+/* matchup filter on All props (Dec 22) */
+.rbmf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.rbmf .rbmfl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a8a96;margin-right:2px}
+.rbmf button{appearance:none;display:inline-flex;align-items:center;gap:5px;border:1px solid #2c2c34;background:#0b0b0d;color:#b9b9c4;font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;min-height:32px;border-radius:999px;cursor:pointer}
+.rbmf button i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.rbmf button i.g{background:#39ff88}.rbmf button i.y{background:#ffd23f}.rbmf button i.r{background:#ff4d6d}
+.rbmf button.on{border-color:#39ff88;color:#fff;background:rgba(57,255,136,.12)}
+.rbmf button[data-f="all"].on{background:#39ff88;color:#000}
+.rbmf button:focus-visible{outline:2px solid #39ff88;outline-offset:2px}
+.rbmf .rbmfn{font-style:normal;font-size:11.5px;color:#8a8a96;margin-left:2px}
+article.pc.rbmfh{display:none!important}

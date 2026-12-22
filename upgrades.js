@@ -11,7 +11,10 @@
   var hid=function(el,v){if(el.hidden!==v)el.hidden=v};
   /* matchup bucket from the site's own grade letter: A/B good, C average, D/F tough */
   function bucket(gr){gr=String(gr||'').trim().toUpperCase();if(!gr)return null;var c=gr[0];return c==='A'||c==='B'?'g':c==='C'?'y':c==='D'||c==='F'?'r':null}
-  var BW={g:'Good matchup',y:'Average matchup',r:'Tough matchup'},BS={g:'Good',y:'Avg',r:'Tough'};
+  var BW={g:'Good matchup',y:'Neutral matchup',r:'Tough matchup'},BS={g:'Good',y:'Neutral',r:'Tough'};
+  /* matchup filter on All props (RJ, Dec 22): All / Good / Neutral / Tough, same grading as the card pills, kept across tabs, sorts, Cards/Table and odds redraws */
+  var MFK='rjb_mu_filter';var MF=function(){try{var v=localStorage.getItem(MFK);return v==='g'||v==='y'||v==='r'?v:'all'}catch(e){return'all'}};
+  var gradeOf=function(c){var gr=c.querySelector('.hit .gr');if(gr&&gr.textContent.trim())return gr.textContent.trim();var t=c.querySelector('.mxt>div em');return t?t.textContent.trim():''};
 
   /* ---------- 4) good / average / tough matchup label on every prop card ---------- */
   function mlabels(){Object.keys(BOX).forEach(function(sp){var box=document.getElementById(BOX[sp]);if(!box||!box.offsetParent)return;
@@ -82,13 +85,26 @@
     var lab=mkLabel(sp,box);if(!lab)return;var mk=mkKey(sp,lab);var rows=[],wait=false;
     box.querySelectorAll('article.pc[data-id]').forEach(function(c){var r=readRow(sp,c,mk);if(r==='wait')wait=true;else if(r)rows.push(r)});
     if(wait)return;
-    var sig=sp+'|'+lab.l+'|'+JSON.stringify(SORT[sp]||{})+'|'+rows.map(function(r){return r.id+r.line+(r.pr||'')+(r.l10&&r.l10.t)+(r.sz&&r.sz.t)+(r.bf?r.bf.o+'/'+r.bf.u:'')}).join(',');
+    var mf=MF();if(mf!=='all')rows=rows.filter(function(r){return r.b===mf});
+    var sig=sp+'|'+mf+'|'+lab.l+'|'+JSON.stringify(SORT[sp]||{})+'|'+rows.map(function(r){return r.id+r.line+(r.pr||'')+(r.l10&&r.l10.t)+(r.sz&&r.sz.t)+(r.bf?r.bf.o+'/'+r.bf.u:'')}).join(',');
     if(!tw){tw=document.createElement('div');tw.className='rbtab';tw.dataset.sp=sp;box.before(tw);
       tw.addEventListener('click',function(e){var th=e.target.closest('th[data-c]');if(th){var k=th.dataset.c,s=SORT[sp]||{};SORT[sp]=s.k===k?{k:k,d:-s.d}:{k:k,d:k==='pl'?-1:1};delete box.dataset.rbsig;tables();return}
         var tr=e.target.closest('tr[data-id]');if(tr)openRow(sp,tr.dataset.id)});
       tw.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var tr=e.target.closest('tr[data-id]');if(tr)openRow(sp,tr.dataset.id)})}
     hid(tw,false);if(box.dataset.rbsig===sig)return;box.dataset.rbsig=sig;
-    tw.innerHTML=rows.length?tableHTML(sp,rows,lab):'<div class="empty">No players match.</div>'})}
+    tw.innerHTML=rows.length?tableHTML(sp,rows,lab):'<div class="empty">'+(mf!=='all'?'No '+BS[mf].toLowerCase()+' matchups in this list.':'No players match.')+'</div>'})}
+
+  function mfilter(){var f=MF();Object.keys(BOX).forEach(function(sp){var box=document.getElementById(BOX[sp]);if(!box)return;
+    var vis=!box.hidden&&!!box.offsetParent;var mb=box.parentNode.querySelector('.rbmf[data-sp="'+sp+'"]');if(!vis){if(mb)hid(mb,true);return}
+    if(!mb){mb=document.createElement('div');mb.className='rbmf';mb.dataset.sp=sp;mb.setAttribute('role','group');mb.setAttribute('aria-label','Filter by matchup');
+      mb.innerHTML='<span class="rbmfl">Matchup</span><button type="button" data-f="all">All</button><button type="button" data-f="g"><i class="g"></i>Good</button><button type="button" data-f="y"><i class="y"></i>Neutral</button><button type="button" data-f="r"><i class="r"></i>Tough</button><em class="rbmfn" hidden></em>';
+      box.before(mb);mb.addEventListener('click',function(e){var x=e.target.closest('button[data-f]');if(!x)return;try{localStorage.setItem(MFK,x.dataset.f)}catch(_){}Object.keys(BOX).forEach(function(s){var bx=document.getElementById(BOX[s]);if(bx)delete bx.dataset.rbsig});run()})}
+    hid(mb,false);mb.querySelectorAll('button').forEach(function(x){var on=x.dataset.f===f;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    var cards=box.querySelectorAll('article.pc[data-id]'),shown=0;cards.forEach(function(c){var b=bucket(gradeOf(c)),h=f!=='all'&&b!==f;c.classList.toggle('rbmfh',h);if(!h)shown++});
+    var mo=document.getElementById(MORE[sp]);
+    if(f!=='all'&&mo&&!mo.hidden&&!box.dataset.rbmfmore){box.dataset.rbmfmore=1;setTimeout(function(){delete box.dataset.rbmfmore;var m2=document.getElementById(MORE[sp]);if(m2&&!m2.hidden&&MF()!=='all')m2.click()},0)}
+    var n=mb.querySelector('.rbmfn');if(n){var t=f==='all'?'':(shown?shown+' of '+cards.length:'None of '+cards.length);if(n.textContent!==t)n.textContent=t;hid(n,f==='all')}
+    var none=box.querySelector('.rbmfnone');if(f!=='all'&&!shown&&cards.length&&view()!=='table'){if(!none){none=document.createElement('div');none.className='empty rbmfnone';box.prepend(none)}var tx='No '+BS[f].toLowerCase()+' matchups in this list.';if(none.textContent!==tx)none.textContent=tx}else if(none)none.remove()})}
 
 
   /* ---------- 5) sportsbook box: say when only one book posted, mark best only when 2+ books price the same line,
@@ -176,7 +192,7 @@
     var v=vals(s,P,k,F);if(!v||!v.length)return;var h=v.filter(function(x){return x>line}).length,p=Math.round(h/v.length*100);
     var sp=cell.querySelector('span'),em=cell.querySelector('em');if(sp){sp.className=pc(p);sp.textContent='HR '+p+'%'}if(em)em.textContent='Avg '+(Math.round(avg(v)*10)/10).toFixed(1);cell.title='Every game this season ('+v.length+')'}
 
-  function run(){try{mlabels()}catch(e){}try{books()}catch(e){}try{tables()}catch(e){}try{breakdown()}catch(e){}try{seasonTiles()}catch(e){}try{seasonBig()}catch(e){}}
+  function run(){try{mlabels()}catch(e){}try{books()}catch(e){}try{tables()}catch(e){}try{mfilter()}catch(e){}try{breakdown()}catch(e){}try{seasonTiles()}catch(e){}try{seasonBig()}catch(e){}}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
