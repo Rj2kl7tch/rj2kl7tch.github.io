@@ -137,3 +137,13 @@ article.pc.rbmfh{display:none!important}
 
 /* graph page: card stats block (tap-name change) */
 .rbql{margin:10px 0 6px}.rbql .grid4,.rbql .evgrid{margin-top:10px}.rbql .alrt{margin-top:10px}.pc .ph{cursor:pointer}
+
+/* Dec 22: draggable graph line */
+.vlbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 4px 6px;font:600 12.5px Inter,sans-serif;color:#c4c7ce}
+.vlbar .vll{color:#9da1aa;letter-spacing:.06em;font-size:11px}.vlbar .vll b{color:#fff;font-size:14px;letter-spacing:0;margin-left:4px}
+.vlbar .vlp{color:#39ff88;font-weight:800}.vlbar .vlp i{font-style:normal;color:#9da1aa;font-weight:600;margin-left:2px}.vlbar .vlp.none{color:#ffb020;font-weight:600}
+.vlbar .vlhint{margin-left:auto;color:#6b6f78;font-size:11.5px}
+.vlbar .vlreset{margin-left:auto;background:#141419;border:1px solid #2c2c34;color:#fff;border-radius:999px;padding:6px 12px;font:600 12px Inter,sans-serif;cursor:pointer;min-height:32px}
+.prochart .pclh,.prochart .pcpr,.prochart .pcpt{cursor:ns-resize;touch-action:none}
+.prochart .pcl:focus{outline:none}.prochart .pcl:focus .pcpr{stroke:#39ff88!important;stroke-width:2}
+.prochart.vldrag{touch-action:none}

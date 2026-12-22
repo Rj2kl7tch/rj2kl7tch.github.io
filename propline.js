@@ -76,6 +76,9 @@ function groups(R,line){const LN=lined(R),G={},add=(l,b,o,u,t)=>{if(o==null&&u==
   const out=Object.values(G).map(g=>{const bo=pickBest(g.rows,1),bu=pickBest(g.rows,2);return{l:g.l,rows:g.rows,o:bo,u:bu,n:g.rows.length}});
   const ref=line!=null?+line:(out.length?out.slice().sort((a,b)=>b.n-a.n)[0].l:null);
   out.sort((a,b)=>(a.l===ref?-1:b.l===ref?1:0)||(b.n-a.n)||Math.abs((a.l||0)-(ref||0))-Math.abs((b.l||0)-(ref||0)));const used=[...new Set(out.flatMap(g=>g.rows.map(r=>r[0])))];return{groups:out,books:used.length,first:used[0]||null}}
+/* best real price posted at exactly this line (main or alt line), for the draggable graph line; null when no book has it */
+X.priceAt=(sp,name,mk,line)=>{try{if(X.ODDS_OFF||!PL[sp]||!PL[sp].ok)return null;const R=row(sp,name,mk);if(!R)return null;const g=groups(R,line).groups.find(g=>g.l!=null&&Math.abs(g.l-line)<.01);if(!g)return null;
+  return{o:g.o?g.o[1]:null,ob:g.o?bsh(g.o[0]):'',u:g.u?g.u[2]:null,ub:g.u?bsh(g.u[0]):'',old:!!((g.o&&oldP(g.o[3]))||(g.u&&oldP(g.u[3])))}}catch(e){return null}};
 X.plLines=(sp,name,mk,line)=>{if(X.ODDS_OFF||!PL[sp]||!PL[sp].ok)return null;const R=row(sp,name,mk);if(!R)return null;const r=groups(R,line);r.old=!fresh(sp);return r};
 function stripHTML(r,line){if(!r||!r.groups.length)return'';if(r.books===1)return'';
   return`<div class="rbbooks rblines" aria-label="Best price at each line">`+r.groups.map(g=>{const two=g.n>1,mine=line!=null&&g.l!=null&&Math.abs(g.l-line)<.01;
