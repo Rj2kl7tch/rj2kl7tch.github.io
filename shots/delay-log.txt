@@ -1,0 +1,13 @@
+nba ok before odds {"cards":30,"dk":0,"loading":30,"notload":0,"plx":0,"y":0,"lines":["Cooper Flagg 29.5","Zaccharie Risacher 9.5","Daniel Gafford 9.5","Caleb Martin 9.5"]}
+nba ok after odds {"cards":30,"dk":0,"loading":0,"notload":0,"plx":30,"y":1260,"lines":["Cooper Flagg 28.5","Zaccharie Risacher 8.5","Daniel Gafford 8.5","Caleb Martin 8.5"]}
+RJ Barrett line after odds: 23.5 (Kalshi 24.5, mock DK 23.5)
+nba ok page errors none
+nhl ok before odds {"cards":25,"dk":0,"loading":0,"notload":0,"plx":0,"y":0,"lines":["Z. Werenski 2.5","A. Fantilli 2.5","I. Provorov 1.5","C. Coyle 1.5"]}
+nhl ok after odds {"cards":25,"dk":0,"loading":0,"notload":0,"plx":0,"y":1548,"lines":["Z. Werenski 2.5","A. Fantilli 2.5","I. Provorov 1.5","C. Coyle 1.5"]}
+nhl ok page errors none
+nfl ok before odds {"cards":11,"dk":0,"loading":9,"notload":0,"plx":0,"y":0,"lines":["Kirk Cousins 249.5","Bo Nix 224.5","Jordan Love 274.5","Patrick Mahomes 228.5"]}
+nfl ok after odds {"cards":13,"dk":0,"loading":0,"notload":0,"plx":11,"y":1341,"lines":["Kirk Cousins 248.5","Bo Nix 223.5","Anthony Richardson 198.5","Jordan Love 273.5"]}
+nfl ok page errors none
+nba fail before odds {"cards":30,"dk":0,"loading":30,"notload":0,"plx":0,"y":0,"lines":["Cooper Flagg 29.5","Zaccharie Risacher 9.5","Daniel Gafford 9.5","Caleb Martin 9.5"]}
+nba fail after odds {"cards":30,"dk":0,"loading":0,"notload":30,"plx":0,"y":0,"lines":["Cooper Flagg 29.5","Zaccharie Risacher 9.5","Daniel Gafford 9.5","Caleb Martin 9.5"]}
+nba fail page errors none
