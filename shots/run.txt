@@ -1,0 +1,3 @@
+TARGETS=index.html
+PAGES=home,props,find,game,matchups,player,dvp,three,parlay,brief
+MORE=1
