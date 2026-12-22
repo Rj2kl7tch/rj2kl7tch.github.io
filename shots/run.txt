@@ -2,5 +2,5 @@ TAG=
 TARGETS=none
 PAGES=home
 DSF=2
-DRAG=1
-SITEREF=main
+IB=1
+SITEREF=inj-boost
