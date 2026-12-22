@@ -1,2 +1,2 @@
 TARGETS=mix.html
-PAGES=player
+PAGES=props,player,home

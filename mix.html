@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d1c"><meta name="robots" content="noindex">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1014"><meta name="robots" content="noindex">
 <title>RJ2KLTCH pro board preview</title>
-<style>body{margin:0;background:#080d1c;color:#3f6bff;font:500 13px/1.5 ui-monospace,Menlo,monospace}#boot{padding:24px 16px}#boot i{display:inline-block;width:7px;height:13px;background:#3f6bff;vertical-align:-2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}</style>
+<style>body{margin:0;background:#0e1014;color:#4c8dff;font:500 13px/1.5 ui-monospace,Menlo,monospace}#boot{padding:24px 16px}#boot i{display:inline-block;width:7px;height:13px;background:#4c8dff;vertical-align:-2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}</style>
 </head><body><div id="boot">Loading the pro board preview <i></i></div>
 <script>
 /* Preview of the pro board look: loads the live page (same data, same features) and adds mix.css + mix.js. The live site (index.html) is not changed. */
 (function(){
   fetch('index.html?tv='+Date.now(),{cache:'no-store',credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(h){
-    var css='<link rel="stylesheet" href="mix.css?v=3">',js='<script src="mix.js?v=2" defer><\/script>';
+    var css='<link rel="stylesheet" href="mix.css?v=4">',js='<script src="mix.js?v=4" defer><\/script>';
     if(/<link rel="stylesheet" href="nightdesk\.css[^"]*">/.test(h))h=h.replace(/(<link rel="stylesheet" href="nightdesk\.css[^"]*">)/,'$1'+css);else h=h.replace('</head>',css+'</head>');
     var k=h.lastIndexOf('</body>');h=k>=0?h.slice(0,k)+js+h.slice(k):h+js;
     h=h.replace('<title>RJ2KLTCH Sports Research</title>','<title>RJ2KLTCH pro board preview</title>');
