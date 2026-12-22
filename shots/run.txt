@@ -3,4 +3,4 @@ TARGETS=none
 PAGES=home
 DSF=2
 NPT=1
-SITEREF=nhl-pts
+SITEREF=main
