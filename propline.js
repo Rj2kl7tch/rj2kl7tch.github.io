@@ -191,7 +191,7 @@ function load(sp){if(!ON)return Promise.resolve(null);if(inflight[sp])return inf
   return inflight[sp]=fetch('/api/odds?sport='+sp,{credentials:'same-origin',cache:'no-store'}).then(r=>r.json()).then(d=>{PLERR[sp]=!(d&&d.ok);if(d&&(d.ok||!PL[sp])){PL[sp]=d;if(d.ok){index(sp);gameLines(sp)}}return d})
     .catch(()=>{PLERR[sp]=true;return null}).finally(()=>{delete inflight[sp]})}
 function redraw(){const h=location.hash;liveBox();if(h==='#odds')return board();if(h==='#cards'){const s=$('sportsel');if(s)s.dispatchEvent(new Event('change'));return}window.dispatchEvent(new HashChangeEvent('hashchange'))}
-async function all(){const st=()=>SP.map(s=>fresh(s)+'/'+!!PLERR[s]).join();const before=st();await Promise.all(SP.map(load));liveBox();if(st()!==before||location.hash==='#odds')redraw()}
+async function all(){const st=()=>SP.map(s=>fresh(s)+'/'+!!PLERR[s]).join();const before=st();await Promise.all(SP.map(load));liveBox();if(st()!==before){const y0=scrollY;redraw();try{dispatchEvent(new Event('rjodds'))}catch(e){}scrollTo(0,y0)}else if(location.hash==='#odds')redraw()}
 addEventListener('hashchange',()=>{if(location.hash==='#odds')board();if(location.hash==='#live')liveBox()});{const s0=$('sportsel');if(s0)s0.addEventListener('change',()=>setTimeout(liveBox,60))}
 if(ON){all();setInterval(()=>{if(!document.hidden)all()},60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)all()})}
 if(location.hash==='#odds')board();
