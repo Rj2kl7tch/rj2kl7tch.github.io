@@ -77,9 +77,9 @@
 .rbbdt tbody tr:last-child th,.rbbdt tbody tr:last-child td{border-bottom:0}
 .rbbdt td.g b{color:#8dffbb}.rbbdt td.y b{color:#ffe28a}.rbbdt td.r b{color:#ff9fb1}.rbbdt td.n{color:#777}
 .rbbdt td small{color:#9a9aa6;font-size:11px}
-.rbbdt tr.mg th{padding-left:14px;position:relative}
-.rbbdt tr.mg th::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%}
-.rbbdt tr.mg.g th::before{background:#39ff88}.rbbdt tr.mg.y th::before{background:#ffd23f}.rbbdt tr.mg.r th::before{background:#ff4d6d}
+.rbbdt tr.rbmg th{padding-left:14px;position:relative}
+.rbbdt tr.rbmg th::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%}
+.rbbdt tr.rbmg.g th::before{background:#39ff88}.rbbdt tr.rbmg.y th::before{background:#ffd23f}.rbbdt tr.rbmg.r th::before{background:#ff4d6d}
 #rbbd .rbmu{margin:0;padding:0 6px;font-size:11px}
 
 /* 6) computer screens only (phone layout unchanged) */

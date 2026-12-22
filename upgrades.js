@@ -123,7 +123,7 @@
     var R=logRows(s,P,k);var vs=function(f){return R.filter(f).map(function(x){return x.v})};
     var G={};R.forEach(function(x){if(!(x.opp in G))G[x.opp]=bucket(oppGrade(s,P,k,x.opp))});
     var rows=bdRow('All games',vs(function(){return true}),line)+bdRow('Home',vs(function(x){return x.home}),line)+bdRow('Away',vs(function(x){return!x.home}),line)+
-      bdRow('vs good matchups',vs(function(x){return G[x.opp]==='g'}),line,'mg g')+bdRow('vs average matchups',vs(function(x){return G[x.opp]==='y'}),line,'mg y')+bdRow('vs tough matchups',vs(function(x){return G[x.opp]==='r'}),line,'mg r');
+      bdRow('vs good matchups',vs(function(x){return G[x.opp]==='g'}),line,'rbmg g')+bdRow('vs average matchups',vs(function(x){return G[x.opp]==='y'}),line,'rbmg y')+bdRow('vs tough matchups',vs(function(x){return G[x.opp]==='r'}),line,'rbmg r');
     if(s==='nba'){var MIN={};P.logs.forEach(function(l){MIN[l[11]+'|'+l[9]]=+l[0]||0});var mn=function(x){return MIN[x.d+'|'+x.opp]};
       rows+=bdRow('Played 30+ min',vs(function(x){var m=mn(x);return m!=null&&m>=30}),line)+bdRow('Played under 30 min',vs(function(x){var m=mn(x);return m!=null&&m<30}),line)}
     var tonight='';try{var pp=document.querySelector('#profout .pfh p'),om=pp&&pp.textContent.match(/(vs|@)\s+([A-Z]{2,4})/);if(om){var tg=bucket(oppGrade(s,P,k,om[2]));if(tg)tonight=' Tonight vs '+om[2]+' is a <b class="rbmu '+tg+'">'+BW[tg].toLowerCase()+'</b>.'}}catch(e){}
