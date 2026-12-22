@@ -2,5 +2,5 @@ TAG=
 TARGETS=none
 PAGES=home
 DSF=2
-NOREC=1
-REFS="main no-record"
+DRAG=1
+SITEREF=drag-line
