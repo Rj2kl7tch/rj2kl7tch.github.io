@@ -52,23 +52,27 @@
           stats(sp,M).forEach(function(S){var w=[],wo=[];
             full(sp,M).logs.forEach(function(l){if(!play(l))return;var s=st(l),v=S.v(l);if(v==null||isNaN(v))return;if(s==='w')w.push(+v);else if(s==='wo')wo.push(+v)});
             if(w.length<MINW||wo.length<minwo(sp))return;var aw=avg(w),awo=avg(wo),d=awo-aw;if(d<=0)return;
-            var floor=sp==='nba'?({pts:1.5,reb:1,ast:1,tpm:.5,pra:2.5}[S.k]||1):sp==='nhl'?.15:(/yds|yard/i.test(S.l)?8:1);
-            if(d<floor)return;
-            var b=book(sp,M.n,S.k),line=b?b.l:null,hit=line==null?null:wo.filter(function(x){return x>line}).length;
-            mates.push({P:M,k:S.k,lab:S.l,w:aw,wo:awo,nw:w.length,nwo:wo.length,d:d,pct:aw>0?d/aw:1,line:line,o:b?b.o:null,ob:b?b.ob:'',hit:hit})})});
+            var yd=/yds|yard/i.test(S.l),floor=sp==='nba'?({pts:1.5,reb:1,ast:1,tpm:.5,pra:2.5}[S.k]||1):sp==='nhl'?.15:(yd?8:1);
+            var base=sp==='nba'?({pts:5,pra:8}[S.k]||1):sp==='nhl'?(S.k==='sog'?1:.25):(yd?10:1);
+            if(d<floor||aw<base)return;
+            var b=book(sp,M.n,S.k),line=b?b.l:null,hit=null,hitw=null,edge=null;
+            if(line!=null){hit=wo.filter(function(x){return x>line}).length;hitw=w.filter(function(x){return x>line}).length;edge=hit/wo.length-hitw/w.length;
+              /* with a posted line: he has to clear it at least half the time without him, and more often than with him */
+              if(hit/wo.length<.5||edge<=0)return}
+            mates.push({P:M,k:S.k,lab:S.l,w:aw,wo:awo,nw:w.length,nwo:wo.length,d:d,pct:d/Math.max(aw,base),line:line,o:b?b.o:null,ob:b?b.ob:'',hit:hit,hitw:hitw,edge:edge})})});
         /* one best stat per teammate, then the biggest boosts; players with a posted line first */
-        var best={};mates.forEach(function(m){var id=m.P.n,c=best[id];var sc=function(x){return(x.line!=null?10:0)+x.pct};if(!c||sc(m)>sc(c))best[id]=m});
-        var top=Object.keys(best).map(function(k){return best[k]}).sort(function(a,b){return((b.line!=null)-(a.line!=null))||(b.pct-a.pct)}).slice(0,4);
+        var best={};mates.forEach(function(m){var id=m.P.n,c=best[id];var sc=function(x){return x.line!=null?10+x.edge:x.pct};if(!c||sc(m)>sc(c))best[id]=m});
+        var top=Object.keys(best).map(function(k){return best[k]}).sort(function(a,b){return((b.line!=null)-(a.line!=null))||((b.edge||0)-(a.edge||0))||(b.pct-a.pct)}).slice(0,4);
         if(!top.length)return;
         var sk=streak(sp,team,O);
         out.push({sp:sp,t:t,opp:g.away===t?g.home:g.away,O:O,st:r[2],note:r[3]||'',streak:sk,isNew:sk<=2,mates:top})})})});
-    return out.sort(function(a,b){return(b.isNew-a.isNew)||(b.mates[0].pct-a.mates[0].pct)})}
+    return out.sort(function(a,b){var sc=function(x){var m=x.mates[0];return m.line!=null?10+m.edge:m.pct};return(b.isNew-a.isNew)||(sc(b)-sc(a))})}
 
   function ago(ts){if(!ts)return'';var t=new Date(ts);if(isNaN(t))return'';
     return t.toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'})+' ET'}
   function when(x){return x.streak===0?'Newly out (played last game)':x.isNew?'Newly out (missed last '+x.streak+')':'Out '+x.streak+' straight games'}
   function mateBtn(x,m){
-    var pr=m.line!=null?'Tonight: <b>O '+m.line+'</b>'+(m.o!=null?' '+fo(m.o)+(m.ob?' '+esc(m.ob):''):'')+' \u00B7 without him <b>'+m.hit+' of '+m.nwo+'</b> over':'No book has posted this line yet';
+    var pr=m.line!=null?'Tonight: <b>O '+m.line+'</b>'+(m.o!=null?' '+fo(m.o)+(m.ob?' '+esc(m.ob):''):'')+' \u00B7 over in <b>'+m.hit+' of '+m.nwo+'</b> without him ('+m.hitw+' of '+m.nw+' with him)':'No book has posted this line yet';
     return'<button type="button" class="ibm" data-ib="'+esc([x.sp,m.P.t+'|'+m.P.n,m.k,x.O.n].join('~'))+'"><span class="ibn"><b>'+esc(m.P.n)+'</b> \u00B7 '+esc(m.lab)+'</span>'+
       '<span class="ibv">'+f1(m.w)+' with \u2192 <b>'+f1(m.wo)+'</b> without <em>+'+f1(m.d)+'</em></span>'+
       '<span class="ibs">'+m.nwo+' games without him \u00B7 '+m.nw+' with</span><span class="ibp">'+pr+'</span></button>'}
