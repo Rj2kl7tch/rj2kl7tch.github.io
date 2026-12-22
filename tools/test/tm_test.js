@@ -15,7 +15,7 @@ const OUT=process.cwd()+'/shots';const log=[];const L=(...a)=>{const s=a.join(' 
   const cards=await p.$$(`#${list} article.pc`);if(!cards.length){L(sp,'no cards');await ctx.close();return}
   const c=cards[idx];let ob=await c.$(openSel);if(!ob){const ph=await c.$('.ph');if(ph)await ph.click();await p.waitForTimeout(600);const c2=(await p.$$(`#${list} article.pc`))[idx];ob=c2?await c2.$(openSel):null}
   if(!ob){L(sp,'no open button');await ctx.close();return}
-  await ob.click();await p.waitForTimeout(2500);
+  await ob.evaluate(e=>e.click());await p.waitForTimeout(2500);
   const info=async tag=>{const r=await p.evaluate(()=>{const el=document.getElementById('nxtm');if(!el)return{nxtm:'MISSING'};const secs=[...el.querySelectorAll('.tmsec')].map(s=>({w:s.dataset.sec,open:s.classList.contains('open'),n:s.querySelectorAll('.tmr').length,rows:[...s.querySelectorAll('.tmr')].slice(0,6).map(r=>r.innerText.replace(/\s+/g,' '))}));
     return{secs,p:[...el.querySelectorAll('p')].map(x=>x.innerText).join(' | ')}});L(sp,tag,JSON.stringify(r))};
   await info('opened');await p.evaluate(()=>{const el=document.getElementById('nxtm');if(el)el.scrollIntoView({block:'start'})});await p.screenshot({path:`${OUT}/tm-${sp}-open.png`});
