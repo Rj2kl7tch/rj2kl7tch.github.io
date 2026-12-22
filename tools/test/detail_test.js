@@ -12,15 +12,16 @@ const root=process.cwd(),OUT=root+'/shots';fs.mkdirSync(OUT,{recursive:true});
  const sport=async s=>{await p.evaluate(s=>{const e=document.getElementById('sportsel');if(e.value!==s){e.value=s;e.dispatchEvent(new Event('change'))}},s);await p.waitForTimeout(1500)};
  async function check(sp){
   const info=await p.evaluate(()=>{const d=document.querySelector('.dual input');const cs=d?getComputedStyle(d):null;return{dual:!!d,bg:cs?cs.backgroundColor:null,trk:(()=>{const t=document.querySelector('.dual .trk');return t?getComputedStyle(t).backgroundColor:null})(),fill:(()=>{const t=document.querySelector('.dual .fill');return t?t.style.left+' / '+t.style.width:null})()}});log(sp,'slider',JSON.stringify(info));
-  if(info.dual){const bb=await p.locator('.dual').first().boundingBox();await p.locator('.dual').first().scrollIntoViewIfNeeded();const bx=await p.locator('.dual').first().boundingBox();
+  if(info.dual){const bb=await p.locator('.dual').first().boundingBox();await p.locator('.dual').first().scrollIntoViewIfNeeded();await p.evaluate(()=>{const d=document.querySelector('.dual');d.scrollIntoView({block:'center'})});await p.waitForTimeout(300);const bx=await p.locator('.dual').first().boundingBox();
     await p.mouse.move(bx.x+8,bx.y+bx.height/2);await p.mouse.down();await p.mouse.move(bx.x+bx.width*.35,bx.y+bx.height/2,{steps:8});await p.mouse.up();await p.waitForTimeout(400);
     const v=await p.evaluate(()=>{const d=document.querySelector('.sl');return d?{lo:d.querySelector('.lo').value,hi:d.querySelector('.hi').value,lab:d.querySelector('.slh .mu').textContent,fit:[...document.querySelectorAll('.legend span')].map(x=>x.textContent).join(' | ')}:null});log(sp,'after drag',JSON.stringify(v));
     await shot(sp+'-slider','#dflt')}
   const has=await p.$('#nxtm select');log(sp,'teammate control',!!has);if(!has)return;
   const opts=await p.evaluate(()=>[...document.querySelectorAll('#nxtm option')].map(o=>o.textContent));log(sp,'teammates',JSON.stringify(opts.slice(0,8)));
-  const bars=()=>p.evaluate(()=>{const c=document.querySelector('#dchart svg, .nhchart svg, .chart svg');return c?c.querySelectorAll('rect.bg,rect.br').length:-1});
+  const bars=()=>p.evaluate(sp=>{const root=document.getElementById(sp==='nba'?'pdetail':sp==='nfl'?'ndetail':'nhdetail');const c=root&&root.querySelector('svg');return c?c.querySelectorAll('rect.bg,rect.br').length+' bars; '+((root.querySelector('.legend')||{}).textContent||'').slice(0,80):'no svg'},sp);
   log(sp,'bars before',await bars());
-  await p.selectOption('#nxtm select',{index:1});await p.waitForTimeout(700);log(sp,'with',await bars(),await p.textContent('#nxtm p'));
+  await p.evaluate(()=>{const b=[...document.querySelectorAll('#dn .seg, #dtn .seg')].find(x=>/all/i.test(x.textContent));if(b)b.click()});await p.waitForTimeout(600);log(sp,'bars all games',await bars());
+  for(let i=1;i<opts.length;i++){await p.selectOption('#nxtm select',{index:i});await p.waitForTimeout(500);const t=await p.textContent('#nxtm p');const m=t.match(/without him (\d+)/);if(m&&+m[1]>0)break}log(sp,'with',await bars(),await p.textContent('#nxtm p'));
   await shot(sp+'-with','#nxtm');
   await p.click('#nxtm [data-w="wo"]');await p.waitForTimeout(700);log(sp,'without',await bars(),await p.textContent('#nxtm p'));
   await shot(sp+'-without','#nxtm');
