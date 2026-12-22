@@ -1,0 +1,110 @@
+/* =====================================================================
+   RJ2KLTCH "Pro board" (preview look)
+   Navy screens with an electric-blue header, stacked prop cards with
+   colored hit-rate tiles, outlined average pills, green/red bar charts
+   and heat-colored hit-rate table cells. Loaded after nightdesk.css.
+   ===================================================================== */
+:root,:root[data-theme]{
+  --bg:#080d1c!important;--card:#0f1730!important;--card2:#16203f!important;
+  --fg:#f1f4ff!important;--muted:#8d97b8!important;--line:#22305a!important;
+  --red:#3f6bff!important;--g:#22c55e!important;--y:#f5b82e!important;--o:#f59e2e!important;--l:#86e0a5!important;--blue:#3f6bff!important;
+  --mx-acc:#3f6bff;--mx-acc2:#6d4bff;--mx-g:#22c55e;--mx-y:#f5b82e;--mx-r:#ef4444;
+  --mx-gbg:#15803d;--mx-ybg:#b7791f;--mx-rbg:#b91c1c;
+  --mx-hair:rgba(120,140,210,.16);--mx-hair2:rgba(120,140,210,.3);
+  --nd-deep:#060a16!important;--nd-raised:#16203f!important;--nd-hair:var(--mx-hair)!important;--nd-hair2:var(--mx-hair2)!important;
+  --nd-t2:#aab3d1!important;--nd-t3:#8d97b8!important;--nd-acc:var(--mx-acc)!important;--neg:var(--mx-r)!important;--acc:var(--mx-acc)!important;
+  --font:'Inter',system-ui,-apple-system,sans-serif!important;--mono:'Inter',system-ui,sans-serif;
+  color-scheme:dark!important;
+}
+html,body{font-family:'Inter',system-ui,-apple-system,sans-serif!important}
+body{background:var(--bg)!important;color:var(--fg)!important}
+body *{font-feature-settings:"tnum" 1}
+h1{font:800 26px/32px 'Inter',sans-serif!important;letter-spacing:-.02em!important}
+h2{font:700 17px/24px 'Inter',sans-serif!important}
+.lead,.sub,.note{color:var(--nd-t2)!important}
+b,strong{font-weight:700!important}
+.hstats b,.hedge b,td.r,.dtab td,.ptab td,.prl{font-family:'Inter',sans-serif!important}
+
+/* ---------- header: electric blue strip ---------- */
+.rjhd{margin:0 calc(-1*max(14px,env(safe-area-inset-left,0px))) 12px!important;padding:10px max(14px,env(safe-area-inset-left,0px))!important;
+  background:linear-gradient(100deg,#1e3cff 0%,#3f4bff 55%,#6a3bff 100%)!important}
+.rjlogo{color:#fff!important}
+.rjlogo svg{background:#fff!important;fill:#1e3cff!important;border-radius:6px!important}
+.rjlogo b{font:800 17px/1 'Inter',sans-serif!important;color:#fff!important;letter-spacing:.02em!important}
+.rji{color:#fff!important;border-radius:999px!important}
+.rji:hover{background:rgba(255,255,255,.15)!important}
+.rjchips{background:var(--card)!important;border:1px solid var(--mx-hair)!important;border-radius:12px!important}
+.rjchips button{font:700 13px/30px 'Inter',sans-serif!important;border-radius:9px!important}
+.rjchips button.on{background:var(--mx-acc)!important;color:#fff!important}
+
+/* ---------- surfaces ---------- */
+.pc,.simbox,.chart,.tw,.leg,.zc,.tpc,.tkc,.tkbig,.trc,.mrow,.gm,.stat3 div,.empty,.dchk,.dash .dk,.brief,.scorebox,.rjm-i,.gscard,.lc-g,.prc,.chc{
+  background:var(--card)!important;border:1px solid var(--mx-hair)!important;border-radius:14px!important}
+.pc{padding:12px!important}
+.dash .dh h3{font:700 15px/20px 'Inter',sans-serif!important}
+.dash .dh>svg{stroke:var(--mx-acc)!important}
+
+/* ---------- controls ---------- */
+.btn,.cta,.aifab,.gsplay{background:var(--mx-acc)!important;color:#fff!important;border-radius:10px!important;font-weight:700!important}
+.aifab svg{fill:#fff!important}
+.btn.alt{background:var(--card2)!important;color:var(--fg)!important;border:1px solid var(--mx-hair2)!important}
+.mk,.seg,.fchip,.snb,.prsh,.pfadd,.gcb,.wlx,.pfstar,.rjcta,.lk{border-radius:999px!important;border:1px solid var(--mx-hair2)!important;background:var(--card)!important;color:var(--nd-t2)!important;font-weight:600!important}
+.mk.on,.seg.on,.fchip.on,.snb.on,.lc-tabs button.on,.lc-g.on,.sbchip.on{background:var(--mx-acc)!important;border-color:var(--mx-acc)!important;color:#fff!important}
+.sbchip.on *{color:#fff!important}
+.lk:last-child{background:var(--card)!important;color:var(--fg)!important}
+input,select,textarea{background:var(--card)!important;border:1px solid var(--mx-hair2)!important;border-radius:10px!important;color:var(--fg)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--mx-acc)!important;outline:none}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mx-acc)!important;outline-offset:2px}
+.subnav{background:var(--bg)!important;border-bottom:1px solid var(--mx-hair)!important}
+
+/* ---------- prop cards (NBA props list): tiles + pills ---------- */
+.pc .hit{display:none!important}
+.mxt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0 8px}
+.mxt>div{border-radius:7px;padding:4px 2px 5px;text-align:center;color:#fff;background:#2a3557;line-height:1.15;min-width:0}
+.mxt>div small{display:block;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mxt>div b{display:block;font-size:13px;font-weight:800;margin-top:2px}
+.mxt>div em{display:block;font-style:normal;font-size:10.5px;opacity:.9}
+.mxt>.g{background:var(--mx-gbg)}.mxt>.y{background:var(--mx-ybg)}.mxt>.r{background:var(--mx-rbg)}.mxt>.n{background:#2a3557;color:#aab3d1}
+.mxt>.sel{box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.mxa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 8px}
+.mxa>div{border:1.5px solid var(--mx-hair2);border-radius:8px;padding:4px 2px;text-align:center;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mxa>div small{font-size:9.5px;font-weight:600;color:var(--muted);margin-left:3px;text-transform:uppercase}
+.mxa>.g{border-color:rgba(34,197,94,.75);color:#4ade80}.mxa>.r{border-color:rgba(239,68,68,.75);color:#f87171}
+
+/* hit-rate boxes on the player page cards */
+.prgrid>div{border-radius:8px}
+.prgrid>div.mxh-g,.prgrid>div.mxh-y,.prgrid>div.mxh-r{color:#fff}
+.prgrid>div.mxh-g{background:var(--mx-gbg)!important}.prgrid>div.mxh-y{background:var(--mx-ybg)!important}.prgrid>div.mxh-r{background:var(--mx-rbg)!important}
+.prgrid>div.mxh-g span,.prgrid>div.mxh-y span,.prgrid>div.mxh-r span{color:rgba(255,255,255,.85)!important}
+.pfh{background:linear-gradient(110deg,#1e3cff,#4b2bd6)!important;border:0!important;border-radius:16px!important;color:#fff!important}
+.pfh h2,.pfh p,.pfh small{color:#fff!important}
+
+/* ---------- bar charts: green over, red under, dashed line ---------- */
+.chart .bg,svg.prochart rect.bg{fill:var(--mx-g)!important}
+.chart .br,svg.prochart rect.br{fill:var(--mx-r)!important}
+.chart .ln{stroke:#c9d2f0!important;stroke-dasharray:6 5!important;stroke-width:1.2!important}
+.lbars>div.o i{background:linear-gradient(180deg,#34d77a,#15803d)!important}
+.lbars>div.u i{background:linear-gradient(180deg,#f26363,#b91c1c)!important}
+.lbars .lbl{border-top:1.5px dashed #c9d2f0!important}
+
+/* ---------- tables: heat-colored hit-rate cells ---------- */
+th{font-size:11px!important;font-weight:600!important;color:var(--muted)!important;background:var(--card2)!important}
+td{border-color:var(--mx-hair)!important}
+td.mxh-g{background:linear-gradient(180deg,rgba(34,197,94,.42),rgba(21,128,61,.55))!important;color:#fff!important;font-weight:700!important}
+td.mxh-y{background:linear-gradient(180deg,rgba(245,184,46,.38),rgba(183,121,31,.5))!important;color:#fff!important;font-weight:700!important}
+td.mxh-r{background:linear-gradient(180deg,rgba(239,68,68,.38),rgba(185,28,28,.5))!important;color:#fff!important;font-weight:700!important}
+
+/* ---------- phone tab bar ---------- */
+.rjbar{background:#060a16!important;border-top:1px solid var(--mx-hair2)!important}
+.rjbar button{color:var(--nd-t3)!important;font:600 11px/14px 'Inter',sans-serif!important}
+.rjbar button.on{color:#fff!important;background:rgba(63,107,255,.18)!important;border-radius:12px!important}
+.rjbar button.on svg{stroke:#7b9bff!important}
+.rjm-sheet{background:#0b1226!important;border-top:1px solid var(--mx-hair2)!important}
+.rjm-i svg{stroke:#7b9bff!important}
+
+@media (min-width:1000px){
+  body::before{background:#060a16!important;border-right:1px solid var(--mx-hair)!important}
+  .rjhd{margin:0 -32px 12px!important;padding:12px 32px!important}
+  .rjtop button.on{background:rgba(63,107,255,.18)!important;color:#fff!important}
+  .rjtop button.on svg{stroke:#7b9bff!important}
+}

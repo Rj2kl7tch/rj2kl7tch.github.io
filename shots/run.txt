@@ -1,2 +1,2 @@
-TARGETS=terminal.html
+TARGETS=mix.html
 PAGES=home,props,player,three,game
