@@ -131,7 +131,7 @@
       bdRow('vs good matchups',vs(function(x){return GR(x)==='g'}),line,'rbmg g')+bdRow('vs average matchups',vs(function(x){return GR(x)==='y'}),line,'rbmg y')+bdRow('vs tough matchups',vs(function(x){return GR(x)==='r'}),line,'rbmg r');
     if(s==='nba'){var MIN={};P.logs.forEach(function(l){MIN[l[11]+'|'+l[9]]=+l[0]||0});var mn=function(x){return MIN[x.d+'|'+x.opp]};
       rows+=bdRow('Played 30+ min',vs(function(x){var m=mn(x);return m!=null&&m>=30}),line)+bdRow('Played under 30 min',vs(function(x){var m=mn(x);return m!=null&&m<30}),line)}
-    var tonight='';try{var pp=document.querySelector('#profout .pfh p'),om=pp&&pp.textContent.match(/(vs|@)\s+([A-Z]{2,4})/);if(om){var tg=bucket(oppGrade(s,P,k,om[2]));if(tg)tonight=' Tonight vs '+om[2]+' is a <b class="rbmu '+tg+'">'+BW[tg].toLowerCase()+'</b>.'}}catch(e){}
+    var tonight='';try{var pp=document.querySelector('#profout .pfh p'),om=pp&&pp.textContent.match(/(vs|@)\s+([A-Z]{2,4})/);if(om){var tg=bucket(oppGrade(s,P,k,om[2]));if(tg)tonight=' Tonight vs '+om[2]+' is '+(tg==='y'?'an':'a')+' <b class="rbmu '+tg+'">'+BW[tg].toLowerCase()+'</b>.'}}catch(e){}
     var el=old||document.createElement('section');el.id='rbbd';el.dataset.sig=sig;
     el.innerHTML='<h3>Breakdown <small>'+esc(h3?h3.textContent:'')+' over '+line+'</small></h3><div class="rbtw"><table class="rbbdt"><thead><tr><th>Split</th><th>Games</th><th>Avg</th><th>Over %</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
       '<p class="rbnote">Every game in the site\u2019s logs for this season ('+R.length+'). Matchup groups use each opponent\u2019s defense grade for this stat today.'+tonight+'</p>';
