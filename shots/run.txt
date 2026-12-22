@@ -2,6 +2,5 @@ TAG=
 TARGETS=none
 PAGES=home
 DSF=2
-TMD=1
-SITEREF=main
-# rerun 1797955116
+NPT=1
+SITEREF=nhl-pts
