@@ -36,7 +36,7 @@ svg:not(.bars){width:18px;height:18px;}svg{fill:none;stroke:currentColor;stroke-
 .cw{margin-top:12px;padding:10px 4px 4px;background:linear-gradient(180deg,#121a36 0%,#0e1430 100%);border:1px solid var(--line);border-radius:12px}
 .bars .bo{fill:url(#gg)}.bars .bu{fill:url(#gr)}
 .bars .bv{fill:#fff;font-size:11px;font-weight:700}
-.bars .bl{fill:#dfe5ff;font-size:10px;font-weight:600}.bars .bd{fill:#98a2c2;font-size:9.5px}
+.bars .bl{fill:#dfe5ff;font-size:9.5px;font-weight:600}.bars .bd{fill:#98a2c2;font-size:9.5px}
 .bars .bline{stroke:#ffffff;stroke-width:1.2;stroke-dasharray:4 4;opacity:.65}
 .bars .ltag{fill:#fff}.bars .ltt{fill:#0b1020;font-size:10px;font-weight:800}
 .mins{display:flex;justify-content:space-between;padding:6px 12px 0;color:var(--mu);font-size:11.5px}.mins b{color:var(--tx)}
@@ -73,13 +73,13 @@ function list(){
   '<div class="mini">'+M.bars(L,p.line,{w:350,h:78,top:13,gap:5,rx:3})+'</div>'+
   '<div class="chips"><span class="gd">Def '+p.def.grade+' · '+M.ord(p.def.rk)+'</span><span>Avg <b>'+p.avg.l10.toFixed(1)+'</b></span><span>L5 <b>'+p.hit.l5[0]+'/'+p.hit.l5[1]+'</b></span><span>Szn <b>'+M.pct(p.hit.sea)+'%</b></span><span>'+M.odds(p.o)+' DK</span></div></article>'});
  app.innerHTML=h+'</div>'+M.tabbar('Props')}
-function player(){var P=D.player,pr=P.props,p=pr[0],L=p.last.slice(-11);
+function player(){var P=D.player,pr=P.props,p=pr[0],L=p.last.slice(-10),l20=p.last.slice(-20),a20=l20.length>=(p.hit.l20[1]||99)?l20.reduce(function(a,x){return a+x.v},0)/l20.length:null;
  var h='<header class="hd"><div class="back">'+I.back+'Props</div><div class="pid">'+M.badge(P.t)+'<div><h1>'+M.esc(P.n)+'<em>'+P.pos+'</em></h1><p>'+P.t+(p.home?' vs ':' @ ')+p.opp+' · Tonight '+p.tip+'</p></div></div>'+
  '<div class="strip"><div><small>DraftKings</small><b><span class="o">O</span> '+M.odds(p.o)+' <span class="u">U</span> '+M.odds(p.u)+'</b></div><div><small>Projection</small><b>'+p.proj.toFixed(1)+'</b></div><div><small>'+p.opp+' def</small><b>'+p.def.grade+' · '+M.ord(p.def.rk)+'</b></div></div></header>'+
  '<div class="st">'+pr.slice(0,6).map(function(q,i){return '<span class="'+(i?'':'on')+'">'+q.sh+' <b>'+q.hit.l10[0]+'</b></span>'}).join('')+'</div>';
  function cell(lab,hh,av,on){var pc=M.pct(hh);return '<div class="'+(on?'on':'')+'"><small>'+lab+'</small><span class="'+hrc(pc)+'">HR '+(pc==null?'–':pc+'%')+'</span><em>Avg '+(av==null?'–':av.toFixed(1))+'</em></div>'}
  h+='<div class="pad"><div class="tl"><h2>'+p.lab+'</h2><div class="step"><span>−</span><b>'+p.line+'</b><span>+</span></div></div>'+
- '<div class="hr">'+cell('L5',p.hit.l5,p.avg.l5)+cell('L10',p.hit.l10,p.avg.l10,1)+cell('L20',p.hit.l20,null)+cell('Season',p.hit.sea,p.avg.sea)+cell('H2H',p.hit.h2h,p.avg.h2h)+'</div>'+
+ '<div class="hr">'+cell('L5',p.hit.l5,p.avg.l5)+cell('L10',p.hit.l10,p.avg.l10,1)+cell('L20',p.hit.l20,a20)+cell('Season',p.hit.sea,p.avg.sea)+cell('H2H',p.hit.h2h,p.avg.h2h)+'</div>'+
  '<div class="flt"><span><span><small>Opponent</small>All</span>›</span><span><span><small>Home / Away</small>All</span>›</span><span><span><small>Minutes</small>All</span>›</span></div>'+
  '<div class="cw">'+M.bars(L,p.line,{w:360,h:300,top:18,bot:30,gap:5,rx:4,labels:true,lineTag:true})+'</div>'+
  '<div class="mins"><span>Avg minutes L10 <b>'+p.min10.toFixed(1)+'</b></span><span>Home avg <b>'+(p.avg.ha==null?'–':p.avg.ha.toFixed(1))+'</b></span></div></div><div style="height:100px"></div>'+M.tabbar('Props');
