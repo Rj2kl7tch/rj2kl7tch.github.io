@@ -6,8 +6,8 @@ const TARGETS=(process.env.TARGETS||'index.html').split(',');
 (async()=>{
  const b=await chromium.launch();const errs=[];
  for(const tgt of TARGETS){
-  const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:+(process.env.DSF||2),isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});
-  const p=await ctx.newPage();const tag=tgt.replace('.html','').replace(/\//g,'_');
+  const ctx=await b.newContext({viewport:{width:+(process.env.VW||390),height:+(process.env.VH||844)},deviceScaleFactor:+(process.env.DSF||2),isMobile:+(process.env.VW||390)<700,hasTouch:+(process.env.VW||390)<700,userAgent:+(process.env.VW||390)<700?'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1':'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'});
+  const p=await ctx.newPage();const tag=(process.env.TAG||'')+tgt.replace('.html','').replace(/\//g,'_');
   p.on('pageerror',e=>errs.push(tag+': '+e.message));
   await p.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());
     if(u.pathname.startsWith('/api/'))return r.fulfill({status:503,contentType:'application/json',body:'{"ok":false}'});
@@ -22,13 +22,13 @@ const TARGETS=(process.env.TARGETS||'index.html').split(',');
      await p.evaluate(h=>{location.hash=h},pgx);await p.waitForTimeout(1500)}
    await p.evaluate(()=>window.scrollTo(0,0));await p.waitForTimeout(300);
    const h=Math.min(+(process.env.MAXH||2400),await p.evaluate(()=>document.documentElement.scrollHeight));
-   if(process.env.VIEWPORT)await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`});else await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`,fullPage:true,clip:{x:0,y:0,width:390,height:h}});
+   if(process.env.VIEWPORT)await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`});else await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`,fullPage:true,clip:{x:0,y:0,width:+(process.env.VW||390),height:h}});
    const vis=await p.evaluate(()=>{const m=[...document.querySelectorAll('main.page')].find(x=>!x.hidden);return m?m.id+' chars='+m.innerText.length:'none'});console.log(tag,pg,'ok h='+h,vis);
   }
   if(process.env.MORE){await p.goto('https://rjbetzhq.com/'+tgt+'#home');await p.waitForTimeout(2500);
    const btn=await p.$('#rjbar button:last-child');if(btn){await btn.click();await p.waitForTimeout(800);await p.screenshot({path:`${OUT}/${tag}-more.png`})}}
   await ctx.close();
  }
- fs.writeFileSync(OUT+'/errors.txt',errs.join('\n')||'none');console.log('ERRORS',errs.length?errs.join(' || '):'none');
+ fs.writeFileSync(OUT+'/'+(process.env.TAG||'')+'errors.txt',errs.join('\n')||'none');console.log('ERRORS',errs.length?errs.join(' || '):'none');
  await b.close();
 })();
