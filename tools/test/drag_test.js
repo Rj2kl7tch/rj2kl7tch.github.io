@@ -30,7 +30,7 @@ cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/R
   await touch('touchStart',bars.x,bars.y);for(let i=1;i<=8;i++){await touch('touchMove',bars.x,bars.y-i*20);await p.waitForTimeout(20)}await touch('touchEnd');await p.waitForTimeout(700);
   const r2=await st('after swipe on bars');L(sp,'swipe scrolled page?',r2.y!==r1.y?'yes':'NO','line kept?',r2.line===r1.line);
   // L5 / home split keep the moved line
-  await p.evaluate(d=>{const box=document.getElementById(d);const b=[...box.querySelectorAll('.seg,[data-n],[data-v]')].find(x=>/^L5$/.test(x.innerText.trim()));if(b)b.click()},det);await p.waitForTimeout(800);await st('after L5');
+  await p.evaluate(d=>{const box=document.getElementById(d);const b=[...box.querySelectorAll('button')].find(x=>/^L5$/.test((x.textContent||'').trim()));if(b)b.click()},det);await p.waitForTimeout(800);await st('after L5');
   await p.evaluate(d=>{const b=document.querySelector('#'+d+' #dsp [data-sp="home"]');if(b)b.click()},det);await p.waitForTimeout(800);await st('after Home only');
   // keyboard
   await p.focus('#'+det+' .prochart[data-sp] .pcl').catch(()=>{});await p.keyboard.press('ArrowUp');await p.waitForTimeout(500);await st('after ArrowUp');
