@@ -1,2 +1,2 @@
 TARGETS=index.html
-PAGES=props,player,home,game,parlay,nfl:props,nfl:nhome,nhl:props,nhl:nhhome
+PAGES=props,player,game,parlay,home,nfl:nprops,nfl:player,nfl:game,nhl:nhprops,nhl:player,nhl:game
