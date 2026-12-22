@@ -4434,8 +4434,10 @@ const SGK={nba:{pts:'points',reb:'rebounds',ast:'assists',tpm:'threePointersMade
   nfl:{py:'passing_yards',ptd:'passing_touchdowns',cmp:'passing_completions',ry:'rushing_yards',car:'rushing_attempts',rcy:'receiving_yards',rec:'receiving_receptions',rr:'rushing+receiving_yards'},
   nhl:{sog:'shots_onGoal',pts:'points',a:'assists',sv:'goalie_saves'}};
 const SGI={};
-function sgoIx(sp){if(SGI[sp])return SGI[sp];const m=SGI[sp]={};((SGO&&SGO.g&&SGO.g[sp])||[]).forEach(g=>g.p.forEach(r=>{const k=norm(r.n)+'|'+r.s;if(!m[k]||(sp==='nhl'&&r.s==='points'))m[k]=Object.assign({gm:g},r)}));
-  if(sp==='nhl')((SGO&&SGO.g&&SGO.g.nhl)||[]).forEach(g=>g.p.forEach(r=>{if(r.s==='goals+assists'){const k=norm(r.n)+'|points';if(!m[k])m[k]=Object.assign({gm:g},r)}}));return m}
+/* NHL: SportsGameOdds "points" is really the goal scorer market (one-sided, e.g. +185), so it is read as Goals and never priced as Points.
+   NHL Points always come from "goals+assists" (two-sided). Dec 22. */
+function sgoIx(sp){if(SGI[sp])return SGI[sp];const m=SGI[sp]={};((SGO&&SGO.g&&SGO.g[sp])||[]).forEach(g=>g.p.forEach(r=>{const s0=sp==='nhl'&&r.s==='points'?'goals':r.s,k=norm(r.n)+'|'+s0;if(!m[k])m[k]=Object.assign({gm:g},r,{s:s0})}));
+  if(sp==='nhl')((SGO&&SGO.g&&SGO.g.nhl)||[]).forEach(g=>g.p.forEach(r=>{if(r.s==='goals+assists')m[norm(r.n)+'|points']=Object.assign({gm:g},r)}));return m}
 const sgoRow=(sp,name,mk)=>{if(!sgoFresh())return null;const st=SGK[sp]&&SGK[sp][mk];if(!st)return null;const m=sgoIx(sp),n=norm(name);if(m[n+'|'+st])return m[n+'|'+st];
   const w=n.split(' ');if(w.length<2)return null;const hits=Object.keys(m).filter(k=>{const[nm,s]=k.split('|');if(s!==st)return false;const v=nm.split(' ');return v[v.length-1]===w[w.length-1]&&v[0][0]===w[0][0]&&(v[0].startsWith(w[0])||w[0].startsWith(v[0]))});return hits.length===1?m[hits[0]]:null};
 X.sgoRow=sgoRow;X.sgoFresh=sgoFresh;
@@ -7020,7 +7022,7 @@ addEventListener('hashchange',run);const s=$('sportsel');if(s)s.addEventListener
 </script>
 <script src="data/locks.js"></script>
 <script src="sgolines.js?v=4"></script>
-<script src="propline.js?v=7"></script>
+<script src="propline.js?v=8"></script>
 <script src="today-games.js?v=20261221a"></script>
 <script src="upgrades.js?v=4"></script>
 <script>XT.init()</script>

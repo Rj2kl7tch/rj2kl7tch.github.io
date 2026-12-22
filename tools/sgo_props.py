@@ -43,7 +43,7 @@ LABELS = {
 
 def label(stat, league):
     if league == 'NHL' and stat == 'points':
-        return 'Points'
+        return 'Goals'   # SportsGameOdds NHL "points" is the goal scorer market; real Points = goals+assists
     if stat in LABELS:
         return LABELS[stat]
     s = stat.replace('_', ' ').replace('+', ' + ')
@@ -131,7 +131,7 @@ def parse_event(ev, league):
     for (pid, stat), books in props.items():
         pl = players.get(pid) or {}
         row = {'n': pl.get('name') or nice_name(pid), 'tm': tmap.get(pl.get('teamID'), ''),
-               'm': label(stat, league), 's': stat}
+               'm': label(stat, league), 's': 'goals' if (league == 'NHL' and stat == 'points') else stat}
         for short in BOOKS.values():
             if short in books:
                 row[short] = books[short]

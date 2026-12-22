@@ -106,7 +106,7 @@ X.bk=(sp,name,mk,line,lean)=>{if(X.ODDS_OFF)return'';const R=PL[sp]&&PL[sp].ok?r
     `<span class="bko">O ${fp(bo&&bo[1])}<i>${bo?esc(bsh(bo[0])):''}</i></span><span class="bku">U ${fp(bu&&bu[2])}<i>${bu?esc(bsh(bu[0])):''}</i></span>`;
   const fv=f==null||!two?'':`<span class="bki">fair ${Math.round((lean==='Under'?1-f:f)*100)}% ${lean==='Under'?'U':'O'}</span>`;
   const tr=G.map(g=>g.rows.map(r=>`<div><span>${esc(bnm(r[0]))} <i class="mu">line ${g.l==null?'Yes':g.l}${r[3]?' · '+esc(ago(r[3])):''}</i></span><b${g.n>1&&g.o&&r===g.o?` class="plbest${oldP(r[3])?' plbold':''}"`:''}>O ${fp(r[1])}</b><b${g.n>1&&g.u&&r===g.u?` class="plbest${oldP(r[3])?' plbold':''}"`:''}>U ${fp(r[2])}</b></div>`).join('')).join('');
-  const dkl=(()=>{try{const S=window.SGO;if(!S||!S.g)return'';for(const G2 of S.g[sp]||[])for(const p of G2.p)if(norm(p.n)===norm(name)&&p.lk&&p.lk.dk&&/^https:\/\/sportsbook\.draftkings\.com\//.test(p.lk.dk))return p.lk.dk}catch(e){}return''})();
+  const dkl=(()=>{try{const r=X.sgoRow&&X.sgoRow(sp,name,mk),u=r&&r.lk&&r.lk.dk;if(u&&/^https:\/\/sportsbook\.draftkings\.com\//.test(u))return u}catch(e){}return''})(); /* DK link for this exact market only */
   const only=A.books===1?`<em class="rbonly">${esc(bsh(A.first))} only</em>`:'';
   return`<details class="bkx plx${old?' plold':''}"><summary><span class="bkl">LINE</span><b class="bkn">${l==null?'Yes':l}</b>${side}${fv}${line!=null&&l!=null&&Math.abs(+line-l)>.01?`<em class="bkd">your line ${line}</em>`:''}${old?'<em class="bkd">old</em>':''}${only}<small>${A.books} book${A.books===1?'':'s'} ▾</small></summary>`+
     `<div class="bkt">${tr}${f!=null&&two?`<p>No-vig fair chance at ${l}: Over ${Math.round(f*100)}%, Under ${Math.round((1-f)*100)}%.</p>`:''}`+
