@@ -1,18 +1,9 @@
-main nba Cooper Flagg {"heads":["Filter by how he got there (drag the sliders)","What if he gets more fga?","Matchup vs GS B+","Context: usage, opportunities, DVP","How he plays without teammates","Injury report ESPN · updated with each odds check","Simulate"],"backtest":true,"alerts":true,"injury":true,"withoutTbl":true,"tmNames":true,"tmDrop":true,"graph":true,"odds":true}
-main nba sim 10,000 sims · 13 ms OVER 28.5 48.7% fair +105 UNDER 28.5 51.3% fair -105 Your side: Over 48.7% · sim lean: Under 51.3% ± 1.0% sampling error. 3 65 Mean 29.4 Median 28 Std dev 10.0 10th–90th 18–44 Avg min 36.0 What the model used STAT BLENDED AVG PER MIN OPP DE
+main nba Cooper Flagg {"heads":["Filter by how he got there (drag the sliders)","What if he gets more fga?","Matchup vs GS B+","Context: usage, opportunities, DVP","Simulate"],"backtest":false,"alerts":false,"injury":false,"withoutTbl":false,"tmNames":false,"tmDrop":true,"graph":true,"odds":true}
+main nba sim 10,000 sims · 12 ms OVER 28.5 49.6% fair +102 UNDER 28.5 50.4% fair -102 Your side: Over 49.6% · sim lean: Under 50.4% ± 1.0% sampling error. 6 65 Mean 29.4 Median 28 Std dev 9.9 10th–90th 18–43 Avg min 36.0 What the model used STAT BLENDED AVG PER MIN OPP DEF
 main nba page errors none
-main nfl Kirk Cousins {"heads":["Filter by how he got there (drag the sliders)","What if the matchup or his volume changes?","Matchup vs WAS A+","Usage, target share and red zone","MIN pass vs run rate league avg pass 57%","Pass Yds vs WAS","Target share · MIN","Injury report · MIN Official report · Week 15","Simulate"],"backtest":true,"alerts":true,"injury":true,"withoutTbl":false,"tmNames":false,"tmDrop":true,"graph":true,"odds":true}
-main nfl sim 10,000 sims Over 249.5 · sim lean is Over Over 62% Over 62.2% · Under 37.8% (fair -165 / +165) ±1.0% Median 268 · mean 283.3 · middle 80%: 199–405
+main nfl Kirk Cousins {"heads":["Filter by how he got there (drag the sliders)","What if the matchup or his volume changes?","Matchup vs WAS A+","Usage, target share and red zone","MIN pass vs run rate league avg pass 57%","Pass Yds vs WAS","Target share · MIN","Simulate"],"backtest":false,"alerts":false,"injury":false,"withoutTbl":false,"tmNames":false,"tmDrop":true,"graph":true,"odds":true}
+main nfl sim 10,000 sims Over 249.5 · sim lean is Over Over 64% Over 63.5% · Under 36.4% (fair -174 / +174) ±1.0% Median 270 · mean 283.4 · middle 80%: 199–402
 main nfl page errors none
-main nhl M. Celebrini {"heads":["M. Celebrini C","What if? Change the key stats","Injury report ESPN · updated with each odds check","Key stats","Best supporting stats for this bet","Team rankings"],"backtest":true,"alerts":true,"injury":true,"withoutTbl":false,"tmNames":false,"tmDrop":true,"graph":true,"odds":true}
-main nhl sim (built in) Proj 3.2 · Over 41% || Allows / game 30.8 Projection 3.2 Over 3.5 41% This is the real matchup.
+main nhl M. Celebrini {"heads":["M. Celebrini C","What if? Change the key stats","Key stats","Best supporting stats for this bet","Team rankings"],"backtest":false,"alerts":false,"injury":false,"withoutTbl":false,"tmNames":false,"tmDrop":true,"graph":true,"odds":true}
+main nhl sim (built in) Proj 3.2 · Over 40% || Allows / game 30.8 Projection 3.2 Over 3.5 40% This is the real matchup.
 main nhl page errors none
-trim-detail nba Cooper Flagg {"heads":["Filter by how he got there (drag the sliders)","What if he gets more fga?","Matchup vs GS B+","Context: usage, opportunities, DVP","Simulate"],"backtest":false,"alerts":false,"injury":false,"withoutTbl":false,"tmNames":false,"tmDrop":true,"graph":true,"odds":true}
-trim-detail nba sim 10,000 sims · 12 ms OVER 28.5 49.1% fair +103 UNDER 28.5 50.8% fair -103 Your side: Over 49.1% · sim lean: Under 50.8% ± 1.0% sampling error. 6 65 Mean 29.3 Median 28 Std dev 9.9 10th–90th 18–43 Avg min 35.9 What the model used STAT BLENDED AVG PER MIN OPP DEF
-trim-detail nba page errors none
-trim-detail nfl Kirk Cousins {"heads":["Filter by how he got there (drag the sliders)","What if the matchup or his volume changes?","Matchup vs WAS A+","Usage, target share and red zone","MIN pass vs run rate league avg pass 57%","Pass Yds vs WAS","Target share · MIN","Simulate"],"backtest":false,"alerts":false,"injury":false,"withoutTbl":false,"tmNames":false,"tmDrop":true,"graph":true,"odds":true}
-trim-detail nfl sim 10,000 sims Over 249.5 · sim lean is Over Over 62% Over 62.5% · Under 37.5% (fair -166 / +166) ±1.0% Median 268 · mean 282.4 · middle 80%: 199–400
-trim-detail nfl page errors none
-trim-detail nhl M. Celebrini {"heads":["M. Celebrini C","What if? Change the key stats","Key stats","Best supporting stats for this bet","Team rankings"],"backtest":false,"alerts":false,"injury":false,"withoutTbl":false,"tmNames":false,"tmDrop":true,"graph":true,"odds":true}
-trim-detail nhl sim (built in) Proj 3.2 · Over 41% || Allows / game 30.8 Projection 3.2 Over 3.5 41% This is the real matchup.
-trim-detail nhl page errors none
