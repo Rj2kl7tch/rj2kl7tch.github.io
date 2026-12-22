@@ -1,4 +1,4 @@
-TARGETS=neon.html
-PAGES=home,nfl:nprops,nhl:nhprops,nhl:player,nfl:player,props
+TARGETS=index.html,neon.html
+PAGES=props,player,home,nfl:nprops,nfl:player,nhl:nhprops,nhl:player
 DSF=3
 VIEWPORT=1
