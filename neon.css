@@ -162,3 +162,4 @@ img.pimg{display:none!important}
 #nxtm .tmtop i{font-style:normal;color:#9da1aa;flex:none}
 #nxtm.shut .th{margin-bottom:0}
 #nxtm .tmall{display:block;width:100%;background:none;border:0;color:#39ff88;font:600 13px Inter,sans-serif;padding:11px 4px;text-align:left;cursor:pointer}
+#nxtm .tmtop{flex-wrap:wrap;row-gap:2px}#nxtm .tmsum.on{order:3;flex-basis:100%;text-align:left;white-space:normal}#nxtm .tmtop:has(.tmsum.on) b{flex:1}
