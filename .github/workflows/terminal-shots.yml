@@ -2,7 +2,7 @@ name: Terminal preview shots
 on:
   push:
     branches: [terminal-preview]
-    paths: ['neon.*','mockups/**','terminal.*','mix.*','polish.*','tools/test/*.js','.github/workflows/terminal-shots.yml','shots/run.txt']
+    paths: ['neon.*','upgrades.*','mockups/**','terminal.*','mix.*','polish.*','tools/test/*.js','.github/workflows/terminal-shots.yml','shots/run.txt']
 permissions:
   contents: write
 jobs:
@@ -22,6 +22,7 @@ jobs:
           node tools/test/terminal_shots.js
           if [ -n "$VW2" ]; then VW=$VW2 VH=$VH2 DSF=1 TAG=desk- node tools/test/terminal_shots.js; fi
           if [ -n "$DETAIL" ]; then node tools/test/detail_test.js; fi
+          if [ -n "$UPG" ]; then node tools/test/upgrades_test.js; if [ -n "$UPGVW" ]; then VW=$UPGVW VH=$UPGVH DSF=1 TAG=desk- node tools/test/upgrades_test.js; fi; fi
       - name: Save shots on the branch
         run: |
           git config user.name "rj-bot"; git config user.email "actions@users.noreply.github.com"

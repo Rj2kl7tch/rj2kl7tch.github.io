@@ -1,5 +1,8 @@
 TAG=
 TARGETS=index.html
-PAGES=home,player,props,settings,nfl:player,nhl:player
-DSF=3
+PAGES=home
+DSF=2
 VIEWPORT=1
+UPG=1
+UPGVW=1366
+UPGVH=900

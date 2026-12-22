@@ -1,0 +1,54 @@
+/* RJ2KLTCH upgrades (Dec 22). Same black + green look; adds the props table, matchup labels and more.
+   To switch off: remove the upgrades.css and upgrades.js lines from index.html. */
+
+/* 4) matchup label on cards */
+.rbmu{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.5;border:1px solid}
+.rbmu.g{color:#8dffbb;background:rgba(57,255,136,.12);border-color:rgba(57,255,136,.5)}
+.rbmu.y{color:#ffe28a;background:rgba(255,210,63,.10);border-color:rgba(255,210,63,.45)}
+.rbmu.r{color:#ff9fb1;background:rgba(255,77,109,.12);border-color:rgba(255,77,109,.5)}
+
+/* 1) Cards / Table switch */
+.rbview{display:inline-flex;gap:0;margin:4px 0 10px;border:1px solid #2c2c34;border-radius:10px;overflow:hidden;background:#0b0b0d}
+.rbview button{appearance:none;border:0;background:transparent;color:#b9b9c4;font:inherit;font-size:13px;font-weight:700;padding:7px 16px;min-height:34px;cursor:pointer}
+.rbview button.on{background:#39ff88;color:#000}
+.rbview button:focus-visible{outline:2px solid #39ff88;outline-offset:-2px}
+.rbtbl>article.pc,.rbtbl>#more,.rbhide{display:none!important}
+
+/* the research table */
+.rbtab{margin:0 0 14px}
+.rbtw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #24242b;border-radius:12px;background:#0b0b0d}
+.rbt{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:13px;font-variant-numeric:tabular-nums}
+.rbt caption{caption-side:top;text-align:left;padding:10px 12px 6px;color:#b9b9c4;font-size:12px;font-weight:700}
+.rbt th{position:sticky;top:0;background:#111115;border-bottom:1px solid #2c2c34;padding:0;text-align:center;white-space:nowrap;z-index:1}
+.rbt th button{appearance:none;border:0;background:none;color:#b9b9c4;font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:9px 8px;width:100%;cursor:pointer;min-height:34px}
+.rbt th.on button{color:#39ff88}
+.rbt th.pl button{text-align:left;padding-left:12px}
+.rbt td{padding:7px 6px;border-bottom:1px solid #1c1c22;text-align:center;vertical-align:middle;white-space:nowrap;color:#e8e8ee}
+.rbt tr:last-child td{border-bottom:0}
+.rbt tbody tr{cursor:pointer}
+.rbt tbody tr:hover td,.rbt tbody tr:focus-visible td{background:#15151a}
+.rbt tbody tr:focus-visible{outline:2px solid #39ff88;outline-offset:-2px}
+.rbt .pl{position:sticky;left:0;z-index:2;background:#0b0b0d;text-align:left;padding-left:12px;min-width:132px;max-width:160px;border-right:1px solid #1c1c22}
+.rbt th.pl{background:#111115;z-index:3}
+.rbt td.pl b{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.rbt td small,.rbt td em{display:block;font-size:11px;font-style:normal;color:#9a9aa6;margin-top:1px}
+.rbt td.ln{font-weight:800;color:#fff}
+.rbt td.pj b{font-weight:800}
+.rbt td.pj em.e{color:#39ff88}
+.rbt td.pj em.n{color:#ff7d95}
+.rbt td.hc b{font-weight:800}
+.rbt td.hc.g{background:rgba(57,255,136,.10)}.rbt td.hc.g b{color:#8dffbb}
+.rbt td.hc.y{background:rgba(255,210,63,.08)}.rbt td.hc.y b{color:#ffe28a}
+.rbt td.hc.r{background:rgba(255,77,109,.10)}.rbt td.hc.r b{color:#ff9fb1}
+.rbt td.hc.n b{color:#777}
+.rbt td.mg b{font-weight:800;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid;display:inline-block}
+.rbt td.mg.g b{color:#8dffbb;border-color:rgba(57,255,136,.5);background:rgba(57,255,136,.12)}
+.rbt td.mg.y b{color:#ffe28a;border-color:rgba(255,210,63,.45);background:rgba(255,210,63,.10)}
+.rbt td.mg.r b{color:#ff9fb1;border-color:rgba(255,77,109,.5);background:rgba(255,77,109,.12)}
+.rbt td.mg.n b{color:#777;border-color:#2c2c34}
+.rbt td.od span{display:block;font-size:12px;font-weight:700}
+.rbt td.od .o{color:#e8e8ee}.rbt td.od .u{color:#e8e8ee}
+.rbt td.od i{font-style:normal;color:#39ff88;font-size:10px;font-weight:800}
+.rbt td.od .mu2,.rbt .mu2{color:#8a8a96;font-size:10.5px;font-weight:600}
+.rbnote{color:#9a9aa6;font-size:12px;line-height:1.45;margin:8px 2px 0}
+@media (prefers-reduced-motion:reduce){.rbtw{scroll-behavior:auto}}
