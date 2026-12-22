@@ -1,0 +1,27 @@
+name: Season game logs
+# Builds data/seasonlogs.json (every game this season, NBA and NHL) for the Season boxes on the site.
+# Same free source as the daily build (sportsdataverse releases). No keys. The page's own last-20/30 logs,
+# which projections, grades and sims use, are not touched.
+on:
+  schedule:
+    - cron: '40 13 * * *'   # after the 8:13 AM Eastern data refresh
+    - cron: '40 5 * * *'    # after the late games
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: season-logs, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pandas >/dev/null
+      - run: python3 tools/season_logs.py
+      - name: Commit
+        run: |
+          git config user.name "season-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/seasonlogs.json
+          git commit -m "Season logs $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

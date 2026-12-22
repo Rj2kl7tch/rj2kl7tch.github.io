@@ -45,6 +45,10 @@ const VW=+(process.env.VW||390),VH=+(process.env.VH||844),TAG=process.env.TAG||'
    await ctx.close()}
   const nz=x=>x.replace(/(Good|Average|Tough) matchup vs [A-Z]+/g,'').replace(/\b(DK|Fanatics|FD|MGM|Kalshi|One book) only/g,'').replace(/\s+/g,' ').trim();const same=base.d.length===up.d.length&&base.d.every((x,i)=>nz(x)===nz(up.d[i]));
   L(sp,'cards compared',base.d.length,'same numbers:',same);if(!same){let k=0;for(let i=0;i<base.d.length&&k<3;i++){if(nz(base.d[i])!==nz(up.d[i])){k++;L(' base',JSON.stringify(base.d[i]));L(' up  ',JSON.stringify(up.d[i]))}}}}
+ // 4) season boxes
+ {const ctx=await ctxOf();const p=await ctx.newPage();p.on('pageerror',e=>errs.push('season: '+e.message));for(const [sp,pg,id] of [['nba','props','plist'],['nhl','nhprops','nhlist']]){await p.goto('about:blank');await go(p,'index.html',sp,pg);await p.waitForTimeout(1500);
+  L(sp,'season tiles',JSON.stringify(await p.evaluate(id=>[...document.querySelectorAll('#'+id+' article.pc')].slice(0,5).map(c=>{const t=c.querySelectorAll('.mxt>div');return c.querySelector('.nm').textContent+' szn '+(t[1]?t[1].innerText.replace(/\s+/g,' ')+' ('+(t[1].title||'page logs')+')':'?')+' L20 '+(t[5]?t[5].innerText.replace(/\s+/g,' '):'')}),id)))}
+  await ctx.close()}
  // 3) player page breakdown
  {const ctx=await ctxOf();const p=await ctx.newPage();p.on('pageerror',e=>errs.push('player: '+e.message));
   for(const sp of ['nba','nfl','nhl']){await p.goto('about:blank');await go(p,'index.html',sp,'player');await p.waitForTimeout(1500);

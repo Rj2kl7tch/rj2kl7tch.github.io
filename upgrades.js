@@ -82,7 +82,7 @@
     var lab=mkLabel(sp,box);if(!lab)return;var mk=mkKey(sp,lab);var rows=[],wait=false;
     box.querySelectorAll('article.pc[data-id]').forEach(function(c){var r=readRow(sp,c,mk);if(r==='wait')wait=true;else if(r)rows.push(r)});
     if(wait)return;
-    var sig=sp+'|'+lab.l+'|'+JSON.stringify(SORT[sp]||{})+'|'+rows.map(function(r){return r.id+r.line+(r.pr||'')+(r.l10&&r.l10.t)+(r.bf?r.bf.o+'/'+r.bf.u:'')}).join(',');
+    var sig=sp+'|'+lab.l+'|'+JSON.stringify(SORT[sp]||{})+'|'+rows.map(function(r){return r.id+r.line+(r.pr||'')+(r.l10&&r.l10.t)+(r.sz&&r.sz.t)+(r.bf?r.bf.o+'/'+r.bf.u:'')}).join(',');
     if(!tw){tw=document.createElement('div');tw.className='rbtab';tw.dataset.sp=sp;box.before(tw);
       tw.addEventListener('click',function(e){var th=e.target.closest('th[data-c]');if(th){var k=th.dataset.c,s=SORT[sp]||{};SORT[sp]=s.k===k?{k:k,d:-s.d}:{k:k,d:k==='pl'?-1:1};delete box.dataset.rbsig;tables();return}
         var tr=e.target.closest('tr[data-id]');if(tr)openRow(sp,tr.dataset.id)});
@@ -120,21 +120,22 @@
       var N=window.NHLH,T2=N.HD.teams[opp],m2=N.M[k];if(!T2||!m2)return null;var r2=T2.rk[m2.al];return r2==null?null:N.grade(r2)}catch(e){return null}}
   function bdRow(lab,a,line,c){if(!a.length)return'<tr class="'+(c||'')+'"><th>'+lab+'</th><td>0</td><td>–</td><td class="n">–</td></tr>';var h=a.filter(function(x){return x>line}).length,p=Math.round(h/a.length*100);
     return'<tr class="'+(c||'')+'"><th>'+lab+'</th><td>'+a.length+'</td><td>'+(Math.round(avg(a)*10)/10).toFixed(1)+'</td><td class="'+(p>=60?'g':p>=40?'y':'r')+'"><b>'+p+'%</b> <small>'+h+'/'+a.length+'</small></td></tr>'}
+  var TRC={};function teamRanks(pos){if(TRC[pos])return TRC[pos];var o={};try{window.NBAD.players.forEach(function(Q){Q.logs.forEach(function(l){if(!Array.isArray(l[16]))return;var t=o[l[9]]=o[l[9]]||{};if(!t.rk)t.rk=l[16];if(Q.pos===pos&&!t.pr&&Array.isArray(l[17]))t.pr=l[17]})})}catch(e){}return TRC[pos]=o}
   function breakdown(){var big=document.getElementById('nxbig'),old=document.getElementById('rbbd');if(!big||!big.offsetParent){if(old)old.remove();return}
     var s=sportNow(),id=(big.dataset.id||'').split('|');if(id.length<3){if(old)old.remove();return}var team=id[1],name=id.slice(2).join('|');
     var P=(plist(s)||[]).find(function(p){return p.n===name&&p.t===team});if(!P||!P.logs)return;
     var tb=big.querySelector('.nt button.on'),lb=big.querySelector('.ns b'),h3=big.querySelector('.nh h3');if(!tb||!lb)return;var k=tb.dataset.k,line=parseFloat(lb.textContent);if(isNaN(line))return;
     var sig=s+'|'+team+'|'+name+'|'+k+'|'+line;if(old&&old.dataset.sig===sig&&old.previousElementSibling===big)return;
-    var R=logRows(s,P,k);var vs=function(f){return R.filter(f).map(function(x){return x.v})};
+    var FL=fullLogs(s,P),R=FL&&FL.length>P.logs.length?logRows(s,{logs:FL,t:P.t,n:P.n,pos:P.pos},k):logRows(s,P,k);var vs=function(f){return R.filter(f).map(function(x){return x.v})};
     var G={},GR=function(x){return G[x.opp]};
-    if(s==='nba'){var IX=['pts','reb','ast','tpm','stl','blk','tov'],LG={};P.logs.forEach(function(l){LG[l[11]+'|'+l[9]]=l});
+    if(s==='nba'){var IX=['pts','reb','ast','tpm','stl','blk','tov'],LG={},TR=teamRanks(P.pos);(FL||P.logs).forEach(function(l){LG[l[11]+'|'+l[9]]=l});
       var gk={};R.forEach(function(x){var l=LG[x.d+'|'+x.opp],pa=NBP[k];var b=null;
-        if(l&&Array.isArray(l[16])&&pa){var v=pa.map(function(q){var i=IX.indexOf(q),a=l[16][i],c=Array.isArray(l[17])?l[17][i]:null;return .6*a+.4*(c!=null?c:a)});if(!v.some(function(z){return z==null||isNaN(z)}))b=bucket(window.NBAH.grade(avg(v)))}
+        var r16=l&&Array.isArray(l[16])?l[16]:(TR[x.opp]&&TR[x.opp].rk),r17=l&&Array.isArray(l[17])?l[17]:(TR[x.opp]&&TR[x.opp].pr);if(r16&&pa){var v=pa.map(function(q){var i=IX.indexOf(q),a=r16[i],c=Array.isArray(r17)?r17[i]:null;return .6*a+.4*(c!=null?c:a)});if(!v.some(function(z){return z==null||isNaN(z)}))b=bucket(window.NBAH.grade(avg(v)))}
         if(!b)b=bucket(oppGrade(s,P,k,x.opp));gk[x.d+'|'+x.opp]=b});GR=function(x){return gk[x.d+'|'+x.opp]}}
     else R.forEach(function(x){if(!(x.opp in G))G[x.opp]=bucket(oppGrade(s,P,k,x.opp))});
     var rows=bdRow('All games',vs(function(){return true}),line)+bdRow('Home',vs(function(x){return x.home}),line)+bdRow('Away',vs(function(x){return!x.home}),line)+
       bdRow('vs good matchups',vs(function(x){return GR(x)==='g'}),line,'rbmg g')+bdRow('vs average matchups',vs(function(x){return GR(x)==='y'}),line,'rbmg y')+bdRow('vs tough matchups',vs(function(x){return GR(x)==='r'}),line,'rbmg r');
-    if(s==='nba'){var MIN={};P.logs.forEach(function(l){MIN[l[11]+'|'+l[9]]=+l[0]||0});var mn=function(x){return MIN[x.d+'|'+x.opp]};
+    if(s==='nba'){var MIN={};(FL||P.logs).forEach(function(l){MIN[l[11]+'|'+l[9]]=+l[0]||0});var mn=function(x){return MIN[x.d+'|'+x.opp]};
       rows+=bdRow('Played 30+ min',vs(function(x){var m=mn(x);return m!=null&&m>=30}),line)+bdRow('Played under 30 min',vs(function(x){var m=mn(x);return m!=null&&m<30}),line)}
     var tonight='';try{var pp=document.querySelector('#profout .pfh p'),om=pp&&pp.textContent.match(/(vs|@)\s+([A-Z]{2,4})/);if(om){var tg=bucket(oppGrade(s,P,k,om[2]));if(tg)tonight=' Tonight vs '+om[2]+' is '+(tg==='y'?'an':'a')+' <b class="rbmu '+tg+'">'+BW[tg].toLowerCase()+'</b>.'}}catch(e){}
     var el=old||document.createElement('section');el.id='rbbd';el.dataset.sig=sig;
@@ -142,7 +143,40 @@
       (function(){try{var st=window.XT&&window.XT.plStrip?window.XT.plStrip(s,P.n,k,line):'';return st?'<div class="rbbdbk"><b>Books</b>'+st+'</div>':''}catch(e){return''}})()+'<p class="rbnote">Every game in the site\u2019s logs for this season ('+R.length+'). Matchup groups use each opponent\u2019s defense grade for this stat today.'+tonight+'</p>';
     if(!old||old.previousElementSibling!==big)big.after(el)}
 
-  function run(){try{mlabels()}catch(e){}try{books()}catch(e){}try{tables()}catch(e){}try{breakdown()}catch(e){}}
+  /* ---------- Season boxes count the whole season (RJ, Dec 22: "fix it") ----------
+     The page keeps the last 20 NBA / 30 NHL games per player for projections, grades and sims (unchanged).
+     data/seasonlogs.json (built by a GitHub Action from the same source) holds every game; we use the games
+     older than the page's own logs, plus the page's logs, and only when the two agree game for game. */
+  var SL=null,mmd2=function(d){var a=String(d).split('-');return(+a[0]<8?12+ +a[0]:+a[0])*100+ +a[1]};
+  try{fetch('data/seasonlogs.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.nba){SL=d;document.querySelectorAll('[data-rbs]').forEach(function(x){x.removeAttribute('data-rbs')});var o=document.getElementById('rbbd');if(o)o.dataset.sig='';run()}}).catch(function(){})}catch(e){}
+  var SLC={};
+  function fullLogs(sp,P){if(!SL||!SL[sp]||!P||!P.logs||!P.logs.length)return null;var ck=sp+'|'+P.t+'|'+P.n+'|'+P.logs.length;if(ck in SLC)return SLC[ck];
+    var L=SL[sp][P.t+'|'+P.n],di=sp==='nba'?11:0,oi=sp==='nba'?9:1,res=null;
+    if(L&&L.length){var first=mmd2(P.logs[0][di]),last=mmd2(P.logs[P.logs.length-1][di]);
+      var mid=L.filter(function(l){var x=mmd2(l[di]);return x>=first&&x<=last});
+      var same=mid.length===P.logs.length&&mid.every(function(l,i){return l[di]===P.logs[i][di]&&l[oi]===P.logs[i][oi]});
+      if(same){var older=L.filter(function(l){return mmd2(l[di])<first});res=older.concat(P.logs)}}
+    SLC[ck]=res;return res}
+  function vals(sp,P,k,logs){try{if(sp==='nba')return window.NBAH.logsOf({logs:logs},k,logs.length).map(function(x){return x.v});
+    var M=(sp==='nfl'?window.NFLH:window.NHLH).M[k];return logs.map(function(l){return+M.g(l)}).filter(function(x){return!isNaN(x)})}catch(e){return null}}
+  var over=function(v,line){return window.hitS?window.hitS(v,line):v>line},pc=function(p){return p==null?'n':p>=60?'g':p>=40?'y':'r'};
+  function seasonTiles(){[['nba','plist'],['nhl','nhlist']].forEach(function(z){var sp=z[0],box=document.getElementById(z[1]);if(!SL||!box||!box.offsetParent)return;
+    var lab=mkLabel(sp,box);if(!lab)return;var mk=mkKey(sp,lab);if(!mk)return;
+    box.querySelectorAll('article.pc[data-id]').forEach(function(c){var t=c.querySelectorAll('.mxt>div');if(t.length<6)return;var sp1=c.querySelector('.lnbox span');if(!sp1)return;
+      var line=parseFloat(sp1.textContent);if(isNaN(line))return;var key=mk+'|'+line+'|'+(window.SIDE||'');if(t[1].dataset.rbs===key)return;
+      var P=(plist(sp)||[]).find(function(p){return p.t+'|'+p.n===c.dataset.id});var F=fullLogs(sp,P);t[1].dataset.rbs=key;
+      if(!F||F.length<=P.logs.length)return;var v=vals(sp,P,mk,F);if(!v||!v.length)return;
+      var h=v.filter(function(x){return over(x,line)}).length,p=Math.round(h/v.length*100);
+      t[1].className=pc(p)+(t[1].classList.contains('sel')?' sel':'');t[1].innerHTML='<b>'+h+'/'+v.length+'</b><em>'+p+'%</em>';t[1].title='Every game this season ('+v.length+')'})})}
+  /* player page: the Szn box under the big chart */
+  function seasonBig(){var big=document.getElementById('nxbig');if(!SL||!big||!big.offsetParent)return;var s=sportNow();if(s==='nfl')return;
+    var id=(big.dataset.id||'').split('|');var P=(plist(s)||[]).find(function(p){return p.t===id[1]&&p.n===id.slice(2).join('|')});var F=fullLogs(s,P);if(!F||F.length<=P.logs.length)return;
+    var tb=big.querySelector('.nt button.on'),lb=big.querySelector('.ns b');if(!tb||!lb)return;var k=tb.dataset.k,line=parseFloat(lb.textContent);
+    var cell=big.querySelectorAll('.nr>div')[3];if(!cell)return;var key=k+'|'+line;if(cell.dataset.rbs===key)return;cell.dataset.rbs=key;
+    var v=vals(s,P,k,F);if(!v||!v.length)return;var h=v.filter(function(x){return x>line}).length,p=Math.round(h/v.length*100);
+    var sp=cell.querySelector('span'),em=cell.querySelector('em');if(sp){sp.className=pc(p);sp.textContent='HR '+p+'%'}if(em)em.textContent='Avg '+(Math.round(avg(v)*10)/10).toFixed(1);cell.title='Every game this season ('+v.length+')'}
+
+  function run(){try{mlabels()}catch(e){}try{books()}catch(e){}try{tables()}catch(e){}try{breakdown()}catch(e){}try{seasonTiles()}catch(e){}try{seasonBig()}catch(e){}}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
