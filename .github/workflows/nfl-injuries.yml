@@ -1,0 +1,24 @@
+name: NFL injury report
+# data/nflinj.json from ESPN's public NFL injury report (no key), for the teammate list on NFL player pages.
+on:
+  schedule:
+    - cron: '25 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/nfl_inj.py','.github/workflows/nfl-injuries.yml']
+permissions:
+  contents: write
+concurrency: { group: nfl-injuries, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/nfl_inj.py
+      - name: Commit
+        run: |
+          git config user.name "injury-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/nflinj.json 2>/dev/null || exit 0
+          git commit -m "NFL injuries $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

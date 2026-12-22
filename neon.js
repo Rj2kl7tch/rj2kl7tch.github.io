@@ -111,6 +111,10 @@
     var f=function(L,opp,io,ih){var r=orig(L,opp,io,ih);try{var o=findLogsOwner(L);if(o){X._nxcur=o;var tm=X.tm;
       if(tm&&tm.sp===o.sp&&tm.pid===o.P.t+'|'+o.P.n){var T=mates(o.sp,o.P).find(function(x){return x.n===tm.n});if(T){var st=tmState(o.sp,o.P,T);r=r.filter(function(l){return st(l)===tm.w})}}}}catch(e){}return r};
     f.nx=1;X.splitOf=f}
+  /* NFL injury statuses: ESPN's daily report (data/nflinj.json, refreshed every 3 hours); the weekly report stays as the fallback */
+  var NFLI=null,NFLIp=false;
+  function samePl(a,b){var k=function(n){return String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/[^a-z ]/g,' ').trim().split(/\s+/)};var x=k(a),y=k(b);return x.length&&y.length&&x[x.length-1]===y[y.length-1]&&x[0][0]===y[0][0]}
+  function nflInj(){if(NFLI||NFLIp)return NFLI;NFLIp=true;fetch('data/nflinj.json',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.teams){NFLI=d;var e=document.getElementById('nxtm');if(e){e.remove();try{tmUI()}catch(_){}}}}).catch(function(){});return NFLI}
   function tmUI(){var dsp=document.getElementById('dsp');if(!dsp||!dsp.offsetParent){return}var X=window.XT,o=X&&X._nxcur;if(!o)return;
     var pid=o.P.t+'|'+o.P.n,ex=document.getElementById('nxtm');if(ex&&ex.dataset.pid===pid&&ex.previousElementSibling===dsp)return;if(ex)ex.remove();
     var ms=mates(o.sp,o.P);if(!ms.length)return;var tm=X.tm&&X.tm.pid===pid?X.tm:null;
@@ -119,12 +123,13 @@
        with the injury status from the site's own injury feed (ESPN for NBA and NHL, the weekly NFL report). No photos. */
     var q='',open={wo:true,w:false};
     var esc1=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-    var inj=function(T){try{if(o.sp==='nfl'){var s0=X.injStatus?X.injStatus(T.t,T.n):'';return s0?{s:s0,c:/out|reserve/i.test(s0)?'r':/doubt/i.test(s0)?'o':'y'}:null}
-      var r=X.injOf?X.injOf(o.sp,T.t,T.n):null;if(!r)return null;var s1=r[2]||'';if(/out/i.test(s1)&&/remainder of the season|season-ending|rest of the season|out for the season/i.test(r[3]||''))s1='Out for season';
+    var NI=o.sp==='nfl'?nflInj():null;
+    var inj=function(T){try{var r=null;if(o.sp==='nfl'){if(NI&&NI.teams){r=(NI.teams[T.t]||[]).find(function(x){return samePl(x[0],T.n)})||null}else{var s0=X.injStatus?X.injStatus(T.t,T.n):'';return s0?{s:s0,c:/out|reserve/i.test(s0)?'r':/doubt/i.test(s0)?'o':'y'}:null}}
+      else r=X.injOf?X.injOf(o.sp,T.t,T.n):null;if(!r)return null;var s1=r[2]||'';if(/out/i.test(s1)&&/remainder of the season|season-ending|rest of the season|out for the season/i.test(r[3]||''))s1='Out for season';
       if(/day-to-day/i.test(s1))s1='Day-to-day';return{s:s1,c:/out|suspen/i.test(s1)?'r':/doubt/i.test(s1)?'o':'y'}}catch(e){return null}};
     var rank=function(T){var i=inj(T);return i?(i.c==='r'?0:i.c==='o'?1:2):3};
-    var src=function(){try{if(o.sp==='nfl'){var w=JSON.parse(document.getElementById('injdata').textContent).wk;return'NFL injury report'+(w?', week '+w:'')}
-      var ts=X.news&&X.news().ts;if(!ts)return'Injury status from ESPN';var d=new Date(ts);return'Injury status from ESPN, updated '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}catch(e){return'Injury status from ESPN'}};
+    var src=function(){try{if(o.sp==='nfl'&&!(NI&&NI.ts)){var w=JSON.parse(document.getElementById('injdata').textContent).wk;return'NFL injury report'+(w?', week '+w:'')}
+      var ts=o.sp==='nfl'?NI.ts:X.news&&X.news().ts;if(!ts)return'Injury status from ESPN';var d=new Date(ts);return'Injury status from ESPN, updated '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}catch(e){return'Injury status from ESPN'}};
     var draw=function(){var cur=X.tm&&X.tm.pid===pid?X.tm:null,sel=cur?ms.find(function(x){return x.n===cur.n}):null;
       var list=ms.slice().sort(function(a,b){return rank(a)-rank(b)});var ql=q.trim().toLowerCase();if(ql)list=list.filter(function(x){return x.n.toLowerCase().indexOf(ql)>=0});
       var rows=function(w){return list.length?list.map(function(T){var i=inj(T),on=sel&&cur.w===w&&T.n===sel.n,pos=T.pos&&T.pos!=='nan'?T.pos:'';
