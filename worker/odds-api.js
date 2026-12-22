@@ -7,6 +7,8 @@ const KEY = env => env.PROPLINE_API_KEY || env.PROPLINE_API_key || '';
 const SPORTS = { nba: 'basketball_nba', nhl: 'hockey_nhl', nfl: 'football_nfl', mlb: 'baseball_mlb', wnba: 'basketball_wnba', ncaab: 'basketball_ncaab', ncaaf: 'americanfootball_ncaaf' };
 const BOOKS = { draftkings: 'dk', fanduel: 'fd', fanatics: 'fn', betmgm: 'mgm', kalshi: 'kal' };
 // Every book PropLine sends is kept (RJ, Dec 22: show every sportsbook). Daily-fantasy pick'em apps are left out: they are not sportsbook prices.
+// Books asked for by name (keys confirmed from PropLine's own answers). Asking for all books returned far too much data.
+const BOOK_LIST = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'kalshi'];
 const HIDE_BOOKS = new Set(['prizepicks', 'underdog', 'dabble', 'betr', 'sleeper', 'parlayplay', 'chalkboard', 'boom']);
 const code = k => BOOKS[k] || String(k).toLowerCase().replace(/[^a-z0-9_]/g, '');
 const GAME = ['h2h', 'spreads', 'totals'];
@@ -33,7 +35,8 @@ async function pl(env, path, q = {}) {
     const err = new Error('PropLine HTTP ' + r.status + ' ' + body.replace(/apiKey=[^&\s"]+/g, 'apiKey=***'));
     err.status = r.status; err.retryAfter = r.headers.get('Retry-After'); throw err;
   }
-  return { data: await r.json(), usage };
+  const txt = await r.text();
+  return { data: JSON.parse(txt), usage, bytes: txt.length, status: r.status };
 }
 // Refresh gap from the plan's daily limit (X-Daily-Limit): Free 1,000/day about 6 min, Hobby 5,000/day about 65 s, Pro 25,000/day 45 s.
 async function ttlSec() {
@@ -46,8 +49,12 @@ async function marketKeys(env, sport) {
   const k = 'mk-' + sport, c = await cget(k);
   if (c && c.keys && c.keys.length) return c.keys;
   const { data: evs } = await pl(env, `/sports/${SPORTS[sport]}/events`);
-  const list = (Array.isArray(evs) ? evs : (evs.events || evs.data || [])).slice(0, 3);
-  const keys = new Set();
+  // look at up to 6 games that haven't started yet (not just the first 3 listed), and keep keys seen earlier today
+  const now = Date.now();
+  const all = Array.isArray(evs) ? evs : (evs.events || evs.data || []);
+  const list = all.filter(e => !e.commence_time || Date.parse(e.commence_time) > now - 3 * 3600e3).sort((a, b) => Date.parse(a.commence_time || 0) - Date.parse(b.commence_time || 0)).slice(0, 6);
+  const prev = await cget('mk-prev-' + sport);
+  const keys = new Set(prev && prev.keys || []);
   for (const e of list) {
     try {
       const { data } = await pl(env, `/sports/${SPORTS[sport]}/events/${e.id}/markets`);
@@ -56,7 +63,9 @@ async function marketKeys(env, sport) {
     } catch (e) {}
   }
   const out = [...keys].sort();
-  await cput(k, { keys: out, at: new Date().toISOString() }, out.length ? 6 * 3600 : 600);
+  console.log(JSON.stringify({ ev: 'markets', sport, games_checked: list.length, keys: out }));
+  await cput(k, { keys: out, at: new Date().toISOString() }, out.length ? 2 * 3600 : 600);
+  if (out.length) await cput('mk-prev-' + sport, { keys: out }, 24 * 3600);
   return out;
 }
 const num = x => (x == null || x === '' || isNaN(+x) ? null : +x);
@@ -103,7 +112,8 @@ function normalize(sport, events) {
         const u = B._u; delete B._u;
         const pts = Object.keys(B);
         let best = null, bd = 1e9;
-        for (const pt of pts) { const [o, un] = B[pt]; const d = o != null && un != null ? Math.abs(Math.abs(o) - Math.abs(un)) : (o != null ? 500 : 1e6); if (d < bd) { bd = d; best = pt; } }
+        const hasNum = pts.some(pt => pt !== 'y');
+        for (const pt of pts) { if (hasNum && pt === 'y') continue; const [o, un] = B[pt]; const d = o != null && un != null ? Math.abs(Math.abs(o) - Math.abs(un)) : (o != null ? 500 : 1e6); if (d < bd) { bd = d; best = pt; } }
         const alt = {}; for (const pt of pts) if (pt !== best) alt[pt] = B[pt];
         R.bk[bk] = [best === 'y' ? null : +best, B[best][0], B[best][1], u, Object.keys(alt).length ? alt : undefined];
       }
@@ -121,32 +131,55 @@ function sportTtl(base, c) {
   if (!next || next - now > 12 * 3600e3) return Math.max(base, 1800);
   return base;
 }
-async function getOdds(env, sport, force) {
+async function getOdds(env, sport, force, ctx) {
   const k = 'odds-' + sport;
   const c = await cget(k), ttl = sportTtl(await ttlSec(), c);
   const age = c ? (Date.now() - Date.parse(c.fetched_at)) / 1000 : 1e9;
   if (c && age < ttl && !force) return { ...c, age_s: Math.round(age), ttl, stale: false, cached: true };
-  if (inflight.has(k)) return inflight.get(k);
-  const job = (async () => {
-    try {
-      const keys = await marketKeys(env, sport);
-      const { data, usage } = await pl(env, `/sports/${SPORTS[sport]}/odds`, { markets: GAME.concat(keys).join(',') });
-      const events = Array.isArray(data) ? data : (data.events || data.data || []);
-      const g = normalize(sport, events);
-      const out = { ok: true, sport, src: 'PropLine', fetched_at: new Date().toISOString(), books: [...new Set(g.flatMap(G => G.p.flatMap(R => Object.keys(R.bk))))], markets: keys, usage, g };
-      await cput(k, out, 6 * 3600);
-      return { ...out, age_s: 0, ttl, stale: false, cached: false };
-    } catch (e) {
-      if (c) return { ...c, age_s: Math.round(age), ttl, stale: true, error: e.message };
-      return { ok: false, sport, error: e.message, retry_after: e.retryAfter || null };
-    } finally { inflight.delete(k); }
-  })();
-  inflight.set(k, job);
+  let job = inflight.get(k);
+  if (!job) {
+    job = (async () => {
+      const t0 = Date.now();
+      try {
+        const keys = await marketKeys(env, sport);
+        const { data, usage, bytes, status } = await pl(env, `/sports/${SPORTS[sport]}/odds`, { markets: GAME.concat(keys).join(','), bookmakers: BOOK_LIST.join(',') });
+        const events = Array.isArray(data) ? data : (data.events || data.data || []);
+        const g = normalize(sport, events);
+        const out = { ok: true, sport, src: 'PropLine', fetched_at: new Date().toISOString(), books: [...new Set(g.flatMap(G => G.p.flatMap(R => Object.keys(R.bk))))], markets: keys, usage, g };
+        const per = {}, byMk = {}, byGame = {}; let props = 0;
+        for (const G of g) { byGame[(G.a || G.al || '?') + '@' + (G.h || G.hl || '?')] = G.p.length; for (const R of G.p) { props++; byMk[R.m] = (byMk[R.m] || 0) + 1; for (const b of Object.keys(R.bk)) per[b] = (per[b] || 0) + 1; } }
+        console.log(JSON.stringify({ ev: 'odds', sport, status, events: events.length, props, books: per, markets: byMk, games: byGame, bytes, ms: Date.now() - t0 }));
+        await cput(k, out, 6 * 3600);
+        return { ...out, age_s: 0, ttl, stale: false, cached: false };
+      } catch (e) {
+        console.log(JSON.stringify({ ev: 'odds_error', sport, status: e.status || null, error: String(e.message || e).slice(0, 200), ms: Date.now() - t0 }));
+        if (c) return { ...c, age_s: Math.round(age), ttl, stale: true, error: e.message };
+        return { ok: false, sport, error: e.message, retry_after: e.retryAfter || null };
+      } finally { inflight.delete(k); }
+    })();
+    inflight.set(k, job);
+    // keep the refresh going even if the visitor who started it leaves
+    if (ctx && ctx.waitUntil) ctx.waitUntil(job.catch(() => null));
+  }
+  // a visitor never waits on a refresh when there are earlier odds to show
+  if (c) return { ...c, age_s: Math.round(age), ttl, stale: age > ttl * 4, cached: true, refreshing: true };
   return job;
+}
+// One-off check (cron): which books PropLine has for tonight's NBA points props. Logs book keys and counts only, no prices.
+async function probeBooks(env) {
+  const t0 = Date.now();
+  try {
+    const { data, bytes, status } = await pl(env, '/sports/basketball_nba/odds', { markets: 'player_points' });
+    const ev = Array.isArray(data) ? data : (data.events || data.data || []);
+    const per = {};
+    for (const e of ev) for (const b of e.bookmakers || []) { let n = 0; for (const m of b.markets || []) n += (m.outcomes || []).length; per[b.key] = (per[b.key] || 0) + n; }
+    console.log(JSON.stringify({ ev: 'probe_books', status, events: ev.length, bytes, ms: Date.now() - t0, books: per }));
+  } catch (e) { console.log(JSON.stringify({ ev: 'probe_books_error', status: e.status || null, error: String(e.message || e).slice(0, 200) })); }
 }
 const json = (v, status = 200, extra = {}) => new Response(JSON.stringify(v), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store', ...extra } });
 export default {
-  async fetch(req, env) {
+  async scheduled(event, env, ctx) { ctx.waitUntil(probeBooks(env)); },
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname;
     const onSite = /(^|\.)rjbetzhq\.com$/.test(url.hostname);
     // Public test address (workers.dev): only the status summary, never odds.
@@ -157,7 +190,7 @@ export default {
       const out = { ok: true, usage: await cget('usage'), ttl: await ttlSec(), sports: {} };
       for (const s of (url.searchParams.get('sports') || 'nba,nhl,nfl').split(',')) {
         if (!SPORTS[s]) continue;
-        const d = await getOdds(env, s, onSite && url.searchParams.get('force') === '1');
+        const d = await getOdds(env, s, onSite && url.searchParams.get('force') === '1', ctx);
         const per = {}; const mk = {};
         for (const G of d.g || []) { for (const R of G.p) { mk[R.m] = (mk[R.m] || 0) + 1; for (const b of Object.keys(R.bk)) per[b] = (per[b] || 0) + 1; } }
         out.sports[s] = { ok: d.ok, error: d.error, stale: d.stale, age_s: d.age_s, fetched_at: d.fetched_at, games: (d.g || []).length, live: (d.g || []).filter(x => x.live).length,
@@ -181,7 +214,7 @@ export default {
       return json(out);
     }
     if (!SPORTS[sport]) return json({ ok: false, error: 'unknown sport' }, 400);
-    if (p === '/api/odds') return json(await getOdds(env, sport, false));
+    if (p === '/api/odds') return json(await getOdds(env, sport, false, ctx));
     if (p === '/api/history') {
       const ev = url.searchParams.get('event'), mk = url.searchParams.get('market') || 'player_points', who = (url.searchParams.get('player') || '').toLowerCase();
       if (!ev || !/^[\w-]+$/.test(ev)) return json({ ok: false, error: 'event needed' }, 400);
