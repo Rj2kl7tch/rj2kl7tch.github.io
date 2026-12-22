@@ -1,0 +1,30 @@
+nba start {"cards":30,"visible":30,"labels":{"g":15,"y":14,"r":1},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nba Good {"cards":35,"visible":15,"labels":{"g":15},"table":null,"bar":"Matchup All Good Neutral Tough 15 of 35","on":"g"}
+nba Neutral {"cards":35,"visible":14,"labels":{"y":14},"table":null,"bar":"Matchup All Good Neutral Tough 14 of 35","on":"y"}
+nba Tough {"cards":35,"visible":6,"labels":{"r":6},"table":null,"bar":"Matchup All Good Neutral Tough 6 of 35","on":"r"}
+nba Good after stat tab {"cards":32,"visible":15,"labels":{"g":15},"table":null,"bar":"Matchup All Good Neutral Tough 15 of 32","on":"g"}
+nba Good after odds redraw {"cards":32,"visible":15,"labels":{"g":15},"table":null,"bar":"Matchup All Good Neutral Tough 15 of 32","on":"g"}
+nba Good in Table {"cards":32,"visible":0,"labels":{},"table":{"g":15},"bar":"Matchup All Good Neutral Tough 15 of 32","on":"g"}
+nba Good after reload {"cards":30,"visible":30,"labels":{"g":15,"y":14,"r":1},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nba All again {"cards":30,"visible":30,"labels":{"g":15,"y":14,"r":1},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nba page errors none
+nfl start {"cards":13,"visible":13,"labels":{"g":6,"y":2,"r":5},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nfl Good {"cards":13,"visible":6,"labels":{"g":6},"table":null,"bar":"Matchup All Good Neutral Tough 6 of 13","on":"g"}
+nfl Neutral {"cards":13,"visible":2,"labels":{"y":2},"table":null,"bar":"Matchup All Good Neutral Tough 2 of 13","on":"y"}
+nfl Tough {"cards":13,"visible":5,"labels":{"r":5},"table":null,"bar":"Matchup All Good Neutral Tough 5 of 13","on":"r"}
+nfl Good after stat tab {"cards":2,"visible":2,"labels":{"g":2},"table":null,"bar":"Matchup All Good Neutral Tough 2 of 2","on":"g"}
+nfl Good after odds redraw {"cards":2,"visible":2,"labels":{"g":2},"table":null,"bar":"Matchup All Good Neutral Tough 2 of 2","on":"g"}
+nfl Good in Table {"cards":2,"visible":0,"labels":{},"table":{"g":2},"bar":"Matchup All Good Neutral Tough 2 of 2","on":"g"}
+nfl Good after reload {"cards":13,"visible":13,"labels":{"g":6,"y":2,"r":5},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nfl All again {"cards":13,"visible":13,"labels":{"g":6,"y":2,"r":5},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nfl page errors none
+nhl start {"cards":30,"visible":30,"labels":{"g":30},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nhl Good {"cards":149,"visible":86,"labels":{"g":86},"table":null,"bar":"Matchup All Good Neutral Tough 86 of 149","on":"g"}
+nhl Neutral {"cards":149,"visible":15,"labels":{"y":15},"table":null,"bar":"Matchup All Good Neutral Tough 15 of 149","on":"y"}
+nhl Tough {"cards":149,"visible":48,"labels":{"r":48},"table":null,"bar":"Matchup All Good Neutral Tough 48 of 149","on":"r"}
+nhl Good after stat tab {"cards":139,"visible":59,"labels":{"g":59},"table":null,"bar":"Matchup All Good Neutral Tough 59 of 139","on":"g"}
+nhl Good after odds redraw {"cards":139,"visible":59,"labels":{"g":59},"table":null,"bar":"Matchup All Good Neutral Tough 59 of 139","on":"g"}
+nhl Good in Table {"cards":139,"visible":0,"labels":{},"table":{"g":59},"bar":"Matchup All Good Neutral Tough 59 of 139","on":"g"}
+nhl Good after reload {"cards":30,"visible":30,"labels":{"g":30},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nhl All again {"cards":30,"visible":30,"labels":{"g":30},"table":null,"bar":"Matchup All Good Neutral Tough","on":"all"}
+nhl page errors none
