@@ -1,2 +1,2 @@
-TARGETS=mix.html
-PAGES=props,player,home
+TARGETS=index.html
+PAGES=props,player,home,game,parlay,nfl:props,nfl:nhome,nhl:props,nhl:nhhome

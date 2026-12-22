@@ -16,11 +16,14 @@ const TARGETS=(process.env.TARGETS||'index.html').split(',');
     const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':f.endsWith('.css')?'text/css':f.endsWith('.png')?'image/png':'text/html';
     return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)});});
   for(const pg of PAGES){
-   await p.goto('https://rjbetzhq.com/'+tgt+'#'+pg);await p.waitForTimeout(pg===PAGES[0]?4500:2500);
+   const [spx,pgx]=pg.includes(':')?pg.split(':'):[null,pg];
+   await p.goto('https://rjbetzhq.com/'+tgt+'#'+pgx);await p.waitForTimeout(pg===PAGES[0]?4500:2500);
+   if(spx){await p.evaluate(s=>{const e=document.getElementById('sportsel');if(e&&e.value!==s){e.value=s;e.dispatchEvent(new Event('change'))}},spx);await p.waitForTimeout(2000);
+     await p.evaluate(h=>{location.hash=h},pgx);await p.waitForTimeout(1500)}
    await p.evaluate(()=>window.scrollTo(0,0));await p.waitForTimeout(300);
    const h=Math.min(2400,await p.evaluate(()=>document.documentElement.scrollHeight));
-   await p.screenshot({path:`${OUT}/${tag}-${pg}.png`,fullPage:true,clip:{x:0,y:0,width:390,height:h}});
-   console.log(tag,pg,'ok h='+h);
+   await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`,fullPage:true,clip:{x:0,y:0,width:390,height:h}});
+   const vis=await p.evaluate(()=>{const m=[...document.querySelectorAll('main.page')].find(x=>!x.hidden);return m?m.id+' chars='+m.innerText.length:'none'});console.log(tag,pg,'ok h='+h,vis);
   }
   if(process.env.MORE){await p.goto('https://rjbetzhq.com/'+tgt+'#home');await p.waitForTimeout(2500);
    const btn=await p.$('#rjbar button:last-child');if(btn){await btn.click();await p.waitForTimeout(800);await p.screenshot({path:`${OUT}/${tag}-more.png`})}}

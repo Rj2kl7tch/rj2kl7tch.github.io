@@ -47,10 +47,10 @@
   function chartUp(){var a=document.querySelector('#profout .pavg'),c=document.getElementById('pfch');if(!a||!c)return;
     var h=document.getElementById('mxbars');if(!h||h.previousElementSibling!==a){if(h)h.remove();h=document.createElement('div');h.id='mxbars';a.after(h)}
     var bars=c.querySelector('.lbars');if(bars){var sec=bars.closest('.chc');h.innerHTML='';h.appendChild(sec)}}
-  var TC={ATL:['#e03a3e','#fdb927'],BOS:['#007a33','#ba9653'],BKN:['#111111','#ffffff'],CHA:['#00788c','#1d1160'],CHI:['#ce1141','#000000'],CLE:['#860038','#fdbb30'],DAL:['#00538c','#b8c4ca'],DEN:['#0e2240','#fec524'],
+  var TC={ATL:['#e03a3e','#fdb927'],BOS:['#007a33','#ba9653'],BKN:['#3a3f47','#ffffff'],CHA:['#00788c','#1d1160'],CHI:['#ce1141','#000000'],CLE:['#860038','#fdbb30'],DAL:['#00538c','#b8c4ca'],DEN:['#0e2240','#fec524'],
     DET:['#c8102e','#1d42ba'],GSW:['#1d428a','#ffc72c'],GS:['#1d428a','#ffc72c'],HOU:['#ce1141','#c4ced4'],IND:['#002d62','#fdbb30'],LAC:['#c8102e','#1d428a'],LAL:['#552583','#fdb927'],MEM:['#5d76a9','#12173f'],MIA:['#98002e','#f9a01b'],
     MIL:['#00471b','#eee1c6'],MIN:['#0c2340','#78be20'],NO:['#0c2340','#c8aa76'],NOP:['#0c2340','#c8aa76'],NY:['#006bb6','#f58426'],NYK:['#006bb6','#f58426'],OKC:['#007ac1','#ef3b24'],ORL:['#0077c0','#c4ced4'],PHI:['#006bb6','#ed174c'],
-    PHX:['#1d1160','#e56020'],POR:['#e03a3e','#000000'],SAC:['#5a2d81','#63727a'],SA:['#2b2f33','#c4ced4'],SAS:['#2b2f33','#c4ced4'],TOR:['#ce1141','#000000'],UTAH:['#002b5c','#f9a01b'],UTA:['#002b5c','#f9a01b'],WSH:['#002b5c','#e31837'],WAS:['#002b5c','#e31837']};
+    PHX:['#1d1160','#e56020'],POR:['#e03a3e','#000000'],SAC:['#5a2d81','#63727a'],SA:['#4a5058','#c4ced4'],SAS:['#4a5058','#c4ced4'],TOR:['#ce1141','#000000'],UTAH:['#002b5c','#f9a01b'],UTA:['#002b5c','#f9a01b'],WSH:['#002b5c','#e31837'],WAS:['#002b5c','#e31837']};
   function teamOf(el){var c=el.closest('[data-id]');if(c&&c.dataset.id.indexOf('|')>0)return c.dataset.id.split('|')[0];
     var r=el.closest('[data-pid]');if(r&&r.dataset.pid.indexOf('|')>0)return r.dataset.pid.split('|')[0];
     if(el.classList.contains('pfav')){var p=document.querySelector('.pfh p');if(p)return p.textContent.split('·')[0].trim()}return null}
@@ -59,7 +59,7 @@
       if(el.querySelector('img')||/url\(/.test(el.getAttribute('style')||''))return;
       var t=teamOf(el);if(!t||t.length>4)return;if(el.dataset.mxb===t&&el.textContent===t)return;
       var cols=(el.getAttribute('style')||'').match(/#[0-9a-f]{3,6}\b/gi)||[];var sp=(el.dataset.pk||'').split('|')[0],tc=sp==='nba'?TC[t]:null;var c1=el.dataset.mxc1||(tc?tc[0]:null)||cols[0]||'#2a2f38',c2=el.dataset.mxc2||(tc?tc[1]:null)||cols[1]||'#ffffff';
-      el.dataset.mxc1=c1;el.dataset.mxc2=c2;el.dataset.mxb=t;el.classList.add('mxbadge');
+      var hx=c1.replace('#','');if(hx.length===3)hx=hx.split('').map(function(x){return x+x}).join('');var lum=(parseInt(hx.substr(0,2),16)*.3+parseInt(hx.substr(2,2),16)*.59+parseInt(hx.substr(4,2),16)*.11)||0;if(lum<20)c1='#3a3f47';el.dataset.mxc1=c1;el.dataset.mxc2=c2;el.dataset.mxb=t;el.classList.add('mxbadge');
       el.style.background=c1;el.style.boxShadow='inset 0 -3px 0 '+c2;el.textContent=t})
   }
   function tidy(){var pc=document.getElementById('pcount');if(pc&&/\(edit/.test(pc.textContent)){var n=pc.textContent.match(/^\d+/);pc.textContent=(n?n[0]+' players':'')+' with a posted line'}}
