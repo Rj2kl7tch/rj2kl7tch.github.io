@@ -1,3 +1,2 @@
-TARGETS=index.html
-PAGES=home,alerts,dvp,corr,builder,moves,evcalc,cards,nfl:nhome,nhl:nhhome,start
-MORE=1
+TARGETS=index.html,polish.html
+PAGES=props,player,home,game,parlay,nfl:nprops,nhl:nhprops,nfl:game

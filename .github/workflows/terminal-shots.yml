@@ -2,7 +2,7 @@ name: Terminal preview shots
 on:
   push:
     branches: [terminal-preview]
-    paths: ['terminal.*','mix.*','tools/test/terminal_shots.js','.github/workflows/terminal-shots.yml','shots/run.txt']
+    paths: ['terminal.*','mix.*','polish.*','tools/test/terminal_shots.js','.github/workflows/terminal-shots.yml','shots/run.txt']
 permissions:
   contents: write
 jobs:

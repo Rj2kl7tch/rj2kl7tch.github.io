@@ -1,0 +1,79 @@
+/* =====================================================================
+   RJ2KLTCH pro board: polish layer (loaded after mix.css)
+   Press feedback, steady small labels, readable contrast, flatter boxes,
+   fewer stacked control rows. Motion stays short and turns off for
+   people who ask their phone for less motion.
+   ===================================================================== */
+:root,:root[data-theme]{
+  --mx-t3:#959ca5!important;--muted:#959ca5!important;--nd-t3:#959ca5!important;
+  --mx-btn:#2563eb;--ease-out:cubic-bezier(.23,1,.32,1);
+}
+/* browser surfaces in the site's colors */
+::selection{background:rgba(76,141,255,.35)!important;color:#fff!important}
+html{scrollbar-color:#343943 transparent;accent-color:var(--mx-acc);-webkit-tap-highlight-color:transparent}
+input,textarea{caret-color:var(--mx-acc)}
+
+/* buttons: white text on a darker blue (5.2 to 1) */
+.btn,.cta,.aifab,.gsplay{background:var(--mx-btn)!important}
+
+/* ---------- press feedback ---------- */
+button,.btn,.seg,.snb,.mk,.lk,.fchip,.sbchip,.prsh,.pfadd,.gcb,.pc .ph,.rjm-i,.almore,summary{
+  transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease,border-color 160ms ease!important}
+button:active,.btn:active,.seg:active,.lk:active,.fchip:active,.sbchip:active,.prsh:active,.gcb:active,.rjm-i:active,.almore:active{transform:scale(.97)}
+.snb:active,.mk:active,.rjbar button:active,.rjchips button:active{transform:scale(.96)}
+.pc .ph:active{transform:none}
+@media (hover:hover) and (pointer:fine){
+  .snb:hover,.mk:hover{color:var(--fg)!important}
+  .btn.alt:hover,.lk:hover,.seg:hover,.gcb:hover,.prsh:hover{border-color:var(--mx-t3)!important;color:var(--fg)!important}
+  .btn:not(.alt):hover{background:#1d4ed8!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-property:color,background-color,border-color,opacity!important}
+  *:active{transform:none!important}
+}
+
+/* ---------- small labels: one size, one weight, one spacing ---------- */
+.mxl span,.prgrid span,.pavg span,.pavg .ph b,th,.bkx .bkl,.dkl,.mxa>div small,.dash .hstats span,.dhero .hstats span,.chc .chh b,.gst span{
+  font-size:10px!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--mx-t3)!important}
+.prgrid span,.pavg span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.mxt>div em{color:#fff!important;opacity:.92}
+.mxt>.n,.mxt>.n em{color:var(--mx-t3)!important}
+.rjbar button,.rjbar button span{letter-spacing:.01em!important}
+.lead,.sub,.note,.mu,.pc .mu{color:var(--mx-t3)!important}
+
+/* ---------- headings: more room above than below ---------- */
+.page>h1,#phead h1,.pxrow h1{margin:14px 0 4px!important}
+h2,.page>h3,.pfh3,.gsec h3{margin:24px 0 8px!important}
+.page>h3{font:600 14px/20px 'Inter',sans-serif!important}
+
+/* ---------- props headers: title and bet-type toggle share a row ---------- */
+.pxrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pxrow h1{margin:14px 0 6px!important;flex:1 1 auto;min-width:0}
+.pxrow .gptog{display:inline-flex!important;flex:none;margin:0!important;padding:2px!important;gap:0!important;background:var(--card)!important;border:1px solid var(--mx-b)!important;border-radius:7px!important}
+.pxrow .gptog .seg{border:0!important;padding:4px 9px!important;font-size:11.5px!important;border-radius:5px!important;white-space:nowrap}
+.pxrow .gptog .seg.on{background:var(--card2)!important;box-shadow:inset 0 0 0 1px var(--mx-b2)!important}
+#phead{gap:2px 10px!important}
+#phead .sub{order:2!important;flex:1 1 auto!important}
+#phead .fbtn{order:3!important}
+#phead .pxrow{order:1;flex:1 1 100%}
+
+/* ---------- no one-sided stripes or nested boxes ---------- */
+.btb{border:0!important;background:var(--card2)!important;border-radius:6px!important;padding:6px 9px!important}
+.mxbadge{box-shadow:none!important}
+.qhg>div{background:transparent!important;border:0!important;border-radius:0!important;padding:4px 0!important}
+.qhg{gap:8px 14px!important;margin-top:10px!important;padding-top:10px;border-top:1px solid var(--mx-b)}
+.qhg>div small{font-size:10px!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase;color:var(--mx-t3)!important}
+.qhg>div b{font-size:16px!important;font-weight:600!important}
+
+/* ---------- home: quieter top card ---------- */
+.dhero .hbadge{text-transform:none!important;letter-spacing:0!important;font:500 12px/16px 'Inter',sans-serif!important;color:var(--mx-t3)!important}
+.dhero .hedge b{font:600 22px/26px 'Inter',sans-serif!important}
+.dhero .hedge small{font-size:11px!important}
+
+/* ---------- empty states read like text, not a banner ---------- */
+.empty{font-weight:400!important;font-size:13px!important;line-height:19px!important;color:var(--mx-t2)!important;text-align:left!important;padding:14px!important}
+
+/* ---------- player page ---------- */
+.pfh{gap:12px!important}
+.pfh .pfadd{border:0!important;color:var(--mx-acc)!important;background:none!important;padding:2px 0!important}
+.prgrid{row-gap:6px!important}
