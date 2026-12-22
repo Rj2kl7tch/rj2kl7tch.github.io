@@ -6,6 +6,9 @@ const API = 'https://api.prop-line.com/v1';
 const KEY = env => env.PROPLINE_API_KEY || env.PROPLINE_API_key || '';
 const SPORTS = { nba: 'basketball_nba', nhl: 'hockey_nhl', nfl: 'football_nfl', mlb: 'baseball_mlb', wnba: 'basketball_wnba', ncaab: 'basketball_ncaab', ncaaf: 'americanfootball_ncaaf' };
 const BOOKS = { draftkings: 'dk', fanduel: 'fd', fanatics: 'fn', betmgm: 'mgm', kalshi: 'kal' };
+// Every book PropLine sends is kept (RJ, Dec 22: show every sportsbook). Daily-fantasy pick'em apps are left out: they are not sportsbook prices.
+const HIDE_BOOKS = new Set(['prizepicks', 'underdog', 'dabble', 'betr', 'sleeper', 'parlayplay', 'chalkboard', 'boom']);
+const code = k => BOOKS[k] || String(k).toLowerCase().replace(/[^a-z0-9_]/g, '');
 const GAME = ['h2h', 'spreads', 'totals'];
 const inflight = new Map();
 const cache = () => caches.default;
@@ -64,7 +67,7 @@ function normalize(sport, events) {
     const G = { id: e.id, a: e.away_team_key || null, h: e.home_team_key || null, al: e.away_team, hl: e.home_team, t: e.commence_time, live: !!e.live, gl: {}, p: [] };
     const P = {};
     for (const b of e.bookmakers || []) {
-      const bk = BOOKS[b.key]; if (!bk) continue;
+      if (!b.key || HIDE_BOOKS.has(b.key)) continue; const bk = code(b.key); if (!bk) continue;
       for (const m of b.markets || []) {
         const upd = m.last_update || b.last_update || null;
         const outs = m.outcomes || [];
@@ -127,9 +130,10 @@ async function getOdds(env, sport, force) {
   const job = (async () => {
     try {
       const keys = await marketKeys(env, sport);
-      const { data, usage } = await pl(env, `/sports/${SPORTS[sport]}/odds`, { markets: GAME.concat(keys).join(','), bookmakers: Object.keys(BOOKS).join(',') });
+      const { data, usage } = await pl(env, `/sports/${SPORTS[sport]}/odds`, { markets: GAME.concat(keys).join(',') });
       const events = Array.isArray(data) ? data : (data.events || data.data || []);
-      const out = { ok: true, sport, src: 'PropLine', fetched_at: new Date().toISOString(), books: Object.values(BOOKS), markets: keys, usage, g: normalize(sport, events) };
+      const g = normalize(sport, events);
+      const out = { ok: true, sport, src: 'PropLine', fetched_at: new Date().toISOString(), books: [...new Set(g.flatMap(G => G.p.flatMap(R => Object.keys(R.bk))))], markets: keys, usage, g };
       await cput(k, out, 6 * 3600);
       return { ...out, age_s: 0, ttl, stale: false, cached: false };
     } catch (e) {
@@ -158,6 +162,20 @@ export default {
         for (const G of d.g || []) { for (const R of G.p) { mk[R.m] = (mk[R.m] || 0) + 1; for (const b of Object.keys(R.bk)) per[b] = (per[b] || 0) + 1; } }
         out.sports[s] = { ok: d.ok, error: d.error, stale: d.stale, age_s: d.age_s, fetched_at: d.fetched_at, games: (d.g || []).length, live: (d.g || []).filter(x => x.live).length,
           props: (d.g || []).reduce((a, G) => a + G.p.length, 0), game_lines: Object.fromEntries(Object.keys(BOOKS).map(b => [BOOKS[b], (d.g || []).filter(G => G.gl[BOOKS[b]]).length])), props_by_book: per, props_by_market: mk };
+      }
+      if (url.searchParams.get('probe') === '1') {
+       try {
+        // layout check only, no prices: which period / line_type / suspended values the odds feed uses
+        const { data } = await pl(env, '/sports/basketball_nba/odds', { markets: 'h2h,totals,player_points,player_rebounds', bookmakers: 'draftkings,fanduel,fanatics' });
+        const ev = Array.isArray(data) ? data : (data.events || data.data || []);
+        const combos = {}, onames = {}, mkeys = {}, okeys = {};
+        for (const e of ev) for (const b of e.bookmakers || []) for (const m of b.markets || []) {
+          const c = b.key + '|' + m.key + '|period=' + m.period + '|line_type=' + m.line_type + '|susp=' + (m.suspended_at ? 'yes' : 'no') + '|desc=' + (m.description ? 'player' : 'none');
+          combos[c] = (combos[c] || 0) + 1; Object.keys(m).forEach(x => mkeys[x] = 1);
+          for (const o of m.outcomes || []) { const nm = String(o.name).replace(/[0-9.]+/g, 'N').replace(m.description || '@@', 'PLAYER'); onames[m.key + ':' + nm] = (onames[m.key + ':' + nm] || 0) + 1; Object.keys(o).forEach(x => okeys[x] = 1); }
+        }
+        out.probe = { events: ev.length, marketKeys: Object.keys(mkeys), outcomeKeys: Object.keys(okeys), combos, outcomeNames: onames };
+       } catch (e) { out.probe = { error: String(e && e.stack || e).slice(0, 600) }; }
       }
       out.usage = await cget('usage');
       return json(out);
