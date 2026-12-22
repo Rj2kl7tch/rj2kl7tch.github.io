@@ -95,7 +95,39 @@
         '<div class="mxa">'+pill('L5',v.slice(-5),line)+pill('L10',v.slice(-10),line)+pill(home?'Home':'Away',ha,line)+pill(opp?'vs '+opp:'H2H',h2h,line)+'</div></div>';
       var old=c.querySelector('.nxwrap');if(old)old.remove();var w=document.createElement('div');w.className='nxwrap mxwrap';w.innerHTML=html;
       var hit=c.querySelector('.hit');(hit||c.querySelector('.ph')).after(w);c.dataset.nx=key})})}
-  function run(){try{minis()}catch(e){}try{others()}catch(e){}try{big()}catch(e){}}
+
+  /* ---------- player pages: games with or without a teammate ----------
+     Uses who has a game log for each game in the site's own data (NBA date+opponent, NFL week+opponent,
+     NHL date+opponent). Games older than a teammate's oldest logged game are left out, not guessed. */
+  var mmd=function(d){var a=String(d).split('-');return(+a[0]<8?12+ +a[0]:+a[0])*100+ +a[1]};
+  var SPK={nba:{key:function(l){return l[11]+'|'+l[9]},ord:function(l){return mmd(l[11])},play:function(l){return(+l[0]||0)>0},full:function(T){return T.logs.length>=(T.gp||0)},sz:function(T){return T.mp||0}},
+    nfl:{key:function(l){return l[0]+'|'+l[1]},ord:function(l){return +l[0]},play:function(){return true},full:function(T){return T.logs.length>=(T.gp||0)},sz:function(T){return T.gp||0}},
+    nhl:{key:function(l){return l[0]+'|'+l[1]},ord:function(l){return mmd(l[0])},play:function(l){return(+l[9]||0)>0},full:function(T){return T.logs.length>=(T.gpn||0)},sz:function(T){return parseFloat(T.toi)||0}}};
+  function findLogsOwner(L){var sp=['nba','nfl','nhl'];for(var i=0;i<sp.length;i++){var ps=players(sp[i])||[];for(var j=0;j<ps.length;j++)if(ps[j].logs===L)return{sp:sp[i],P:ps[j]}}return null}
+  function tmState(sp,P,T){var K=SPK[sp],have={},first=Infinity;T.logs.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});var full=K.full(T);
+    return function(l){if(have[K.key(l)])return'w';if(!full&&K.ord(l)<first)return'?';return'wo'}}
+  function mates(sp,P){return(players(sp)||[]).filter(function(x){return x.t===P.t&&x.n!==P.n&&x.logs&&x.logs.length}).sort(function(a,b){return SPK[sp].sz(b)-SPK[sp].sz(a)})}
+  function wrapSplit(){var X=window.XT;if(!X||!X.splitOf||X.splitOf.nx)return;var orig=X.splitOf;
+    var f=function(L,opp,io,ih){var r=orig(L,opp,io,ih);try{var o=findLogsOwner(L);if(o){X._nxcur=o;var tm=X.tm;
+      if(tm&&tm.sp===o.sp&&tm.pid===o.P.t+'|'+o.P.n){var T=mates(o.sp,o.P).find(function(x){return x.n===tm.n});if(T){var st=tmState(o.sp,o.P,T);r=r.filter(function(l){return st(l)===tm.w})}}}}catch(e){}return r};
+    f.nx=1;X.splitOf=f}
+  function tmUI(){var dsp=document.getElementById('dsp');if(!dsp||!dsp.offsetParent){return}var X=window.XT,o=X&&X._nxcur;if(!o)return;
+    var pid=o.P.t+'|'+o.P.n,ex=document.getElementById('nxtm');if(ex&&ex.dataset.pid===pid&&ex.previousElementSibling===dsp)return;if(ex)ex.remove();
+    var ms=mates(o.sp,o.P);if(!ms.length)return;var tm=X.tm&&X.tm.pid===pid?X.tm:null;
+    var el=document.createElement('div');el.id='nxtm';el.dataset.pid=pid;
+    var draw=function(){var cur=X.tm&&X.tm.pid===pid?X.tm:null,T=cur?ms.find(function(x){return x.n===cur.n}):null,sel=T||null;
+      var opts='<option value="">Pick a teammate</option>'+ms.map(function(x){return'<option'+(sel&&x.n===sel.n?' selected':'')+'>'+x.n.replace(/[&<>"]/g,'')+'</option>'}).join('');
+      var cnt='';if(sel){var st=tmState(o.sp,o.P,sel),c={w:0,wo:0,'?':0};o.P.logs.forEach(function(l){c[st(l)]++});
+        cnt='<p>With him <b>'+c.w+'</b> games · without him <b>'+c.wo+'</b>'+(c['?']?' · '+c['?']+' older games left out (no log for him back then)':'')+'.</p>'}
+      else cnt='<p>Pick a teammate to see only the games he played in, or only the games he missed.</p>';
+      el.innerHTML='<div class="th"><b>With or without a teammate</b>'+(cur?'<button type="button" data-clr="1">Clear</button>':'')+'</div><div class="tr"><select aria-label="Teammate">'+opts+'</select><div class="ww" role="group" aria-label="With or without">'+
+        '<button type="button" data-w="w" class="'+(cur&&cur.w==='w'?'on':'')+'"'+(sel?'':' disabled')+'>With</button><button type="button" data-w="wo" class="'+(cur&&cur.w==='wo'?'on':'')+'"'+(sel?'':' disabled')+'>Without</button></div></div>'+cnt};
+    var redraw=function(){var on=dsp.querySelector('.seg.on')||dsp.querySelector('[data-sp]');if(on)on.click()};
+    el.addEventListener('change',function(e){if(e.target.tagName!=='SELECT')return;var n=e.target.value;if(!n){X.tm=null}else{X.tm={sp:o.sp,pid:pid,n:n,w:(X.tm&&X.tm.pid===pid&&X.tm.w)||'w'}}draw();redraw()});
+    el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.clr){X.tm=null;draw();redraw();return}
+      if(b.dataset.w&&X.tm&&X.tm.pid===pid){X.tm.w=b.dataset.w;draw();redraw()}});
+    draw();dsp.after(el)}
+  function run(){try{wrapSplit()}catch(e){}try{minis()}catch(e){}try{others()}catch(e){}try{big()}catch(e){}try{tmUI()}catch(e){}}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.body,{childList:true,subtree:true});
   var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content='#000000';
