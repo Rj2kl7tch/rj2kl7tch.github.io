@@ -8,7 +8,8 @@ const SPORTS = { nba: 'basketball_nba', nhl: 'hockey_nhl', nfl: 'football_nfl', 
 const BOOKS = { draftkings: 'dk', fanduel: 'fd', fanatics: 'fn', betmgm: 'mgm', kalshi: 'kal' };
 // Every book PropLine sends is kept (RJ, Dec 22: show every sportsbook). Daily-fantasy pick'em apps are left out: they are not sportsbook prices.
 // Books asked for by name (keys confirmed from PropLine's own answers). Asking for all books returned far too much data.
-const BOOK_LIST = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'kalshi'];
+// Dec 22: US sportsbooks added after PropLine's own book list was checked (keys as PropLine sends them).
+const BOOK_LIST = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'kalshi', 'betrivers', 'hardrock', 'ballybet', 'betparx', 'thescorebet'];
 const HIDE_BOOKS = new Set(['prizepicks', 'underdog', 'dabble', 'betr', 'sleeper', 'parlayplay', 'chalkboard', 'boom']);
 const code = k => BOOKS[k] || String(k).toLowerCase().replace(/[^a-z0-9_]/g, '');
 const GAME = ['h2h', 'spreads', 'totals'];

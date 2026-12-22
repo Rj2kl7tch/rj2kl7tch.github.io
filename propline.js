@@ -19,7 +19,8 @@ const ORDER=['dk','fn','fd','mgm','kal'];
 Object.assign(BN,{betrivers:'BetRivers',bovada:'Bovada',pinnacle:'Pinnacle',unibet:'Unibet',betonlineag:'BetOnline',lowvig:'LowVig',novig:'Novig',prophetx:'ProphetX',smarkets:'Smarkets',
   espnbet:'ESPN BET',thescore:'theScore Bet',hardrockbet:'Hard Rock',ballybet:'Bally Bet',betparx:'betPARX',fliff:'Fliff',caesars:'Caesars',williamhill_us:'Caesars',betway:'Betway',
   pointsbetus:'PointsBet',superbook:'SuperBook',wynnbet:'WynnBET',betus:'BetUS',mybookieag:'MyBookie',betanysports:'BetAnySports',circasports:'Circa',si:'SI Sportsbook',fanatics:'Fanatics',draftkings:'DraftKings',fanduel:'FanDuel',betmgm:'BetMGM'});
-Object.assign(BS,{betrivers:'BetRivers',bovada:'Bovada',pinnacle:'Pinnacle',unibet:'Unibet',betonlineag:'BetOnline',lowvig:'LowVig',novig:'Novig',prophetx:'ProphetX',smarkets:'Smarkets',
+Object.assign(BN,{hardrock:'Hard Rock',thescorebet:'theScore Bet'});
+Object.assign(BS,{hardrock:'Hard Rock',thescorebet:'theScore',betrivers:'BetRivers',bovada:'Bovada',pinnacle:'Pinnacle',unibet:'Unibet',betonlineag:'BetOnline',lowvig:'LowVig',novig:'Novig',prophetx:'ProphetX',smarkets:'Smarkets',
   espnbet:'ESPN',thescore:'theScore',hardrockbet:'Hard Rock',ballybet:'Bally',betparx:'betPARX',fliff:'Fliff',caesars:'Caesars',williamhill_us:'Caesars',betway:'Betway',pointsbetus:'PointsBet',
   superbook:'SuperBook',wynnbet:'WynnBET',betus:'BetUS',mybookieag:'MyBookie',betanysports:'BASports',circasports:'Circa',si:'SI'});
 const HIDEB=new Set(['kal','kalshi','polymarket','poly','prizepicks','underdog','dabble','betr','sleeper','parlayplay','chalkboard','boom']);
