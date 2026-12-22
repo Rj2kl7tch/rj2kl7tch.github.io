@@ -8,14 +8,14 @@
   var cls=function(p){return p==null?'n':p>=60?'g':p>=40?'y':'r'};
   function lab(d){if(d==null)return'';if(typeof d==='number')return'Wk '+d;var m=String(d).match(/(\d{1,2})-(\d{1,2})$/);return m?(+m[1])+'/'+(+m[2]):String(d).slice(0,5)}
   /* bars: numbers carry a black outline so the dashed line never hides them */
-  function bars(L,line,o){var W=o.w,H=o.h,top=o.top||14,bot=o.labels?28:2,n=L.length,gap=o.gap||4,bw=(W-gap*(n-1))/n;
+  function bars(L,line,o){var W=o.w,PW=o.tag?W-38:W,H=o.h,top=o.top||14,bot=o.labels?28:2,n=L.length,gap=o.gap||4,bw=(PW-gap*(n-1))/n;
     var mx=Math.max(line*1.3,Math.max.apply(null,L.map(function(x){return x.v}))*1.1,1),y=function(v){return top+(H-top-bot)*(1-v/mx)};
     var g='',t='',ly=y(line);
     L.forEach(function(x,i){var bx=i*(bw+gap),yy=y(x.v),h=Math.max(2,H-bot-yy);
       g+='<rect x="'+bx.toFixed(1)+'" y="'+(H-bot-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+(o.rx||2)+'" class="'+(x.v>line?'o':'u')+'"/>';
       t+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot-h-4).toFixed(1)+'" text-anchor="middle" class="v">'+(Number.isInteger(x.v)?x.v:x.v.toFixed(1))+'</text>';
       if(o.labels)t+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot+12)+'" text-anchor="middle" class="xo">'+(x.home?'':'@')+(x.opp||'')+'</text><text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot+23)+'" text-anchor="middle" class="xd">'+lab(x.d)+'</text>'});
-    var ln='<line x1="0" x2="'+W+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" class="ln"/>';
+    var ln='<line x1="0" x2="'+(o.tag?W-34:W)+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" class="ln"/>';
     if(o.tag)ln+='<rect x="'+(W-32)+'" y="'+(ly-8).toFixed(1)+'" width="32" height="16" rx="3" class="lt"/><text x="'+(W-16)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="middle" class="ltt">'+line+'</text>';
     return'<svg class="nxb" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Last '+n+' games against the '+line+' line">'+g+ln+t+'</svg>'}
 
@@ -65,13 +65,13 @@
     el.innerHTML='<div class="nt" role="tablist">'+tabs+'</div><div class="nb"><div class="nh"><div><h3>'+cur.lab+'</h3><small>'+(bk&&(bk.o!=null||bk.u!=null)?'<span class="o">O</span> '+odds(bk.o)+' · <span class="u">U</span> '+odds(bk.u)+(line!==cur.line?' at '+cur.line:''):'Posted line '+cur.line)+'</small></div>'+
       '<div class="ns"><button type="button" data-step="-0.5" aria-label="Lower the line">\u2212</button><b>'+line+'</b><button type="button" data-step="0.5" aria-label="Raise the line">+</button></div></div>'+
       '<div class="nr">'+cell('L5',v.slice(-5))+cell('L10',v.slice(-10),1)+cell('L20',v.slice(-20))+cell(s==='nfl'?'Season':'Szn',v)+cell(opp?'vs '+opp:'H2H',h2h)+'</div>'+
-      '<div class="nc">'+(L.length?bars(L,line,{w:350,h:250,top:18,gap:5,rx:3,labels:true,tag:true}):'<p class="note">No games logged yet.</p>')+'</div>'+
+      '<div class="nc">'+(L.length?bars(L,line,{w:350,h:220,top:18,gap:5,rx:3,labels:true,tag:true}):'<p class="note">No games logged yet.</p>')+'</div>'+
       '<div class="nf"><span>'+L.filter(function(x){return x.v>line}).length+' of '+L.length+' over '+line+'</span><span>Home avg <b>'+f1(avg(home))+'</b></span></div></div>';
     el.onclick=function(e){var t=e.target.closest('button');if(!t)return;
       if(t.dataset.k){ST.k=t.dataset.k}else if(t.dataset.step){var c2=mk.find(function(x){return x.k===ST.k})||mk[0];var b0=ST.line[c2.k]!=null?ST.line[c2.k]:c2.line;ST.line[c2.k]=Math.max(.5,Math.round((b0+ +t.dataset.step)*2)/2)}
       draw(el,s,P,mk,opp)}}
   function short(x){var S={pts:'PTS',reb:'REB',ast:'AST',tpm:'3PM',stl:'STL',blk:'BLK',tov:'TOV',pr:'P+R',pa:'P+A',ra:'R+A',pra:'PRA',stocks:'STK'};
-    if(S[x.k])return S[x.k];var w=x.lab.split(/\s+/);return w.length>1?w.map(function(y){return y[0]}).join('').toUpperCase().slice(0,4):x.lab.slice(0,4).toUpperCase()}
+    if(S[x.k])return S[x.k];if(x.lab.length<=9)return x.lab.toUpperCase();var w=x.lab.split(/\s+/);return w.length>1?w.map(function(y){return y[0]}).join('').toUpperCase().slice(0,4):x.lab.slice(0,4).toUpperCase()}
 
   function run(){try{minis()}catch(e){}try{big()}catch(e){}}
   var pending=false;
