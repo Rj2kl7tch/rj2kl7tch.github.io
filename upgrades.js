@@ -121,9 +121,14 @@
     var tb=big.querySelector('.nt button.on'),lb=big.querySelector('.ns b'),h3=big.querySelector('.nh h3');if(!tb||!lb)return;var k=tb.dataset.k,line=parseFloat(lb.textContent);if(isNaN(line))return;
     var sig=s+'|'+team+'|'+name+'|'+k+'|'+line;if(old&&old.dataset.sig===sig&&old.previousElementSibling===big)return;
     var R=logRows(s,P,k);var vs=function(f){return R.filter(f).map(function(x){return x.v})};
-    var G={};R.forEach(function(x){if(!(x.opp in G))G[x.opp]=bucket(oppGrade(s,P,k,x.opp))});
+    var G={},GR=function(x){return G[x.opp]};
+    if(s==='nba'){var IX=['pts','reb','ast','tpm','stl','blk','tov'],LG={};P.logs.forEach(function(l){LG[l[11]+'|'+l[9]]=l});
+      var gk={};R.forEach(function(x){var l=LG[x.d+'|'+x.opp],pa=NBP[k];var b=null;
+        if(l&&Array.isArray(l[16])&&pa){var v=pa.map(function(q){var i=IX.indexOf(q),a=l[16][i],c=Array.isArray(l[17])?l[17][i]:null;return .6*a+.4*(c!=null?c:a)});if(!v.some(function(z){return z==null||isNaN(z)}))b=bucket(window.NBAH.grade(avg(v)))}
+        if(!b)b=bucket(oppGrade(s,P,k,x.opp));gk[x.d+'|'+x.opp]=b});GR=function(x){return gk[x.d+'|'+x.opp]}}
+    else R.forEach(function(x){if(!(x.opp in G))G[x.opp]=bucket(oppGrade(s,P,k,x.opp))});
     var rows=bdRow('All games',vs(function(){return true}),line)+bdRow('Home',vs(function(x){return x.home}),line)+bdRow('Away',vs(function(x){return!x.home}),line)+
-      bdRow('vs good matchups',vs(function(x){return G[x.opp]==='g'}),line,'rbmg g')+bdRow('vs average matchups',vs(function(x){return G[x.opp]==='y'}),line,'rbmg y')+bdRow('vs tough matchups',vs(function(x){return G[x.opp]==='r'}),line,'rbmg r');
+      bdRow('vs good matchups',vs(function(x){return GR(x)==='g'}),line,'rbmg g')+bdRow('vs average matchups',vs(function(x){return GR(x)==='y'}),line,'rbmg y')+bdRow('vs tough matchups',vs(function(x){return GR(x)==='r'}),line,'rbmg r');
     if(s==='nba'){var MIN={};P.logs.forEach(function(l){MIN[l[11]+'|'+l[9]]=+l[0]||0});var mn=function(x){return MIN[x.d+'|'+x.opp]};
       rows+=bdRow('Played 30+ min',vs(function(x){var m=mn(x);return m!=null&&m>=30}),line)+bdRow('Played under 30 min',vs(function(x){var m=mn(x);return m!=null&&m<30}),line)}
     var tonight='';try{var pp=document.querySelector('#profout .pfh p'),om=pp&&pp.textContent.match(/(vs|@)\s+([A-Z]{2,4})/);if(om){var tg=bucket(oppGrade(s,P,k,om[2]));if(tg)tonight=' Tonight vs '+om[2]+' is a <b class="rbmu '+tg+'">'+BW[tg].toLowerCase()+'</b>.'}}catch(e){}
