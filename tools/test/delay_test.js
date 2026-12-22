@@ -8,7 +8,8 @@ const html=fs.readFileSync(root+'/index.html','utf8');const OD=JSON.parse(html.m
 const KM={nba:{pts:'player_points',reb:'player_rebounds',ast:'player_assists',tpm:'player_threes',pra:'player_points_rebounds_assists'},nhl:{g:'player_goals',a:'player_assists',pts:'player_points'},nfl:{py:'player_pass_yds',ry:'player_rush_yds',rcy:'player_reception_yds',rec:'player_receptions'}};
 const now=new Date().toISOString();
 const body=sp=>{const p=[];for(const[k,v]of Object.entries(OD.p[sp]||{})){const[n,c]=k.split('|');const m=KM[sp][c];if(!m||v.l==null)continue;const l=v.l>=2?v.l-1:v.l;p.push({n,m,bk:{dk:[l,-115,-105,now],fn:[l,-110,-110,now]}})}
-  return JSON.stringify({ok:true,fetched_at:now,ttl:300,markets:Object.values(KM[sp]),g:[{id:'x',t:now,al:'A',hl:'H',gl:{},p}]})};
+  if(sp==='nhl'){const seen=new Set();for(const k of Object.keys(OD.p.nhl||{})){const n=k.split('|')[0];if(seen.has(n))continue;seen.add(n);p.push({n,m:'player_shots_on_goal',bk:{dk:[3.5,-115,-105,now],fn:[3.5,-110,-110,now]}})}}
+  return JSON.stringify({ok:true,fetched_at:now,ttl:300,markets:Object.values(KM[sp]).concat(sp==='nhl'?['player_shots_on_goal']:[]),g:[{id:'x',t:now,al:'A',hl:'H',gl:{},p}]})};
 (async()=>{const b=await chromium.launch();
  const run=async(sp,hash,list,mode)=>{const errs=[];const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
   await ctx.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());
@@ -29,5 +30,5 @@ const body=sp=>{const p=[];for(const[k,v]of Object.entries(OD.p[sp]||{})){const[
   if(sp==='nba'&&mode==='ok'){const bar=await p.evaluate(()=>{const c=[...document.querySelectorAll('#plist .pc')].find(x=>/RJ Barrett/.test(x.innerText));return c?(c.innerText.match(/line (\d+(\.\d+)?)/i)||[])[1]:'not in first page'});L('RJ Barrett line after odds:',bar,'(Kalshi 24.5, mock DK 23.5)')}
   await p.screenshot({path:`${OUT}/delay-${sp}-${mode}-after.png`});
   L(sp,mode,'page errors',errs.length?errs.join(' | '):'none');await ctx.close()};
- await run('nba','props','plist','ok');await run('nhl','nhprops','nhlist','ok');await run('nfl','nprops','nlist','ok');await run('nba','props','plist','fail');
+ const ON=(process.env.ONLY||'nba,nhl,nfl,fail').split(',');if(ON.includes('nba'))await run('nba','props','plist','ok');if(ON.includes('nhl'))await run('nhl','nhprops','nhlist','ok');if(ON.includes('nfl'))await run('nfl','nprops','nlist','ok');if(ON.includes('fail'))await run('nba','props','plist','fail');
  fs.writeFileSync(OUT+'/delay-log.txt',log.join('\n'));await b.close()})();
