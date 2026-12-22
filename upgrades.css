@@ -147,3 +147,17 @@ article.pc.rbmfh{display:none!important}
 .prochart .pclh,.prochart .pcpr,.prochart .pcpt{cursor:ns-resize;touch-action:none}
 .prochart .pcl:focus{outline:none}.prochart .pcl:focus .pcpr{stroke:#39ff88!important;stroke-width:2}
 .prochart.vldrag{touch-action:none}
+/* injury boost (Dec 22) */
+.ibx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.ibx.new{border-color:rgba(57,255,136,.45)}
+.ibh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ibh b{font-size:16px}.ibh small{color:var(--muted);font-weight:700}
+.ibst{margin-left:auto;font-size:11px;font-weight:800;color:var(--neg,#ff5c6c);text-transform:uppercase}
+.ibw{margin:4px 0 8px;font-size:12px;color:var(--muted);font-weight:700}.ibx.new .ibw{color:var(--g)}
+.ibm{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid transparent;border-radius:10px;padding:9px 10px;margin:6px 0 0;color:inherit;font:inherit;cursor:pointer}
+.ibm:hover,.ibm:focus-visible{border-color:var(--g)}
+.ibm span{display:block;line-height:1.35}.ibn{font-size:14px}.ibv{font-size:13px}.ibv em{font-style:normal;font-weight:900;color:var(--g);margin-left:4px}
+.ibs,.ibp{font-size:11.5px;color:var(--muted);font-weight:600}.ibp b{color:var(--fg)}
+.ibhome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.ibhh{display:flex;justify-content:space-between;align-items:center}.ibhh b{font-size:15px}
+.ibmore{background:none;border:0;color:var(--g);font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.ibhr{margin-top:8px}.ibhr small{display:block;color:var(--muted);font-weight:700;font-size:11.5px}

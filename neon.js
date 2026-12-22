@@ -107,6 +107,7 @@
   function tmState(sp,P,T){var K=SPK[sp],have={},first=Infinity;T.logs.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});var full=K.full(T);
     return function(l){if(have[K.key(l)])return'w';if(!full&&K.ord(l)<first)return'?';return'wo'}}
   function mates(sp,P){return(players(sp)||[]).filter(function(x){return x.t===P.t&&x.n!==P.n&&x.logs&&x.logs.length}).sort(function(a,b){return SPK[sp].sz(b)-SPK[sp].sz(a)})}
+  window.RBTM={state:tmState,mates:mates,K:SPK,players:players};
   function wrapSplit(){var X=window.XT;if(!X||!X.splitOf||X.splitOf.nx)return;var orig=X.splitOf;
     var f=function(L,opp,io,ih){var r=orig(L,opp,io,ih);try{var o=findLogsOwner(L);if(o){X._nxcur=o;var tm=X.tm;
       if(tm&&tm.sp===o.sp&&tm.pid===o.P.t+'|'+o.P.n){var T=mates(o.sp,o.P).find(function(x){return x.n===tm.n});if(T){var st=tmState(o.sp,o.P,T);r=r.filter(function(l){return st(l)===tm.w})}}}}catch(e){}return r};
