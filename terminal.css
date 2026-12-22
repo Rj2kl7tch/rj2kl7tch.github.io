@@ -8,7 +8,7 @@
 :root,:root[data-theme]{
   --bg:#050706!important;--card:#090d0b!important;--card2:#0e1411!important;
   --fg:#e3efe7!important;--muted:#76897e!important;--line:#1b2a22!important;
-  --red:#ff4d5e!important;--g:#19f58c!important;--y:#ffb020!important;--o:#ff8f1f!important;--l:#7be3a8!important;--blue:#4cc3ff!important;
+  --red:#19f58c!important;--g:#19f58c!important;--y:#ffb020!important;--o:#ff8f1f!important;--l:#7be3a8!important;--blue:#6fae8a!important;
   --t-green:#19f58c;--t-amber:#ffb020;--t-red:#ff4d5e;
   --t-hair:rgba(25,245,140,.14);--t-hair2:rgba(25,245,140,.32);--t-dim:#4c5f55;
   --nd-deep:#020302!important;--nd-raised:#0f1813!important;
@@ -27,6 +27,7 @@ body *{font-feature-settings:"zero" 1,"tnum" 1}
 a{color:var(--fg)}
 ::selection{background:rgba(25,245,140,.3);color:#fff}
 
+/* --red is the site's accent token (green in the current look too); real reds use --neg */
 /* faint scanlines over the whole screen */
 body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
   background:repeating-linear-gradient(to bottom,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}

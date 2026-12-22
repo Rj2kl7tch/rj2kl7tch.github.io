@@ -1,2 +1,2 @@
 TARGETS=terminal.html
-PAGES=home,props,player,three,find,matchups,parlay,brief
+PAGES=home,props,player,three,game
