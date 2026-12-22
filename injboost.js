@@ -70,7 +70,7 @@
 
   function ago(ts){if(!ts)return'';var t=new Date(ts);if(isNaN(t))return'';
     return t.toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'})+' ET'}
-  function when(x){return x.streak===0?'Newly out (played last game)':x.isNew?'Newly out (missed last '+x.streak+')':'Out '+x.streak+' straight games'}
+  function when(x){return x.streak===0?'Newly out (played last game)':x.isNew?'Newly out (missed '+(x.streak===1?'last game':'last '+x.streak+' games')+')':'Out '+x.streak+' straight games'}
   function mateBtn(x,m){
     var pr=m.line!=null?'Tonight: <b>O '+m.line+'</b>'+(m.o!=null?' '+fo(m.o)+(m.ob?' '+esc(m.ob):''):'')+' \u00B7 over in <b>'+m.hit+' of '+m.nwo+'</b> without him ('+m.hitw+' of '+m.nw+' with him)':'No book has posted this line yet';
     return'<button type="button" class="ibm" data-ib="'+esc([x.sp,m.P.t+'|'+m.P.n,m.k,x.O.n].join('~'))+'"><span class="ibn"><b>'+esc(m.P.n)+'</b> \u00B7 '+esc(m.lab)+'</span>'+
