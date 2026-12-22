@@ -1,0 +1,151 @@
+/* =====================================================================
+   RJBETZ_HQ Stat terminal (preview look)
+   Near-black screen, monospace type, tight data tables, green / amber /
+   red numbers. Loaded after nightdesk.css, so it wins ties. The colors
+   use !important so they hold over the theme picker while previewing.
+   ===================================================================== */
+
+:root,:root[data-theme]{
+  --bg:#050706!important;--card:#090d0b!important;--card2:#0e1411!important;
+  --fg:#e3efe7!important;--muted:#76897e!important;--line:#1b2a22!important;
+  --red:#ff4d5e!important;--g:#19f58c!important;--y:#ffb020!important;--o:#ff8f1f!important;--l:#7be3a8!important;--blue:#4cc3ff!important;
+  --t-green:#19f58c;--t-amber:#ffb020;--t-red:#ff4d5e;
+  --t-hair:rgba(25,245,140,.14);--t-hair2:rgba(25,245,140,.32);--t-dim:#4c5f55;
+  --nd-deep:#020302!important;--nd-raised:#0f1813!important;
+  --nd-hair:var(--t-hair)!important;--nd-hair2:var(--t-hair2)!important;
+  --nd-t2:#9fb2a7!important;--nd-t3:#76897e!important;--nd-acc:var(--t-green)!important;--neg:var(--t-red)!important;
+  --acc:var(--t-green)!important;
+  --mono:'JetBrains Mono','Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+  --font:var(--mono)!important;
+  color-scheme:dark!important;
+}
+
+/* ---------- type: everything monospace ---------- */
+html,body,body *:not(svg):not(svg *){font-family:var(--mono)!important}
+body{background:var(--bg)!important;color:var(--fg)!important;font-size:13px;line-height:19px}
+body *{font-feature-settings:"zero" 1,"tnum" 1}
+a{color:var(--fg)}
+::selection{background:rgba(25,245,140,.3);color:#fff}
+
+/* faint scanlines over the whole screen */
+body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+
+h1{font:700 20px/26px var(--mono)!important;letter-spacing:-.01em!important;color:var(--fg)!important;margin:10px 0 4px!important}
+h1::before{content:"> ";color:var(--t-green)}
+h2{font:700 12px/18px var(--mono)!important;text-transform:uppercase!important;letter-spacing:.08em!important;color:var(--t-green)!important;margin:26px 0 8px!important}
+h2::before{content:"// ";color:var(--t-dim)}
+h3,h4{font-weight:700!important}
+.lead,.sub,.note{color:var(--nd-t2)!important;font-size:12px!important;line-height:18px!important}
+b,strong{font-weight:700!important}
+
+/* ---------- surfaces: square panels, green hairlines ---------- */
+.pc,.simbox,.chart,.tw,.leg,.zc,.tpc,.tkc,.tkbig,.trc,.mrow,.gm,.stat3 div,.empty,.dchk,.dash .dk,.pfh,.brief,.scorebox,.rjm-i,.gscard,.lc-g,
+article,details.pc,.card{
+  background:var(--card)!important;border:1px solid var(--t-hair)!important;border-radius:3px!important;
+}
+.trc,.lc-g,.gm,.rjm-i,.leg,.mrow{border-radius:3px!important}
+.dash{gap:10px!important}
+.dash .dk{padding:14px 14px!important}
+.dash .dh{margin-bottom:10px!important}
+.dash .dh h3,.dchh b{font:700 11px/16px var(--mono)!important;text-transform:uppercase!important;letter-spacing:.1em!important;color:var(--t-green)!important}
+.dash .dh h3::before,.dchh b::before{content:"[ ";color:var(--t-dim)}
+.dash .dh h3::after,.dchh b::after{content:" ]";color:var(--t-dim)}
+.dash .dh>svg{stroke:var(--t-green)!important}
+.dash .dh a,.dash .gcb{color:var(--nd-t2)!important;font-size:11px!important;text-transform:uppercase!important;letter-spacing:.06em!important}
+.dash .dnote,.dash .dsub{color:var(--nd-t3)!important;font-size:11px!important}
+
+.dstrip{border-radius:3px!important;font-size:11px!important;text-transform:uppercase!important;letter-spacing:.06em!important}
+.dstrip .lvb i{border-radius:0!important;animation:tblink 1.2s steps(1) infinite}
+.dhero{padding:16px!important}
+.dhero .hr h2{font:700 17px/23px var(--mono)!important;text-transform:none!important;letter-spacing:0!important;color:var(--fg)!important}
+.dhero .hr h2::before{content:none}
+.dhero .hbadge{color:var(--t-green)!important;text-transform:uppercase!important;letter-spacing:.1em!important;font-size:11px!important}
+.dhero .hedge b{color:var(--t-green)!important;font:700 26px/30px var(--mono)!important}
+.dhero .hstats span{text-transform:uppercase!important;letter-spacing:.06em!important;font-size:10px!important}
+.dhero .hstats b{font-size:14px!important;font-weight:700!important}
+.pav{border-radius:2px!important;background:var(--card2)!important;color:var(--t-green)!important;border:1px solid var(--t-hair)!important}
+
+.dct{border-radius:2px!important;border-color:var(--t-hair2)!important;color:var(--t-green)!important}
+.dci.done .dct{background:var(--t-green)!important;color:#000!important}
+
+/* ---------- tables: tight rows, small caps headers ---------- */
+table{border-collapse:collapse!important}
+th{font:500 10px/14px var(--mono)!important;text-transform:uppercase!important;letter-spacing:.08em!important;color:var(--nd-t3)!important;
+  background:var(--card2)!important;border-bottom:1px solid var(--t-hair2)!important;padding:5px 6px!important}
+td{padding:5px 6px!important;font-size:12px!important;line-height:16px!important;border-color:rgba(255,255,255,.06)!important}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+tr:hover td,.dtab tr[data-open]:hover td,.ptab tr:hover td{background:rgba(25,245,140,.06)!important}
+.ptab td:first-child{background:var(--card)!important}
+
+/* green / amber / red numbers: brighter and bold */
+.plbest{color:var(--t-green)!important}
+.plwarn{color:var(--t-amber)!important}
+.t-g{color:var(--t-green)!important;font-weight:700!important}
+.t-y{color:var(--t-amber)!important;font-weight:700!important}
+.t-r{color:var(--t-red)!important;font-weight:700!important}
+.g,.y,.r,.mg b,.prg{border-radius:2px!important}
+.mg b,.prg{font-weight:700!important}
+.btb{border-radius:2px!important;background:var(--card2)!important;font-size:11.5px!important}
+
+/* ---------- controls: square chips, green active state ---------- */
+button,select,input,textarea{border-radius:2px!important}
+.btn,.cta,.aifab,.gsplay{background:var(--t-green)!important;color:#000!important;border:0!important;border-radius:2px!important;font-weight:700!important;
+  text-transform:uppercase!important;letter-spacing:.06em!important;box-shadow:none!important}
+.btn.alt{background:transparent!important;color:var(--t-green)!important;border:1px solid var(--t-hair2)!important}
+.aifab svg{fill:#000!important}
+.mk,.seg,.fchip,.snb,.thb,.prsh,.pfadd,.gcb,.wlx,.pfstar,.rjcta{
+  border-radius:2px!important;border:1px solid var(--t-hair)!important;background:var(--card)!important;color:var(--nd-t2)!important;
+  font-weight:500!important;font-size:12px!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+.mk.on,.seg.on,.fchip.on,.snb.on,.lc-tabs button.on,.lc-g.on{
+  background:rgba(25,245,140,.1)!important;border-color:var(--t-green)!important;color:var(--t-green)!important}
+.snb{padding:6px 10px!important}
+.subnav{background:var(--bg)!important;border-bottom:1px solid var(--t-hair)!important}
+input,select,textarea{background:var(--card)!important;border:1px solid var(--t-hair)!important;color:var(--fg)!important;font-size:13px!important}
+input::placeholder,textarea::placeholder{color:var(--t-dim)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--t-green)!important;background:var(--nd-raised)!important;outline:none}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:1px solid var(--t-green)!important;outline-offset:2px}
+.lo-warn{background:rgba(255,176,32,.08)!important;border:1px solid rgba(255,176,32,.35)!important;border-radius:2px!important}
+
+/* ---------- header and prompt line ---------- */
+.tprompt{display:flex;align-items:center;gap:6px;margin:0 -2px;padding:10px 2px 8px;border-bottom:1px solid var(--t-hair);
+  font:500 12px/16px var(--mono);color:var(--nd-t2);white-space:nowrap;overflow:hidden}
+.tprompt .tp-host{color:var(--t-green);font-weight:700}
+.tprompt .tp-gt{color:var(--t-dim)}
+.tprompt .tp-path{color:var(--fg);overflow:hidden;text-overflow:ellipsis}
+.tprompt .tp-cur{display:inline-block;width:7px;height:13px;background:var(--t-green);animation:tblink 1.06s steps(1) infinite;flex:none}
+.tprompt .tp-clk{margin-left:auto;color:var(--nd-t3);font-size:11px;flex:none}
+.tprompt .tp-live{color:var(--t-green);flex:none}
+@keyframes tblink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tprompt .tp-cur,.dstrip .lvb i{animation:none}}
+
+.rjhd{padding:8px 0!important}
+.rjlogo svg{background:var(--t-green)!important;fill:#000!important;border-radius:2px!important}
+.rjlogo b{font:800 15px/1 var(--mono)!important;letter-spacing:.04em!important;color:var(--fg)!important}
+.rjlogo b::after{content:"_";color:var(--t-green)}
+.rji{border-radius:2px!important;color:var(--nd-t2)!important}
+.rji:hover{background:var(--nd-raised)!important;color:var(--t-green)!important}
+.rjdot{border-radius:2px!important}
+
+.rjchips{border-radius:2px!important;border:1px solid var(--t-hair)!important;background:var(--card)!important;padding:2px!important}
+.rjchips button{border-radius:1px!important;font:700 12px/30px var(--mono)!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+.rjchips button.on{background:var(--t-green)!important;color:#000!important;box-shadow:none!important}
+
+/* ---------- phone tab bar ---------- */
+.rjbar{background:#020302!important;border-top:1px solid var(--t-hair2)!important}
+.rjbar button{font:500 10px/14px var(--mono)!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:var(--nd-t3)!important;border-radius:2px!important}
+.rjbar button.on{color:var(--t-green)!important;background:rgba(25,245,140,.07)!important}
+.rjm-sheet{background:#020302!important;border-radius:4px 4px 0 0!important;border-top:1px solid var(--t-hair2)!important}
+.rjm-i b{font-size:13px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+.rjm-i svg{stroke:var(--t-green)!important}
+.rjm-i.on{border-color:var(--t-green)!important}
+
+/* ---------- desktop side menu ---------- */
+@media (min-width:1000px){
+  body::before{background:#020302!important;border-right:1px solid var(--t-hair)!important}
+  .tprompt{margin:0 0 8px}
+  .rjtop::before{content:"// research"!important;text-transform:uppercase;letter-spacing:.1em;color:var(--t-dim)!important;font-size:11px!important}
+  .rjtop button{font:500 13px/20px var(--mono)!important;border-radius:2px!important}
+  .rjtop button.on{background:rgba(25,245,140,.08)!important;color:var(--t-green)!important;box-shadow:inset 2px 0 0 var(--t-green)!important}
+  .rjtop button.on svg{stroke:var(--t-green)!important}
+}
