@@ -80,8 +80,8 @@
       '<p class="ibw">'+when(x)+'</p>'+x.mates.map(function(m){return mateBtn(x,m)}).join('')+'</section>'}
   function foot(sp){var ts=injTs(sp);return'<p class="note">Injury status from ESPN'+(ts?', updated '+esc(ago(ts)):'')+'. Averages are this season: games he played vs games he missed. Only stats with '+MINW+'+ games with him and '+minwo(sp)+'+ without him. Small samples can swing. Tap a player to open his graph with the "without" filter on'+(sp==='nfl'?'':' (the graph holds his last '+(sp==='nba'?20:30)+' games, so it can show fewer of them)')+'.</p>'}
 
-  function page(sp){var R=list(sp);
-    return(R.length?R.map(card).join(''):'<div class="empty">Nobody listed out tonight has missed enough games to measure what his teammates do without him.</div>')+foot(sp)}
+  function page(sp){var R=list(sp),N=15;
+    return(R.length>N?'<p class="ibw">Showing the '+N+' biggest of '+R.length+' players out tonight, newly out first.</p>':'')+(R.length?R.slice(0,N).map(card).join(''):'<div class="empty">Nobody listed out tonight has missed enough games to measure what his teammates do without him.</div>')+foot(sp)}
   function home(sp){var R=list(sp);if(!R.length)return'';
     return'<section class="ibhome"><div class="ibhh"><b>Injury boost</b><button type="button" class="ibmore" data-go="injimp">See all \u203A</button></div>'+R.slice(0,3).map(function(x){var m=x.mates[0];
       return'<div class="ibhr"><small>'+esc(x.O.n)+' ('+esc(x.t)+') '+esc(String(x.st).toLowerCase())+(x.isNew?' \u00B7 new':'')+'</small>'+mateBtn(x,m)+'</div>'}).join('')+'</section>'}
