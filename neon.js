@@ -114,7 +114,7 @@
   /* NFL injury statuses: ESPN's daily report (data/nflinj.json, refreshed every 3 hours); the weekly report stays as the fallback */
   var NFLI=null,NFLIp=false;
   function samePl(a,b){var k=function(n){return String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/[^a-z ]/g,' ').trim().split(/\s+/)};var x=k(a),y=k(b);return x.length&&y.length&&x[x.length-1]===y[y.length-1]&&x[0][0]===y[0][0]}
-  window.RBNFLI=function(){return nflInj()};setTimeout(function(){try{nflInj()}catch(_){}},1500);
+  window.RBNFLI=function(){return nflInj()};addEventListener('rjinj',function(){var e=document.getElementById('nxtm');if(e){e.remove();try{tmUI()}catch(_){}}});setTimeout(function(){try{nflInj()}catch(_){}},1500);
   function nflInj(){if(NFLI||NFLIp)return NFLI;NFLIp=true;fetch('data/nflinj.json',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.teams){NFLI=d;var e=document.getElementById('nxtm');if(e){e.remove();try{tmUI()}catch(_){}}}}).catch(function(){});return NFLI}
   function tmUI(){var dsp=document.getElementById('dsp');if(!dsp||!dsp.offsetParent){return}var X=window.XT,o=X&&X._nxcur;if(!o)return;
     var pid=o.P.t+'|'+o.P.n,ex=document.getElementById('nxtm');if(ex&&ex.dataset.pid===pid&&ex.previousElementSibling===dsp)return;if(ex)ex.remove();
@@ -122,7 +122,8 @@
     var el=document.createElement('div');el.id='nxtm';el.dataset.pid=pid;
     /* Dec 22 (RJ): look like a filter sheet: "Games without player" and "Games with player", each a searchable teammate list
        with the injury status from the site's own injury feed (ESPN for NBA and NHL, the weekly NFL report). No photos. */
-    var q='',open={wo:true,w:false};
+    /* Dec 22 (RJ): closed by default so it's less cluttered; state kept per player across graph redraws */
+    var S=X._tmS&&X._tmS.pid===pid?X._tmS:(X._tmS={pid:pid,q:'',open:{wo:true,w:false},box:false,all:false});
     var esc1=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
     var NI=o.sp==='nfl'?nflInj():null;
     var inj=function(T){try{var r=null;if(o.sp==='nfl'){if(NI&&NI.teams){r=(NI.teams[T.t]||[]).find(function(x){return samePl(x[0],T.n)})||null}else{var s0=X.injStatus?X.injStatus(T.t,T.n):'';return s0?{s:s0,c:/out|reserve/i.test(s0)?'r':/doubt/i.test(s0)?'o':'y'}:null}}
@@ -132,22 +133,28 @@
     var src=function(){try{if(o.sp==='nfl'&&!(NI&&NI.ts)){var w=JSON.parse(document.getElementById('injdata').textContent).wk;return'NFL injury report'+(w?', week '+w:'')}
       var ts=o.sp==='nfl'?NI.ts:X.news&&X.news().ts;if(!ts)return'Injury status from ESPN';var d=new Date(ts);return'Injury status from ESPN, updated '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}catch(e){return'Injury status from ESPN'}};
     var draw=function(){var cur=X.tm&&X.tm.pid===pid?X.tm:null,sel=cur?ms.find(function(x){return x.n===cur.n}):null;
-      var list=ms.slice().sort(function(a,b){return rank(a)-rank(b)});var ql=q.trim().toLowerCase();if(ql)list=list.filter(function(x){return x.n.toLowerCase().indexOf(ql)>=0});
-      var rows=function(w){return list.length?list.map(function(T){var i=inj(T),on=sel&&cur.w===w&&T.n===sel.n,pos=T.pos&&T.pos!=='nan'?T.pos:'';
+      var list=ms.slice().sort(function(a,b){return rank(a)-rank(b)});var ql=S.q.trim().toLowerCase();if(ql)list=list.filter(function(x){return x.n.toLowerCase().indexOf(ql)>=0});
+      var vis=list,more=0;if(!ql&&!S.all){vis=list.filter(function(T){var i=inj(T);return(i&&i.c!=='a')||(sel&&T.n===sel.n)});if(vis.length<3)vis=vis.concat(list.filter(function(T){return vis.indexOf(T)<0}).slice(0,3-vis.length));more=list.length-vis.length}
+      var tail=ql?'':more>0?'<button type="button" class="tmall" data-all="1">Show all teammates ('+more+' more)</button>':S.all&&list.length>3?'<button type="button" class="tmall" data-all="1">Show fewer</button>':'';
+      var rows=function(w){return list.length?vis.map(function(T){var i=inj(T),on=sel&&cur.w===w&&T.n===sel.n,pos=T.pos&&T.pos!=='nan'?T.pos:'';
         return'<button type="button" class="tmr'+(on?' on':'')+'" data-n="'+esc1(T.n)+'" data-w="'+w+'" aria-pressed="'+(on?'true':'false')+'"><span class="tmn"><b>'+esc1(T.n)+'</b>'+(pos?'<i>'+esc1(pos)+'</i>':'')+'</span>'+
-          (i?'<span class="tms '+i.c+'"><em></em>'+esc1(i.s)+'</span>':'<span class="tms ok">Not on report</span>')+(on?'<span class="tmk">\u2713</span>':'')+'</button>'}).join(''):'<p class="tme">No teammate matches.</p>'};
-      var sec=function(w,label){var isOpen=open[w]||(cur&&cur.w===w);return'<div class="tmsec'+(isOpen?' open':'')+'" data-sec="'+w+'"><button type="button" class="tmh" data-tog="'+w+'" aria-expanded="'+(isOpen?'true':'false')+'"><span>'+label+(cur&&cur.w===w&&sel?' <small>'+esc1(sel.n)+'</small>':'')+'</span><i>'+(isOpen?'\u25B4':'\u25BE')+'</i></button>'+
+          (i?'<span class="tms '+i.c+'"><em></em>'+esc1(i.s)+'</span>':'<span class="tms ok">Not on report</span>')+(on?'<span class="tmk">\u2713</span>':'')+'</button>'}).join('')+tail:'<p class="tme">No teammate matches.</p>'};
+      var sec=function(w,label){var isOpen=S.open[w]||(cur&&cur.w===w);return'<div class="tmsec'+(isOpen?' open':'')+'" data-sec="'+w+'"><button type="button" class="tmh" data-tog="'+w+'" aria-expanded="'+(isOpen?'true':'false')+'"><span>'+label+(cur&&cur.w===w&&sel?' <small>'+esc1(sel.n)+'</small>':'')+'</span><i>'+(isOpen?'\u25B4':'\u25BE')+'</i></button>'+
         (isOpen?'<div class="tmb"><div class="tml">'+esc1(o.P.t)+' \u00B7 Teammates</div>'+rows(w)+'</div>':'')+'</div>'};
       var cnt='';if(sel){var st=tmState(o.sp,o.P,sel),c={w:0,wo:0,'?':0};o.P.logs.forEach(function(l){c[st(l)]++});
         cnt='<p>With '+esc1(sel.n)+' <b>'+c.w+'</b> games \u00B7 without <b>'+c.wo+'</b>'+(c['?']?' \u00B7 '+c['?']+' older games left out (no log for him back then)':'')+'. Showing games '+(cur.w==='w'?'with':'without')+' him.</p>'}
       else cnt='<p>Tap a teammate to see only the games he missed, or only the games he played.</p>';
-      el.innerHTML='<div class="th"><b>With or without a teammate</b>'+(cur?'<button type="button" data-clr="1">Clear</button>':'')+'</div>'+
-        '<input type="search" class="tmq" placeholder="Search teammates" aria-label="Search teammates" value="'+esc1(q)+'">'+sec('wo','Games without player')+sec('w','Games with player')+cnt+'<p class="tmsrc">'+esc1(src())+'. Statuses change up to game time.</p>'};
+      var sum=sel?(cur.w==='w'?'With ':'Without ')+esc1(sel.n):'Off';el.classList.toggle('shut',!S.box);
+      var head='<div class="th"><button type="button" class="tmtop" data-box="1" aria-expanded="'+(S.box?'true':'false')+'"><b>With or without a teammate</b><span class="tmsum'+(sel?' on':'')+'">'+sum+'</span><i>'+(S.box?'\u25B4':'\u25BE')+'</i></button>'+(cur?'<button type="button" data-clr="1">Clear</button>':'')+'</div>';
+      if(!S.box){el.innerHTML=head+(sel?cnt:'');return}
+      el.innerHTML=head+
+        '<input type="search" class="tmq" placeholder="Search teammates" aria-label="Search teammates" value="'+esc1(S.q)+'">'+sec('wo','Games without player')+sec('w','Games with player')+cnt+'<p class="tmsrc">'+esc1(src())+'. Statuses change up to game time.</p>'};
     var redraw=function(){var on=dsp.querySelector('.seg.on')||dsp.querySelector('[data-sp]');if(on)on.click()};
-    el.addEventListener('input',function(e){if(!e.target.classList.contains('tmq'))return;q=e.target.value;var pos=e.target.selectionStart;draw();var i2=el.querySelector('.tmq');if(i2){i2.focus();try{i2.setSelectionRange(pos,pos)}catch(_){}}});
+    el.addEventListener('input',function(e){if(!e.target.classList.contains('tmq'))return;S.q=e.target.value;var pos=e.target.selectionStart;draw();var i2=el.querySelector('.tmq');if(i2){i2.focus();try{i2.setSelectionRange(pos,pos)}catch(_){}}});
     el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.clr){X.tm=null;draw();redraw();return}
-      if(b.dataset.tog){var w0=b.dataset.tog,isOpen=open[w0]||(X.tm&&X.tm.pid===pid&&X.tm.w===w0);open[w0]=!isOpen;if(isOpen&&X.tm&&X.tm.pid===pid&&X.tm.w===w0)open[w0]=false;draw();return}
-      if(b.dataset.n){var n=b.dataset.n,w=b.dataset.w;if(X.tm&&X.tm.pid===pid&&X.tm.n===n&&X.tm.w===w)X.tm=null;else X.tm={sp:o.sp,pid:pid,n:n,w:w};open[w]=true;draw();redraw()}});
+      if(b.dataset.box){S.box=!S.box;draw();return}if(b.dataset.all){S.all=!S.all;draw();return}
+      if(b.dataset.tog){var w0=b.dataset.tog,isOpen=S.open[w0]||(X.tm&&X.tm.pid===pid&&X.tm.w===w0);S.open[w0]=!isOpen;if(isOpen&&X.tm&&X.tm.pid===pid&&X.tm.w===w0)S.open[w0]=false;draw();return}
+      if(b.dataset.n){var n=b.dataset.n,w=b.dataset.w;if(X.tm&&X.tm.pid===pid&&X.tm.n===n&&X.tm.w===w)X.tm=null;else X.tm={sp:o.sp,pid:pid,n:n,w:w};S.open[w]=true;draw();redraw()}});
     draw();dsp.after(el)}
   function run(){try{wrapSplit()}catch(e){}try{minis()}catch(e){}try{others()}catch(e){}try{big()}catch(e){}try{tmUI()}catch(e){}}
   var pending=false;

@@ -1088,12 +1088,12 @@ a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-s
 <link rel="stylesheet" href="nightdesk.css?v=2">
 <link rel="stylesheet" href="mix.css?v=7">
 <link rel="stylesheet" href="polish.css?v=2">
-<link rel="stylesheet" href="neon.css?v=6">
+<link rel="stylesheet" href="neon.css?v=7">
 <link rel="stylesheet" href="upgrades.css?v=5">
 <script src="nightdesk.js?v=1" defer></script>
 <script src="mix.js?v=7" defer></script>
 <script src="polish.js?v=2" defer></script>
-<script src="neon.js?v=7" defer></script>
+<script src="neon.js?v=8" defer></script>
 <script src="data/sgoprops.js"></script>
 <div class="w">
 <div class="top"><div class="tl"><button type="button" id="menubtn" class="menu" hidden aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="pardot" id="pardot" hidden></i></button><div class="brand">RJ2KL7TCH</div></div><select id="sportsel" class="sportsel" aria-label="Sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option></select><div class="tr"><button type="button" class="gearbtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
@@ -2398,6 +2398,10 @@ let _INJ=null;const injD=()=>{if(_INJ)return _INJ;try{_INJ=JSON.parse(document.g
 const SEV={Out:0,Doubtful:1,Questionable:2,'':3};
 XT.injStatus=(t,name)=>{const r=(injD().teams[t]||[]).find(x=>x[0]===name);return r?r[2]||(r[4]==='DNP'?'DNP':''):''};
 let NEWS=null;XT.news=()=>{if(NEWS)return NEWS;try{NEWS=JSON.parse(document.getElementById('newsdata').textContent)||{}}catch(_){NEWS={}}return NEWS};
+/* fresher NBA/NHL injury statuses (data/inj.json, ESPN every 3 hours) replace the morning copy when newer */
+setTimeout(()=>{try{fetch('data/inj.json',{cache:'no-store',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const N=XT.news();N.inj=N.inj||{};let ch=false;
+  ['nba','nhl'].forEach(sp=>{const t=(d.tss||{})[sp];if(t&&d[sp]&&Object.keys(d[sp]).length&&(!N.ts||t>N.ts)){N.inj[sp]=d[sp];ch=true}});
+  if(ch){N.ts=Object.values(d.tss||{}).sort()[0]||d.ts;try{dispatchEvent(new Event('rjinj'))}catch(_){}}}).catch(()=>{})}catch(_){}},300);
 const nmK=n=>String(n||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').trim().split(/\s+/);
 const sameP=(a,b)=>{const x=nmK(a),y=nmK(b);return x.length&&y.length&&x[x.length-1]===y[y.length-1]&&x[0][0]===y[0][0]};
 /* ESPN injury report rows for a team ([name,pos,status,comment,date]) and one player's status */
