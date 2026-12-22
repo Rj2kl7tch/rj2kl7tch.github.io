@@ -55,26 +55,30 @@ function row(sp,name,mk){if(!PL[sp]||!PL[sp].ok||!IX[sp])return null;const k=key
   let L=IX[sp].full[n+'|'+k];if(L&&L.length)return L[0];
   if(w.length>1){L=IX[sp].short[w[0][0]+' '+w[w.length-1]+'|'+k];if(L&&L.length===1)return L[0]}   // "C. Perry" style names: only when one player fits
   return null}
+/* a stat with real lines (threes 0.5, points 24.5...): a book price with no line there is some other bet (milestone, first basket), not an Over */
+const lined=R=>Object.values(R.bk).some(r=>r&&r[0]!=null);
 /* prices for every book at one line (main line or an alt line the book also posts) */
-function atLine(R,line){const out=[];for(const b of ORDER){const r=R.bk[b];if(!r)continue;
-  if(line==null||r[0]==null||Math.abs(r[0]-line)<.01)out.push([b,r[0],r[1],r[2],r[3]]);
+function atLine(R,line){const out=[],L=lined(R);for(const b of ORDER){const r=R.bk[b];if(!r)continue;if(L&&r[0]==null&&!(r[4]&&line!=null&&r[4][String(+line)]))continue;
+  if(line==null||(r[0]==null&&!L)||(r[0]!=null&&Math.abs(r[0]-line)<.01))out.push([b,r[0],r[1],r[2],r[3]]);
   else if(r[4]&&r[4][String(+line)]){const a=r[4][String(+line)];out.push([b,+line,a[0],a[1],r[3]])}}return out}
-function refLine(R){for(const b of ORDER){const r=R.bk[b];if(r)return r[0]}return null}
+function refLine(R){const L=lined(R);for(const b of ORDER){const r=R.bk[b];if(r&&(!L||r[0]!=null))return r[0]}return null}
 function bestOf(rows,i){let b=null;rows.forEach(r=>{if(r[i]!=null&&(b==null||r[i]>b[i]))b=r});return b}
 function fair(rows){const ps=rows.filter(r=>r[2]!=null&&r[3]!=null).map(r=>{const o=imp(r[2]),u=imp(r[3]);return o/(o+u)});return ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:null}
 /* every shown book, DraftKings and Fanatics first */
 function shown(R){const k=Object.keys(R.bk).filter(b=>!HIDEB.has(b));const pri=['dk','fn','fd','mgm'];return pri.filter(b=>k.includes(b)).concat(k.filter(b=>!pri.includes(b)).sort((a,b)=>bnm(a).localeCompare(bnm(b))))}
 /* one group per line: each book's main line, plus the card's own line from alt lines; best price per side inside each line only */
-function groups(R,line){const G={},add=(l,b,o,u,t)=>{if(o==null&&u==null)return;const k=l==null?'y':String(+l);const g=G[k]=G[k]||{l:l==null?null:+l,rows:[]};if(!g.rows.find(r=>r[0]===b))g.rows.push([b,o,u,t])};
+const OLDP=90*60e3,oldP=t=>!!t&&(Date.now()-new Date(t))>OLDP;
+const pickBest=(rows,i)=>{const has=rows.filter(r=>r[i]!=null),nw=has.filter(r=>!oldP(r[3]));return(nw.length?nw:has).sort((a,b)=>b[i]-a[i])[0]||null};
+function groups(R,line){const LN=lined(R),G={},add=(l,b,o,u,t)=>{if(o==null&&u==null)return;if(LN&&l==null)return;const k=l==null?'y':String(+l);const g=G[k]=G[k]||{l:l==null?null:+l,rows:[]};if(!g.rows.find(r=>r[0]===b))g.rows.push([b,o,u,t])};
   const bs=shown(R);bs.forEach(b=>{const r=R.bk[b];add(r[0],b,r[1],r[2],r[3])});
   if(line!=null&&!G[String(+line)])bs.forEach(b=>{const r=R.bk[b];if(r[4]&&r[4][String(+line)]){const a=r[4][String(+line)];add(+line,b,a[0],a[1],r[3])}});
-  const out=Object.values(G).map(g=>{const bo=g.rows.filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1])[0]||null,bu=g.rows.filter(r=>r[2]!=null).sort((a,b)=>b[2]-a[2])[0]||null;return{l:g.l,rows:g.rows,o:bo,u:bu,n:g.rows.length}});
+  const out=Object.values(G).map(g=>{const bo=pickBest(g.rows,1),bu=pickBest(g.rows,2);return{l:g.l,rows:g.rows,o:bo,u:bu,n:g.rows.length}});
   const ref=line!=null?+line:(out.length?out.slice().sort((a,b)=>b.n-a.n)[0].l:null);
-  out.sort((a,b)=>(a.l===ref?-1:b.l===ref?1:0)||(b.n-a.n)||Math.abs((a.l||0)-(ref||0))-Math.abs((b.l||0)-(ref||0)));return{groups:out,books:bs.length,first:bs[0]||null}}
+  out.sort((a,b)=>(a.l===ref?-1:b.l===ref?1:0)||(b.n-a.n)||Math.abs((a.l||0)-(ref||0))-Math.abs((b.l||0)-(ref||0)));const used=[...new Set(out.flatMap(g=>g.rows.map(r=>r[0])))];return{groups:out,books:used.length,first:used[0]||null}}
 X.plLines=(sp,name,mk,line)=>{if(X.ODDS_OFF||!PL[sp]||!PL[sp].ok)return null;const R=row(sp,name,mk);if(!R)return null;const r=groups(R,line);r.old=!fresh(sp);return r};
 function stripHTML(r,line){if(!r||!r.groups.length)return'';if(r.books===1)return'';
   return`<div class="rbbooks rblines" aria-label="Best price at each line">`+r.groups.map(g=>{const two=g.n>1,mine=line!=null&&g.l!=null&&Math.abs(g.l-line)<.01;
-    const side=(x,i,t)=>x?`<b class="${two?'best':''}">${t} ${fp(x[i])} <i>${esc(bsh(x[0]))}</i></b>`:'';
+    const side=(x,i,t)=>x?`<b class="${two?'best':''}">${t} ${fp(x[i])} <i>${esc(bsh(x[0]))}${oldP(x[3])?' · '+esc(ago(x[3])):''}</i></b>`:'';
     return`<span class="rbbk${mine?' mine':''}"><i>${g.l==null?'Yes':g.l}</i>${side(g.o,1,'O')}${side(g.u,2,'U')}<em>${g.n} book${g.n===1?'':'s'}</em></span>`}).join('')+`<span class="rbbl">Best price at each line</span></div>`}
 X.plName=b=>bsh(b);
 X.plStrip=(sp,name,mk,line)=>{const r=X.plLines(sp,name,mk,line);return r?stripHTML(r,line):''};
@@ -100,12 +104,12 @@ X.bk=(sp,name,mk,line,lean)=>{if(X.ODDS_OFF)return'';const R=PL[sp]&&PL[sp].ok?r
   const side=lean==='Under'?`<span class="bku">U ${fp(bu&&bu[2])}<i>${bu?esc(bsh(bu[0])):''}</i></span>`:lean==='Over'?`<span class="bko">O ${fp(bo&&bo[1])}<i>${bo?esc(bsh(bo[0])):''}</i></span>`:
     `<span class="bko">O ${fp(bo&&bo[1])}<i>${bo?esc(bsh(bo[0])):''}</i></span><span class="bku">U ${fp(bu&&bu[2])}<i>${bu?esc(bsh(bu[0])):''}</i></span>`;
   const fv=f==null||!two?'':`<span class="bki">fair ${Math.round((lean==='Under'?1-f:f)*100)}% ${lean==='Under'?'U':'O'}</span>`;
-  const tr=G.map(g=>g.rows.map(r=>`<div><span>${esc(bnm(r[0]))} <i class="mu">line ${g.l==null?'Yes':g.l}${r[3]?' · '+esc(ago(r[3])):''}</i></span><b${g.n>1&&g.o&&r===g.o?' class="plbest"':''}>O ${fp(r[1])}</b><b${g.n>1&&g.u&&r===g.u?' class="plbest"':''}>U ${fp(r[2])}</b></div>`).join('')).join('');
+  const tr=G.map(g=>g.rows.map(r=>`<div><span>${esc(bnm(r[0]))} <i class="mu">line ${g.l==null?'Yes':g.l}${r[3]?' · '+esc(ago(r[3])):''}</i></span><b${g.n>1&&g.o&&r===g.o?` class="plbest${oldP(r[3])?' plbold':''}"`:''}>O ${fp(r[1])}</b><b${g.n>1&&g.u&&r===g.u?` class="plbest${oldP(r[3])?' plbold':''}"`:''}>U ${fp(r[2])}</b></div>`).join('')).join('');
   const dkl=(()=>{try{const S=window.SGO;if(!S||!S.g)return'';for(const G2 of S.g[sp]||[])for(const p of G2.p)if(norm(p.n)===norm(name)&&p.lk&&p.lk.dk&&/^https:\/\/sportsbook\.draftkings\.com\//.test(p.lk.dk))return p.lk.dk}catch(e){}return''})();
   const only=A.books===1?`<em class="rbonly">${esc(bsh(A.first))} only</em>`:'';
   return`<details class="bkx plx${old?' plold':''}"><summary><span class="bkl">LINE</span><b class="bkn">${l==null?'Yes':l}</b>${side}${fv}${line!=null&&l!=null&&Math.abs(+line-l)>.01?`<em class="bkd">your line ${line}</em>`:''}${old?'<em class="bkd">old</em>':''}${only}<small>${A.books} book${A.books===1?'':'s'} ▾</small></summary>`+
     `<div class="bkt">${tr}${f!=null&&two?`<p>No-vig fair chance at ${l}: Over ${Math.round(f*100)}%, Under ${Math.round((1-f)*100)}%.</p>`:''}`+
-    `<p>${dkl?`<a href="${dkl}" target="_blank" rel="noopener">Open in DraftKings</a> · `:''}Best price at each line in green. Odds from PropLine, updated ${esc(ago(PL[sp].fetched_at))}.${old?' <b class="plwarn">These odds are old, so check the book before you bet.</b>':''}</p></div></details>`+stripHTML(A,line)};
+    `<p>${dkl?`<a href="${dkl}" target="_blank" rel="noopener">Open in DraftKings</a> · `:''}Best price at each line in green, from prices under 90 min old when there are any. Odds from PropLine, updated ${esc(ago(PL[sp].fetched_at))}.${old?' <b class="plwarn">These odds are old, so check the book before you bet.</b>':''}</p></div></details>`+stripHTML(A,line)};
 
 /* line movement (PropLine history, Hobby plan and up) */
 document.addEventListener('click',async e=>{const b=e.target.closest('.plmove');if(!b)return;const box=b.parentElement.nextElementSibling;box.innerHTML='<div class="mu">Loading line moves…</div>';
