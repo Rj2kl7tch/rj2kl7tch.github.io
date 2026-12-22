@@ -10,7 +10,7 @@ const OUT=process.cwd()+'/shots';const log=[];const L=(...a)=>{const s=a.join(' 
    let f=root+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
    const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':f.endsWith('.css')?'text/css':'text/html';return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)})});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
-  await p.addInitScript(s=>{try{localStorage.setItem('sport',s);localStorage.setItem('rjb_props_view','cards');localStorage.setItem('rjb_mu_filter','g')}catch(e){}},sp);
+  await p.addInitScript(s=>{try{localStorage.setItem('sport',s);localStorage.setItem('rjb_props_view','cards');localStorage.setItem('rjb_mu_filter',s==='nba'?'g':'all')}catch(e){}},sp);
   await p.goto('https://rjbetzhq.com/#'+hash);await p.waitForTimeout(3500);
   // pick a stat tab
   if(stat){await p.evaluate(s=>{const b=[...document.querySelectorAll('.mk')].find(x=>x.offsetParent&&x.textContent.trim()===s);if(b)b.click()},stat);await p.waitForTimeout(1200)}
@@ -25,6 +25,7 @@ const OUT=process.cwd()+'/shots';const log=[];const L=(...a)=>{const s=a.join(' 
   L(sp,'stepper tap: page opened?',after.det,'line',lnBefore,'->',(after.ln||'').replace(/\s+/g,' '));
   if(!(await p.$('#'+list+' article.pc[data-tt]'))){await p.evaluate(([l,i])=>{const cs=[...document.querySelectorAll('#'+l+' article.pc')].filter(c=>c.offsetParent);cs[i].dataset.tt='1';cs[i].scrollIntoView({block:'center'})},[list,idx]);await p.waitForTimeout(300)}
   const card=await p.evaluate(l=>{const c=document.querySelector('#'+l+' article.pc[data-tt]');return{name:c.querySelector('.nm').innerText,line:c.querySelector('.lnbox span').innerText.replace(/\s+/g,' ')}},list);
+  await p.evaluate(l=>{const c=document.querySelector('#'+l+' article.pc[data-tt]');window.__tn=c.querySelector('.nm').innerText;window.__tt=Math.round(c.getBoundingClientRect().top);try{sessionStorage.setItem('tn',window.__tn);sessionStorage.setItem('tt',window.__tt)}catch(e){}},list);
   const y0=await p.evaluate(()=>scrollY);await p.screenshot({path:`${OUT}/tap-${sp}-list.png`});
   await p.tap('#'+list+' article.pc[data-tt] .nm');await p.waitForTimeout(2500);
   const d=await p.evaluate(dd=>{const e=document.getElementById(dd);const q=e.querySelector('.rbql');const li=e.querySelector('input[type=number]');const ln=e.querySelector('.lnbox span');
@@ -37,7 +38,7 @@ const OUT=process.cwd()+'/shots';const log=[];const L=(...a)=>{const s=a.join(' 
   L(sp,'before back y',await p.evaluate(()=>scrollY),'saved',await p.evaluate(()=>{try{return JSON.stringify({nba:window.NBAH&&0})}catch(e){return''}}));
   await p.evaluate(dd=>{const e=document.getElementById(dd);const bk=e.querySelector('#dback,#ndback,#nhback');window.__oy=scrollY;const o=window.scrollTo;window.scrollTo=function(a,b){window.__ys.push('scrollTo('+a+','+b+')');return o.apply(window,arguments)};bk.click()},det);await p.waitForTimeout(1200);
   L(sp,'scroll trace',await p.evaluate(()=>window.__ys.slice(0,14).join(' ;; ')));
-  const back=await p.evaluate(([l,dd])=>({list:!document.getElementById(dd).hidden?'detail still open':'list',y:scrollY,mu:(document.querySelector('.rbmf button.on')||{}).textContent,tab:(([...document.querySelectorAll('.mk.on')].find(x=>x.offsetParent)||{}).textContent),cardInView:(()=>{const c=document.querySelector('#'+l+' article.pc[data-tt]')||[...document.querySelectorAll('#'+l+' article.pc')].find(x=>x.querySelector('.nm')&&x.querySelector('.nm').innerText===window.__nm);if(!c)return'card gone';const r=c.getBoundingClientRect();return Math.round(r.top)+'..'+Math.round(r.bottom)})()}),[list,det]);
+  const back=await p.evaluate(([l,dd])=>({list:!document.getElementById(dd).hidden?'detail still open':'list',y:scrollY,mu:(document.querySelector('.rbmf button.on')||{}).textContent,tab:(([...document.querySelectorAll('.mk.on')].find(x=>x.offsetParent)||{}).textContent),cardInView:(()=>{const c0=[...document.querySelectorAll('#'+l+' article.pc')].find(x=>x.offsetParent&&x.querySelector('.nm').innerText===window.__tn);if(c0){const r=c0.getBoundingClientRect();return window.__tn+' top '+Math.round(r.top)+' (was '+window.__tt+')'}const c=document.querySelector('#'+l+' article.pc[data-tt]')||[...document.querySelectorAll('#'+l+' article.pc')].find(x=>x.querySelector('.nm')&&x.querySelector('.nm').innerText===window.__nm);if(!c)return'card gone';const r=c.getBoundingClientRect();return Math.round(r.top)+'..'+Math.round(r.bottom)})()}),[list,det]);
   L(sp,'back: y before',y0,JSON.stringify(back));await p.screenshot({path:`${OUT}/tap-${sp}-back.png`});
   // Table view row
   await p.evaluate(()=>{const b=[...document.querySelectorAll('.rbview button')].find(x=>x.offsetParent&&x.dataset.v==='table');if(b)b.click()});await p.waitForTimeout(1200);
