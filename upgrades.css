@@ -22,34 +22,34 @@
 .rbt th{position:sticky;top:0;background:#111115;border-bottom:1px solid #2c2c34;padding:0;text-align:center;white-space:nowrap;z-index:1}
 .rbt th button{appearance:none;border:0;background:none;color:#b9b9c4;font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:9px 8px;width:100%;cursor:pointer;min-height:34px}
 .rbt th.on button{color:#39ff88}
-.rbt th.pl button{text-align:left;padding-left:12px}
-.rbt td{padding:7px 6px;border-bottom:1px solid #1c1c22;text-align:center;vertical-align:middle;white-space:nowrap;color:#e8e8ee}
+.rbt th.rbp button{text-align:left;padding-left:12px}
+.rbt td{padding:6px 6px;border-top:0;font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid #1c1c22;text-align:center;vertical-align:middle;white-space:nowrap;color:#e8e8ee}
 .rbt tr:last-child td{border-bottom:0}
 .rbt tbody tr{cursor:pointer}
 .rbt tbody tr:hover td,.rbt tbody tr:focus-visible td{background:#15151a}
 .rbt tbody tr:focus-visible{outline:2px solid #39ff88;outline-offset:-2px}
-.rbt .pl{position:sticky;left:0;z-index:2;background:#0b0b0d;text-align:left;padding-left:12px;min-width:132px;max-width:160px;border-right:1px solid #1c1c22}
-.rbt th.pl{background:#111115;z-index:3}
-.rbt td.pl b{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.rbt .rbp{position:sticky;left:0;z-index:2;background:#0b0b0d;text-align:left;padding-left:10px;min-width:118px;max-width:150px;border-right:1px solid #1c1c22}
+.rbt th.rbp{background:#111115;z-index:3}
+.rbt td.rbp b{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis}
 .rbt td small,.rbt td em{display:block;font-size:11px;font-style:normal;color:#9a9aa6;margin-top:1px}
-.rbt td.ln{font-weight:800;color:#fff}
-.rbt td.pj b{font-weight:800}
-.rbt td.pj em.e{color:#39ff88}
-.rbt td.pj em.n{color:#ff7d95}
-.rbt td.hc b{font-weight:800}
-.rbt td.hc.g{background:rgba(57,255,136,.10)}.rbt td.hc.g b{color:#8dffbb}
-.rbt td.hc.y{background:rgba(255,210,63,.08)}.rbt td.hc.y b{color:#ffe28a}
-.rbt td.hc.r{background:rgba(255,77,109,.10)}.rbt td.hc.r b{color:#ff9fb1}
-.rbt td.hc.n b{color:#777}
-.rbt td.mg b{font-weight:800;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid;display:inline-block}
-.rbt td.mg.g b{color:#8dffbb;border-color:rgba(57,255,136,.5);background:rgba(57,255,136,.12)}
-.rbt td.mg.y b{color:#ffe28a;border-color:rgba(255,210,63,.45);background:rgba(255,210,63,.10)}
-.rbt td.mg.r b{color:#ff9fb1;border-color:rgba(255,77,109,.5);background:rgba(255,77,109,.12)}
-.rbt td.mg.n b{color:#777;border-color:#2c2c34}
-.rbt td.od span{display:block;font-size:12px;font-weight:700}
-.rbt td.od .o{color:#e8e8ee}.rbt td.od .u{color:#e8e8ee}
-.rbt td.od i{font-style:normal;color:#39ff88;font-size:10px;font-weight:800}
-.rbt td.od .mu2,.rbt .mu2{color:#8a8a96;font-size:10.5px;font-weight:600}
+.rbt td.rbl{font-weight:800;color:#fff}
+.rbt td.rbj b{font-weight:800}
+.rbt td.rbj em.e{color:#39ff88}
+.rbt td.rbj em.n{color:#ff7d95}
+.rbt td.rbh b{font-weight:800}
+.rbt td.rbh.g{background:rgba(57,255,136,.10)}.rbt td.rbh.g b{color:#8dffbb}
+.rbt td.rbh.y{background:rgba(255,210,63,.08)}.rbt td.rbh.y b{color:#ffe28a}
+.rbt td.rbh.r{background:rgba(255,77,109,.10)}.rbt td.rbh.r b{color:#ff9fb1}
+.rbt td.rbh.n b{color:#777}
+.rbt td.rbm b{font-weight:800;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid;display:inline-block}
+.rbt td.rbm.g b{color:#8dffbb;border-color:rgba(57,255,136,.5);background:rgba(57,255,136,.12)}
+.rbt td.rbm.y b{color:#ffe28a;border-color:rgba(255,210,63,.45);background:rgba(255,210,63,.10)}
+.rbt td.rbm.r b{color:#ff9fb1;border-color:rgba(255,77,109,.5);background:rgba(255,77,109,.12)}
+.rbt td.rbm.n b{color:#777;border-color:#2c2c34}
+.rbt td.rbo span{display:block;font-size:12px;font-weight:700}
+.rbt td.rbo .o{color:#e8e8ee}.rbt td.rbo .u{color:#e8e8ee}
+.rbt td.rbo i{font-style:normal;color:#39ff88;font-size:10px;font-weight:800}
+.rbt td.rbo .mu2,.rbt .mu2{color:#8a8a96;font-size:10.5px;font-weight:600}
 .rbnote{color:#9a9aa6;font-size:12px;line-height:1.45;margin:8px 2px 0}
 @media (prefers-reduced-motion:reduce){.rbtw{scroll-behavior:auto}}
 
@@ -98,3 +98,14 @@
 /* 7) one look across sections: the Scores box heading and text match the other cards */
 .scorebox .sbtt{font-size:18px!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important}
 .scorebox .sbd,.scorebox .sbcnt,.scorebox .sbfoot{letter-spacing:0!important}
+
+.rbt td *{text-decoration:none!important}
+.rbt td.rbp b{font-size:13.5px}
+.rbt tbody tr:hover td.rbh.g{background:rgba(57,255,136,.16)}
+/* breakdown table: undo the site's general table styles inside it */
+.rbbdt{min-width:0!important;table-layout:auto}
+.rbbdt th,.rbbdt td{padding:7px 6px!important;border-top:0!important;font-size:13px!important;line-height:1.3!important;background:none!important}
+.rbbdt tbody th{text-transform:none!important;letter-spacing:0!important;font-weight:700!important;color:#e8e8ee!important}
+.rbbdt thead th{font-size:10.5px!important;padding-top:4px!important}
+.rbbdt td{font-weight:600!important}
+.rbt th{border-top:0!important}

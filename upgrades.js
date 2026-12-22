@@ -40,21 +40,21 @@
     return{id:c.dataset.id,n:nm.textContent.trim(),mu:mm?mm[1]+' '+mm[2]+' '+mm[3]:muT.split('·')[0].trim(),line:line,pr:pr,edge:edge,
       rk:isNaN(rkn)?null:rkn,gr:g,b:bucket(g),sz:tileOf(t[1]),h2h:tileOf(t[2]),l5:tileOf(t[3]),l10:tileOf(t[4]),l20:tileOf(t[5]),bl:bl,bf:bf}}
   var fp=function(p){return p==null?'–':(p>0?'+':'\u2212')+Math.abs(p)};
-  function oddsCell(r){var e=r.bf;if(!e||e.l==null)return'<td class="od"><span class="mu2">No line</span></td>';
-    if(Math.abs(e.l-r.line)>.01)return'<td class="od"><span class="mu2">Books post '+esc(e.l)+'</span></td>';
+  function oddsCell(r){var e=r.bf;if(!e||e.l==null)return'<td class="rbo"><span class="mu2">No line</span></td>';
+    if(Math.abs(e.l-r.line)>.01)return'<td class="rbo"><span class="mu2">Books post '+esc(e.l)+'</span></td>';
     var n=(e.bk||[]).filter(function(x){return x[1]!=null||x[2]!=null}).length;
     var who=function(b){return n>1&&b?' <i>'+esc(String(b).replace('DraftKings','DK').replace('FanDuel','FD').replace('Fanatics','FAN').replace('BetMGM','MGM'))+'</i>':''};
-    return'<td class="od"><span class="o">O '+fp(e.o)+who(e.ob)+'</span><span class="u">U '+fp(e.u)+who(e.ub)+'</span>'+(n===1?'<span class="mu2">'+esc(String((e.bk[0]||[])[0]||'').replace('DraftKings','DK'))+' only</span>':'<span class="mu2">best of '+n+'</span>')+'</td>'}
-  function hitCell(x){if(!x||!x.n)return'<td class="hc n"><b>–</b><small>0/0</small></td>';return'<td class="hc '+esc(x.c)+'"><b>'+x.p+'%</b><small>'+x.h+'/'+x.n+'</small></td>'}
+    return'<td class="rbo"><span class="o">O '+fp(e.o)+who(e.ob)+'</span><span class="u">U '+fp(e.u)+who(e.ub)+'</span>'+(n===1?'<span class="mu2">'+esc(String((e.bk[0]||[])[0]||'').replace('DraftKings','DK'))+' only</span>':'<span class="mu2">best of '+n+'</span>')+'</td>'}
+  function hitCell(x){if(!x||!x.n)return'<td class="rbh n"><b>–</b><small>0/0</small></td>';return'<td class="rbh '+esc(x.c)+'"><b>'+x.p+'%</b><small>'+x.h+'/'+x.n+'</small></td>'}
   var COLS=[['pl','Player'],['line','Line'],['pr','Proj'],['mu','Matchup'],['l5','L5'],['l10','L10'],['l20','L20'],['sz','Szn'],['h2h','H2H'],['od','Odds O / U']];
   function val(r,k){if(k==='pl')return r.n;if(k==='line')return r.line;if(k==='pr')return r.edge;if(k==='mu')return r.rk;if(k==='od')return r.bf&&r.bf.l!=null&&Math.abs(r.bf.l-r.line)<.01?Math.max(r.bf.o==null?-9999:r.bf.o,r.bf.u==null?-9999:r.bf.u):null;
     var x=r[k];return x&&x.n?x.p+x.n/1000:null}
   function tableHTML(sp,rows,lab){var s=SORT[sp]||{};var R=rows.slice();
     if(s.k){R.sort(function(a,b){var x=val(a,s.k),y=val(b,s.k);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;if(s.k==='pl')return s.d*String(x).localeCompare(String(y));return s.d*(y-x)})}
-    var th=COLS.map(function(c){var on=s.k===c[0];return'<th data-c="'+c[0]+'" class="'+(c[0]==='pl'?'pl':'')+(on?' on':'')+'" aria-sort="'+(on?(s.d===1?'descending':'ascending'):'none')+'"><button type="button">'+c[1]+(on?(s.d===1?' \u25BE':' \u25B4'):'')+'</button></th>'}).join('');
+    var th=COLS.map(function(c){var on=s.k===c[0];return'<th data-c="'+c[0]+'" class="'+(c[0]==='pl'?'rbp':'')+(on?' on':'')+'" aria-sort="'+(on?(s.d===1?'descending':'ascending'):'none')+'"><button type="button">'+c[1]+(on?(s.d===1?' \u25BE':' \u25B4'):'')+'</button></th>'}).join('');
     var tr=R.map(function(r){var ed=r.edge==null?'':Math.abs(r.edge)<.05?'<em>even</em>':'<em class="'+(r.edge>0?'e':'n')+'">'+(r.edge>0?'O':'U')+' '+Math.abs(r.edge).toFixed(1)+'</em>';
-      return'<tr data-id="'+esc(r.id)+'" tabindex="0"><td class="pl"><b>'+esc(r.n)+'</b><small>'+esc(r.mu)+'</small></td><td class="ln">'+r.line+'</td><td class="pj"><b>'+(r.pr==null?'–':r.pr.toFixed(1))+'</b>'+ed+'</td>'+
-        '<td class="mg '+(r.b||'n')+'"><b>'+(r.b?BS[r.b]:'–')+'</b><small>'+(r.rk!=null?'#'+r.rk:'')+(r.gr?' '+esc(r.gr):'')+'</small></td>'+
+      return'<tr data-id="'+esc(r.id)+'" tabindex="0"><td class="rbp"><b>'+esc(r.n)+'</b><small>'+esc(r.mu)+'</small></td><td class="rbl">'+r.line+'</td><td class="rbj"><b>'+(r.pr==null?'–':r.pr.toFixed(1))+'</b>'+ed+'</td>'+
+        '<td class="rbm '+(r.b||'n')+'"><b>'+(r.b?BS[r.b]:'–')+'</b><small>'+(r.rk!=null?'#'+r.rk:'')+(r.gr?' '+esc(r.gr):'')+'</small></td>'+
         hitCell(r.l5)+hitCell(r.l10)+hitCell(r.l20)+hitCell(r.sz)+hitCell(r.h2h)+oddsCell(r)+'</tr>'}).join('');
     return'<div class="rbtw"><table class="rbt"><caption>'+esc(lab.l)+' · '+R.length+' players</caption><thead><tr>'+th+'</tr></thead><tbody>'+tr+'</tbody></table></div>'+
       '<p class="rbnote">Tap a column to sort, tap a player for the full page. Hit % = games over the line. Matchup comes from the opponent\u2019s defense rank: Good, Avg or Tough. Odds show the best price at the same line, with the book.</p>'}

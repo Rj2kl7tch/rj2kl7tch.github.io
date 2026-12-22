@@ -34,7 +34,7 @@ const VW=+(process.env.VW||390),VH=+(process.env.VH||844),TAG=process.env.TAG||'
     await p.click(`.rbtab[data-sp="${sp}"] th[data-c="mu"] button`);await p.waitForTimeout(600);
     await p.screenshot({path:`${OUT}/${TAG}up-${sp}-3sorted.png`});
     // open a player from the table
-    const nm=await p.evaluate(sp=>{const r=document.querySelector('.rbtab[data-sp="'+sp+'"] tbody tr');return r?r.querySelector('td.pl b').textContent:''},sp);
+    const nm=await p.evaluate(sp=>{const r=document.querySelector('.rbtab[data-sp="'+sp+'"] tbody tr');return r?r.querySelector('td.rbp b').textContent:''},sp);
     await p.click(`.rbtab[data-sp="${sp}"] tbody tr`);await p.waitForTimeout(2000);
     const opened=await p.evaluate(()=>{const d=['pdetail','ndetail','nhdetail'].map(i=>document.getElementById(i)).find(x=>x&&x.offsetParent);const m=[...document.querySelectorAll('main.page')].find(x=>!x.hidden);return(d?d.id+':'+d.innerText.slice(0,60).replace(/\s+/g,' '):'no-detail')+' page='+(m&&m.id)+' tables visible='+[...document.querySelectorAll('.rbtab')].filter(x=>x.offsetParent).length});
     L(sp,'open row',nm,'->',opened);await p.screenshot({path:`${OUT}/${TAG}up-${sp}-4open.png`});
