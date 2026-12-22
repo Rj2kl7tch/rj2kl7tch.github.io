@@ -73,7 +73,29 @@
   function short(x){var S={pts:'PTS',reb:'REB',ast:'AST',tpm:'3PM',stl:'STL',blk:'BLK',tov:'TOV',pr:'P+R',pa:'P+A',ra:'R+A',pra:'PRA',stocks:'STK'};
     if(S[x.k])return S[x.k];if(x.lab.length<=9)return x.lab.toUpperCase();var w=x.lab.split(/\s+/);return w.length>1?w.map(function(y){return y[0]}).join('').toUpperCase().slice(0,4):x.lab.slice(0,4).toUpperCase()}
 
-  function run(){try{minis()}catch(e){}try{big()}catch(e){}}
+
+  /* ---------- NFL and NHL prop cards: the same tiles, chart and pills as NBA ---------- */
+  function tile(a,line,sel){if(!a.length)return'<div class="n"><b>–</b><em>0/0</em></div>';var h=a.filter(function(x){return x>line}).length,p=Math.round(h/a.length*100);
+    return'<div class="'+cls(p)+(sel?' sel':'')+'"><b>'+h+'/'+a.length+'</b><em>'+p+'%</em></div>'}
+  function pill(t,a,line){if(!a.length)return'<div><span>–</span><small>'+t+'</small></div>';var m=avg(a);return'<div class="'+(m>line?'g':'r')+'">'+f1(m)+'<small>'+t+'</small></div>'}
+  function others(){[['nfl','nlist'],['nhl','nhlist']].forEach(function(z){var s=z[0],box=document.getElementById(z[1]);if(!box||!box.offsetParent)return;var H=helper(s);if(!H||!H.M)return;
+    box.querySelectorAll('article.pc[data-id]').forEach(function(c){var sp=c.querySelector('.lnbox span');if(!sp)return;var line=parseFloat(sp.textContent),sm=sp.querySelector('small');if(isNaN(line)||!sm)return;
+      var lab=sm.textContent.trim(),k=Object.keys(H.M).find(function(x){return H.M[x].l===lab});if(!k)return;var key=k+'|'+line;if(c.dataset.nx===key)return;
+      var P=(players(s)||[]).find(function(p){return p.t+'|'+p.n===c.dataset.id});if(!P||!P.logs)return;
+      var R=rows(s,P,k);if(!R.length)return;var v=R.map(function(x){return x.v});
+      var mu=c.querySelector('.ph .mu'),mm=mu?mu.textContent.match(/(vs|@)\s+([A-Z]{2,4})/):null,opp=mm?mm[2]:null,home=mm?mm[1]==='vs':null;
+      var gr=c.querySelector('.hit .gr'),grt=gr?gr.textContent.trim():'',rk=c.querySelector('.hit small'),rkt=rk?rk.textContent.replace(/^D\s*/,'').trim():'–';
+      var gc=/^A/.test(grt)?'g':/^B/.test(grt)?'g':/^C/.test(grt)?'y':grt?'r':'n';
+      var h2h=opp?R.filter(function(x){return x.opp===opp}).map(function(x){return x.v}):[];
+      var ha=home==null?[]:R.filter(function(x){return x.home===home}).map(function(x){return x.v});
+      var L=R.slice(-10),hh=L.filter(function(x){return x.v>line}).length;
+      var html='<div class="mxw"><div class="mxl"><span>'+(opp?'vs '+opp:'Def')+'</span><span>Season</span><span>H2H</span><span>L5</span><span>L10</span><span>L20</span></div>'+
+        '<div class="mxt"><div class="'+gc+'"><b>'+rkt+'</b><em>'+(grt||'def rk')+'</em></div>'+tile(v,line)+tile(h2h,line)+tile(v.slice(-5),line)+tile(v.slice(-10),line,1)+tile(v.slice(-20),line)+'</div>'+
+        '<div class="nxmini" data-k="'+key+'"><div class="cl"><span>Last '+L.length+' · line '+line+'</span><b>'+hh+' of '+L.length+' over</b></div>'+bars(L,line,{w:330,h:58,top:12,gap:4})+'</div>'+
+        '<div class="mxa">'+pill('L5',v.slice(-5),line)+pill('L10',v.slice(-10),line)+pill(home?'Home':'Away',ha,line)+pill(opp?'vs '+opp:'H2H',h2h,line)+'</div></div>';
+      var old=c.querySelector('.nxwrap');if(old)old.remove();var w=document.createElement('div');w.className='nxwrap mxwrap';w.innerHTML=html;
+      var hit=c.querySelector('.hit');(hit||c.querySelector('.ph')).after(w);c.dataset.nx=key})})}
+  function run(){try{minis()}catch(e){}try{others()}catch(e){}try{big()}catch(e){}}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.body,{childList:true,subtree:true});
   var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content='#000000';
