@@ -1,0 +1,112 @@
+/* RJ2KLTCH upgrades (Dec 22). Same black + green look; adds the props table, matchup labels and more.
+   To switch off: remove the upgrades.css and upgrades.js lines from index.html. */
+
+/* 4) matchup label on cards */
+.rbmu{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.5;border:1px solid}
+.rbmu.g{color:#8dffbb;background:rgba(57,255,136,.12);border-color:rgba(57,255,136,.5)}
+.rbmu.y{color:#ffe28a;background:rgba(255,210,63,.10);border-color:rgba(255,210,63,.45)}
+.rbmu.r{color:#ff9fb1;background:rgba(255,77,109,.12);border-color:rgba(255,77,109,.5)}
+
+/* 1) Cards / Table switch */
+.rbview{display:inline-flex;gap:0;margin:4px 0 10px;border:1px solid #2c2c34;border-radius:10px;overflow:hidden;background:#0b0b0d}
+.rbview button{appearance:none;border:0;background:transparent;color:#b9b9c4;font:inherit;font-size:13px;font-weight:700;padding:7px 16px;min-height:34px;cursor:pointer}
+.rbview button.on{background:#39ff88;color:#000}
+.rbview button:focus-visible{outline:2px solid #39ff88;outline-offset:-2px}
+.rbtbl>article.pc,.rbtbl>#more,.rbhide{display:none!important}
+
+/* the research table */
+.rbtab{margin:0 0 14px}
+.rbtw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #24242b;border-radius:12px;background:#0b0b0d}
+.rbt{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:13px;font-variant-numeric:tabular-nums}
+.rbt caption{caption-side:top;text-align:left;padding:10px 12px 6px;color:#b9b9c4;font-size:12px;font-weight:700}
+.rbt th{position:sticky;top:0;background:#111115;border-bottom:1px solid #2c2c34;padding:0;text-align:center;white-space:nowrap;z-index:1}
+.rbt th button{appearance:none;border:0;background:none;color:#b9b9c4;font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:9px 8px;width:100%;cursor:pointer;min-height:34px}
+.rbt th.on button{color:#39ff88}
+.rbt th.rbp button{text-align:left;padding-left:12px}
+.rbt td{padding:6px 6px;border-top:0;font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid #1c1c22;text-align:center;vertical-align:middle;white-space:nowrap;color:#e8e8ee}
+.rbt tr:last-child td{border-bottom:0}
+.rbt tbody tr{cursor:pointer}
+.rbt tbody tr:hover td,.rbt tbody tr:focus-visible td{background:#15151a}
+.rbt tbody tr:focus-visible{outline:2px solid #39ff88;outline-offset:-2px}
+.rbt .rbp{position:sticky;left:0;z-index:2;background:#0b0b0d;text-align:left;padding-left:10px;min-width:118px;max-width:150px;border-right:1px solid #1c1c22}
+.rbt th.rbp{background:#111115;z-index:3}
+.rbt td.rbp b{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.rbt td small,.rbt td em{display:block;font-size:11px;font-style:normal;color:#9a9aa6;margin-top:1px}
+.rbt td.rbl{font-weight:800;color:#fff}
+.rbt td.rbj b{font-weight:800}
+.rbt td.rbj em.e{color:#39ff88}
+.rbt td.rbj em.n{color:#ff7d95}
+.rbt td.rbh b{font-weight:800}
+.rbt td.rbh.g{background:rgba(57,255,136,.10)}.rbt td.rbh.g b{color:#8dffbb}
+.rbt td.rbh.y{background:rgba(255,210,63,.08)}.rbt td.rbh.y b{color:#ffe28a}
+.rbt td.rbh.r{background:rgba(255,77,109,.10)}.rbt td.rbh.r b{color:#ff9fb1}
+.rbt td.rbh.n b{color:#777}
+.rbt td.rbm b{font-weight:800;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid;display:inline-block}
+.rbt td.rbm.g b{color:#8dffbb;border-color:rgba(57,255,136,.5);background:rgba(57,255,136,.12)}
+.rbt td.rbm.y b{color:#ffe28a;border-color:rgba(255,210,63,.45);background:rgba(255,210,63,.10)}
+.rbt td.rbm.r b{color:#ff9fb1;border-color:rgba(255,77,109,.5);background:rgba(255,77,109,.12)}
+.rbt td.rbm.n b{color:#777;border-color:#2c2c34}
+.rbt td.rbo span{display:block;font-size:12px;font-weight:700}
+.rbt td.rbo .o{color:#e8e8ee}.rbt td.rbo .u{color:#e8e8ee}
+.rbt td.rbo i{font-style:normal;color:#39ff88;font-size:10px;font-weight:800}
+.rbt td.rbo .mu2,.rbt .mu2{color:#8a8a96;font-size:10.5px;font-weight:600}
+.rbnote{color:#9a9aa6;font-size:12px;line-height:1.45;margin:8px 2px 0}
+@media (prefers-reduced-motion:reduce){.rbtw{scroll-behavior:auto}}
+
+/* 5) sportsbook comparison */
+.plmove,.plmv{display:none!important}
+.bkx .rbonly{font-style:normal;font-size:10.5px;font-weight:700;color:#b9b9c4;border:1px solid #2c2c34;border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.bkt .plbest{color:#39ff88!important;font-weight:800!important}
+.bkt .plbest::after{content:" best";font-size:9.5px;font-weight:800;color:#39ff88;margin-left:2px}
+.rbbooks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 0;font-size:11.5px}
+.rbbk{display:inline-flex;gap:6px;align-items:center;border:1px solid #24242b;border-radius:8px;padding:3px 8px;background:#0b0b0d}
+.rbbk i{font-style:normal;font-weight:800;color:#b9b9c4}
+.rbbk b{font-weight:700;color:#e8e8ee}
+.rbbk b.best{color:#000;background:#39ff88;border-radius:5px;padding:0 5px}
+.rbbl{color:#8a8a96;font-size:10.5px}
+
+/* 3) player page breakdown */
+#rbbd{margin:12px 0 14px;padding:12px;border:1px solid #24242b;border-radius:14px;background:#0b0b0d}
+#rbbd h3{margin:0 0 8px;font-size:15px;font-weight:800;color:#fff}
+#rbbd h3 small{font-size:12px;font-weight:600;color:#9a9aa6;margin-left:6px}
+#rbbd .rbtw{border:0;border-radius:8px}
+.rbbdt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rbbdt th,.rbbdt td{padding:7px 8px;border-bottom:1px solid #1c1c22;text-align:right;white-space:nowrap;color:#e8e8ee}
+.rbbdt thead th{font-size:11px;font-weight:800;color:#9a9aa6;text-transform:uppercase;letter-spacing:.04em}
+.rbbdt th:first-child{text-align:left;font-weight:700}
+.rbbdt tbody tr:last-child th,.rbbdt tbody tr:last-child td{border-bottom:0}
+.rbbdt td.g b{color:#8dffbb}.rbbdt td.y b{color:#ffe28a}.rbbdt td.r b{color:#ff9fb1}.rbbdt td.n{color:#777}
+.rbbdt td small{color:#9a9aa6;font-size:11px}
+.rbbdt tr.rbmg th{padding-left:14px;position:relative}
+.rbbdt tr.rbmg th::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%}
+.rbbdt tr.rbmg.g th::before{background:#39ff88}.rbbdt tr.rbmg.y th::before{background:#ffd23f}.rbbdt tr.rbmg.r th::before{background:#ff4d6d}
+#rbbd .rbmu{margin:0;padding:0 6px;font-size:11px}
+
+/* 6) computer screens only (phone layout unchanged) */
+@media (min-width:1100px){
+  #plist:not(.rbtbl),#nlist:not(.rbtbl),#nhlist:not(.rbtbl){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #plist:not(.rbtbl)>article.pc,#nlist:not(.rbtbl)>article.pc,#nhlist:not(.rbtbl)>article.pc{margin:0!important}
+  #plist>#more,#plist>.empty,#nlist>.empty,#nhlist>.empty{grid-column:1/-1}
+  #plist article.pc.open,#nlist article.pc.open,#nhlist article.pc.open{grid-column:1/-1}
+  #profout.nxon{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0 14px;grid-auto-flow:row dense;align-items:start}
+  #profout.nxon>*{grid-column:1/-1;min-width:0}
+  #profout.nxon>#nxbig{grid-column:1}
+  #profout.nxon>#rbbd{grid-column:2;margin-top:0}
+  .rbt{font-size:13.5px}
+}
+
+/* 7) one look across sections: the Scores box heading and text match the other cards */
+.scorebox .sbtt{font-size:18px!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important}
+.scorebox .sbd,.scorebox .sbcnt,.scorebox .sbfoot{letter-spacing:0!important}
+
+.rbt td *{text-decoration:none!important}
+.rbt td.rbp b{font-size:13.5px}
+.rbt tbody tr:hover td.rbh.g{background:rgba(57,255,136,.16)}
+/* breakdown table: undo the site's general table styles inside it */
+.rbbdt{min-width:0!important;table-layout:auto}
+.rbbdt th,.rbbdt td{padding:7px 6px!important;border-top:0!important;font-size:13px!important;line-height:1.3!important;background:none!important}
+.rbbdt tbody th{text-transform:none!important;letter-spacing:0!important;font-weight:700!important;color:#e8e8ee!important}
+.rbbdt thead th{font-size:10.5px!important;padding-top:4px!important}
+.rbbdt td{font-weight:600!important}
+.rbt th{border-top:0!important}
+.rbbdt tr.rbmg th{padding-left:16px!important}
