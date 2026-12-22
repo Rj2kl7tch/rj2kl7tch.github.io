@@ -1,4 +1,5 @@
 TARGETS=index.html
-PAGES=home,nfl:nhome,nhl:nhhome
+PAGES=player
 DSF=3
 VIEWPORT=1
+DETAIL=1
