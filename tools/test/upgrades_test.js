@@ -39,12 +39,20 @@ const VW=+(process.env.VW||390),VH=+(process.env.VH||844),TAG=process.env.TAG||'
     const opened=await p.evaluate(()=>{const d=['pdetail','ndetail','nhdetail'].map(i=>document.getElementById(i)).find(x=>x&&x.offsetParent);const m=[...document.querySelectorAll('main.page')].find(x=>!x.hidden);return(d?d.id+':'+d.innerText.slice(0,60).replace(/\s+/g,' '):'no-detail')+' page='+(m&&m.id)+' tables visible='+[...document.querySelectorAll('.rbtab')].filter(x=>x.offsetParent).length});
     L(sp,'open row',nm,'->',opened);await p.screenshot({path:`${OUT}/${TAG}up-${sp}-4open.png`});
     // back to cards
-    await go(p,'index.html',sp,pg);const stillTable=await p.evaluate(sp=>{const t=document.querySelector('.rbtab[data-sp="'+sp+'"]');return!!(t&&t.offsetParent)},sp);L(sp,'table remembered after reload',stillTable);
+    await p.goto('about:blank');await go(p,'index.html',sp,pg);const stillTable=await p.evaluate(sp=>{const t=document.querySelector('.rbtab[data-sp="'+sp+'"]');return!!(t&&t.offsetParent)},sp);L(sp,'table remembered after reload',stillTable);
     const bt=await p.$(`.rbview[data-sp="${sp}"] button[data-v="cards"]`);if(bt){await bt.click();await p.waitForTimeout(1500)}
     const back=await p.evaluate(id=>[...document.querySelectorAll('#'+id+' article.pc')].filter(c=>c.offsetParent).length,id);L(sp,'cards visible after switching back',back)}
    await ctx.close()}
   const same=base.d.length===up.d.length&&base.d.every((x,i)=>x.replace(/(Good|Average|Tough) matchup vs [A-Z]+/,'')===up.d[i].replace(/(Good|Average|Tough) matchup vs [A-Z]+/,''));
   L(sp,'cards compared',base.d.length,'same numbers:',same);if(!same){for(let i=0;i<Math.min(3,base.d.length);i++){L(' base',base.d[i]);L(' up  ',up.d[i])}}}
+ // 3) player page breakdown
+ {const ctx=await ctxOf();const p=await ctx.newPage();p.on('pageerror',e=>errs.push('player: '+e.message));
+  for(const sp of ['nba','nfl','nhl']){await p.goto('about:blank');await go(p,'index.html',sp,'player');await p.waitForTimeout(1500);
+   const a=await p.evaluate(()=>{const b=document.getElementById('rbbd');return b?b.innerText.replace(/\s+/g,' ').slice(0,420):'NO BREAKDOWN'});L(sp,'breakdown',a);
+   const el=await p.$('#rbbd');if(el){await el.scrollIntoViewIfNeeded();await p.evaluate(()=>window.scrollBy(0,-120))}await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/${TAG}up-${sp}-5breakdown.png`});
+   const t2=await p.$('#nxbig .nt button:nth-child(2)');if(t2){await t2.click();await p.waitForTimeout(500)}const st=await p.$('#nxbig .ns button[data-step="0.5"]');if(st){await st.click();await p.waitForTimeout(500)}
+   const b2=await p.evaluate(()=>{const b=document.getElementById('rbbd');return b?b.querySelector('h3').innerText+' | '+b.querySelector('tbody tr').innerText.replace(/\s+/g,' '):'NO BREAKDOWN'});L(sp,'after tab 2 and +0.5',b2)}
+  await ctx.close()}
  // 2) book box with several books: TEST ONLY mock of the PropLine feed built from the DK lines in data/sgoprops.json (FD priced 5 cents apart on every other player).
  if(process.env.MOCKPL){const S=JSON.parse(fs.readFileSync(root+'/data/sgoprops.json','utf8'));const now=new Date().toISOString();
   const mk={points:'player_points',rebounds:'player_rebounds',assists:'player_assists'};

@@ -64,3 +64,20 @@
 .rbbk b{font-weight:700;color:#e8e8ee}
 .rbbk b.best{color:#000;background:#39ff88;border-radius:5px;padding:0 5px}
 .rbbl{color:#8a8a96;font-size:10.5px}
+
+/* 3) player page breakdown */
+#rbbd{margin:12px 0 14px;padding:12px;border:1px solid #24242b;border-radius:14px;background:#0b0b0d}
+#rbbd h3{margin:0 0 8px;font-size:15px;font-weight:800;color:#fff}
+#rbbd h3 small{font-size:12px;font-weight:600;color:#9a9aa6;margin-left:6px}
+#rbbd .rbtw{border:0;border-radius:8px}
+.rbbdt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rbbdt th,.rbbdt td{padding:7px 8px;border-bottom:1px solid #1c1c22;text-align:right;white-space:nowrap;color:#e8e8ee}
+.rbbdt thead th{font-size:11px;font-weight:800;color:#9a9aa6;text-transform:uppercase;letter-spacing:.04em}
+.rbbdt th:first-child{text-align:left;font-weight:700}
+.rbbdt tbody tr:last-child th,.rbbdt tbody tr:last-child td{border-bottom:0}
+.rbbdt td.g b{color:#8dffbb}.rbbdt td.y b{color:#ffe28a}.rbbdt td.r b{color:#ff9fb1}.rbbdt td.n{color:#777}
+.rbbdt td small{color:#9a9aa6;font-size:11px}
+.rbbdt tr.mg th{padding-left:14px;position:relative}
+.rbbdt tr.mg th::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%}
+.rbbdt tr.mg.g th::before{background:#39ff88}.rbbdt tr.mg.y th::before{background:#ffd23f}.rbbdt tr.mg.r th::before{background:#ff4d6d}
+#rbbd .rbmu{margin:0;padding:0 6px;font-size:11px}

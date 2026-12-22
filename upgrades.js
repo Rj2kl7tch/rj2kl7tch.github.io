@@ -102,7 +102,37 @@
         return'<span class="rbbk"><i>'+esc(n)+'</i>'+Array.prototype.map.call(bs,function(b){return'<b class="'+(b.classList.contains('plbest')?'best':'')+'">'+esc(b.textContent)+'</b>'}).join('')+'</span>'}).join('')+'<span class="rbbl">Green = best price</span>';
       d.after(strip)}})}
 
-  function run(){try{mlabels()}catch(e){}try{books()}catch(e){}try{tables()}catch(e){}}
+  /* ---------- 3) player page: a breakdown under the big chart (home/away, by matchup grade, NBA minutes) ---------- */
+  var NBP={pts:['pts'],reb:['reb'],ast:['ast'],tpm:['tpm'],stl:['stl'],blk:['blk'],tov:['tov'],pr:['pts','reb'],pa:['pts','ast'],ra:['reb','ast'],pra:['pts','reb','ast'],stocks:['stl','blk']};
+  var avg=function(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null};
+  function sportNow(){var e=document.getElementById('sportsel');return e&&e.value?e.value:'nba'}
+  function plist(s){try{return s==='nba'?window.NBAD.players:s==='nfl'?window.NFLH.ND.players:window.NHLH.HD.players}catch(e){return[]}}
+  function logRows(s,P,k){try{if(s==='nba')return window.NBAH.logsOf(P,k,P.logs.length).map(function(x){return{v:x.v,opp:x.opp,home:!!x.home,d:x.d}});
+    var M=(s==='nfl'?window.NFLH:window.NHLH).M[k];return P.logs.map(function(l){return{v:+M.g(l),opp:l[1],home:!!l[2],d:l[0]}}).filter(function(x){return!isNaN(x.v)})}catch(e){return[]}}
+  function oppGrade(s,P,k,opp){try{if(s==='nba'){var O=window.NBAD.teams[opp],pa=NBP[k];if(!O||!pa)return null;
+        var v=pa.map(function(q){var pr=O.prk&&O.prk[P.pos]&&O.prk[P.pos][q];return .6*O.rk[q]+.4*(pr!=null?pr:O.rk[q])});if(v.some(isNaN))return null;return window.NBAH.grade(avg(v))}
+      if(s==='nfl'){var H=window.NFLH,T=H.ND.teams[opp],m=H.M[k];if(!T||!m)return null;var al=typeof m.al==='function'?m.al(P):m.al;al=Array.isArray(al)?al:[al];var r=avg(al.map(function(q){return T.rk[q]}));return isNaN(r)||r==null?null:H.grade(r)}
+      var N=window.NHLH,T2=N.HD.teams[opp],m2=N.M[k];if(!T2||!m2)return null;var r2=T2.rk[m2.al];return r2==null?null:N.grade(r2)}catch(e){return null}}
+  function bdRow(lab,a,line,c){if(!a.length)return'<tr class="'+(c||'')+'"><th>'+lab+'</th><td>0</td><td>–</td><td class="n">–</td></tr>';var h=a.filter(function(x){return x>line}).length,p=Math.round(h/a.length*100);
+    return'<tr class="'+(c||'')+'"><th>'+lab+'</th><td>'+a.length+'</td><td>'+(Math.round(avg(a)*10)/10).toFixed(1)+'</td><td class="'+(p>=60?'g':p>=40?'y':'r')+'"><b>'+p+'%</b> <small>'+h+'/'+a.length+'</small></td></tr>'}
+  function breakdown(){var big=document.getElementById('nxbig'),old=document.getElementById('rbbd');if(!big||!big.offsetParent){if(old)old.remove();return}
+    var s=sportNow(),id=(big.dataset.id||'').split('|');if(id.length<3){if(old)old.remove();return}var team=id[1],name=id.slice(2).join('|');
+    var P=(plist(s)||[]).find(function(p){return p.n===name&&p.t===team});if(!P||!P.logs)return;
+    var tb=big.querySelector('.nt button.on'),lb=big.querySelector('.ns b'),h3=big.querySelector('.nh h3');if(!tb||!lb)return;var k=tb.dataset.k,line=parseFloat(lb.textContent);if(isNaN(line))return;
+    var sig=s+'|'+team+'|'+name+'|'+k+'|'+line;if(old&&old.dataset.sig===sig&&old.previousElementSibling===big)return;
+    var R=logRows(s,P,k);var vs=function(f){return R.filter(f).map(function(x){return x.v})};
+    var G={};R.forEach(function(x){if(!(x.opp in G))G[x.opp]=bucket(oppGrade(s,P,k,x.opp))});
+    var rows=bdRow('All games',vs(function(){return true}),line)+bdRow('Home',vs(function(x){return x.home}),line)+bdRow('Away',vs(function(x){return!x.home}),line)+
+      bdRow('vs good matchups',vs(function(x){return G[x.opp]==='g'}),line,'mg g')+bdRow('vs average matchups',vs(function(x){return G[x.opp]==='y'}),line,'mg y')+bdRow('vs tough matchups',vs(function(x){return G[x.opp]==='r'}),line,'mg r');
+    if(s==='nba'){var MIN={};P.logs.forEach(function(l){MIN[l[11]+'|'+l[9]]=+l[0]||0});var mn=function(x){return MIN[x.d+'|'+x.opp]};
+      rows+=bdRow('Played 30+ min',vs(function(x){var m=mn(x);return m!=null&&m>=30}),line)+bdRow('Played under 30 min',vs(function(x){var m=mn(x);return m!=null&&m<30}),line)}
+    var tonight='';try{var pp=document.querySelector('#profout .pfh p'),om=pp&&pp.textContent.match(/(vs|@)\s+([A-Z]{2,4})/);if(om){var tg=bucket(oppGrade(s,P,k,om[2]));if(tg)tonight=' Tonight vs '+om[2]+' is a <b class="rbmu '+tg+'">'+BW[tg].toLowerCase()+'</b>.'}}catch(e){}
+    var el=old||document.createElement('section');el.id='rbbd';el.dataset.sig=sig;
+    el.innerHTML='<h3>Breakdown <small>'+esc(h3?h3.textContent:'')+' over '+line+'</small></h3><div class="rbtw"><table class="rbbdt"><thead><tr><th>Split</th><th>Games</th><th>Avg</th><th>Over %</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<p class="rbnote">Every game in the site\u2019s logs for this season ('+R.length+'). Matchup groups use each opponent\u2019s defense grade for this stat today.'+tonight+'</p>';
+    if(!old||old.previousElementSibling!==big)big.after(el)}
+
+  function run(){try{mlabels()}catch(e){}try{books()}catch(e){}try{tables()}catch(e){}try{breakdown()}catch(e){}}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
