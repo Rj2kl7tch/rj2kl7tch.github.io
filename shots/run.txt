@@ -3,4 +3,4 @@ TARGETS=none
 PAGES=home
 DSF=2
 TRIM=1
-REFS="main trim-detail"
+REFS="main"
