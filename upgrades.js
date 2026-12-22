@@ -37,10 +37,15 @@
     var muT=mu?mu.textContent:'',mm=muT.match(/^([A-Z]{2,4})\s+(vs|@)\s+([A-Z]{2,4})/);
     var bl=null;try{bl=window.XT&&window.XT.bookLine&&mk?window.XT.bookLine(sp,nm.textContent.trim(),mk):null}catch(e){}
     var bf=null;try{bf=window.XT&&window.XT.bookFor&&mk?window.XT.bookFor(sp,nm.textContent.trim(),mk):null}catch(e){}
-    return{id:c.dataset.id,n:nm.textContent.trim(),mu:mm?mm[1]+' '+mm[2]+' '+mm[3]:muT.split('·')[0].trim(),line:line,pr:pr,edge:edge,
+    return{sp:sp,mk:mk,id:c.dataset.id,n:nm.textContent.trim(),mu:mm?mm[1]+' '+mm[2]+' '+mm[3]:muT.split('·')[0].trim(),line:line,pr:pr,edge:edge,
       rk:isNaN(rkn)?null:rkn,gr:g,b:bucket(g),sz:tileOf(t[1]),h2h:tileOf(t[2]),l5:tileOf(t[3]),l10:tileOf(t[4]),l20:tileOf(t[5]),bl:bl,bf:bf}}
   var fp=function(p){return p==null?'–':(p>0?'+':'\u2212')+Math.abs(p)};
-  function oddsCell(r){var e=r.bf;if(!e||e.l==null)return'<td class="rbo"><span class="mu2">No line</span></td>';
+  function oddsCell(r){var X=window.XT,A=null;try{A=X&&X.plLines?X.plLines(r.sp,r.n,r.mk,r.line):null}catch(e){}
+    if(A&&A.groups.length){var g=A.groups[0],mine=g.l!=null&&Math.abs(g.l-r.line)<.01,two=g.n>1,sh=function(x){return String(x||'').replace('DraftKings','DK').replace('FanDuel','FD')};
+      var b=function(x,i,t){return x?'<span class="'+(t==='O'?'o':'u')+'">'+t+' '+fp(x[i])+(A.books>1?' <i>'+esc(sh(window.XT.plName?window.XT.plName(x[0]):x[0]))+'</i>':'')+'</span>':''};
+      var more=A.groups.length-1;
+      return'<td class="rbo">'+(mine?'':'<span class="mu2">Books at '+esc(g.l)+'</span>')+b(g.o,1,'O')+b(g.u,2,'U')+'<span class="mu2">'+(A.books===1?esc(sh(window.XT.plName?window.XT.plName(A.first):A.first))+' only':(two?'best of '+g.n:'1 book at this line')+(more>0?' · '+more+' more line'+(more>1?'s':''):''))+'</span></td>'}
+    var e=r.bf;if(!e||e.l==null)return'<td class="rbo"><span class="mu2">No line</span></td>';
     if(Math.abs(e.l-r.line)>.01)return'<td class="rbo"><span class="mu2">Books post '+esc(e.l)+'</span></td>';
     var n=(e.bk||[]).filter(function(x){return x[1]!=null||x[2]!=null}).length;
     var who=function(b){return n>1&&b?' <i>'+esc(String(b).replace('DraftKings','DK').replace('FanDuel','FD').replace('Fanatics','FAN').replace('BetMGM','MGM'))+'</i>':''};
@@ -89,7 +94,7 @@
   /* ---------- 5) sportsbook box: say when only one book posted, mark best only when 2+ books price the same line,
      and show every book in one line on the card. Line-move buttons stay off (RJ took line moves out Dec 21). ---------- */
   var SH=function(n){return String(n||'').replace('DraftKings','DK').replace('FanDuel','FD').replace('BetMGM','MGM')};
-  function books(){document.querySelectorAll('details.bkx').forEach(function(d){var sm=d.querySelector('summary'),bt=d.querySelector('.bkt');if(!sm||!bt)return;
+  function books(){document.querySelectorAll('details.bkx:not(.plx)').forEach(function(d){var sm=d.querySelector('summary'),bt=d.querySelector('.bkt');if(!sm||!bt)return;
     var rows=Array.prototype.filter.call(bt.children,function(r){return r.tagName==='DIV'&&r.querySelectorAll('b').length>=2});
     var priced=rows.filter(function(r){return Array.prototype.some.call(r.querySelectorAll('b'),function(b){return/[+\u2212-]\d/.test(b.textContent)})});
     var key=priced.map(function(r){return r.textContent}).join('|');if(d.dataset.rbk===key)return;d.dataset.rbk=key;
@@ -134,7 +139,7 @@
     var tonight='';try{var pp=document.querySelector('#profout .pfh p'),om=pp&&pp.textContent.match(/(vs|@)\s+([A-Z]{2,4})/);if(om){var tg=bucket(oppGrade(s,P,k,om[2]));if(tg)tonight=' Tonight vs '+om[2]+' is '+(tg==='y'?'an':'a')+' <b class="rbmu '+tg+'">'+BW[tg].toLowerCase()+'</b>.'}}catch(e){}
     var el=old||document.createElement('section');el.id='rbbd';el.dataset.sig=sig;
     el.innerHTML='<h3>Breakdown <small>'+esc(h3?h3.textContent:'')+' over '+line+'</small></h3><div class="rbtw"><table class="rbbdt"><thead><tr><th>Split</th><th>Games</th><th>Avg</th><th>Over %</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-      '<p class="rbnote">Every game in the site\u2019s logs for this season ('+R.length+'). Matchup groups use each opponent\u2019s defense grade for this stat today.'+tonight+'</p>';
+      (function(){try{var st=window.XT&&window.XT.plStrip?window.XT.plStrip(s,P.n,k,line):'';return st?'<div class="rbbdbk"><b>Books</b>'+st+'</div>':''}catch(e){return''}})()+'<p class="rbnote">Every game in the site\u2019s logs for this season ('+R.length+'). Matchup groups use each opponent\u2019s defense grade for this stat today.'+tonight+'</p>';
     if(!old||old.previousElementSibling!==big)big.after(el)}
 
   function run(){try{mlabels()}catch(e){}try{books()}catch(e){}try{tables()}catch(e){}try{breakdown()}catch(e){}}
