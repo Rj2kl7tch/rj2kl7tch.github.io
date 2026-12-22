@@ -13,7 +13,15 @@ const root=process.cwd(),OUT=root+'/shots';fs.mkdirSync(OUT,{recursive:true});
  async function check(sp){
   const info=await p.evaluate(()=>{const d=document.querySelector('.dual input');const cs=d?getComputedStyle(d):null;return{dual:!!d,bg:cs?cs.backgroundColor:null,trk:(()=>{const t=document.querySelector('.dual .trk');return t?getComputedStyle(t).backgroundColor:null})(),fill:(()=>{const t=document.querySelector('.dual .fill');return t?t.style.left+' / '+t.style.width:null})()}});log(sp,'slider',JSON.stringify(info));
   if(info.dual){const bb=await p.locator('.dual').first().boundingBox();await p.locator('.dual').first().scrollIntoViewIfNeeded();await p.evaluate(()=>{const d=document.querySelector('.dual');d.scrollIntoView({block:'center'})});await p.waitForTimeout(300);const bx=await p.locator('.dual').first().boundingBox();
-    await p.mouse.move(bx.x+8,bx.y+bx.height/2);await p.mouse.down();await p.mouse.move(bx.x+bx.width*.35,bx.y+bx.height/2,{steps:8});await p.mouse.up();await p.waitForTimeout(400);
+    const cdp=await ctx.newCDPSession(p);const yy=bx.y+bx.height/2,x0=bx.x+12,x1=bx.x+bx.width*.35;
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x0,y:yy}]});
+    for(let k=1;k<=10;k++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x0+(x1-x0)*k/10,y:yy}]});
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(500);
+    const v0=await p.evaluate(()=>{const d=document.querySelector('.sl');return d?d.querySelector('.lo').value+'-'+d.querySelector('.hi').value:null});log(sp,'after touch drag (lo-hi)',v0);
+    const xr=bx.x+bx.width-12,x2=bx.x+bx.width*.7;
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:xr,y:yy}]});
+    for(let k=1;k<=10;k++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:xr+(x2-xr)*k/10,y:yy}]});
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(500);
     const v=await p.evaluate(()=>{const d=document.querySelector('.sl');return d?{lo:d.querySelector('.lo').value,hi:d.querySelector('.hi').value,lab:d.querySelector('.slh .mu').textContent,fit:[...document.querySelectorAll('.legend span')].map(x=>x.textContent).join(' | ')}:null});log(sp,'after drag',JSON.stringify(v));
     await shot(sp+'-slider','#dflt')}
   const has=await p.$('#nxtm select');log(sp,'teammate control',!!has);if(!has)return;
