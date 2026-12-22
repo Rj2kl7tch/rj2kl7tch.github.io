@@ -140,7 +140,7 @@
     var tonight='';try{var pp=document.querySelector('#profout .pfh p'),om=pp&&pp.textContent.match(/(vs|@)\s+([A-Z]{2,4})/);if(om){var tg=bucket(oppGrade(s,P,k,om[2]));if(tg)tonight=' Tonight vs '+om[2]+' is '+(tg==='y'?'an':'a')+' <b class="rbmu '+tg+'">'+BW[tg].toLowerCase()+'</b>.'}}catch(e){}
     var el=old||document.createElement('section');el.id='rbbd';el.dataset.sig=sig;
     el.innerHTML='<h3>Breakdown <small>'+esc(h3?h3.textContent:'')+' over '+line+'</small></h3><div class="rbtw"><table class="rbbdt"><thead><tr><th>Split</th><th>Games</th><th>Avg</th><th>Over %</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-      (function(){try{var st=window.XT&&window.XT.plStrip?window.XT.plStrip(s,P.n,k,line):'';return st?'<div class="rbbdbk"><b>Books</b>'+st+'</div>':''}catch(e){return''}})()+'<p class="rbnote">Every game in the site\u2019s logs for this season ('+R.length+'). Matchup groups use each opponent\u2019s defense grade for this stat today.'+tonight+'</p>';
+      (function(){try{var st=window.XT&&window.XT.plStrip?window.XT.plStrip(s,P.n,k,line):'';return st?'<div class="rbbdbk"><b>Books</b>'+st+'</div>':''}catch(e){return''}})()+'<p class="rbnote">Every game this season ('+R.length+'). Matchup groups use each opponent\u2019s defense grade for this stat today.'+tonight+'</p>';
     if(!old||old.previousElementSibling!==big)big.after(el)}
 
   /* ---------- Season boxes count the whole season (RJ, Dec 22: "fix it") ----------
