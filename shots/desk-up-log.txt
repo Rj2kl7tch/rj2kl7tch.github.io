@@ -22,12 +22,12 @@ nhl open row B. Tkachuk -> nhdetail:‹ Back B. Tkachuk L FLA vs STL · 7:00 PM 
 nhl table remembered after reload true
 nhl cards visible after switching back 69
 nhl cards compared 30 same numbers: true
-nba breakdown Breakdown Points over 12.5 SPLIT GAMES AVG OVER % ALL GAMES 5 6.4 0% 0/5 HOME 4 5.5 0% 0/4 AWAY 1 10.0 0% 0/1 VS GOOD MATCHUPS 0 – – VS AVERAGE MATCHUPS 0 – – VS TOUGH MATCHUPS 1 8.0 0% 0/1 PLAYED 30+ MIN 0 – – PLAYED UNDER 30 MIN 5 6.4 0% 0/5 Every game in the site’s logs for this season (5). Matchup groups use each opponent’s defense grade for this stat today. Tonight vs POR is a average matchup.
-nba after tab 2 and +0.5 Breakdown Assists over 3 | ALL GAMES 5 1.0 0% 0/5
-nfl breakdown Breakdown Pass Yds over 158.5 SPLIT GAMES AVG OVER % ALL GAMES 6 124.7 50% 3/6 HOME 3 149.7 67% 2/3 AWAY 3 99.7 33% 1/3 VS GOOD MATCHUPS 3 178.0 67% 2/3 VS AVERAGE MATCHUPS 1 30.0 0% 0/1 VS TOUGH MATCHUPS 2 92.0 50% 1/2 Every game in the site’s logs for this season (6). Matchup groups use each opponent’s defense grade for this stat today. Tonight vs KC is a tough matchup.
-nfl after tab 2 and +0.5 Breakdown Pass TDs over 1 | ALL GAMES 6 0.8 33% 2/6
-nhl breakdown Breakdown Shots on Goal over 2.5 SPLIT GAMES AVG OVER % ALL GAMES 30 3.0 57% 17/30 HOME 17 3.5 71% 12/17 AWAY 13 2.4 38% 5/13 VS GOOD MATCHUPS 13 2.9 62% 8/13 VS AVERAGE MATCHUPS 8 2.5 50% 4/8 VS TOUGH MATCHUPS 9 3.6 56% 5/9 Every game in the site’s logs for this season (30). Matchup groups use each opponent’s defense grade for this stat today. Tonight vs WSH is a tough matchup.
-nhl after tab 2 and +0.5 Breakdown Points over 1 | ALL GAMES 30 0.9 20% 6/30
+nba breakdown Breakdown Points over 12.5 SPLIT GAMES AVG OVER % All games 5 6.4 0% 0/5 Home 4 5.5 0% 0/4 Away 1 10.0 0% 0/1 vs good matchups 0 – – vs average matchups 0 – – vs tough matchups 1 8.0 0% 0/1 Played 30+ min 0 – – Played under 30 min 5 6.4 0% 0/5 Every game in the site’s logs for this season (5). Matchup groups use each opponent’s defense grade for this stat today. Tonight vs POR is a average matchup.
+nba after tab 2 and +0.5 Breakdown Assists over 3 | All games 5 1.0 0% 0/5
+nfl breakdown Breakdown Pass Yds over 158.5 SPLIT GAMES AVG OVER % All games 6 124.7 50% 3/6 Home 3 149.7 67% 2/3 Away 3 99.7 33% 1/3 vs good matchups 3 178.0 67% 2/3 vs average matchups 1 30.0 0% 0/1 vs tough matchups 2 92.0 50% 1/2 Every game in the site’s logs for this season (6). Matchup groups use each opponent’s defense grade for this stat today. Tonight vs KC is a tough matchup.
+nfl after tab 2 and +0.5 Breakdown Pass TDs over 1 | All games 6 0.8 33% 2/6
+nhl breakdown Breakdown Shots on Goal over 2.5 SPLIT GAMES AVG OVER % All games 30 3.0 57% 17/30 Home 17 3.5 71% 12/17 Away 13 2.4 38% 5/13 vs good matchups 13 2.9 62% 8/13 vs average matchups 8 2.5 50% 4/8 vs tough matchups 9 3.6 56% 5/9 Every game in the site’s logs for this season (30). Matchup groups use each opponent’s defense grade for this stat today. Tonight vs WSH is a tough matchup.
+nhl after tab 2 and +0.5 Breakdown Points over 1 | All games 30 0.9 20% 6/30
 mock state {"pl":true,"ok":true,"fresh":true,"n":10,"bk":"<details class=\"bkx\"><summary><span class=\"bkl\">LINE</span><b class=\"bkn\">16.5</b><span class=\"bko\">O -120<i>DK</i></span><span class=\"bku\">U -106<i>DK</i></span><span class=\"bki\">fair 51% O</span><small>1 book ▾</small></summary><div class=\"bkt\"><div><span>DraftKings <i class=\"mu\">just now</i></spa"}
 mock books {"cards":30,"strips":16,"only":14,"bestInStrips":32,"bestInOnly":0,"lineMoveBtnsVisible":0,"sample":["DK O -121 U -105 FD O -116 U -110 Green = best price","DK O -114 U -111 FD O -109 U -116 Green = best price","DK O -120 U -106 FD O -115 U -111 Green = best price"]}
 ERRORS none
