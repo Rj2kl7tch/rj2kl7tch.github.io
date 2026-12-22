@@ -149,3 +149,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   .rjtop button.on{background:rgba(25,245,140,.08)!important;color:var(--t-green)!important;box-shadow:inset 2px 0 0 var(--t-green)!important}
   .rjtop button.on svg{stroke:var(--t-green)!important}
 }
+
+/* ---------- second pass ---------- */
+/* square corners everywhere (terminal panels) */
+body *:not(svg):not(svg *):not(.tp-cur){border-radius:2px!important}
+.pav,.rjav,.ppic,[class*="avatar"]{border-radius:2px!important}
+/* labels inside buttons keep the uppercase terminal style */
+.rjbar button span,.rjbar button b{text-transform:uppercase!important;letter-spacing:.06em!important;font-size:10px!important}
+/* scoreboard chips and game-page links: green, not red */
+.sbchip.on{background:var(--t-green)!important;border-color:var(--t-green)!important;color:#000!important}
+.sbchip.on *{color:#000!important}
+.lk,.lk:last-child{background:var(--card)!important;color:var(--t-green)!important;border:1px solid var(--t-hair2)!important;font-size:12px!important}
+.prgrid span,.pavg span,.pavg .ph b{text-transform:uppercase!important;letter-spacing:.06em!important;font-size:10px!important;color:var(--nd-t3)!important}

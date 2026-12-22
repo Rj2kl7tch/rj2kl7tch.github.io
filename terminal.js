@@ -25,7 +25,13 @@
           var v=pct(td.textContent);if(v==null)return;td.classList.add(v>=60?'t-g':v>=40?'t-y':'t-r')})})
     })
   }
-  function run(){prompt();colorTables()}
+  function colorPairs(){
+    document.querySelectorAll('.prgrid>div,.hstats>div,.kpi').forEach(function(d){
+      var l=d.querySelector('span'),b=d.querySelector('b');if(!l||!b||b.dataset.tc===b.textContent)return;b.dataset.tc=b.textContent;
+      b.classList.remove('t-g','t-y','t-r');if(!/^(l5|l10|l15|l20|hit.*|h2h|season hit)$/i.test(l.textContent.trim()))return;
+      var v=pct(b.textContent);if(v==null)return;b.classList.add(v>=60?'t-g':v>=40?'t-y':'t-r')})
+  }
+  function run(){prompt();colorTables();colorPairs()}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})})
     .observe(document.body,{childList:true,subtree:true});
