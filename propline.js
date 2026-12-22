@@ -88,8 +88,13 @@ X.bookFor=(sp,name,mk)=>{if(X.ODDS_OFF)return null;if(fresh(sp)){const R=row(sp,
 
 /* 2) book box on the cards */
 const bk0=X.bk;
-X.bk=(sp,name,mk,line,lean)=>{if(X.ODDS_OFF)return'';const R=PL[sp]&&PL[sp].ok?row(sp,name,mk):null;if(!R)return bk0?bk0(sp,name,mk,line,lean):'';
-  const old=!fresh(sp),A=groups(R,line),G=A.groups;if(!G.length)return bk0?bk0(sp,name,mk,line,lean):'';
+/* when the backup DK feed has no row, say why in plain words instead of blaming DraftKings */
+const PLERR={};
+const noLine=(sp,h)=>{if(!ON||!h||h.indexOf('bknone')<0)return h;
+  const msg=PL[sp]&&PL[sp].ok?'No sportsbook has posted this prop right now, or the game already started.':(PLERR[sp]||(PL[sp]&&!PL[sp].ok))?"Odds aren't loading right now. They'll show again on the next refresh.":'Loading odds…';
+  return`<div class="bkx bknone"><span class="bkl">ODDS</span> <span class="mu">${msg}</span></div>`};
+X.bk=(sp,name,mk,line,lean)=>{if(X.ODDS_OFF)return'';const R=PL[sp]&&PL[sp].ok?row(sp,name,mk):null;if(!R)return bk0?noLine(sp,bk0(sp,name,mk,line,lean)):'';
+  const old=!fresh(sp),A=groups(R,line),G=A.groups;if(!G.length)return bk0?noLine(sp,bk0(sp,name,mk,line,lean)):'';
   const g0=G[0],l=g0.l,two=g0.n>1,bo=g0.o,bu=g0.u;
   const f=fair(g0.rows.map(r=>[r[0],l,r[1],r[2]]));
   const side=lean==='Under'?`<span class="bku">U ${fp(bu&&bu[2])}<i>${bu?esc(bsh(bu[0])):''}</i></span>`:lean==='Over'?`<span class="bko">O ${fp(bo&&bo[1])}<i>${bo?esc(bsh(bo[0])):''}</i></span>`:
@@ -178,10 +183,10 @@ function liveBox(){const box=$('plliveout');if(!box)return;const sp=sportSel(),d
 /* loading: one shared cache on the Worker, refreshed for everyone; this page checks it every minute */
 const inflight={};
 function load(sp){if(!ON)return Promise.resolve(null);if(inflight[sp])return inflight[sp];
-  return inflight[sp]=fetch('/api/odds?sport='+sp,{credentials:'same-origin',cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&(d.ok||!PL[sp])){PL[sp]=d;if(d.ok){index(sp);gameLines(sp)}}return d})
-    .catch(()=>null).finally(()=>{delete inflight[sp]})}
+  return inflight[sp]=fetch('/api/odds?sport='+sp,{credentials:'same-origin',cache:'no-store'}).then(r=>r.json()).then(d=>{PLERR[sp]=!(d&&d.ok);if(d&&(d.ok||!PL[sp])){PL[sp]=d;if(d.ok){index(sp);gameLines(sp)}}return d})
+    .catch(()=>{PLERR[sp]=true;return null}).finally(()=>{delete inflight[sp]})}
 function redraw(){const h=location.hash;liveBox();if(h==='#odds')return board();if(h==='#cards'){const s=$('sportsel');if(s)s.dispatchEvent(new Event('change'));return}window.dispatchEvent(new HashChangeEvent('hashchange'))}
-async function all(){const before=SP.map(fresh).join();await Promise.all(SP.map(load));liveBox();if(SP.map(fresh).join()!==before||location.hash==='#odds')redraw()}
+async function all(){const st=()=>SP.map(s=>fresh(s)+'/'+!!PLERR[s]).join();const before=st();await Promise.all(SP.map(load));liveBox();if(st()!==before||location.hash==='#odds')redraw()}
 addEventListener('hashchange',()=>{if(location.hash==='#odds')board();if(location.hash==='#live')liveBox()});{const s0=$('sportsel');if(s0)s0.addEventListener('change',()=>setTimeout(liveBox,60))}
 if(ON){all();setInterval(()=>{if(!document.hidden)all()},60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)all()})}
 if(location.hash==='#odds')board();
