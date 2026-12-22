@@ -113,3 +113,9 @@ td.mxh-r{background:linear-gradient(180deg,rgba(239,68,68,.38),rgba(185,28,28,.5
 #mxbars{margin:12px 0}
 .chc .chh b{color:#fff!important}
 .lbars{min-height:180px}
+/* player header card: the Classic view button wraps to its own row on phones */
+.pfh{flex-wrap:wrap!important}
+@media (max-width:639px){.pfh .pfbtns{flex:1 1 100%!important;width:100%!important;justify-content:flex-end}}
+/* avatars: one solid color so both initials read */
+.av,.pav,.rjav,.pfav{background:linear-gradient(135deg,#2a47ff,#5a35e0)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+.pfh .pav,.pfh .av,.pfav{background:#0f1730!important;border:2px solid rgba(255,255,255,.35)!important}
