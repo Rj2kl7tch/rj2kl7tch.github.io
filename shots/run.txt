@@ -1,7 +1,6 @@
-TAG=before-
+TAG=
 TARGETS=index.html
-PAGES=props,player,home,nfl:nprops,nhl:nhprops
+PAGES=player,props,settings,nfl:player,nhl:player
 DSF=3
 VIEWPORT=1
-VW2=1366
-VH2=900
+DETAIL=1
