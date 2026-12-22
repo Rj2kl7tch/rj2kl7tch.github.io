@@ -6,8 +6,8 @@ const TARGETS=(process.env.TARGETS||'index.html').split(',');
 (async()=>{
  const b=await chromium.launch();const errs=[];
  for(const tgt of TARGETS){
-  const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});
-  const p=await ctx.newPage();const tag=tgt.replace('.html','');
+  const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:+(process.env.DSF||2),isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});
+  const p=await ctx.newPage();const tag=tgt.replace('.html','').replace(/\//g,'_');
   p.on('pageerror',e=>errs.push(tag+': '+e.message));
   await p.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());
     if(u.pathname.startsWith('/api/'))return r.fulfill({status:503,contentType:'application/json',body:'{"ok":false}'});
@@ -21,7 +21,7 @@ const TARGETS=(process.env.TARGETS||'index.html').split(',');
    if(spx){await p.evaluate(s=>{const e=document.getElementById('sportsel');if(e&&e.value!==s){e.value=s;e.dispatchEvent(new Event('change'))}},spx);await p.waitForTimeout(2000);
      await p.evaluate(h=>{location.hash=h},pgx);await p.waitForTimeout(1500)}
    await p.evaluate(()=>window.scrollTo(0,0));await p.waitForTimeout(300);
-   const h=Math.min(2400,await p.evaluate(()=>document.documentElement.scrollHeight));
+   const h=Math.min(+(process.env.MAXH||2400),await p.evaluate(()=>document.documentElement.scrollHeight));
    await p.screenshot({path:`${OUT}/${tag}-${pg.replace(':','_')}.png`,fullPage:true,clip:{x:0,y:0,width:390,height:h}});
    const vis=await p.evaluate(()=>{const m=[...document.querySelectorAll('main.page')].find(x=>!x.hidden);return m?m.id+' chars='+m.innerText.length:'none'});console.log(tag,pg,'ok h='+h,vis);
   }

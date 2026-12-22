@@ -1,2 +1,4 @@
-TARGETS=index.html,polish.html
-PAGES=props,player,home,game,parlay,nfl:nprops,nhl:nhprops,nfl:game
+TARGETS=mockups/a-table.html,mockups/b-cards.html,mockups/c-chart.html
+PAGES=list,player
+DSF=3
+MAXH=1700
