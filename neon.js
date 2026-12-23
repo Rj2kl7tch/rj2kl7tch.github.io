@@ -13,7 +13,7 @@
     var g='',t='',ly=y(line);
     L.forEach(function(x,i){var bx=i*(bw+gap),yy=y(x.v),h=Math.max(2,H-bot-yy);
       g+='<rect x="'+bx.toFixed(1)+'" y="'+(H-bot-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+(o.rx||2)+'" class="'+(x.v>line?'o':'u')+'"/>';
-      t+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot-h-4).toFixed(1)+'" text-anchor="middle" class="v">'+(Number.isInteger(x.v)?x.v:x.v.toFixed(1))+'</text>';
+      t+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(o.labels&&h>=22?H-bot-7:H-bot-h-4).toFixed(1)+'" text-anchor="middle" class="v'+(o.labels&&h>=22?' in':'')+'">'+(Number.isInteger(x.v)?x.v:x.v.toFixed(1))+'</text>';
       if(o.labels)t+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot+12)+'" text-anchor="middle" class="xo">'+(x.home?'':'@')+(x.opp||'')+'</text><text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot+23)+'" text-anchor="middle" class="xd">'+lab(x.d)+'</text>'});
     var ln='<line x1="0" x2="'+(o.tag?W-34:W)+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" class="ln"/>';
     if(o.tag)ln+='<rect x="'+(W-32)+'" y="'+(ly-8).toFixed(1)+'" width="32" height="16" rx="3" class="lt"/><text x="'+(W-16)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="middle" class="ltt">'+line+'</text>';

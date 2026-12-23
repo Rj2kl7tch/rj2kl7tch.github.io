@@ -13,6 +13,8 @@
 .gcard .sidetog .seg{border:0!important;border-radius:0!important;height:34px;min-width:58px;padding:0 9px!important;color:#9da1aa!important}
 .gcard .sidetog .seg.on{background:#1c1c22!important;color:#fff!important}
 .gcard .bkx{margin:10px 0 0!important}
+.gcard .bknone{padding:8px 10px!important;font-size:12px;line-height:17px}
+.gcard .empty{margin:10px 0 12px}
 .gcard .rblines{display:none} /* every book is still in the drop-down */
 /* three numbers, no boxes */
 .gcard .gst3{margin:14px 0 2px;gap:4px}
@@ -66,3 +68,8 @@
 .gcard button:focus-visible,.gfcard button:focus-visible,.gpill:focus-visible{outline:2px solid #39ff88;outline-offset:1px}
 @media (max-width:374px){.gcard .stepper{padding-right:112px;gap:4px}.gcard .stepper button{width:30px}.gcard .stepper input{width:50px!important}.gcard .sidetog .seg{min-width:50px;padding:0 5px!important}}
 @media (min-width:1100px){.gcard svg.prochart{max-width:720px;margin:0 auto}}
+/* the last-10 chart on the player search page: same bars and same yellow line */
+#nxbig .nxb .o{fill:var(--gb-g)}#nxbig .nxb .u{fill:var(--gb-r)}
+#nxbig .nxb .v.in{stroke:none;font-size:13px}
+#nxbig .nxb .ln{stroke:#ffd23f;stroke-width:1.5;stroke-dasharray:6 4;opacity:1}
+#nxbig .nxb .lt{fill:#2b2408}#nxbig .nxb .ltt{fill:#ffd23f}
