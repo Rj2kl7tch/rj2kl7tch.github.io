@@ -18,6 +18,7 @@ nba 390 With or without a teammate Without Terrence Shannon Jr. ▴ Clear Games 
 nba 390 cleared {"line":18.5,"bars":"34,6,10,10,21,23,18,28,16,7","hand":"4/10","handAvg":"17.3","stats":"Season avg 18.1 Graph avg 17.3 Over hit rate 40% 4/10","ranges":"L5 40% L10 40% L20 50%","bar":"Line 18.5 Drag to move it","pills":"","chips":"Defense vs G #27 | Team defense #30 | Minutes | FGA | More","splits":"All 20 Home 13 Away 7 vs MIL 0","mv":false}
 nba 390 Under (hand count is overs) {"line":18.5,"bars":"34,6,10,10,21,23,18,28,16,7","hand":"4/10","handAvg":"17.3","stats":"Season avg 18.1 Graph avg 17.3 Under hit rate 60% 6/10","ranges":"L5 60% L10 60% L20 50%","bar":"Line 18.5 Drag to move it","pills":"","chips":"Defense vs G #27 | Team defense #30 | Minutes | FGA | More","splits":"All 20 Home 13 Away 7 vs MIL 0","mv":false}
 nba 390 stepper + {"line":19,"bars":"34,6,10,10,21,23,18,28,16,7","hand":"4/10","handAvg":"17.3","stats":"Season avg 18.1 Graph avg 17.3 Over hit rate 40% 4/10","ranges":"L5 40% L10 40% L20 45%","bar":"Line 19 Drag to move it","pills":"","chips":"Defense vs G #27 | Team defense #30 | Minutes | FGA | More","splits":"All 20 Home 13 Away 7 vs MIL 0","mv":false}
+nba 390 profile Ayo Dosunmu MIN · G · @ MIL · 8:00 PM ET Classic view PTS 4 AST 3 REB 3 3PM 2 PRA 4 P+R 4 P+A 4 R+A 3 STL 3 Points O −12
 nba 390 search page chart true
 nba 390 stats opened 12 without a graph 0
 nba 390 errors none
@@ -41,6 +42,7 @@ nfl 390 With or without a teammate Without Jack Bech ▴ Clear Games without pla
 nfl 390 cleared {"line":224.5,"bars":"48,143,267,174,211,224","hand":"1/6","handAvg":"177.8","stats":"Season avg 177.8 Graph avg 177.8 Over hit rate 17% 1/6","ranges":"L5 20% L10 17% All 17%","bar":"Line 224.5 Drag to move it","pills":"","chips":"Defense vs QB #32 | Pass attempts | More","splits":"All 6 Home 3 Away 3 vs TEN 0","mv":false}
 nfl 390 Under (hand count is overs) {"line":224.5,"bars":"48,143,267,174,211,224","hand":"1/6","handAvg":"177.8","stats":"Season avg 177.8 Graph avg 177.8 Under hit rate 83% 5/6","ranges":"L5 80% L10 83% All 83%","bar":"Line 224.5 Drag to move it","pills":"","chips":"Defense vs QB #32 | Pass attempts | More","splits":"All 6 Home 3 Away 3 vs TEN 0","mv":false}
 nfl 390 stepper + {"line":230,"bars":"48,143,267,174,211,224","hand":"1/6","handAvg":"177.8","stats":"Season avg 177.8 Graph avg 177.8 Over hit rate 17% 1/6","ranges":"L5 20% L10 17% All 17%","bar":"Line 230 Drag to move it","pills":"","chips":"Defense vs QB #32 | Pass attempts | More","splits":"All 6 Home 3 Away 3 vs TEN 0","mv":false}
+nfl 390 profile Fernando Mendoza LV · QB · vs TEN · 4:05 PM ET Classic view PASS YDS 1 RUSH YDS 4 Pass Yds O +113 · U −150 − 224.5 + L5 
 nfl 390 search page chart true
 nfl 390 stats opened 4 without a graph 0
 nfl 390 errors none
@@ -64,6 +66,7 @@ nhl 390 With or without a teammate Without B. Hagel ▴ Clear Games without play
 nhl 390 cleared {"line":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","hand":"4/10","handAvg":"3.0","stats":"Season avg 3.1 Graph avg 3.0 Over hit rate 40% 4/10","ranges":"L5 60% L10 40% L20 35% All 30%","bar":"Line 3.5 Drag to move it","pills":"","chips":"Team defense #11 | Shot attempts | Ice time (min) | More","splits":"All 30 Home 16 Away 14 vs FLA 1","mv":false}
 nhl 390 Under (hand count is overs) {"line":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","hand":"4/10","handAvg":"3.0","stats":"Season avg 3.1 Graph avg 3.0 Under hit rate 60% 6/10","ranges":"L5 40% L10 60% L20 65% All 70%","bar":"Line 3.5 Drag to move it","pills":"","chips":"Team defense #11 | Shot attempts | Ice time (min) | More","splits":"All 30 Home 16 Away 14 vs FLA 1","mv":false}
 nhl 390 stepper + {"line":4.5,"bars":"3,0,4,3,2,0,5,6,4,3","hand":"2/10","handAvg":"3.0","stats":"Season avg 3.1 Graph avg 3.0 Over hit rate 20% 2/10","ranges":"L5 40% L10 20% L20 25% All 23%","bar":"Line 4.5 Drag to move it","pills":"","chips":"Team defense #11 | Shot attempts | Ice time (min) | More","splits":"All 30 Home 16 Away 14 vs FLA 1","mv":false}
-nhl 390 search page chart false
+nhl 390 profile N. Kucherov TBL · R · @ FLA · 6:00 PM ET Classic view SOG 4 Shots on Goal Posted line 3.5 − 3.5 + L5 HR 60% Avg 3.6 L10 
+nhl 390 search page chart true
 nhl 390 stats opened 6 without a graph 0
 nhl 390 errors none
