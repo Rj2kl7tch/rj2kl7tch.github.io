@@ -1,0 +1,15 @@
+nba 360 start size 664x1144, different pixels 64 of 759616, biggest difference 35
+nba 390 start size 724x1055, different pixels 123 of 763820, biggest difference 16
+nba 1366 start size 2108x1882, different pixels 40207 of 3967256, biggest difference 123
+nba 360 after tapping Season size 664x1144, different pixels 64 of 759616, biggest difference 35 card fits true
+nba 360 after tapping L10 size 664x1144, different pixels 541302 of 759616, biggest difference 255 card fits false
+nba 1366 after tapping Season size 2108x1882, different pixels 40207 of 3967256, biggest difference 123 card fits true
+CRASH page.screenshot: Clipped area is either empty or outside the resulting image
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at shot (/home/runner/work/rj2kl7tch.github.io/rj2kl7tch.github.io/tools/test/samechart_test.js:11:515)
+    at async /home/runner/work/rj2kl7tch.github.io/rj2kl7tch.github.io/tools/test/samechart_test.js:17:389
+    at async /home/runner/work/rj2kl7tch.github.io/rj2kl7tch.github.io/tools/test/samechart_test.js:13:108
