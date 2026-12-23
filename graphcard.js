@@ -6,16 +6,18 @@ const tone=(h,n)=>!n?'n':h/n>=.6?'g':h/n>=.4?'y':'r';
 const hit=(v,l)=>window.hitS?window.hitS(v,l):v>l;
 const n1=v=>v==null||isNaN(v)?'—':(Math.round(v*10)/10).toFixed(1);
 const MORE={};
-/* season avg, graph avg, hit rate: centered, colored against the line */
-function stats(o){const c=v=>v==null||isNaN(v)?'n':hit(v,o.line)?'g':'r',n=o.vals.length,h=o.vals.filter(v=>hit(v,o.line)).length,av=n?o.vals.reduce((a,b)=>a+b,0)/n:null;
-  return`<div class="stat3 gst3"><div><span>${esc(o.sl||'Season avg')}</span><b class="gt-${c(o.season)}" data-avg="${o.season==null?'':o.season}">${n1(o.season)}</b></div><div><span>Graph avg</span><b class="gt-${c(av)}" data-avg="${av==null?'':av}">${n1(av)}</b></div><div><span>${o.side==='Under'?'Under':'Over'} hit rate</span><b class="gt-${tone(h,n)}">${n?Math.round(h/n*100)+'%':'—'} <small>${h}/${n}</small></b></div></div>`}
+/* one big number: how often he got there. Averages sit small beside it, each with how far above or below the line it is. */
+function hero(d,l,side){const vals=d.vals?d.vals.split(',').map(Number):[],n=vals.length,h=vals.filter(v=>hit(v,l)).length,av=n?vals.reduce((a,b)=>a+b,0)/n:null,sea=d.season===''?null:+d.season;
+  const row=(t,v)=>{const k=v==null||isNaN(v)?null:Math.round((v-l)*10)/10;return`<div><span>${esc(t)}</span><b>${n1(v)}</b><em class="gt-${!k?'n':hit(v,l)?'g':'r'}">${k==null?'':k===0?'even':(k>0?'▲ ':'▼ ')+Math.abs(k).toFixed(1)}</em></div>`};
+  return`<div class="ghbig"><b class="gt-${tone(h,n)}">${n?Math.round(h/n*100)+'%':'—'}</b><span><strong>${h} of ${n}</strong> went ${side==='Under'?'under':'over'}</span></div><div class="ghavg">${row(d.sl,sea)}${row('These games',av)}</div>`}
+function stats(o){const d={vals:o.vals.join(','),season:o.season==null||isNaN(o.season)?'':String(o.season),sl:(o.sl||'Season avg').replace(/ avg$/,'')};
+  return`<div class="ghero" data-vals="${d.vals}" data-season="${d.season}" data-sl="${esc(d.sl)}" data-side="${o.side==='Under'?'Under':'Over'}">${hero(d,o.line,o.side)}</div>`}
 /* L5 / L10 / L20 / All, each with its own hit rate (these replace the old L5 and L10 row above the bars) */
 function ranges(id,ks,cur,vals,line){return`<div class="granges" id="${id}" role="group" aria-label="How many games">${ks.map(k=>{const a=k>=99?vals:vals.slice(-k),h=a.filter(v=>hit(v,line)).length;
   return`<button type="button" class="seg${k===cur?' on':''}" data-v="${k}" data-n="${k}" aria-pressed="${k===cur}" data-vals="${a.join(',')}"><span>${k>=99?'All':'L'+k}</span><em class="gt-${tone(h,a.length)}">${a.length?Math.round(h/a.length*100)+'%':'—'}</em></button>`}).join('')}</div>`}
 /* called by graphdrag.js while the line moves */
 function live(box,l){if(!box)return;box.querySelectorAll('.granges [data-vals]').forEach(b=>{const a=b.dataset.vals?b.dataset.vals.split(',').map(Number):[],h=a.filter(v=>hit(v,l)).length,e=b.querySelector('em');if(e){e.textContent=a.length?Math.round(h/a.length*100)+'%':'—';e.className='gt-'+tone(h,a.length)}});
-  box.querySelectorAll('.gst3 b[data-avg]').forEach(b=>{if(b.dataset.avg!=='')b.className='gt-'+(hit(+b.dataset.avg,l)?'g':'r')});
-  const hr=box.querySelector('.gst3 > div:last-child b');if(hr){const m=hr.textContent.match(/(\d+)\/(\d+)/);if(m){hr.style.color='';hr.className='gt-'+tone(+m[1],+m[2])}}}
+  const g=box.querySelector('.ghero');if(g)g.innerHTML=hero(g.dataset,l,g.dataset.side)}
 /* filter card. c: sp, logs, opp, io, ih, main, more, def(id)->{l,rk,mx,now,st}, val(id,log), flt, fm(), setFm(id), redraw() */
 function full(c,id){const d=c.def(id);if(d.rk)return[1,d.mx];const v=c.logs.map(l=>c.val(id,l)),st=d.st||1;return v.length?[Math.floor(Math.min(...v)/st)*st,Math.ceil(Math.max(...v)/st)*st]:[0,1]}
 const rng=(d,r)=>d.rk?`#${r[0]} to #${r[1]}`:`${r[0]} to ${r[1]}`;
@@ -45,7 +47,7 @@ function filters(c){const el=document.getElementById('dflt');if(!el)return;pills
   const paint=()=>{const l=Math.min(+lo.value,+hi.value),h=Math.max(+lo.value,+hi.value);fill.style.left=((l-a)/(b-a||1)*100)+'%';fill.style.width=((h-l)/(b-a||1)*100)+'%';lab.textContent=rng(d,[l,h]);return[l,h]};
   paint();const upd=()=>{const[l,h]=paint();set(id,l,h);const ch=el.querySelector(`[data-f="${id}"]`);if(ch)ch.classList.toggle('on',!!c.flt[id]);s.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('on',x.dataset.q===l+','+h));c.redraw();pills(c)};
   lo.oninput=upd;hi.oninput=upd}
-/* what proChart needs to draw the open filter as a thin line over the bars */
+/* what proChart needs to draw the open filter as a row of numbers under the bars */
 function overlay(c,L){const id=c.fm();if(!id||!L.length)return{};const d=c.def(id),mv=L.map(l=>c.val(id,l));
   return{mv,mvo:{l:d.l,rk:!!d.rk,lo:d.rk?1:Math.min(...mv),hi:d.rk?d.mx:Math.max(...mv),now:d.rk?d.now:null}}}
 return{stats,ranges,filters,pass,overlay,live,tone}})();
