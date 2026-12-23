@@ -1,6 +1,6 @@
 /* Draggable line on the player graph (RJ, Dec 22): grab the dashed line or its number and slide it up or down.
    Bars, L5/L10 rates, the hit-rate box and the price follow while it moves; on release the graph redraws at that line.
-   It's a "view line" only (XT.VL): it never changes the posted line, prop cards, Tonight's 3, saved picks or the sim. */
+   It's a "view line" only (XT.VL): it never changes the posted line, prop cards, Tonight's 3 or saved picks. The sim on the player's own page follows it. */
 (function(){
 const X=()=>window.XT||{};
 const snap=v=>Math.max(.5,Math.round(v-.5)+.5);
@@ -20,7 +20,7 @@ function paint(svg,I,l){const y=yOf(I,l);
   if(window.rjNum)N.forEach(e=>{const q=window.rjNum(I.base,+e.dataset.ht,+e.dataset.fs,y);e.setAttribute('y',q.y.toFixed(1));e.style.fontSize=q.fs.toFixed(1)+'px';e.classList.toggle('in',q.in)});
   const pj=svg.querySelector('.pcpj');if(pj&&window.rjPj){const yp=+pj.dataset.y,up=window.rjPj(yp,y,I.base),T=pj.querySelectorAll('text');T[0].setAttribute('y',up[0]);T[1].setAttribute('y',up[1])}
   /* the big hit rate, the averages against the line and the L5/L10 rates */
-  const box=svg.closest('#dchart')||svg.closest('#dchartbox');if(box&&window.GC)window.GC.live(box,l);
+  const box=svg.closest('#dchart')||svg.closest('#dchartbox');if(box&&window.GC)window.GC.live(box,l);if(window.SWP)window.SWP.line(l);
   const vb=(svg.parentNode&&svg.parentNode.querySelector('.vlbar'));if(vb){vb.classList.add('mvd');const s=Number.isInteger(l)?String(l):l.toFixed(1);vb.querySelector('.vll b').textContent=s;
     const pz=X().vlPrice?X().vlPrice(I.sp,I.n,I.mk,l):null,pv=pz?(I.side==='Under'?pz.u:pz.o):null,pb=pz?(I.side==='Under'?pz.ub:pz.ob):'',p=vb.querySelector('.vlp');
     if(p){p.classList.toggle('none',pv==null);p.innerHTML=pv!=null?`${I.side==='Under'?'U':'O'} ${fp(pv)} <i>${esc(pb)}${pz.old?' · old':''}</i>`:'No book has this line'}}
