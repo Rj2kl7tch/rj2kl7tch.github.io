@@ -3,5 +3,5 @@ TARGETS=none
 PAGES=home
 DSF=2
 GCT=1
-SITEREF=main
-# live check
+DRAG=1
+SITEREF=graph-own-look

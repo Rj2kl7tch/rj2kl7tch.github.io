@@ -15,7 +15,7 @@ cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/R
   await p.waitForTimeout(2500);
   const st=async tag=>{const r=await p.evaluate(d=>{const s=document.querySelector('#'+d+' .prochart[data-sp]');if(!s)return{none:1};const I=s.dataset,l=+I.line,side=I.side,G=[...s.querySelectorAll('.pcg')].filter(g=>g.dataset.on!=='0').map(g=>+g.dataset.v),hit=v=>side==='Under'?v<l:v>l;
      const box=document.getElementById(d);const s3=[...box.querySelectorAll('.stat3 > div')].find(x=>/hit rate/i.test(x.innerText));const hr=box.querySelector('.hit .hr');
-     return{line:l,posted:+I.posted,bars:G.join(','),byHand:G.filter(hit).length+'/'+G.length,shown:s3?s3.querySelector('b').innerText.replace(/\s+/g,' '):hr?hr.innerText:'?',rates:[...box.querySelectorAll('.prohd span')].map(x=>x.innerText.replace(/\s+/g,'')).join(' '),bar:(box.querySelector('.vlbar')||{}).innerText,y:Math.round(scrollY)}},det);L(sp,tag,JSON.stringify(r));return r};
+     return{line:l,posted:+I.posted,bars:G.join(','),byHand:G.filter(hit).length+'/'+G.length,filled:s.querySelectorAll('.pcb.hit').length,shown:box.querySelector('.ghero')?box.querySelector('.ghero').innerText.replace(/\s+/g,' '):s3?s3.querySelector('b').innerText.replace(/\s+/g,' '):hr?hr.innerText:'?',rates:[...box.querySelectorAll('.prohd span')].map(x=>x.innerText.replace(/\s+/g,'')).join(' '),bar:(box.querySelector('.vlbar')||{}).innerText,y:Math.round(scrollY)}},det);L(sp,tag,JSON.stringify(r));return r};
   L(sp,'player',card.n,'card line',card.ln);
   await p.evaluate(d=>{const s=document.querySelector('#'+d+' .prochart');if(s)s.scrollIntoView({block:'center'})},det);await p.waitForTimeout(300);
   const r0=await st('before');
