@@ -1,0 +1,84 @@
+===== nfl 390 Fernando Mendoza
+nfl 390 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 44% over 224.5 Over 44.4% Under 55.6% Projection 214.2 Median 215 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs TEN A+ #32 = easiest defense Pass yds allowed #32270.6/g Pass TDs allowed #141.4/g Completions allowed #2823.4/g Red zone carries 5L5 4 Goal-line touches 1"},{"c":"chart","hidden":false,"t":"Passing chart Season Options 95% of his attempts go to spots where TEN is weak Left Middle Right 20+ yds 67% 2/3 · 61 yds 0% 0/1 · 0 yds 29% 2/7 · 90 yds 10-19 yds 10% 1/10 · 19 yds 40% 4/10 · 111 yds 71% 10/14 · 201 yds 0-9 yds 64% 14/22 · 100 yds 61% 17/28 · 156 yds 67% 16/24 · 166 yds Behind the line 100% 8/8 · 51 yds 33% 2/6 · 51 yds 77% 10/13 · 61 yds Middle · 0-9 yds — 28 attempts (19%) · 17 caught · 5.6 yds/att TEN defense is weak here: #28 of 32 (7.3 yds/att allowed)"}]
+nfl 390 left on page LV pass vs run rate league avg pass 57% / Pass Yds vs TEN / Target share · LV | matchup boxes 1 charts 1 sim buttons 1
+nfl 390 overflow start {"o":["cut:Completions allowed"],"side":false}
+nfl 390 swipe left, left, right [{"left":0,"y":498,"h":160,"on":0,"dots":3},{"left":372,"y":498,"h":142,"on":1,"dots":3},{"left":744,"y":498,"h":495,"on":2,"dots":3},{"left":372,"y":498,"h":142,"on":1,"dots":3}]
+nfl 390 page moved while swiping? no
+nfl 390 up swipe on a card: page scrolled true card kept true
+nfl 390 line drag: sim before Sim 10,000 runs 44% over 224.5 Over 44.4% Under 55.6% Projection 214.2 Median 215 Full sim
+nfl 390 while dragging 235.5>37% over 235.5 | 246.5>30% over 246.5 | 257.5>23% over 257.5 | 268.5>18% over 268.5 | 272.5>17% over 272.5 | 272.5>17% over 272.5 | 272.5>17% over 272.5 | 272.5>17% over 272.5
+nfl 390 after Sim 10,000 runs 17% over 272.5 Over 16.7% Under 83.3% Projection 214.2 Median 215 Full sim page moved false cards moved false
+nfl 390 back to posted 44% over 224.5
+nfl 390 full open true small Over 44.4% Under 55.6% | full 10,000 sims Over 224.5 · sim lean is Under Over 44% Over 44.4% · Under 55.6% (fair +125 / -125) ±1.0% Median 215 · mean 204.0 · middle 80%: 57–290
+nfl 390 run again small Over 44.8% Under 55.2% | full 10,000 sims Over 224.5 · sim lean is Under Over 45% Over 44.8% · Under 55.2% (fair +123 / -123) ±1.0% Median 216 · mean 205.7 · middle 80%: 59–293
+nfl 390 Under small 55% under 224.5 | full 10,000 sims Under 224.5 · sim lean is Under Under 55% Over 44.8% · Under 55.2% (fair +123 / -123) ±1.0% Median 216 · mean 205.7 · middle 80%: 59–293
+nfl 390 stepper + small 41% over 230 Over 40.9% Push 0.8% Under 58.4% still open true
+nfl 390 closed true
+nfl 390 last dot {"left":744,"y":629,"h":495,"on":2,"dots":3}
+nfl 390 options open Season L10 L5 {"left":744,"y":629,"h":597,"on":2,"dots":3}
+nfl 390 overflow options {"o":["cut:Completions allowed"],"side":false}
+nfl 390 L5 chart Passing chart L5 Done Season L10 L5 94% of his attempts go to spots where TEN is weak Left Middle Right 20+ yds 67% 2/3 · 61 yds 0% 0/1 · 0 yds 29% 2/7 · 90 yds
+nfl 390 after L5 still on card {"left":744,"y":629,"h":495,"on":2,"dots":3}
+nfl 390 stat Pass Yds | top Proj 214.2 | Sim 10,000 runs 44% over 225 Over 44.3% Push 0.5% Under 55.2% Projection 214.2 Median 216 Full sim | Matchup vs TEN A+ #32 = easiest defense Pass yds allowed #32270.6/g Pass TDs allowed #141.4/g Completions allowed #2823.4/g Red zone carries 5L5 4 Goal-line touches 1 chart hidden false
+nfl 390 CUT ["Completions allowed\n#2823.4/g"]
+nfl 390 stat Pass TDs | top Proj 1.1 | Sim 10,000 runs 37% over 1.5 Over 36.8% Under 63.2% Projection 1.1 Median 1 Full sim | Matchup vs TEN C #32 = easiest defense Pass yds allowed #32270.6/g Pass TDs allowed #141.4/g Completions allowed #2823.4/g Red zone carries 5L5 4 Goal-line touches 1 chart hidden false
+nfl 390 CUT ["Completions allowed\n#2823.4/g"]
+nfl 390 stat Completions | top Proj 16.4 | Sim 10,000 runs 59% over 16.5 Over 58.7% Under 41.3% Projection 16.4 Median 17 Full sim | Matchup vs TEN A+ #32 = easiest defense Pass yds allowed #32270.6/g Pass TDs allowed #141.4/g Completions allowed #2823.4/g Red zone carries 5L5 4 Goal-line touches 1 chart hidden false
+nfl 390 CUT ["Completions allowed\n#2823.4/g"]
+nfl 390 stat Rush Yds | top Proj 33.4 | Sim 10,000 runs 71% over 14.5 Over 71.5% Under 28.5% Projection 33.4 Median 24 Full sim | Matchup vs TEN A+ #32 = easiest defense Pass yds allowed #32270.6/g Pass TDs allowed #141.4/g Completions allowed #2823.4/g Red zone carries 5L5 4 Goal-line touches 1 chart hidden false
+nfl 390 CUT ["Completions allowed\n#2823.4/g"]
+nfl 390 player LA|Matthew Stafford ok | 71%over 14.5 | Matchup vs TEN A+#32 = easiest defensePass yds allowed#32270.6/gPass TDs allowed#141.4/gCompletions allowed#2823.4/gRed zone carries5L5 4Goal-line tou | dots 3
+nfl 390 player SF|Keenan Allen ok | 71%over 14.5 | Matchup vs TEN A+#32 = easiest defensePass yds allowed#32270.6/gPass TDs allowed#141.4/gCompletions allowed#2823.4/gRed zone carries5L5 4Goal-line tou | dots 3
+nfl 390 player KC|Travis Kelce ok | 71%over 14.5 | Matchup vs TEN A+#32 = easiest defensePass yds allowed#32270.6/gPass TDs allowed#141.4/gCompletions allowed#2823.4/gRed zone carries5L5 4Goal-line tou | dots 3
+nfl 390 player JAX|Ameer Abdullah ok | 71%over 14.5 | Matchup vs TEN A+#32 = easiest defensePass yds allowed#32270.6/gPass TDs allowed#141.4/gCompletions allowed#2823.4/gRed zone carries5L5 4Goal-line tou | dots 3
+nfl 390 player LV|Fernando Mendoza ok | 71%over 14.5 | Matchup vs TEN A+#32 = easiest defensePass yds allowed#32270.6/gPass TDs allowed#141.4/gCompletions allowed#2823.4/gRed zone carries5L5 4Goal-line tou | dots 3
+nfl 390 errors none
+===== nfl 360 Fernando Mendoza
+nfl 360 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 44% over 224.5 Over 44.0% Under 56.0% Projection 214.2 Median 215 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs TEN A+ #32 = easiest defense Pass yds allowed #32270.6/g Pass TDs allowed #141.4/g Completions allowed #2823.4/g Red zone carries 5L5 4 Goal-line touches 1"},{"c":"chart","hidden":false,"t":"Passing chart Season Options 95% of his attempts go to spots where TEN is weak Left Middle Right 20+ yds 67% 2/3 · 61 yds 0% 0/1 · 0 yds 29% 2/7 · 90 yds 10-19 yds 10% 1/10 · 19 yds 40% 4/10 · 111 yds 71% 10/14 · 201 yds 0-9 yds 64% 14/22 · 100 yds 61% 17/28 · 156 yds 67% 16/24 · 166 yds Behind the line 100% 8/8 · 51 yds 33% 2/6 · 51 yds 77% 10/13 · 61 yds Middle · 0-9 yds — 28 attempts (19%) · 17 caught · 5.6 yds/att TEN defense is weak here: #28 of 32 (7.3 yds/att allowed)"}]
+nfl 360 left on page LV pass vs run rate league avg pass 57% / Pass Yds vs TEN / Target share · LV | matchup boxes 1 charts 1 sim buttons 1
+nfl 360 overflow start {"o":["cut:Completions allowed"],"side":false}
+nfl 360 swipe left, left, right [{"left":0,"y":474,"h":160,"on":0,"dots":3},{"left":342,"y":474,"h":142,"on":1,"dots":3},{"left":684,"y":474,"h":495,"on":2,"dots":3},{"left":342,"y":474,"h":142,"on":1,"dots":3}]
+nfl 360 page moved while swiping? no
+nfl 360 up swipe on a card: page scrolled true card kept true
+nfl 360 line drag: sim before Sim 10,000 runs 44% over 224.5 Over 44.0% Under 56.0% Projection 214.2 Median 215 Full sim
+nfl 360 while dragging 236.5>36% over 236.5 | 248.5>29% over 248.5 | 260.5>23% over 260.5 | 272.5>17% over 272.5 | 272.5>17% over 272.5 | 272.5>17% over 272.5 | 272.5>17% over 272.5 | 272.5>17% over 272.5
+nfl 360 after Sim 10,000 runs 17% over 272.5 Over 17.3% Under 82.7% Projection 214.2 Median 215 Full sim page moved false cards moved false
+nfl 360 back to posted 44% over 224.5
+nfl 360 full open true small Over 44.0% Under 56.0% | full 10,000 sims Over 224.5 · sim lean is Under Over 44% Over 44.0% · Under 56.0% (fair +127 / -127) ±1.0% Median 215 · mean 204.5 · middle 80%: 58–293
+nfl 360 run again small Over 44.4% Under 55.6% | full 10,000 sims Over 224.5 · sim lean is Under Over 44% Over 44.4% · Under 55.6% (fair +125 / -125) ±1.0% Median 216 · mean 205.1 · middle 80%: 59–292
+nfl 360 Under small 56% under 224.5 | full 10,000 sims Under 224.5 · sim lean is Under Under 56% Over 44.4% · Under 55.6% (fair +125 / -125) ±1.0% Median 216 · mean 205.1 · middle 80%: 59–292
+nfl 360 stepper + small 40% over 230 Over 40.5% Push 0.7% Under 58.9% still open true
+nfl 360 closed true
+nfl 360 last dot {"left":684,"y":605,"h":495,"on":2,"dots":3}
+nfl 360 options open Season L10 L5 {"left":684,"y":605,"h":597,"on":2,"dots":3}
+nfl 360 overflow options {"o":["cut:Completions allowed"],"side":false}
+nfl 360 L5 chart Passing chart L5 Done Season L10 L5 94% of his attempts go to spots where TEN is weak Left Middle Right 20+ yds 67% 2/3 · 61 yds 0% 0/1 · 0 yds 29% 2/7 · 90 yds
+nfl 360 after L5 still on card {"left":684,"y":605,"h":495,"on":2,"dots":3}
+nfl 360 stat Pass Yds | top Proj 214.2 | Sim 10,000 runs 44% over 225 Over 43.9% Push 0.6% Under 55.6% Projection 214.2 Median 216 Full sim |  chart hidden false
+nfl 360 CUT ["Completions allowed\n#2823.4/g"]
+nfl 360 stat Pass TDs | top Proj 1.1 | Sim 10,000 runs 37% over 1.5 Over 36.8% Under 63.2% Projection 1.1 Median 1 Full sim |  chart hidden false
+nfl 360 CUT ["Completions allowed\n#2823.4/g"]
+nfl 360 stat Completions | top Proj 16.4 | Sim 10,000 runs 58% over 16.5 Over 57.8% Under 42.2% Projection 16.4 Median 17 Full sim |  chart hidden false
+nfl 360 CUT ["Completions allowed\n#2823.4/g"]
+nfl 360 stat Rush Yds | top Proj 33.4 | Sim 10,000 runs 71% over 14.5 Over 71.2% Under 28.8% Projection 33.4 Median 24 Full sim |  chart hidden false
+nfl 360 CUT ["Completions allowed\n#2823.4/g"]
+nfl 360 errors none
+===== nfl 1366 Fernando Mendoza
+nfl 1366 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 44% over 224.5 Over 44.3% Under 55.7% Projection 214.2 Median 216 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs TEN A+ #32 = easiest defense Pass yds allowed #32270.6/g Pass TDs allowed #141.4/g Completions allowed #2823.4/g Red zone carries 5L5 4 Goal-line touches 1"},{"c":"chart","hidden":false,"t":"Passing chart Season Options 95% of his attempts go to spots where TEN is weak Left Middle Right 20+ yds 67% 2/3 · 61 yds 0% 0/1 · 0 yds 29% 2/7 · 90 yds 10-19 yds 10% 1/10 · 19 yds 40% 4/10 · 111 yds 71% 10/14 · 201 yds 0-9 yds 64% 14/22 · 100 yds 61% 17/28 · 156 yds 67% 16/24 · 166 yds Behind the line 100% 8/8 · 51 yds 33% 2/6 · 51 yds 77% 10/13 · 61 yds Middle · 0-9 yds — 28 attempts (19%) · 17 caught · 5.6 yds/att TEN defense is weak here: #28 of 32 (7.3 yds/att allowed)"}]
+nfl 1366 left on page LV pass vs run rate league avg pass 57% / Pass Yds vs TEN / Target share · LV | matchup boxes 1 charts 1 sim buttons 1
+nfl 1366 overflow start {"o":[],"side":false}
+nfl 1366 full open true small Over 44.3% Under 55.7% | full 10,000 sims Over 224.5 · sim lean is Under Over 44% Over 44.3% · Under 55.7% (fair +126 / -126) ±1.0% Median 216 · mean 204.5 · middle 80%: 57–291
+nfl 1366 run again small Over 44.2% Under 55.8% | full 10,000 sims Over 224.5 · sim lean is Under Over 44% Over 44.2% · Under 55.8% (fair +126 / -126) ±1.0% Median 215 · mean 205.0 · middle 80%: 58–293
+nfl 1366 Under small 56% under 224.5 | full 10,000 sims Under 224.5 · sim lean is Under Under 56% Over 44.2% · Under 55.8% (fair +126 / -126) ±1.0% Median 215 · mean 205.0 · middle 80%: 58–293
+nfl 1366 stepper + small 41% over 230 Over 40.6% Push 0.6% Under 58.8% still open true
+nfl 1366 closed true
+nfl 1366 last dot {"left":2128,"y":863,"h":459,"on":2,"dots":3}
+nfl 1366 options open Season L10 L5 {"left":2128,"y":863,"h":519,"on":2,"dots":3}
+nfl 1366 overflow options {"o":[],"side":false}
+nfl 1366 L5 chart Passing chart L5 Done Season L10 L5 94% of his attempts go to spots where TEN is weak Left Middle Right 20+ yds 67% 2/3 · 61 yds 0% 0/1 · 0 yds 29% 2/7 · 90 yds
+nfl 1366 after L5 still on card {"left":2128,"y":863,"h":459,"on":2,"dots":3}
+nfl 1366 stat Pass Yds | top Proj 214.2 | Sim 10,000 runs 44% over 225 Over 43.5% Push 0.7% Under 55.8% Projection 214.2 Median 215 Full sim |  chart hidden false
+nfl 1366 stat Pass TDs | top Proj 1.1 | Sim 10,000 runs 36% over 1.5 Over 36.1% Under 63.8% Projection 1.1 Median 1 Full sim |  chart hidden false
+nfl 1366 stat Completions | top Proj 16.4 | Sim 10,000 runs 59% over 16.5 Over 58.8% Under 41.2% Projection 16.4 Median 17 Full sim |  chart hidden false
+nfl 1366 stat Rush Yds | top Proj 33.4 | Sim 10,000 runs 71% over 14.5 Over 70.5% Under 29.5% Projection 33.4 Median 24 Full sim |  chart hidden false
+nfl 1366 errors none
