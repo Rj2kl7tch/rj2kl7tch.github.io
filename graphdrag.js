@@ -2,7 +2,7 @@
    Bars, L5/L10 rates, the hit-rate box and the price follow while it moves; on release the graph redraws at that line.
    It's a "view line" only (XT.VL): it never changes the posted line, prop cards, Tonight's 3, saved picks or the sim. */
 (function(){
-const X=()=>window.XT||{},OKC='#12924a',NOC='#dc2a45';
+const X=()=>window.XT||{};
 const snap=v=>Math.max(.5,Math.round(v-.5)+.5);
 const fp=v=>v==null?'':v>0?'+'+v:String(v);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -12,22 +12,16 @@ function yOf(I,v){return I.pt+(I.base-I.pt)*(1-v/I.top)}
 function vOf(I,y){return I.top*(1-(y-I.pt)/(I.base-I.pt))}
 function hit(I,v,l){return window.hitS?window.hitS(v,l):(I.side==='Under'?v<l:v>l)}
 function paint(svg,I,l){const y=yOf(I,l);
-  const L=svg.querySelector('.pcll');if(L){L.setAttribute('y1',y);L.setAttribute('y2',y)}
-  const r=svg.querySelector('.pcpr');if(r)r.setAttribute('y',y-11);const t=svg.querySelector('.pcpt');if(t){t.setAttribute('y',y+4.5);const s=Number.isInteger(l)?String(l):l.toFixed(1);t.textContent=s;t.style.fontSize=s.length>4?'10.5px':'12px'}
+  svg.querySelectorAll('.pcll').forEach(L=>{L.setAttribute('y1',y);L.setAttribute('y2',y)});
+  const gr=svg.querySelector('.pcgr');if(gr)gr.setAttribute('transform','translate(0 '+y+')');
+  const r=svg.querySelector('.pcpr');if(r)r.setAttribute('y',y-11);const t=svg.querySelector('.pcpt');if(t){t.setAttribute('y',y+4.5);const s=Number.isInteger(l)?String(l):l.toFixed(1);t.textContent=s;t.style.fontSize=s.length>4?'11.5px':'13px'}
   const h=svg.querySelector('.pclh');if(h)h.setAttribute('y',y-22);
-  const u=svg.querySelector('.pcu'),d=svg.querySelector('.pcd');if(u)u.setAttribute('height',Math.max(0,y-I.pt));if(d){d.setAttribute('y',y);d.setAttribute('height',Math.max(0,I.base-y))}
-  svg.querySelectorAll('.axv').forEach(a=>{a.style.opacity=Math.abs(+a.dataset.y-y)<13?'0':''});
-  const G=[...svg.querySelectorAll('.pcg')];G.forEach(g=>{const v=+g.dataset.v,ok=hit(I,v,l),c=ok?OKC:NOC,b=g.querySelector('.pcb'),tv=g.querySelector('.pcv');if(b){b.setAttribute('fill',c);b.classList.toggle('bg',ok);b.classList.toggle('br',!ok)}if(tv&&tv.classList.contains('out')){tv.classList.toggle('ok',ok);tv.classList.toggle('no',!ok)}});
-  const nx=svg.querySelector('.pcn');if(nx){nx.setAttribute('y',y);nx.setAttribute('height',Math.max(0,I.base-y))};
-  const on=G.filter(g=>g.dataset.on!=='0').map(g=>+g.dataset.v),root=svg.closest('#dchart,#dchartbox,.chart')||svg.parentNode;
-  /* the hit-rate box above the graph (NBA/NFL) or the "Last N" row (NHL) */
-  const box=svg.closest('#dchart')||svg.closest('#dchartbox');if(box){const n=on.length,hh=on.filter(v=>hit(I,v,l)).length,pc=n?Math.round(hh/n*100):null;
-    const s3=[...box.querySelectorAll('.stat3 > div')].find(x=>/hit rate/i.test((x.querySelector('span')||{}).textContent||''));
-    if(s3){const b=s3.querySelector('b');if(b)b.innerHTML=(pc==null?'—':pc+'%')+` <small>${hh}/${n}</small>`}
-    if(window.GC)window.GC.live(box,l)}
-  const vb=(svg.parentNode&&svg.parentNode.querySelector('.vlbar'));if(vb){const s=Number.isInteger(l)?String(l):l.toFixed(1);vb.querySelector('.vll b').textContent=s;
+  const N=svg.querySelectorAll('.pcv');svg.querySelectorAll('.pcg').forEach((g,i)=>{const ok=hit(I,+g.dataset.v,l);[g.querySelector('.pcb'),N[i]].forEach(e=>{if(e){e.classList.toggle('hit',ok);e.classList.toggle('miss',!ok)}})});
+  /* the big hit rate, the averages against the line and the L5/L10 rates */
+  const box=svg.closest('#dchart')||svg.closest('#dchartbox');if(box&&window.GC)window.GC.live(box,l);
+  const vb=(svg.parentNode&&svg.parentNode.querySelector('.vlbar'));if(vb){vb.classList.add('mvd');const s=Number.isInteger(l)?String(l):l.toFixed(1);vb.querySelector('.vll b').textContent=s;
     const pz=X().vlPrice?X().vlPrice(I.sp,I.n,I.mk,l):null,pv=pz?(I.side==='Under'?pz.u:pz.o):null,pb=pz?(I.side==='Under'?pz.ub:pz.ob):'',p=vb.querySelector('.vlp');
-    if(p){p.classList.remove('same');p.classList.toggle('none',pv==null);p.innerHTML=pv!=null?`${I.side==='Under'?'U':'O'} ${fp(pv)} <i>${esc(pb)}${pz.old?' · old':''}</i>`:'No book has posted this line'}}
+    if(p){p.classList.toggle('none',pv==null);p.innerHTML=pv!=null?`${I.side==='Under'?'U':'O'} ${fp(pv)} <i>${esc(pb)}${pz.old?' · old':''}</i>`:'No book has posted this line'}}
   const g=svg.querySelector('.pcl');if(g)g.setAttribute('aria-valuenow',l)}
 function commit(svg,I,l){if(X().vlSet)X().vlSet(I.sp,I.n,I.mk,I.posted,l);const f=(X().vlRedraw||{})[I.sp];if(f)try{f()}catch(e){console.error(e)}
   setTimeout(()=>{const s=document.querySelector(`.prochart[data-sp="${I.sp}"]`);const g=s&&s.querySelector('.pcl');if(g&&D===null&&document.activeElement===document.body&&I.kb)g.focus()},0)}
