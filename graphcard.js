@@ -32,20 +32,17 @@ function filters(c){const el=document.getElementById('dflt');if(!el)return;pills
   if(fm&&extra.includes(fm))MORE[c.sp]=true;
   const ids=c.main.concat(MORE[c.sp]?extra:[]);
   const chip=id=>{const d=c.def(id);return`<button class="fchip${c.flt[id]?' on':''}${fm===id?' view':''}" type="button" data-f="${id}" aria-expanded="${fm===id}">${esc(d.l)}${d.rk&&d.now!=null?` <b class="gt-${rkc(d)}">#${Math.round(d.now)}</b>`:''}</button>`};
-  let sl='';if(fm){const d=c.def(fm),[a,b]=full(c,fm),[lo,hi]=c.flt[fm]||[a,b],q=Math.floor(d.mx/3),st=d.st||1;
-    const eq=r=>c.flt[fm]&&c.flt[fm][0]===r[0]&&c.flt[fm][1]===r[1];
-    sl=`<div class="gsl" data-s="${fm}"><div class="slh"><b>${esc(d.l)}</b><span class="mu">${rng(d,[lo,hi])}</span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" class="lo" min="${a}" max="${b}" step="${st}" value="${lo}" aria-label="${esc(d.l)} from"><input type="range" class="hi" min="${a}" max="${b}" step="${st}" value="${hi}" aria-label="${esc(d.l)} to"></div><div class="axr"><span>${d.rk?'#1 toughest':a}</span><span>${d.rk?'#'+d.mx+' easiest':b}</span></div>
-    ${d.rk?`<div class="gquick"><button type="button" class="seg${eq([1,q])?' on':''}" data-q="1,${q}">Tough matchups</button><button type="button" class="seg${eq([d.mx-q+1,d.mx])?' on':''}" data-q="${d.mx-q+1},${d.mx}">Good matchups</button></div>`:''}</div>`}
+  let sl='';if(fm){const d=c.def(fm),[a,b]=full(c,fm),[lo,hi]=c.flt[fm]||[a,b],st=d.st||1;
+    sl=`<div class="gsl" data-s="${fm}"><div class="slh"><b>${esc(d.l)}</b><span class="mu">${rng(d,[lo,hi])}</span></div><div class="dual"><div class="trk"><div class="fill"></div></div><input type="range" class="lo" min="${a}" max="${b}" step="${st}" value="${lo}" aria-label="${esc(d.l)} from"><input type="range" class="hi" min="${a}" max="${b}" step="${st}" value="${hi}" aria-label="${esc(d.l)} to"></div><div class="axr"><span>${d.rk?'#1 toughest':a}</span><span>${d.rk?'#'+d.mx+' easiest':b}</span></div></div>`}
   el.innerHTML=`<div class="gfcard"><div class="gfh"><b>Filters</b><small>Tap one, then drag</small></div>${X.splitBar(c.logs,c.opp,c.io,c.ih,'dsp')}<div class="fchips">${ids.map(chip).join('')}${extra.length?`<button type="button" class="fchip gmore" data-more="1" aria-expanded="${!!MORE[c.sp]}">${MORE[c.sp]?'Less':'More'}</button>`:''}</div>${sl}</div>`;
   const set=(id,lo,hi)=>{const[a,b]=full(c,id);if(lo<=a&&hi>=b)delete c.flt[id];else c.flt[id]=[lo,hi]};
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.sp){X.spl=b.dataset.sp;c.redraw();filters(c);return}
     if(b.dataset.more){MORE[c.sp]=!MORE[c.sp];if(!MORE[c.sp]&&extra.includes(c.fm())){c.setFm(null);c.redraw()}filters(c);return}
-    if(b.dataset.f){c.setFm(c.fm()===b.dataset.f?null:b.dataset.f);c.redraw();filters(c);return}
-    if(b.dataset.q){const[lo,hi]=b.dataset.q.split(',').map(Number),id=c.fm();if(b.classList.contains('on'))delete c.flt[id];else set(id,lo,hi);c.redraw();filters(c)}};
+    if(b.dataset.f){c.setFm(c.fm()===b.dataset.f?null:b.dataset.f);c.redraw();filters(c);return}};
   const s=el.querySelector('.gsl');if(!s)return;const id=s.dataset.s,d=c.def(id),lo=s.querySelector('.lo'),hi=s.querySelector('.hi'),fill=s.querySelector('.fill'),lab=s.querySelector('.mu'),a=+lo.min,b=+lo.max;
   const paint=()=>{const l=Math.min(+lo.value,+hi.value),h=Math.max(+lo.value,+hi.value);fill.style.left=((l-a)/(b-a||1)*100)+'%';fill.style.width=((h-l)/(b-a||1)*100)+'%';lab.textContent=rng(d,[l,h]);return[l,h]};
-  paint();const upd=()=>{const[l,h]=paint();set(id,l,h);const ch=el.querySelector(`[data-f="${id}"]`);if(ch)ch.classList.toggle('on',!!c.flt[id]);s.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('on',x.dataset.q===l+','+h));c.redraw();pills(c)};
+  paint();const upd=()=>{const[l,h]=paint();set(id,l,h);const ch=el.querySelector(`[data-f="${id}"]`);if(ch)ch.classList.toggle('on',!!c.flt[id]);c.redraw();pills(c)};
   lo.oninput=upd;hi.oninput=upd}
 /* what proChart needs to draw the open filter as a row of numbers under the bars */
 function overlay(c,L){const id=c.fm();if(!id||!L.length)return{};const d=c.def(id),mv=L.map(l=>c.val(id,l));
