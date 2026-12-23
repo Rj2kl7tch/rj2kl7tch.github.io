@@ -2,5 +2,6 @@ TAG=
 TARGETS=none
 PAGES=home
 DSF=2
-IDEAS=1
-# rerun 1798066437
+SWT=1
+SITEREF=swipe-cards
+# rerun 1798068398
