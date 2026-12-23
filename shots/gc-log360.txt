@@ -1,5 +1,5 @@
 ===== nba 360 Ayo Dosunmu
-nba 360 gone check {"slider":false,"converts":false,"vsline":false,"quick":false,"heads":"Matchup vs MIL A+ / Context: usage, opportunities, DVP / Simulate"}
+nba 360 gone check {"slider":false,"converts":false,"vsline":false,"quick":false,"heads":""}
 nba 360 start {"line":18.5,"bars":"34,6,10,10,21,23,18,28,16,7","hand":"4/10","handAvg":"17.3","stats":"40% 4 of 10 went over Season 18.1 ▼ 0.4 These games 17.3 ▼ 1.2","ranges":"L5 40% L10 40% L20 50%","bar":"Over Missed Slide the white line","pills":"","chips":"Defense vs G #27 | Team defense #30 | Minutes | FGA | More","splits":"All 20 Home 13 Away 7 vs MIL 0","filled":4,"hollow":6,"row":0,"proj":"18.0proj"}
 nba 360 overflow start {"bad":[],"projHitsToggle":false,"pageScrollsSideways":false}
 nba 360 matchup chip open {"line":18.5,"bars":"34,6,10,10,21,23,18,28,16,7","hand":"4/10","handAvg":"17.3","stats":"40% 4 of 10 went over Season 18.1 ▼ 0.4 These games 17.3 ▼ 1.2","ranges":"L5 40% L10 40% L20 50%","bar":"Over Missed Bottom row: Defense vs G","pills":"","chips":"Defense vs G #27 | Team defense #30 | Minutes | FGA | More","splits":"All 20 Home 13 Away 7 vs MIL 0","filled":4,"hollow":6,"row":11,"proj":"18.0proj"}
@@ -22,7 +22,7 @@ nba 360 stepper + {"line":19,"bars":"34,6,10,10,21,23,18,28,16,7","hand":"4/10",
 nba 360 stats opened 12 without a graph 0
 nba 360 errors none
 ===== nfl 360 Fernando Mendoza
-nfl 360 gone check {"slider":false,"converts":false,"vsline":false,"quick":false,"heads":"Matchup vs TEN A+ / Usage, target share and red zone / LV pass vs run rate league avg pass 57% / Pass Yds vs TEN / Target share · LV / Simulate"}
+nfl 360 gone check {"slider":false,"converts":false,"vsline":false,"quick":false,"heads":"LV pass vs run rate league avg pass 57% / Pass Yds vs TEN / Target share · LV"}
 nfl 360 start {"line":224.5,"bars":"48,143,267,174,211,224","hand":"1/6","handAvg":"177.8","stats":"17% 1 of 6 went over Season 177.8 ▼ 46.7 These games 177.8 ▼ 46.7","ranges":"L5 20% L10 17% All 17%","bar":"Over Missed Slide the white line","pills":"","chips":"Defense vs QB #32 | Pass attempts | More","splits":"All 6 Home 3 Away 3 vs TEN 0","filled":1,"hollow":5,"row":0,"proj":"214.2proj"}
 nfl 360 overflow start {"bad":[],"projHitsToggle":false,"pageScrollsSideways":false}
 nfl 360 matchup chip open {"line":224.5,"bars":"48,143,267,174,211,224","hand":"1/6","handAvg":"177.8","stats":"17% 1 of 6 went over Season 177.8 ▼ 46.7 These games 177.8 ▼ 46.7","ranges":"L5 20% L10 17% All 17%","bar":"Over Missed Bottom row: Defense vs QB","pills":"","chips":"Defense vs QB #32 | Pass attempts | More","splits":"All 6 Home 3 Away 3 vs TEN 0","filled":1,"hollow":5,"row":7,"proj":"214.2proj"}
@@ -45,7 +45,7 @@ nfl 360 stepper + {"line":230,"bars":"48,143,267,174,211,224","hand":"1/6","hand
 nfl 360 stats opened 4 without a graph 0
 nfl 360 errors none
 ===== nhl 360 N. Kucherov (no cards listed today)
-nhl 360 gone check {"slider":false,"converts":false,"vsline":false,"quick":false,"heads":"What if? Change the key stats / Key stats / Best supporting stats for this bet / Team rankings"}
+nhl 360 gone check {"slider":false,"converts":false,"vsline":false,"quick":false,"heads":"Best supporting stats for this bet / Team rankings"}
 nhl 360 start {"line":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","hand":"4/10","handAvg":"3.0","stats":"40% 4 of 10 went over Season 3.1 ▼ 0.4 These games 3.0 ▼ 0.5","ranges":"L5 60% L10 40% L20 35% All 30%","bar":"Over Missed Slide the white line","pills":"","chips":"Team defense #11 | Shot attempts | Ice time (min) | More","splits":"All 30 Home 16 Away 14 vs FLA 1","filled":4,"hollow":6,"row":0,"proj":"3.1proj"}
 nhl 360 overflow start {"bad":[],"projHitsToggle":false,"pageScrollsSideways":false}
 nhl 360 matchup chip open {"line":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","hand":"4/10","handAvg":"3.0","stats":"40% 4 of 10 went over Season 3.1 ▼ 0.4 These games 3.0 ▼ 0.5","ranges":"L5 60% L10 40% L20 35% All 30%","bar":"Over Missed Bottom row: Team defense","pills":"","chips":"Team defense #11 | Shot attempts | Ice time (min) | More","splits":"All 30 Home 16 Away 14 vs FLA 1","filled":4,"hollow":6,"row":11,"proj":"3.1proj"}
