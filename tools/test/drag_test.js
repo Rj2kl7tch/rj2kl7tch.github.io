@@ -11,7 +11,7 @@ cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/R
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));const cdp=await ctx.newCDPSession(p);
   await p.addInitScript(s=>{try{localStorage.setItem('sport',s);localStorage.setItem('rjb_props_view','cards');localStorage.setItem('rjb_mu_filter','all')}catch(e){}},sp);
   await p.goto('https://rjbetzhq.com/#'+hash);await p.waitForTimeout(3500);
-  const card=await p.evaluate(([l,w])=>{const cs=[...document.querySelectorAll('#'+l+' article.pc')].filter(c=>c.offsetParent);const c=cs.find(x=>x.innerText.includes(w))||cs[0];const ln=c.querySelector('.lnbox span').innerText.replace(/\s+/g,' ');c.querySelector('.ph').click();return{n:c.querySelector('.nm').innerText,ln}},[list,want]);
+  const card=await p.evaluate(([l,w])=>{const cs=[...document.querySelectorAll('#'+l+' article.pc')].filter(c=>c.offsetParent);const c=cs.find(x=>x.innerText.includes(w))||cs[0];if(!c){const P=window.NHLH.HD.players.find(p=>/Celebrini|Kucherov|McDavid/.test(p.n));window.NHLH.open(P.t+'|'+P.n,'sog');return{n:P.n,ln:'no card today'}}const ln=c.querySelector('.lnbox span').innerText.replace(/\s+/g,' ');c.querySelector('.ph').click();return{n:c.querySelector('.nm').innerText,ln}},[list,want]);
   await p.waitForTimeout(2500);
   const st=async tag=>{const r=await p.evaluate(d=>{const s=document.querySelector('#'+d+' .prochart[data-sp]');if(!s)return{none:1};const I=s.dataset,l=+I.line,side=I.side,G=[...s.querySelectorAll('.pcg')].filter(g=>g.dataset.on!=='0').map(g=>+g.dataset.v),hit=v=>side==='Under'?v<l:v>l;
      const box=document.getElementById(d);const s3=[...box.querySelectorAll('.stat3 > div')].find(x=>/hit rate/i.test(x.innerText));const hr=box.querySelector('.hit .hr');
@@ -30,7 +30,7 @@ cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/R
   await touch('touchStart',bars.x,bars.y);for(let i=1;i<=8;i++){await touch('touchMove',bars.x,bars.y-i*20);await p.waitForTimeout(20)}await touch('touchEnd');await p.waitForTimeout(700);
   const r2=await st('after swipe on bars');L(sp,'swipe scrolled page?',r2.y!==r1.y?'yes':'NO','line kept?',r2.line===r1.line);
   // L5 / home split keep the moved line
-  await p.evaluate(d=>{const box=document.getElementById(d);const b=[...box.querySelectorAll('button')].find(x=>/^L5$/.test((x.textContent||'').trim()));if(b)b.click()},det);await p.waitForTimeout(800);await st('after L5');
+  await p.evaluate(d=>{const box=document.getElementById(d);const b=[...box.querySelectorAll('button')].find(x=>/^L5(\D|\d+%|$)/.test((x.textContent||'').trim()));if(b)b.click()},det);await p.waitForTimeout(800);await st('after L5');
   await p.evaluate(d=>{const b=document.querySelector('#'+d+' #dsp [data-sp="home"]');if(b)b.click()},det);await p.waitForTimeout(800);await st('after Home only');
   // keyboard
   await p.focus('#'+det+' .prochart[data-sp] .pcl').catch(()=>{});await p.keyboard.press('ArrowUp');await p.waitForTimeout(500);await st('after ArrowUp');

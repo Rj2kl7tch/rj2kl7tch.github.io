@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');const cp=require('
 const REF=process.env.SITEREF||'main';const root='/tmp/site-gc-'+Date.now();const OUT=process.cwd()+'/shots';const log=[];const L=(...a)=>{const s=a.join(' ');console.log(s);log.push(s)};
 cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/Rj2kl7tch/rj2kl7tch.github.io.git',root]);
 (async()=>{const b=await chromium.launch();
- for(const [sp,hash,list,det] of [['nba','props','plist','pdetail'],['nfl','nprops','nlist','ndetail'],['nhl','nhprops','nhlist','nhdetail']])for(const w of [390,360,1366]){
+ for(const [sp,hash,list,det] of [['nba','props','plist','pdetail'],['nfl','nprops','nlist','ndetail'],['nhl','nhprops','nhlist','nhdetail']])for(const w of (process.env.GCW||'390,360,1366').split(',').map(Number)){
   const errs=[];const ctx=await b.newContext({viewport:{width:w,height:844},deviceScaleFactor:w===390?3:1,isMobile:w<1000,hasTouch:w<1000});
   await ctx.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());if(u.pathname.startsWith('/api/'))return r.fulfill({status:503,contentType:'application/json',body:'{"ok":false}'});
    let f=root+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
@@ -11,7 +11,7 @@ cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/R
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/503|404|Failed to load/.test(m.text()))errs.push('console '+m.text())});
   await p.addInitScript(s=>{try{localStorage.setItem('sport',s);localStorage.setItem('rjb_props_view','cards');localStorage.setItem('rjb_mu_filter','all')}catch(e){}},sp);
   await p.goto('https://rjbetzhq.com/#'+hash);await p.waitForTimeout(3500);
-  const nm=await p.evaluate(l=>{const cs=[...document.querySelectorAll('#'+l+' article.pc')].filter(c=>c.offsetParent);const c=cs.find(x=>x.querySelector('.bkx .bkn'))||cs[0];c.querySelector('.ph').click();return c.querySelector('.nm').innerText},list);
+  const nm=await p.evaluate(l=>{const cs=[...document.querySelectorAll('#'+l+' article.pc')].filter(c=>c.offsetParent);const c=cs.find(x=>x.querySelector('.bkx .bkn'))||cs[0];if(!c){const P=window.NHLH.HD.players.find(p=>/Celebrini|Kucherov|McDavid|Draisaitl/.test(p.n))||window.NHLH.HD.players[0];window.NHLH.open(P.t+'|'+P.n,'sog');return P.n+' (no cards listed today)'}c.querySelector('.ph').click();return c.querySelector('.nm').innerText},list);
   await p.waitForTimeout(2000);
   const st=async tag=>{const r=await p.evaluate(d=>{const e=document.getElementById(d),s=e.querySelector('.prochart');if(!s)return{empty:(e.querySelector('.gcard .empty')||{}).innerText};const l=+s.dataset.line,G=[...s.querySelectorAll('.pcg')].filter(g=>g.dataset.on!=='0').map(g=>+g.dataset.v);
     return{line:l,bars:G.join(','),hand:G.filter(v=>v>l).length+'/'+G.length,handAvg:(G.reduce((a,b)=>a+b,0)/G.length).toFixed(1),stats:e.querySelector('.gst3').innerText.replace(/\s+/g,' '),ranges:e.querySelector('.granges').innerText.replace(/\s+/g,' '),bar:e.querySelector('.vlbar').innerText.replace(/\s+/g,' '),pills:document.getElementById('gact').innerText.replace(/\s+/g,' '),chips:[...e.querySelectorAll('.gfcard .fchip')].map(x=>x.innerText).join(' | '),splits:document.getElementById('dsp').innerText.replace(/\s+/g,' '),mv:!!s.querySelector('.pcmv')}},det);L(sp,w,tag,JSON.stringify(r));return r};
@@ -43,4 +43,4 @@ cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/R
     const c=await p.$$eval('#dflt .fchip[data-f]',a=>a.length);for(let j=0;j<c;j++){await p.evaluate(j=>document.querySelectorAll('#dflt .fchip[data-f]')[j].click(),j);await p.waitForTimeout(30)}}
   L(sp,w,'stats opened',n,'without a graph',bad);
   L(sp,w,'errors',errs.length?errs.join(' | '):'none');await ctx.close()}
- fs.writeFileSync(OUT+'/gc-log.txt',log.join('\n'));await b.close()})().catch(e=>{fs.writeFileSync(OUT+'/gc-log.txt',log.join('\n')+'\nCRASH '+e.stack);process.exit(0)});
+ fs.writeFileSync(OUT+'/gc-log'+(process.env.GCW||'')+'.txt',log.join('\n'));await b.close()})().catch(e=>{fs.writeFileSync(OUT+'/gc-log'+(process.env.GCW||'')+'.txt',log.join('\n')+'\nCRASH '+e.stack);process.exit(0)});
