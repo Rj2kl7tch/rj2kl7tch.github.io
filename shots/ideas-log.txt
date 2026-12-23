@@ -1,7 +1,7 @@
-idea 3 {"v":{"pts allowed rk":"#30","vs g rk":"#27","def rating rk":"#30","pace rank":"#9","off rating rk":"#17","usage":"21.7%","minutes l5":"35.4","dvp pts vs g":"#27","opp pace rk":"#9"},"gr":"A+","opp":"MIL","ov":45.8,"un":54.2,"ln":"18.5","med":"17","proj":"18.0","fav":"23%","h":362}
-idea 2 {"v":{"pts allowed rk":"#30","vs g rk":"#27","def rating rk":"#30","pace rank":"#9","off rating rk":"#17","usage":"21.7%","minutes l5":"35.4","dvp pts vs g":"#27","opp pace rk":"#9"},"gr":"A+","opp":"MIL","ov":46,"un":54,"ln":"18.5","med":"17","proj":"18.0","fav":"23%","h":58}
-idea 1 {"v":{"pts allowed rk":"#30","vs g rk":"#27","def rating rk":"#30","pace rank":"#9","off rating rk":"#17","usage":"21.7%","minutes l5":"35.4","dvp pts vs g":"#27","opp pace rk":"#9"},"gr":"A+","opp":"MIL","ov":46.5,"un":53.5,"ln":"18.5","med":"18","proj":"18.0","fav":"23%","h":202}
-idea 3 section height 362 overflow 0,0,0
-idea 2 section height 270 overflow 0,0,0
+idea 1 {"v":{"pts allowed rk":"#30","vs g rk":"#27","def rating rk":"#30","pace rank":"#9","off rating rk":"#17","usage":"21.7%","minutes l5":"35.4","dvp pts vs g":"#27","opp pace rk":"#9"},"gr":"A+","opp":"MIL","ov":46.1,"un":53.9,"ln":"18.5","med":"18","proj":"18.0","fav":"23%","h":202}
+idea 2 {"v":{"pts allowed rk":"#30","vs g rk":"#27","def rating rk":"#30","pace rank":"#9","off rating rk":"#17","usage":"21.7%","minutes l5":"35.4","dvp pts vs g":"#27","opp pace rk":"#9"},"gr":"A+","opp":"MIL","ov":46.1,"un":53.9,"ln":"18.5","med":"18","proj":"18.0","fav":"23%","h":58}
+idea 3 {"v":{"pts allowed rk":"#30","vs g rk":"#27","def rating rk":"#30","pace rank":"#9","off rating rk":"#17","usage":"21.7%","minutes l5":"35.4","dvp pts vs g":"#27","opp pace rk":"#9"},"gr":"A+","opp":"MIL","ov":46.1,"un":53.9,"ln":"18.5","med":"18","proj":"18.0","fav":"23%","h":379}
 idea 1 section height 202 overflow 0,0,0
+idea 2 section height 270 overflow 0,0,0
+idea 3 section height 379 overflow 0,0,0
 errors none
