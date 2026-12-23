@@ -60,7 +60,7 @@
 .gfcard{margin:10px 0;padding:12px 10px;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px}
 .gfh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.gfh b{font:700 14px/18px Inter,sans-serif;color:#fff}.gfh small{font:500 11.5px Inter,sans-serif;color:#8a8e97}
 .gfcard .segs{margin:0 0 8px!important;gap:6px}
-.gfcard .segs .seg,.gfcard .fchip,.gfcard .gquick .seg{min-height:36px;border:1px solid transparent!important;border-radius:8px!important;background:#16161b!important;color:#c4c7ce!important;font-size:12.5px!important;font-weight:600!important;padding:0 11px!important}
+.gfcard .segs .seg,.gfcard .fchip{min-height:36px;border:1px solid transparent!important;border-radius:8px!important;background:#16161b!important;color:#c4c7ce!important;font-size:12.5px!important;font-weight:600!important;padding:0 11px!important}
 .gfcard .segs .seg{flex:1 1 auto;padding:0 6px!important;white-space:nowrap}.gfcard .segs .seg small{color:#8a8e97;font-size:11px}
 .gfcard .segs .seg.on{border-color:#39ff88!important;color:#fff!important}
 .gfcard .fchips{margin:0;gap:6px}
@@ -69,8 +69,6 @@
 .gfcard .fchip b{font-weight:700;margin-left:3px}
 .gfcard .gmore{background:none!important;color:#9da1aa!important}
 .gsl{margin-top:12px}.gsl .slh{font:600 13px Inter,sans-serif}.gsl .axr{color:#9da1aa}
-.gquick{display:flex;justify-content:center;gap:8px;margin-top:8px}
-.gquick .seg.on{border-color:#39ff88!important;color:#fff!important}
 #gtm #nxtm{margin:10px 0;border-radius:12px;padding:10px 12px}
 .gcard button:focus-visible,.gfcard button:focus-visible,.gpill:focus-visible{outline:2px solid #39ff88;outline-offset:1px}
 @media (max-width:374px){.gcard .stepper{padding-right:112px;gap:4px}.gcard .stepper button{width:30px}.gcard .stepper input{width:50px!important}.gcard .sidetog .seg{min-width:50px;padding:0 5px!important}}

@@ -1095,7 +1095,7 @@ a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-s
 <script src="polish.js?v=2" defer></script>
 <script src="neon.js?v=12" defer></script>
 <script src="injboost.js?v=5" defer></script>
-<link rel="stylesheet" href="graphcard.css?v=4"><script src="graphcard.js?v=2"></script>
+<link rel="stylesheet" href="graphcard.css?v=5"><script src="graphcard.js?v=3"></script>
 <script src="data/sgoprops.js"></script>
 <div class="w">
 <div class="top"><div class="tl"><button type="button" id="menubtn" class="menu" hidden aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="pardot" id="pardot" hidden></i></button><div class="brand">RJ2KL7TCH</div></div><select id="sportsel" class="sportsel" aria-label="Sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option></select><div class="tr"><button type="button" class="gearbtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
@@ -4692,10 +4692,9 @@ const MET={min:{l:'Minutes',g:l=>l[0],st:.5},usg:{l:'Usage %',g:l=>l[8],st:.5},f
  ork:{l:'Opp allowed rk',g:(l,m)=>{const p=parts(m);return p.reduce((a,k)=>a+l[16][SKI[k]],0)/p.length},st:1},dvp:{l:'DVP rank',g:(l,m)=>{const p=parts(m);return p.reduce((a,k)=>a+l[17][SKI[k]],0)/p.length},st:1}};
 function suggested(m){const p=parts(m);const a=[];if(p.includes('reb'))a.push('av');if(p.includes('pts'))a.push('fga');if(p.includes('tpm'))a.push('tpa');a.push('min','usg','ork','dvp');if(!a.includes('fga'))a.push('fga');return[...new Set(a)]}
 function whatMetric(m){const p=parts(m);if(p.length!==1)return null;return{pts:'fga',reb:'av',tpm:'tpa'}[p[0]]||null}
-ST.flt={};ST.fm=null;ST.wi=null;
-function resetFlt(){ST.flt={};ST.fm=null;ST.wi=null}
+ST.flt={};ST.fm=null;
+function resetFlt(){ST.flt={};ST.fm=null}
 function allLogs(P){return P.logs}
-function metRange(P,id,m){const v=allLogs(P).map(l=>MET[id].g(l,m));const st=MET[id].st;return[Math.floor(Math.min(...v)/st)*st,Math.ceil(Math.max(...v)/st)*st]}
 function fitted(P,m){return window.GC.pass(gfc(P,m),window.XT.splitOf(P.logs,oppOf(P.t),9,10))}
 function filtered(P,m){return fitted(P,m).slice(-ST.dn)}
 /* the filter card: main filters first, the rest behind More */
@@ -4749,14 +4748,6 @@ function renderChart(){const P=curD();if(!P)return;const m=ST.mk,posted=lineOf(P
   <div class="chart">${L.length?chart2(P,m,line,L,ST.fm):'<div class="empty">No games fit. Widen the filter or take it off.</div>'}</div>`+window.GC.ranges('dn',[5,10,Math.min(20,P.logs.length)].filter((v,i,a)=>a.indexOf(v)===i),ST.dn,all,line);
   $('dn').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.dn=+b.dataset.v;renderChart()}}
 function renderFilters(){const P=curD();if(!P)return;window.GC.filters(gfc(P,ST.mk))}
-function renderWhat(){const P=curD();if(!P)return;const m=ST.mk,id=whatMetric(m),box=$('dwhat');
-  if(!id){box.innerHTML='<p class="note">"What if he gets more chances" works on single stats (points, assists, rebounds, threes).</p>';return}
-  const k=parts(m)[0],L=P.logs,tot=L.reduce((a,l)=>a+l[IDX[k]],0),mt=L.reduce((a,l)=>a+MET[id].g(l,m),0),conv=tot/Math.max(mt,1),avg10=L.slice(-10).reduce((a,l)=>a+MET[id].g(l,m),0)/Math.min(10,L.length),[a,b]=metRange(P,id,m),st=MET[id].st,lo=Math.floor(a*.8/st)*st,hi=Math.ceil(b*1.25/st)*st;
-  if(ST.wi==null)ST.wi=Math.round(avg10/st)*st;
-  const line=lineOf(P,m);
-  box.innerHTML=`<h5>What if he gets more ${MET[id].l.toLowerCase()}?</h5><div class="simbox"><div class="slh"><b>${MET[id].l} tonight</b><span class="mu" id="wival"></span></div><input type="range" id="wi" min="${lo}" max="${hi}" step="${st}" value="${ST.wi}" style="width:100%" aria-label="${MET[id].l} tonight"><div class="axr"><span>${lo}</span><span>his L10 avg ${avg10.toFixed(1)}</span><span>${hi}</span></div><div class="stats"><div><span>Converts</span><b>${conv.toFixed(2)} <small style="font-size:11px;color:var(--muted)">per chance</small></b></div><div><span>Projection</span><b id="wiproj"></b></div><div><span>vs line ${line.toFixed(1)}</span><b id="wiedge"></b></div></div><p class="note">Projection = ${SHORT[k]} per ${MET[id].l.toLowerCase().replace(' (est.)','')} over his last ${L.length} games × the number you set. The simulator uses this too when you run it.</p></div>`;
-  const upd=()=>{const v=+$('wi').value;ST.wi=v;$('wival').textContent=v;const pr=conv*v;$('wiproj').textContent=pr.toFixed(1);const e=pr-line;$('wiedge').textContent=(e>=0?'Over +':'Under ')+Math.abs(e).toFixed(1);$('wiedge').style.color=`var(--${e>=0?'g':'red'})`};
-  $('wi').oninput=upd;upd()}
 function qlNBA(P,m){const line=lineOf(P,m),pr=projOf(P,m),edge=pr-line,x=cardHTML({P,line,h:hitOf(P,m,line),sc:mscore(P,m),pr,edge});const a=x.indexOf('<div class="ex">'),b=x.indexOf('<div class="row2"><button class="btn open"');
   return window.XT.bt(logsOf(P,m,40).map(z=>z.v),line,edge>=0?'Over':'Under')+(a>=0&&b>a?x.slice(a+16,b):'')}
 function renderDetail(){
@@ -4772,12 +4763,12 @@ function renderDetail(){
   $('pdetail').innerHTML=`<div class="dh"><button class="back" id="dback" type="button" aria-label="Back to props">‹</button><span class="av" data-pk="nba|${P.n}" style="${avs(P)}">${initials(P.n)}</span><span><div class="nm">${esc(P.n)} <span class="mu">${P.pos}</span></div><div class="mu">${P.t} ${home?'vs':'@'} ${opp} · ${g.tip} ET</div></span>${starBtn('nba',P.t+'|'+P.n,m)}</div>
   <div class="scroll" id="dmk"></div>
   <div class="gcard"><div class="stepper"><button id="dm" type="button" aria-label="Lower line">−</button><input id="dline" type="number" step="0.5" inputmode="decimal" value="${line.toFixed(1)}" aria-label="Line"><button id="dp" type="button" aria-label="Raise line">+</button><span class="mu">Proj <b style="color:var(--fg)">${projOf(P,m).toFixed(1)}</b></span></div>
-  <div id="dchart"></div></div><div id="gact"></div><div id="dflt"></div><div id="gtm"></div><div id="dwhat"></div>
+  <div id="dchart"></div></div><div id="gact"></div><div id="dflt"></div><div id="gtm"></div>
   <h5>Matchup vs ${opp} <span class="gr ${gcls(gr)}">${gr}</span></h5>
   <div class="grid4 simbox"><div><span>${SHORT[k0]} allowed rk</span><b>#${O.rk[k0]}</b></div><div><span>vs ${P.pos} rk</span><b>#${O.prk[P.pos][k0]}</b></div><div><span>Def rating rk</span><b>#${O.dfnRk}</b></div><div><span>Pace rank</span><b>#${O.paceRk}</b></div><div><span>Off rating rk</span><b>#${O.offRk}</b></div><div><span>Usage</span><b>${P.usg}%</b></div></div>
   <div id="zones"></div><h5>Context: usage, opportunities, DVP</h5>${ctxHTML(P,m,O)}<h5>Simulate</h5><div class="simbox"><div class="outs" id="douts" hidden style="display:none">${teamm.map(p=>`<label class="chip"><input type="checkbox" value="${esc(p.n)}"${prevOuts.has(p.n)?' checked':''}><span>${esc(p.n)}${p.ml?' · missed last game':''}</span></label>`).join('')}</div>
   <div class="row2"><label class="ck"><input type="checkbox" id="db2b"${ST._b2b?' checked':''}> Back-to-back</label><div class="segs" id="dsims" role="group" aria-label="Number of simulations"></div><button class="btn" id="drun" type="button">Run simulation</button></div><div id="dres" aria-live="polite"></div></div>`;
-  mktBar($('dmk'),m,k=>{ST.mk=k;ST.sres=null;resetFlt();renderDetail()});const _s=(f,id)=>{try{f()}catch(e){console.error(e);const b=$(id);if(b&&!b.innerHTML)b.innerHTML='<div class="empty">Could not draw this ('+String(e&&e.message||e).slice(0,90)+')</div>'}};_s(renderChart,'dchart');_s(renderFilters,'dflt');_s(renderWhat,'dwhat');try{if(window.ZN)ZN.nba(P,opp,m)}catch(e){console.error(e)}
+  mktBar($('dmk'),m,k=>{ST.mk=k;ST.sres=null;resetFlt();renderDetail()});const _s=(f,id)=>{try{f()}catch(e){console.error(e);const b=$(id);if(b&&!b.innerHTML)b.innerHTML='<div class="empty">Could not draw this ('+String(e&&e.message||e).slice(0,90)+')</div>'}};_s(renderChart,'dchart');_s(renderFilters,'dflt');try{if(window.ZN)ZN.nba(P,opp,m)}catch(e){console.error(e)}
   const mkSeg=(box,vals,cur,cb)=>{box.innerHTML=vals.map(v=>`<button class="seg${v===cur?' on':''}" type="button" data-v="${v}" aria-pressed="${v===cur}">${typeof v==='number'&&v>20?v.toLocaleString():'L'+v}</button>`).join('');box.querySelectorAll('.seg').forEach(b=>b.onclick=()=>cb(+b.dataset.v))};
   mkSeg($('dsims'),[10000],ST.sims,v=>{ST.sims=v;[...$('dsims').children].forEach(b=>{b.classList.toggle('on',+b.dataset.v===v);b.setAttribute('aria-pressed',+b.dataset.v===v)})});
   const set=v=>{setLine(P,m,v);ST.sres=null;ST._outs=[...document.querySelectorAll('#douts input:checked')].map(i=>i.value);renderDetail()};
@@ -4785,7 +4776,7 @@ function renderDetail(){
   document.querySelectorAll('#douts input').forEach(i=>i.addEventListener('change',()=>{ST._outs=[...document.querySelectorAll('#douts input:checked')].map(x=>x.value)}));
   document.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{const n=b.dataset.out,a=new Set(ST._outs||[]);a.has(n)?a.delete(n):a.add(n);ST._outs=[...a];ST.sres=null;const y=scrollY;renderDetail();scrollTo(0,y)});
   $('dback').onclick=()=>{ST.detail=null;ST._outs=[];renderProps();window.RBBACK(ST);if(window.PAR.ret){const r=window.PAR.ret===true?'parlay':window.PAR.ret;window.PAR.ret=false;location.hash=r}};
-  $('drun').onclick=()=>{ST._outs=[...document.querySelectorAll('#douts input:checked')].map(i=>i.value);ST._b2b=$('db2b').checked;const t0=performance.now();const wm=whatMetric(m);let scale=null;if(wm&&ST.wi!=null){const avg10=P.logs.slice(-10).reduce((a,l)=>a+MET[wm].g(l,m),0)/Math.min(10,P.logs.length);if(avg10>0)scale={[parts(m)[0]]:ST.wi/avg10}}const r=S.simPlayer(D,P,m,ST.sims,{opp,home,b2b:ST._b2b,out:ST._outs,line,scale});r.ms=Math.round(performance.now()-t0);ST.simArgs=[r,P,m,line,home,opp,ST.sims,ST._outs,ST._b2b];$('dres').innerHTML=simHTML(...ST.simArgs)};
+  $('drun').onclick=()=>{ST._outs=[...document.querySelectorAll('#douts input:checked')].map(i=>i.value);ST._b2b=$('db2b').checked;const t0=performance.now();const r=S.simPlayer(D,P,m,ST.sims,{opp,home,b2b:ST._b2b,out:ST._outs,line});r.ms=Math.round(performance.now()-t0);ST.simArgs=[r,P,m,line,home,opp,ST.sims,ST._outs,ST._b2b];$('dres').innerHTML=simHTML(...ST.simArgs)};
   if(ST.sres)$('dres').innerHTML=ST.sres}
 window.SIDEFN.push(()=>{if(!ST.detail||$('pdetail').hidden)return;renderChart();const d=$('dres');if(d&&d.innerHTML&&ST.simArgs)d.innerHTML=simHTML(...ST.simArgs)});
 /* shared sim render */
@@ -5056,17 +5047,15 @@ const DM={
  rzt:{l:'Red zone targets',g:l=>l[16],st:1},rzc:{l:'Red zone carries',g:l=>l[17],st:1},gl:{l:'Goal-line touches',g:l=>l[18],st:1},
  ays:{l:'Air yards share %',g:l=>Math.round(l[19]*1000)/10,st:1},tpass:{l:'Team pass plays',g:l=>l[20],st:1},trush:{l:'Team rush plays',g:l=>l[21],st:1}};
 const SUG={py:['opr','att','tpass'],cmp:['opr','att','tpass'],ptd:['opr','att','tpass'],ry:['opr','car','rsh','rzc','trush'],car:['opr','car','rsh','rzc','trush'],rcy:['opr','tgt','tsh','rzt','ays','tpass'],rec:['opr','tgt','tsh','rzt','ays','tpass'],tgt:['opr','tgt','tsh','rzt','ays','tpass'],rr:['opr','car','tgt','rzc','rzt'],td:['opr','rzc','rzt','gl']};
-const WIC={py:'att',cmp:'att',ptd:'att',ry:'car',car:'car',rcy:'tgt',rec:'tgt',tgt:'tgt'};
 const D2={id:null,m:'py',dn:10,flt:{},fm:null,wi:null,wr:null,n:10000,tab:'ALL',sres:''};
 const curP=()=>ND.players.find(p=>p.t+'|'+p.n===D2.id);
 const dmv=(id,l,P)=>DM[id].g(l,P,M[D2.m]);
-function dRange(P,id){const v=P.logs.map(l=>dmv(id,l,P)),st=DM[id].st;return[Math.floor(Math.min(...v)/st)*st,Math.ceil(Math.max(...v)/st)*st]}
 const MAINF={py:['opr','att'],cmp:['opr','att'],ptd:['opr','att'],ry:['opr','car','rsh'],car:['opr','car','rsh'],rcy:['opr','tgt','tsh'],rec:['opr','tgt','tsh'],tgt:['opr','tgt','tsh'],rr:['opr','car','tgt'],td:['opr','rzc','rzt']};
 /* the filter card: main filters first, the rest behind More */
 function gfc(P){const m=M[D2.m];return{sp:'nfl',logs:P.logs,opp:oppOf(P.t),io:1,ih:2,flt:D2.flt,main:MAINF[D2.m]||['opr'],more:SUG[D2.m]||[],fm:()=>D2.fm,setFm:id=>{D2.fm=id},val:(id,l)=>dmv(id,l,P),redraw:()=>dChart(),
   def:id=>id==='opr'?{l:'Defense vs '+P.pos,rk:1,mx:32,now:oppRank(P,m)}:{l:DM[id].l,st:DM[id].st}}}
 function dFilt(P){return window.GC.pass(gfc(P),window.XT.splitOf(P.logs,oppOf(P.t),1,2))}
-function openDet(P){window.XT.spl='all';D2.id=P.t+'|'+P.n;if(!M[D2.m].pos.includes(P.pos)){D2.m=P.pos==='QB'?'py':P.pos==='RB'?'ry':'rcy'}D2.flt={};D2.fm=null;D2.wi=null;D2.wr=null;D2.sres='';D2.tab='ALL';$('nwrap').hidden=true;$('ndetail').hidden=false;renderDet();window.scrollTo(0,0)}
+function openDet(P){window.XT.spl='all';D2.id=P.t+'|'+P.n;if(!M[D2.m].pos.includes(P.pos)){D2.m=P.pos==='QB'?'py':P.pos==='RB'?'ry':'rcy'}D2.flt={};D2.fm=null;D2.sres='';D2.tab='ALL';$('nwrap').hidden=true;$('ndetail').hidden=false;renderDet();window.scrollTo(0,0)}
 function closeDet(){D2.id=null;$('ndetail').hidden=true;$('nwrap').hidden=false;renderProps();window.RBBACK(NS);if(window.PAR.ret){const r=window.PAR.ret===true?'parlay':window.PAR.ret;window.PAR.ret=false;location.hash=r}}
 const TGT={rec:1,rcy:1};
 function chartN(P,m,line,Ls,fm){try{window.__cb=window.XT&&window.XT.bookFor?window.XT.bookFor('nfl',P.n,m.k||D2.m):null}catch(e){window.__cb=null}if(window.GSMODE()==='pro')return window.proChart(Ls.map(l=>({v:m.g(l),opp:l[1],home:!!l[2],d:'W'+l[0]})),line,{tonight:{opp:oppOf(P.t),home:gameOf(P.t).home===P.t,d:'W'+ND.week,proj:proj(P,m)},...window.GC.overlay(gfc(P),Ls),vk:{sp:'nfl',n:P.n,mk:D2.m,posted:lineOf(P,m)},moved:Math.abs(line-lineOf(P,m))>.01});const W=360,H=220,pt=30,pb=38,pl=10,pr=34,cw=W-pl-pr,n=Ls.length+1,bw=cw/n,vals=Ls.map(m.g),mx=Math.max(line*1.15,...vals.map(v=>v*1.12),1),y=v=>pt+(H-pt-pb)*(1-v/mx);let g='';
@@ -5085,16 +5074,6 @@ function dChart(){const P=curP(),m=M[D2.m],line=window.XT.vlOf('nfl',P.n,D2.m,li
   $('ddn').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;D2.dn=+b.dataset.v;dChart()}}
 const vals_=(P,m)=>P.logs.map(m.g);
 function dFlt(){const P=curP();if(P)window.GC.filters(gfc(P))}
-function dWhat(){const P=curP(),m=M[D2.m],box=$('dwhat'),line=lineOf(P,m),act=Math.round(oppRank(P,m)),cid=WIC[D2.m];
-  if(D2.wr==null)D2.wr=act;
-  let chance='';let conv=null,avg5=0,lo=0,hi=0;
-  if(cid){const L=P.logs,tot=L.reduce((a,l)=>a+m.g(l),0),mt=L.reduce((a,l)=>a+DM[cid].g(l,P,m),0);conv=tot/Math.max(mt,1);avg5=avg(L.slice(-5).map(l=>DM[cid].g(l,P,m)));const[a,b]=dRange(P,cid);lo=Math.floor(a*.8);hi=Math.ceil(b*1.25);if(D2.wi==null)D2.wi=Math.round(avg5);
-    chance=`<div class="slh" style="margin-top:12px"><b>${DM[cid].l} tonight</b><span class="mu" id="wival"></span></div><input type="range" id="wi" min="${lo}" max="${hi}" step="1" value="${D2.wi}" style="width:100%" aria-label="${DM[cid].l} tonight"><div class="axr"><span>${lo}</span><span>his L5 avg ${f1(avg5)}</span><span>${hi}</span></div>`}
-  box.innerHTML=`<h5>What if the matchup or his volume changes?</h5><div class="simbox"><div class="slh"><b>Opponent defense rank</b><span class="mu" id="wrval"></span></div><input type="range" id="wr" min="1" max="32" step="1" value="${D2.wr}" style="width:100%" aria-label="Opponent defense rank"><div class="axr"><span>1 toughest</span><span>tonight ${oppOf(P.t)}: #${act}</span><span>32 softest</span></div>${chance}
-  <div class="stats grid4" style="margin-top:12px"><div><span>Defense allows</span><b id="wral"></b></div><div><span>Projection</span><b id="wiproj"></b></div><div><span>vs line ${line.toFixed(1)}</span><b id="wiedge"></b></div></div><p class="note">Slide the rank to see how the same player would do against a tougher or softer defense; the projection and the simulator both use it. ${cid?'The volume slider sets how many '+DM[cid].l.toLowerCase()+' he gets; it converts at '+conv.toFixed(2)+' '+m.l.toLowerCase()+' per '+DM[cid].l.toLowerCase().replace(/s$/,'')+' over his games.':''}</p></div>`;
-  const upd=()=>{const r=+$('wr').value;D2.wr=r;$('wrval').textContent='#'+r+(r===act?' (tonight)':'');$('wral').textContent=f1(allowedAt(P,m,r));
-    let b0=cid?(D2.wi=+$('wi').value,$('wival').textContent=D2.wi,conv*D2.wi):base(P,m);const pr=b0*fr(P,m,r)*script(P,m);$('wiproj').textContent=f1(pr);const e=pr-line;$('wiedge').textContent=(e>=0?'Over +':'Under ')+f1(Math.abs(e));$('wiedge').style.color=`var(--${e>=0?'g':'red'})`};
-  $('wr').oninput=upd;if(cid)$('wi').oninput=upd;upd()}
 function dRest(P,m){const opp=oppOf(P.t),O=ND.teams[opp],l5=P.logs.slice(-5),sum=(a,i)=>a.reduce((x,l)=>x+l[i],0),tp=ND.teams[P.t],pass=sum(tp.pass.map(x=>[x]),0),rush=sum(tp.rush.map(x=>[x]),0),pr=pass/(pass+rush)*100;
   const keysByPos={QB:[['py','Pass yds'],['ptd','Pass TDs'],['cmp','Completions']],RB:[['ry','Rush yds'],['rcy_rb','Rec yds'],['rec_rb','Receptions']],WR:[['rcy_wr','Rec yds'],['rec_wr','Receptions']],TE:[['rcy_te','Rec yds'],['rec_te','Receptions']]}[P.pos];
   const dvp=`<div class="grid4 simbox">${keysByPos.map(([k,lab])=>`<div><span>DVP ${lab}</span><b>#${O.rk[k]} <small style="font-size:11px;color:var(--muted)">${f1(O.al[k])}/g</small></b></div>`).join('')}</div>`;
@@ -5114,17 +5093,17 @@ function renderDet(){const P=curP();if(!P)return closeDet();const m=M[D2.m],line
   $('ndetail').innerHTML=`<div class="dh"><button class="back" id="ndback" type="button" aria-label="Back to props">‹</button><span class="av" data-pk="nfl|${P.n}" style="${avs(P.t)}">${initials(P.n)}</span><span><div class="nm">${esc(P.n)} <span class="mu">${P.pos}</span></div><div class="mu">${P.t} ${home?'vs':'@'} ${opp} · ${g.day.slice(5)} ${g.time} ET</div></span>${window.NBAH.starBtn('nfl',P.t+'|'+P.n,D2.m)}</div>
   <div class="scroll" id="ndmk"></div>
   <div class="gcard"><div class="stepper"><button id="ndm" type="button" aria-label="Lower line">−</button><input id="ndline" type="number" step="${m.st}" inputmode="decimal" value="${line}" aria-label="Line"><button id="ndp" type="button" aria-label="Raise line">+</button><span class="mu">Proj <b style="color:var(--fg)">${f1(proj(P,m))}</b></span></div>
-  <div id="dchart"></div></div><div id="gact"></div><div id="dflt"></div><div id="gtm"></div><div id="dwhat"></div>${dRest(P,m)}${dVs()}<div id="zonesn"></div>${dShare()}
+  <div id="dchart"></div></div><div id="gact"></div><div id="dflt"></div><div id="gtm"></div>${dRest(P,m)}${dVs()}<div id="zonesn"></div>${dShare()}
   <h5>Simulate</h5><div class="simbox"><div class="row2" style="margin-top:0"><div class="segs" id="dsims" role="group" aria-label="Number of simulations">${[10000].map(v=>`<button class="seg${v===D2.n?' on':''}" type="button" data-v="${v}">${v.toLocaleString()}</button>`).join('')}</div><button class="btn" id="drun" type="button">Run simulation</button></div><div id="dres" aria-live="polite">${D2.sres}</div></div>`;
   $('ndmk').innerHTML=MK.filter(k=>M[k].pos.includes(P.pos)).map(k=>`<button class="mk${k===D2.m?' on':''}" data-k="${k}" type="button">${M[k].l}</button>`).join('');
-  $('ndmk').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;D2.m=b.dataset.k;D2.flt={};D2.fm=null;D2.wi=null;D2.wr=null;D2.sres='';renderDet()};
-  dChart();dFlt();dWhat();if(window.ZN)ZN.nfl(P,opp);
+  $('ndmk').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;D2.m=b.dataset.k;D2.flt={};D2.fm=null;D2.sres='';renderDet()};
+  dChart();dFlt();if(window.ZN)ZN.nfl(P,opp);
   const set=v=>{LN[P.t+'|'+P.n+'|'+m.k]=Math.max(0,Math.round(v/m.st)*m.st+(m.st%1?0:(Math.abs(m.st)<1?0:0)));D2.sres='';renderDet()};
   $('ndm').onclick=()=>set(line-m.st);$('ndp').onclick=()=>set(line+m.st);$('ndline').onchange=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){LN[P.t+'|'+P.n+'|'+m.k]=Math.max(0,v);D2.sres='';renderDet()}};
   $('ndback').onclick=closeDet;
   $('dtabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;D2.tab=b.dataset.t;const y=scrollY;renderDet();scrollTo(0,y)};
   $('dsims').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;D2.n=+b.dataset.v;$('dsims').querySelectorAll('.seg').forEach(x=>x.classList.toggle('on',x===b))};
-  $('drun').onclick=()=>{const cid=WIC[D2.m],opt={f:fr(P,m,D2.wr!=null?D2.wr:Math.round(oppRank(P,m)))};if(cid&&D2.wi!=null){const a5=avg(P.logs.slice(-5).map(l=>DM[cid].g(l,P,m)));if(a5>0)opt.scale=D2.wi/a5}
+  $('drun').onclick=()=>{const opt={f:fr(P,m,Math.round(oppRank(P,m)))};
     const r=simPlayer(P,m,D2.n,lineOf(P,m),opt);D2.simArgs=[r,m,lineOf(P,m)];D2.sres=simHTML(...D2.simArgs);$('dres').innerHTML=D2.sres}}
 
 /* matchups */
