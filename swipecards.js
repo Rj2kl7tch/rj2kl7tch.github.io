@@ -1,10 +1,10 @@
 /* Swipe cards under the player graph (RJ picked idea 3, Dec 23): small sim, one merged matchup card, then the chart
-   (NBA shots, NFL passes or targets, NHL goalie and shots). Goes with the "swipe cards" part of graphcard.css.
+   (NBA shots, NFL passes or targets, NHL key stats, each exactly as its own code draws it). Goes with the "swipe cards" part of graphcard.css.
    This file only lays out and swipes. The numbers come from each sport's own code. */
 window.SWP=(function(){
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
-const S={key:'',i:0,open:false,opt:false,sim:null,full:null},GAP=10;
+const S={key:'',i:0,open:false,sim:null,full:null},GAP=10;
 let RO=null;
 const cards=()=>[...document.querySelectorAll('#rsw .rsc')].filter(c=>!c.hidden);
 const pc=x=>(x*100).toFixed(1)+'%';
@@ -13,7 +13,7 @@ const tone=(rk,n)=>rk==null?'':rk>n*2/3?'gt-g':rk<=n/3?'gt-r':'gt-y';
 const cell=(l,v,cls,sub)=>`<div><span>${l}</span><b class="${cls||''}">${v}${sub?`<small>${sub}</small>`:''}</b></div>`;
 const matchup=o=>`<div class="rsh">Matchup vs ${esc(o.opp)} <i class="${/^[AB]/.test(o.grade)?'':/^C/.test(o.grade)?'y':'r'}">${o.grade}</i><small>#${o.n} = easiest defense</small></div><div class="rsg${o.cols===3?' c3':''}">${o.cells.join('')}</div>${o.note?`<p class="rsn">${o.note}</p>`:''}`;
 /* o: key, matchup html, chart html, full html (the full sim, kept closed until asked for) */
-function html(o){if(S.key!==o.key){S.key=o.key;S.i=0;S.open=false;S.opt=false}
+function html(o){if(S.key!==o.key){S.key=o.key;S.i=0;S.open=false}
   const c=(k,l,h)=>`<section class="rsc" data-c="${k}" aria-label="${l}">${h}</section>`;
   return`<div id="rsw"><div class="rst" tabindex="0" role="group" aria-label="Swipe for sim, matchup and ${esc(o.chartName)}">${c('sim','Sim','<div id="rsim"></div>')}${c('mu','Matchup',o.matchup)}${c('chart',esc(o.chartName),o.chart)}</div><div class="rsd"></div></div>
   <div id="rsfull"${S.open?'':' hidden'}><div class="rsh rsfh">Full sim<button type="button" data-rsfull="0">Close</button></div>${o.full}</div>`}
@@ -27,7 +27,7 @@ function fit(){const t=document.querySelector('#rsw .rst');if(!t||!t.clientWidth
 function go(i,smooth){const t=document.querySelector('#rsw .rst');if(!t)return;S.i=i;t.scrollTo({left:i*(t.clientWidth+GAP),behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});dots();fit()}
 /* call when a card's content appears or goes away */
 function sync(){const c=document.querySelector('#rsw .rsc[data-c="chart"]');if(!c)return;const z=c.querySelector('[data-zslot]');
-  if(z){const was=c.hidden;c.hidden=!z.firstElementChild;c.classList.toggle('opts',S.opt);const b=c.querySelector('.zopt');if(b){b.textContent=S.opt?'Done':'Options';b.setAttribute('aria-expanded',S.opt)}
+  if(z){const was=c.hidden;c.hidden=!z.firstElementChild;
     if(was!==c.hidden){if(S.i>=cards().length)S.i=cards().length-1;go(S.i)}}
   dots();fit()}
 function mount(){const t=document.querySelector('#rsw .rst');if(!t)return;
@@ -42,6 +42,5 @@ function paint(line){const el=$('rsim'),s=S.sim;if(!el||!s)return;const r=s.scor
   fit()}
 function toggle(on){S.open=on;const f=$('rsfull');if(!f)return;f.hidden=!on;document.querySelectorAll('#rsim [data-rsfull]').forEach(b=>{b.dataset.rsfull=on?0:1;b.textContent=on?'Close sim':'Full sim';b.setAttribute('aria-expanded',on)});if(on&&S.full)S.full()}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-rsfull]');if(f){toggle(f.dataset.rsfull==='1');return}
-  const d=e.target.closest('[data-rsi]');if(d){go(+d.dataset.rsi,true);return}
-  if(e.target.closest('#rsw .zopt')){S.opt=!S.opt;sync()}});
+  const d=e.target.closest('[data-rsi]');if(d){go(+d.dataset.rsi,true);return}});
 return{html,mount,sync,sim,line:paint,cell,tone,matchup,get open(){return S.open},onFull:f=>{S.full=f}}})();
