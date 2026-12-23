@@ -4,7 +4,7 @@ const root='/tmp/site-id-'+Date.now();const OUT=process.cwd()+'/shots';const log
 cp.execFileSync('git',['clone','-q','--depth','1','-b','main','https://github.com/Rj2kl7tch/rj2kl7tch.github.io.git',root]);
 const CSS=`
 .sw{margin:10px 0;overflow:hidden}.swt{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.swt::-webkit-scrollbar{display:none}
-.swc{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px;padding:12px;font-family:Inter,sans-serif}
+.swc{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box;scroll-snap-align:start;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px;padding:12px;font-family:Inter,sans-serif}
 .pk .swc{flex-basis:calc(100% - 44px)}
 .swh{display:flex;align-items:center;gap:8px;font:700 14px/20px Inter,sans-serif;color:#fff;margin:0 0 10px}.swh small{margin-left:auto;font:500 11.5px/16px Inter,sans-serif;color:#9da1aa}
 .swh i{font:800 13px/20px Inter,sans-serif;font-style:normal;background:#39ff88;color:#04130a;padding:0 9px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
@@ -16,7 +16,7 @@ const CSS=`
 .smf{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font:500 12.5px/18px Inter,sans-serif;color:#9da1aa}.smf b{color:#fff;font-weight:700;margin:0 10px 0 3px}
 .smf button{border:1px solid #39ff88;background:none;color:#39ff88;border-radius:8px;height:32px;padding:0 12px;font:700 12.5px Inter,sans-serif}
 .sc{display:flex;gap:12px;align-items:center}.sc svg{display:block;flex:0 0 auto;background:#101014;border-radius:8px}.sc p{margin:0;font:500 12.5px/17px Inter,sans-serif;color:#b9bcc4}.sc p b,.scb p b{display:block;font:800 28px/32px Inter,sans-serif}
-.scb{display:block}.scb svg{width:100%;height:auto}.scb p{margin:0 0 10px;font:500 12.5px/30px Inter,sans-serif;color:#b9bcc4;white-space:nowrap}.scb p b{display:inline;margin-right:8px}
+.scb{display:block}.scb svg{width:100%;height:auto}.scb p{margin:0 0 10px;font:500 12.5px/17px Inter,sans-serif;color:#b9bcc4;display:flex;align-items:center;gap:10px}.scb p b{display:inline;margin-right:8px}
 .dots{display:flex;gap:6px;justify-content:center;margin:9px 0 0}.dots i{width:14px;height:5px;background:#33353d;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)}.dots i.on{background:#39ff88;width:22px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px;margin:10px 0 0;overflow:hidden}.tabs button{border:0;border-left:1px solid #1f1f25;background:none;padding:8px 4px 9px;text-align:center;font:500 11.5px/16px Inter,sans-serif;color:#9da1aa}.tabs button:first-child{border:0}
 .tabs b{display:block;font:800 18px/23px Inter,sans-serif;color:#fff}.tabs .g{color:#39ff88}.tabs .y{color:#ffd23f}.tabs button.on{box-shadow:inset 0 2px #39ff88;background:linear-gradient(#39ff8822,transparent)}
@@ -48,7 +48,7 @@ const CSS=`
    const dots=n=>`<div class="dots">${[0,1,2].map(i=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
    const w=document.createElement('div');w.id='swx';const G=q('.gcard');
    if(idea===1){w.className='sw pk';w.innerHTML=`<div class="swt">${mcard}${shot}${sim}</div>${dots(0)}`;G.before(w)}
-   if(idea===2){w.innerHTML=`<div class="tabs"><button><b class="g">${gr}</b>vs ${opp}</button><button><b class="gt-${favC}">${fav}</b>weak spots</button><button><b class="${t}">${Math.round(ov)}%</b>sim over</button></div><div class="sw" hidden><div class="swt">${mcard}${shot}${sim}</div>${dots(0)}</div>`;q('.dh').after(w)}
+   if(idea===2){w.innerHTML=`<div class="tabs"><button><b class="g">${gr}</b>vs ${opp}</button><button><b class="gt-${favC}">${fav}</b>easy spots</button><button><b class="${t}">${Math.round(ov)}%</b>sim over</button></div><div class="sw" hidden><div class="swt">${mcard}${shot}${sim}</div>${dots(0)}</div>`;q('.dh').after(w)}
    if(idea===3){w.className='sw';w.innerHTML=`<div class="swt" style="align-items:flex-start">${sim}${mcard}${shot}</div>${dots(0)}`;G.after(w)}
    ['.snb'].forEach(s=>document.querySelectorAll(s).forEach(x=>x.parentElement.style.visibility='hidden'));
    d.querySelectorAll('#zones').forEach(x=>x.style.display='none');
