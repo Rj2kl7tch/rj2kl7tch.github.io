@@ -3,8 +3,5 @@ TARGETS=none
 PAGES=home
 DSF=2
 GCT=1
-DRAG=
-SITEREF=graph-clean
-# rerun 1798062480
-# rerun 1798062648
-# rerun 1798062876
+SITEREF=main
+# live check
