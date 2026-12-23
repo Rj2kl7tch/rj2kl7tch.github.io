@@ -1,15 +1,108 @@
-nba 360 start size 664x1144, different pixels 64 of 759616, biggest difference 35
-nba 390 start size 724x1055, different pixels 123 of 763820, biggest difference 16
-nba 1366 start size 2108x1882, different pixels 40207 of 3967256, biggest difference 123
+nba 360 start size 664x1144, different pixels 64 of 759616, biggest difference 35 [{"x":14,"y":1234.265625,"width":332,"height":571.8125},{"x":14,"y":830.265625,"width":332,"height":571.8125}]
+nba 390 start size 724x1055, different pixels 123 of 763820, biggest difference 16 [{"x":14,"y":1215.109375,"width":362,"height":527.5625},{"x":14,"y":811.109375,"width":362,"height":527.5625}]
+nba 360 state Season {"left":684,"w":332,"h":572,"kh":572,"hidden":false,"len":8953,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":2,"hash":"#props"} old 8953 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
+nba 1366 start size 2108x1882, different pixels 40207 of 3967256, biggest difference 123 [{"x":280,"y":1452,"width":1054,"height":940.9375},{"x":280,"y":1090,"width":1054,"height":940.9375}]
 nba 360 after tapping Season size 664x1144, different pixels 64 of 759616, biggest difference 35 card fits true
-nba 360 after tapping L10 size 664x1144, different pixels 541302 of 759616, biggest difference 255 card fits false
+nba 1366 state Season {"left":2128,"w":1054,"h":941,"kh":941,"hidden":false,"len":8953,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":2,"hash":"#props"} old 8953 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
+nba 360 state L10 {"left":684,"w":332,"h":572,"kh":572,"hidden":false,"len":9046,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":2,"hash":"#props"} old 9046 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
 nba 1366 after tapping Season size 2108x1882, different pixels 40207 of 3967256, biggest difference 123 card fits true
-CRASH page.screenshot: Clipped area is either empty or outside the resulting image
-Call log:
-  - taking page screenshot
-  - waiting for fonts to load...
-  - fonts loaded
-
-    at shot (/home/runner/work/rj2kl7tch.github.io/rj2kl7tch.github.io/tools/test/samechart_test.js:11:515)
-    at async /home/runner/work/rj2kl7tch.github.io/rj2kl7tch.github.io/tools/test/samechart_test.js:17:389
+nba 360 after tapping L10 size 664x1144, different pixels 541198 of 759616, biggest difference 255 card fits false
+nba 1366 state L10 {"left":2128,"w":1054,"h":941,"kh":941,"hidden":false,"len":9046,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":2,"hash":"#props"} old 9046 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
+nba 360 state L5 {"left":0,"w":332,"h":160,"kh":572,"hidden":false,"len":9066,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":0,"hash":"#props"} old 9066 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
+nba 390 state Season {"left":744,"w":362,"h":528,"kh":528,"hidden":false,"len":8953,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":2,"hash":"#props"} old 8953 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
+nba 360 after tapping L5 NO PICTURE new card fits false
+nba 1366 after tapping L10 size 2108x1882, different pixels 3478238 of 3967256, biggest difference 255 card fits false
+nba 360 state Shots {"left":0,"w":332,"h":160,"kh":572,"hidden":false,"len":9066,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":0,"hash":"#props"} old 9066 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
+nba 390 after tapping Season size 724x1055, different pixels 123 of 763820, biggest difference 16 card fits true
+nba 360 after tapping Shots NO PICTURE new card fits false
+nba 1366 state L5 {"left":0,"w":1054,"h":160,"kh":941,"hidden":false,"len":9066,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":0,"hash":"#props"} old 9066 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
+nba 390 state L10 {"left":744,"w":362,"h":528,"kh":528,"hidden":false,"len":9046,"txt":"Shot Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\nAll\n3PT","dots":3,"on":2,"hash":"#props"} old 9046 Shot Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+All
+3PT
+nba 360 state Assists {"left":0,"w":332,"h":160,"kh":504,"hidden":false,"len":8429,"txt":"Assist Chart\n2026 · vs MIL\nSeason\nL10\nL5\nShots\nAssists\n22%\no","dots":3,"on":0,"hash":"#props"} old 8429 Assist Chart
+2026 · vs MIL
+Season
+L10
+L5
+Shots
+Assists
+22%
+o
+nba 1366 after tapping L5 NO PICTURE new card fits false
+nba 360 after tapping Assists NO PICTURE new card fits false
+CRASH page.evaluate: TypeError: Cannot read properties of undefined (reading 'click')
+    at eval (eval at evaluate (:377:30), <anonymous>:1:59)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at /home/runner/work/rj2kl7tch.github.io/rj2kl7tch.github.io/tools/test/samechart_test.js:17:158
     at async /home/runner/work/rj2kl7tch.github.io/rj2kl7tch.github.io/tools/test/samechart_test.js:13:108
