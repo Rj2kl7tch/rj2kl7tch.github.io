@@ -28,6 +28,7 @@ jobs:
           if [ -n "$NPT" ]; then node tools/test/nhlpts_test.js; fi
           if [ -n "$TRIM" ]; then node tools/test/trim_test.js; fi
           if [ -n "$NOREC" ]; then node tools/test/norec_test.js; fi
+          if [ -n "$IDEAS" ]; then node tools/test/ideas_test.js; fi
           if [ -n "$DRAG" ]; then node tools/test/drag_test.js || true; fi
           if [ -n "$GCT" ]; then for g in 390 360 1366; do GCW=$g node tools/test/graphcard_test.js & done; wait; fi
           if [ -n "$IB" ]; then node tools/test/ib_test.js; fi
