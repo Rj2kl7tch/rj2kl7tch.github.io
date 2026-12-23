@@ -29,6 +29,7 @@ jobs:
           if [ -n "$TRIM" ]; then node tools/test/trim_test.js; fi
           if [ -n "$NOREC" ]; then node tools/test/norec_test.js; fi
           if [ -n "$DRAG" ]; then node tools/test/drag_test.js; fi
+          if [ -n "$GCT" ]; then node tools/test/graphcard_test.js; fi
           if [ -n "$IB" ]; then node tools/test/ib_test.js; fi
           if [ -n "$MUF" ]; then node tools/test/mufilter_test.js; fi
           if [ -n "$DELAY" ]; then node tools/test/delay_test.js; fi

@@ -2,8 +2,6 @@ TAG=
 TARGETS=none
 PAGES=home
 DSF=2
-IB=1
-SITEREF=main
-# rerun 1797975617
-# rerun 1797975924
-# rerun 1797976043
+GCT=1
+DRAG=1
+SITEREF=graph-clean
