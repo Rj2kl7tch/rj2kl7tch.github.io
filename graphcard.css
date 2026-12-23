@@ -83,3 +83,39 @@
 .gfcard .dual input[type=range]::-webkit-slider-thumb{background:#0b0b0d;border-color:#39ff88}
 .gfcard .dual input[type=range]::-moz-range-thumb{background:#0b0b0d;border-color:#39ff88}
 .gfcard .slh .mu{color:#39ff88}
+/* swipe cards under the graph (RJ, Dec 23, idea 3). Goes with swipecards.js */
+#rsw{margin:10px 0}
+.rst{position:relative;display:flex;gap:10px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rst::-webkit-scrollbar{display:none}.rst:focus-visible{outline:2px solid #39ff88;outline-offset:2px;border-radius:12px}
+.rsc{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;margin:0;padding:12px;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px;font-family:Inter,sans-serif}
+.rsh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 14px/20px Inter,sans-serif;color:#fff}
+.rsh small{margin-left:auto;font:500 11.5px/16px Inter,sans-serif;color:#9da1aa}
+.rsh i{padding:0 9px;font:800 13px/20px Inter,sans-serif;font-style:normal;color:#04130a;background:#39ff88;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.rsh i.y{background:#ffd23f}.rsh i.r{background:#ff5c78}
+.rsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}.rsg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rsg span{display:block;font:500 11px/15px Inter,sans-serif;color:#9da1aa;white-space:nowrap}
+.rsg b{display:block;font:700 17px/22px Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.rsg b small{margin-left:5px;font:500 11.5px/16px Inter,sans-serif;color:#9da1aa}
+.rsn{margin:10px 0 0;font:500 12px/17px Inter,sans-serif;color:#9da1aa}.rsn b{color:#c4c7ce;font-weight:600}
+.rss{display:flex;align-items:center;gap:14px}.rsb b{display:block;font:800 38px/40px Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.rsb span{font:500 12.5px/17px Inter,sans-serif;color:#b9bcc4;white-space:nowrap}
+.rsr{flex:1;min-width:0}.rsp{display:flex;gap:3px;height:16px}.rsp i{display:block;min-width:0;background:#3a3c45;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}.rsp i.on{background:#39ff88}
+.rsl{display:flex;justify-content:space-between;gap:6px;margin-top:3px;font:600 11.5px/18px Inter,sans-serif;color:#b9bcc4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rsf{display:flex;align-items:center;gap:12px;margin-top:12px;font:500 12.5px/18px Inter,sans-serif;color:#9da1aa}.rsf b{margin-left:2px;color:#fff;font-weight:700}
+.rsf button,.rsfh button{margin-left:auto;height:34px;padding:0 13px;border:1px solid #39ff88;border-radius:8px;background:none;color:#39ff88;font:700 12.5px Inter,sans-serif;cursor:pointer}
+.rsd{display:flex;justify-content:center}.rsd button{padding:9px 4px;border:0;background:none;cursor:pointer}.rsd i{display:block;width:14px;height:5px;background:#3a3c45;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)}.rsd .on i{width:22px;background:#39ff88}
+.rsf button:focus-visible,.rsfh button:focus-visible,.rsd button:focus-visible,.zopt:focus-visible{outline:2px solid #39ff88;outline-offset:1px}
+#rsfull{margin:0 0 12px;padding:12px;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px}#rsfull[hidden]{display:none}
+#rsfull>.simbox{margin:0;padding:0;border:0;background:none}
+/* the chart card: same chart as before, bigger numbers, its buttons tucked behind Options */
+.rsc .zc{margin:0;padding:0;border:0;border-radius:0;background:none}
+.rsc .zt{align-items:center;margin:0 0 10px;font:700 14px/20px Inter,sans-serif;color:#fff}.rsc .zt .mu{margin-left:auto;font:500 11.5px/16px Inter,sans-serif;color:#9da1aa}
+.zopt{display:none}.rsc .zopt{display:block;height:28px;padding:0 10px;border:1px solid #2c2c34;border-radius:8px;background:none;color:#c4c7ce;font:600 11.5px Inter,sans-serif;cursor:pointer}
+.rsc:not(.opts) .zctl,.rsc:not(.opts) .zleg{display:none}
+.rsc .zhd{gap:10px;margin:0 0 10px}.rsc .zhd b{font:800 28px/32px Inter,sans-serif}.rsc .zhd span{font:500 12.5px/17px Inter,sans-serif;color:#b9bcc4;opacity:1}
+.rsc .zdet{margin:10px 0 0;font:500 12.5px/18px Inter,sans-serif}
+.rsc .zsvg.znew{background:#101014;border-radius:8px;padding:0}
+.rsc .zsvg .zz path{fill-opacity:.3}.rsc .zsvg .zz.off path{fill-opacity:.08}
+.rsc .zsvg .zb rect{display:none}.rsc .zsvg .zb text+text{display:none}
+.rsc .zsvg .zb text{font-size:21px;font-weight:800;paint-order:stroke;stroke:#0b0b0d;stroke-width:5px;stroke-linejoin:round;transform:translateY(6px)}
+.rsc .zsvg .zb text[fill="#16E77A"]{fill:#39ff88}
+@media (max-width:374px){.rsg{gap:12px 5px}.rsg span{font-size:10px}.rsg b{font-size:15px}.rsf{gap:8px}}
+@media (min-width:1100px){.rsc .zsvg{max-width:560px;margin:0 auto}}
