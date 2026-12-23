@@ -8,7 +8,7 @@ const n1=v=>v==null||isNaN(v)?'—':(Math.round(v*10)/10).toFixed(1);
 const MORE={};
 /* one big number: how often he got there. Averages sit small beside it, each with how far above or below the line it is. */
 function hero(d,l,side){const vals=d.vals?d.vals.split(',').map(Number):[],n=vals.length,h=vals.filter(v=>hit(v,l)).length,av=n?vals.reduce((a,b)=>a+b,0)/n:null,sea=d.season===''?null:+d.season;
-  const row=(t,v)=>{const k=v==null||isNaN(v)?null:Math.round((v-l)*10)/10;return`<div><span>${esc(t)}</span><b>${n1(v)}</b><em class="gt-${k==null?'n':hit(v,l)?'g':'r'}">${k==null?'':k===0?'even':(k>0?'▲ ':'▼ ')+Math.abs(k).toFixed(1)}</em></div>`};
+  const row=(t,v)=>{const k=v==null||isNaN(v)?null:Math.round((v-l)*10)/10;return`<div><span>${esc(t)}</span><b>${n1(v)}</b><em class="gt-${!k?'n':hit(v,l)?'g':'r'}">${k==null?'':k===0?'even':(k>0?'▲ ':'▼ ')+Math.abs(k).toFixed(1)}</em></div>`};
   return`<div class="ghbig"><b class="gt-${tone(h,n)}">${n?Math.round(h/n*100)+'%':'—'}</b><span><strong>${h} of ${n}</strong> went ${side==='Under'?'under':'over'}</span></div><div class="ghavg">${row(d.sl,sea)}${row('These games',av)}</div>`}
 function stats(o){const d={vals:o.vals.join(','),season:o.season==null||isNaN(o.season)?'':String(o.season),sl:(o.sl||'Season avg').replace(/ avg$/,'')};
   return`<div class="ghero" data-vals="${d.vals}" data-season="${d.season}" data-sl="${esc(d.sl)}" data-side="${o.side==='Under'?'Under':'Over'}">${hero(d,o.line,o.side)}</div>`}

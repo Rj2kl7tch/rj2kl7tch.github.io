@@ -21,7 +21,7 @@
 .ghbig span{font:500 12.5px/18px Inter,sans-serif;color:#b9bcc4}.ghbig strong{color:#fff;font-weight:700}
 .ghavg{display:grid;gap:6px}
 .ghavg div{display:grid;grid-template-columns:auto 44px 50px;align-items:baseline;gap:8px;font:500 12.5px/18px Inter,sans-serif;font-variant-numeric:tabular-nums}
-.ghavg span{color:#9da1aa;text-align:right}.ghavg b{color:#fff;font-weight:700;font-size:14px;text-align:right}.ghavg em{font-style:normal;font-weight:600;font-size:12px;white-space:nowrap}
+.ghavg span{color:#9da1aa;text-align:right}.ghavg b{color:#fff;font-weight:700;font-size:14px;text-align:right}.ghavg em{font-style:normal;font-weight:600;font-size:12px;white-space:nowrap;text-align:right}
 .gcard .chart{background:none!important;border:0!important;padding:0!important;margin:0}
 /* bars: filled neon = got there, hollow = missed, so color is never the only sign */
 .gcard svg.prochart text{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
@@ -38,7 +38,7 @@
 .gcard .vlbar{justify-content:flex-start;gap:6px 14px;margin:6px 2px 10px;min-height:32px;font-size:12px}
 .gkey{display:inline-flex;align-items:center;gap:6px;color:#c4c7ce;font-weight:600}
 .gkey i{width:9px;height:12px;clip-path:polygon(0 30%,100% 0,100% 100%,0 100%);background:#39ff88}
-.gkey i.miss{background:#6f737e}
+.gkey i.o{background:#6f737e}
 .gcard .vlbar .vll,.gcard .vlbar .vlp{display:none}
 .gcard .vlbar.mvd .vll,.gcard .vlbar.mvd .vlp{display:inline}
 .gcard .vlbar.mvd .gkey,.gcard .vlbar.mvd .vlhint{display:none}

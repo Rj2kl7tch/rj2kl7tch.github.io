@@ -21,7 +21,7 @@ function paint(svg,I,l){const y=yOf(I,l);
   const box=svg.closest('#dchart')||svg.closest('#dchartbox');if(box&&window.GC)window.GC.live(box,l);
   const vb=(svg.parentNode&&svg.parentNode.querySelector('.vlbar'));if(vb){vb.classList.add('mvd');const s=Number.isInteger(l)?String(l):l.toFixed(1);vb.querySelector('.vll b').textContent=s;
     const pz=X().vlPrice?X().vlPrice(I.sp,I.n,I.mk,l):null,pv=pz?(I.side==='Under'?pz.u:pz.o):null,pb=pz?(I.side==='Under'?pz.ub:pz.ob):'',p=vb.querySelector('.vlp');
-    if(p){p.classList.toggle('none',pv==null);p.innerHTML=pv!=null?`${I.side==='Under'?'U':'O'} ${fp(pv)} <i>${esc(pb)}${pz.old?' · old':''}</i>`:'No book has posted this line'}}
+    if(p){p.classList.toggle('none',pv==null);p.innerHTML=pv!=null?`${I.side==='Under'?'U':'O'} ${fp(pv)} <i>${esc(pb)}${pz.old?' · old':''}</i>`:'No book has this line'}}
   const g=svg.querySelector('.pcl');if(g)g.setAttribute('aria-valuenow',l)}
 function commit(svg,I,l){if(X().vlSet)X().vlSet(I.sp,I.n,I.mk,I.posted,l);const f=(X().vlRedraw||{})[I.sp];if(f)try{f()}catch(e){console.error(e)}
   setTimeout(()=>{const s=document.querySelector(`.prochart[data-sp="${I.sp}"]`);const g=s&&s.querySelector('.pcl');if(g&&D===null&&document.activeElement===document.body&&I.kb)g.focus()},0)}
