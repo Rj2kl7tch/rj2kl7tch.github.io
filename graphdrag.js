@@ -2,7 +2,7 @@
    Bars, L5/L10 rates, the hit-rate box and the price follow while it moves; on release the graph redraws at that line.
    It's a "view line" only (XT.VL): it never changes the posted line, prop cards, Tonight's 3, saved picks or the sim. */
 (function(){
-const X=()=>window.XT||{},GC='#22dd91',RC='#f05a45';
+const X=()=>window.XT||{},OKC='#12924a',NOC='#dc2a45';
 const snap=v=>Math.max(.5,Math.round(v-.5)+.5);
 const fp=v=>v==null?'':v>0?'+'+v:String(v);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -17,17 +17,17 @@ function paint(svg,I,l){const y=yOf(I,l);
   const h=svg.querySelector('.pclh');if(h)h.setAttribute('y',y-22);
   const u=svg.querySelector('.pcu'),d=svg.querySelector('.pcd');if(u)u.setAttribute('height',Math.max(0,y-I.pt));if(d){d.setAttribute('y',y);d.setAttribute('height',Math.max(0,I.base-y))}
   svg.querySelectorAll('.axv').forEach(a=>{a.style.opacity=Math.abs(+a.dataset.y-y)<13?'0':''});
-  const G=[...svg.querySelectorAll('.pcg')];G.forEach(g=>{const v=+g.dataset.v,ok=hit(I,v,l),c=ok?GC:RC,b=g.querySelector('.pcb'),tv=g.querySelector('.pcv');if(b){b.setAttribute('fill',c);b.classList.toggle('bg',ok);b.classList.toggle('br',!ok)}if(tv)tv.style.fill=c});
-  const on=G.filter(g=>g.dataset.on!=='0').map(g=>+g.dataset.v),root=svg.closest('#dchart,#dchartbox,.chart')||svg.parentNode,hd=root.querySelector('.prohd')||svg.parentNode.querySelector('.prohd');
-  if(hd)hd.querySelectorAll('span[data-k]').forEach(sp=>{const k=+sp.dataset.k,a=G.slice(-k).filter(g=>g.dataset.on!=='0').map(g=>+g.dataset.v),p=a.length?Math.round(a.filter(v=>hit(I,v,l)).length/a.length*100):null,b=sp.querySelector('b');if(b){b.textContent=p==null?'–':p+'%';b.style.color=p>=50?GC:RC}});
+  const G=[...svg.querySelectorAll('.pcg')];G.forEach(g=>{const v=+g.dataset.v,ok=hit(I,v,l),c=ok?OKC:NOC,b=g.querySelector('.pcb'),tv=g.querySelector('.pcv');if(b){b.setAttribute('fill',c);b.classList.toggle('bg',ok);b.classList.toggle('br',!ok)}if(tv&&tv.classList.contains('out')){tv.classList.toggle('ok',ok);tv.classList.toggle('no',!ok)}});
+  const nx=svg.querySelector('.pcn');if(nx){nx.setAttribute('y',y);nx.setAttribute('height',Math.max(0,I.base-y))};
+  const on=G.filter(g=>g.dataset.on!=='0').map(g=>+g.dataset.v),root=svg.closest('#dchart,#dchartbox,.chart')||svg.parentNode;
   /* the hit-rate box above the graph (NBA/NFL) or the "Last N" row (NHL) */
   const box=svg.closest('#dchart')||svg.closest('#dchartbox');if(box){const n=on.length,hh=on.filter(v=>hit(I,v,l)).length,pc=n?Math.round(hh/n*100):null;
     const s3=[...box.querySelectorAll('.stat3 > div')].find(x=>/hit rate/i.test((x.querySelector('span')||{}).textContent||''));
-    if(s3){const b=s3.querySelector('b');if(b){b.innerHTML=(pc==null?'—':pc+'%')+` <small style="font-size:12px;color:var(--muted)">${hh}/${n}</small>`;b.style.color=`var(--${!n?'muted':hh/n>=.6?'g':hh/n>=.4?'y':'red'})`}}
-    const hr=box.querySelector('.hit .hr');if(hr){hr.textContent=`${hh}/${n} ${I.side.toLowerCase()}`;hr.className='hr '+(hh/n>=.6?'h':hh/n>=.4?'m':'l')}}
+    if(s3){const b=s3.querySelector('b');if(b)b.innerHTML=(pc==null?'—':pc+'%')+` <small>${hh}/${n}</small>`}
+    if(window.GC)window.GC.live(box,l)}
   const vb=(svg.parentNode&&svg.parentNode.querySelector('.vlbar'));if(vb){const s=Number.isInteger(l)?String(l):l.toFixed(1);vb.querySelector('.vll b').textContent=s;
     const pz=X().vlPrice?X().vlPrice(I.sp,I.n,I.mk,l):null,pv=pz?(I.side==='Under'?pz.u:pz.o):null,pb=pz?(I.side==='Under'?pz.ub:pz.ob):'',p=vb.querySelector('.vlp');
-    if(p){p.classList.toggle('none',pv==null);p.innerHTML=pv!=null?`${I.side==='Under'?'U':'O'} ${fp(pv)} <i>${esc(pb)}${pz.old?' · old':''}</i>`:'No book has posted this line'}}
+    if(p){p.classList.remove('same');p.classList.toggle('none',pv==null);p.innerHTML=pv!=null?`${I.side==='Under'?'U':'O'} ${fp(pv)} <i>${esc(pb)}${pz.old?' · old':''}</i>`:'No book has posted this line'}}
   const g=svg.querySelector('.pcl');if(g)g.setAttribute('aria-valuenow',l)}
 function commit(svg,I,l){if(X().vlSet)X().vlSet(I.sp,I.n,I.mk,I.posted,l);const f=(X().vlRedraw||{})[I.sp];if(f)try{f()}catch(e){console.error(e)}
   setTimeout(()=>{const s=document.querySelector(`.prochart[data-sp="${I.sp}"]`);const g=s&&s.querySelector('.pcl');if(g&&D===null&&document.activeElement===document.body&&I.kb)g.focus()},0)}

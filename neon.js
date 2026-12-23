@@ -13,7 +13,7 @@
     var g='',t='',ly=y(line);
     L.forEach(function(x,i){var bx=i*(bw+gap),yy=y(x.v),h=Math.max(2,H-bot-yy);
       g+='<rect x="'+bx.toFixed(1)+'" y="'+(H-bot-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+(o.rx||2)+'" class="'+(x.v>line?'o':'u')+'"/>';
-      t+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot-h-4).toFixed(1)+'" text-anchor="middle" class="v">'+(Number.isInteger(x.v)?x.v:x.v.toFixed(1))+'</text>';
+      t+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(o.labels&&h>=22?H-bot-7:H-bot-h-4).toFixed(1)+'" text-anchor="middle" class="v'+(o.labels&&h>=22?' in':'')+'">'+(Number.isInteger(x.v)?x.v:x.v.toFixed(1))+'</text>';
       if(o.labels)t+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot+12)+'" text-anchor="middle" class="xo">'+(x.home?'':'@')+(x.opp||'')+'</text><text x="'+(bx+bw/2).toFixed(1)+'" y="'+(H-bot+23)+'" text-anchor="middle" class="xd">'+lab(x.d)+'</text>'});
     var ln='<line x1="0" x2="'+(o.tag?W-34:W)+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" class="ln"/>';
     if(o.tag)ln+='<rect x="'+(W-32)+'" y="'+(ly-8).toFixed(1)+'" width="32" height="16" rx="3" class="lt"/><text x="'+(W-16)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="middle" class="ltt">'+line+'</text>';
@@ -118,7 +118,7 @@
   window.RBNFLI=function(){return nflInj()};addEventListener('rjinj',function(){var e=document.getElementById('nxtm');if(e){e.remove();try{tmUI()}catch(_){}}});setTimeout(function(){try{nflInj()}catch(_){}},1500);
   function nflInj(){if(NFLI||NFLIp)return NFLI;NFLIp=true;fetch('data/nflinj.json',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.teams){NFLI=d;var e=document.getElementById('nxtm');if(e){e.remove();try{tmUI()}catch(_){}}}}).catch(function(){});return NFLI}
   function tmUI(){var dsp=document.getElementById('dsp');if(!dsp||!dsp.offsetParent){return}var X=window.XT,o=X&&X._nxcur;if(!o)return;
-    var pid=o.P.t+'|'+o.P.n,ex=document.getElementById('nxtm');if(ex&&ex.dataset.pid===pid&&ex.previousElementSibling===dsp)return;if(ex)ex.remove();
+    var pid=o.P.t+'|'+o.P.n,ex=document.getElementById('nxtm');if(ex&&ex.dataset.pid===pid&&ex.parentNode===(document.getElementById('gtm')||dsp.parentNode))return;if(ex)ex.remove();
     var ms=mates(o.sp,o.P);if(!ms.length)return;var tm=X.tm&&X.tm.pid===pid?X.tm:null;
     var el=document.createElement('div');el.id='nxtm';el.dataset.pid=pid;
     /* Dec 22 (RJ): look like a filter sheet: "Games without player" and "Games with player", each a searchable teammate list
@@ -150,13 +150,13 @@
       if(!S.box){el.innerHTML=head+(sel?cnt:'');return}
       el.innerHTML=head+
         '<input type="search" class="tmq" placeholder="Search teammates" aria-label="Search teammates" value="'+esc1(S.q)+'">'+sec('wo','Games without player')+sec('w','Games with player')+cnt+'<p class="tmsrc">'+esc1(src())+'. Statuses change up to game time.</p>'};
-    var redraw=function(){var on=dsp.querySelector('.seg.on')||dsp.querySelector('[data-sp]');if(on)on.click()};
+    var redraw=function(){var d2=document.getElementById('dsp')||dsp,on=d2.querySelector('.seg.on')||d2.querySelector('[data-sp]');if(on)on.click()};
     el.addEventListener('input',function(e){if(!e.target.classList.contains('tmq'))return;S.q=e.target.value;var pos=e.target.selectionStart;draw();var i2=el.querySelector('.tmq');if(i2){i2.focus();try{i2.setSelectionRange(pos,pos)}catch(_){}}});
     el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.clr){X.tm=null;draw();redraw();return}
       if(b.dataset.box){S.box=!S.box;draw();return}if(b.dataset.all){S.all=!S.all;draw();return}
       if(b.dataset.tog){var w0=b.dataset.tog,isOpen=S.open[w0]||(X.tm&&X.tm.pid===pid&&X.tm.w===w0);S.open[w0]=!isOpen;if(isOpen&&X.tm&&X.tm.pid===pid&&X.tm.w===w0)S.open[w0]=false;draw();return}
       if(b.dataset.n){var n=b.dataset.n,w=b.dataset.w;if(X.tm&&X.tm.pid===pid&&X.tm.n===n&&X.tm.w===w)X.tm=null;else X.tm={sp:o.sp,pid:pid,n:n,w:w};S.open[w]=true;draw();redraw()}});
-    draw();dsp.after(el)}
+    draw();var slot=document.getElementById('gtm');if(slot)slot.appendChild(el);else dsp.after(el)}
   function run(){try{wrapSplit()}catch(e){}try{minis()}catch(e){}try{others()}catch(e){}try{big()}catch(e){}try{tmUI()}catch(e){}}
   var pending=false;
   new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.body,{childList:true,subtree:true});
