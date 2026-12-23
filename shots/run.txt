@@ -3,5 +3,7 @@ TARGETS=none
 PAGES=home
 DSF=2
 SWT=1
+GCT=1
+DRAG=1
 SITEREF=swipe-cards
-# rerun 1798068398
+# rerun 1798068537
