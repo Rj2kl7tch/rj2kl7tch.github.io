@@ -4681,7 +4681,7 @@ function muCard(P,m,O,opp){const ps=parts(m),one=ps.length===1,C=window.SWP.cell
   c.push(rk('Def rating',O.dfnRk),C('Off rating','#'+O.offRk),C('Pace','#'+O.paceRk),C('Usage',P.usg+'%'),C('Min L5',P.mp5));
   if(ps.includes('ast')){est=true;c.push(C('Ast % est.',P.astPct+'%'))}
   if(ps.includes('reb')){est=true;c.push(C('Reb % est.',P.rebPct+'%'),C('Reb chances',P.rebAvail))}
-  return window.SWP.matchup({opp,grade:grade(mscore(P,m)),n:30,cells:c,note:est?'Ast %, Reb % and Reb chances are worked out from box scores, not tracking data.':''})}
+  return window.SWP.matchup({opp,grade:grade(mscore(P,m)),n:30,cells:c,note:est?[ps.includes('ast')&&'Ast %',ps.includes('reb')&&'Reb % and Reb chances'].filter(Boolean).join(', ')+(ps.includes('reb')?' are':' is')+' worked out from box scores, not tracking data.':''})}
 /* one sim result feeds the small card and the full sim. It is re-counted, not re-run, when the line moves */
 const atLine=(r,line)=>{let o=0,u=0;for(const v of r.vals){if(v>line)o++;else if(v<line)u++}const n=r.vals.length;return Object.assign({},r,{over:o/n,under:u/n,push:(n-o-u)/n})};
 function drawSim(P,m,fresh){const g=gameOf(P.t),home=g.home===P.t,opp=home?g.away:g.home,outs=ST._outs||[],posted=lineOf(P,m),line=window.XT.vlOf('nba',P.n,m,posted),k=[P.t,P.n,m,ST.sims,!!ST._b2b,outs.join()].join('|');
@@ -5079,7 +5079,7 @@ function dFlt(){const P=curP();if(P)window.GC.filters(gfc(P))}
 /* one matchup card: the old Matchup and Usage boxes merged, each number once */
 function muCard(P,m,opp){const O=ND.teams[opp],l5=P.logs.slice(-5),sum=(a,i)=>a.reduce((x,l)=>x+l[i],0),C=window.SWP.cell,sh=i=>(avg(l5.map(l=>l[i]))*100).toFixed(0)+'%';
   const keysByPos={QB:[['py','Pass yds'],['ptd','Pass TDs'],['cmp','Completions']],RB:[['ry','Rush yds'],['rcy_rb','Rec yds'],['rec_rb','Receptions']],WR:[['rcy_wr','Rec yds'],['rec_wr','Receptions']],TE:[['rcy_te','Rec yds'],['rec_te','Receptions']]}[P.pos];
-  const c=keysByPos.map(([k,lab])=>C(lab+' allowed','#'+O.rk[k],window.SWP.tone(O.rk[k],32),f1(O.al[k])+'/g'));
+  const c=keysByPos.map(([k,lab])=>C((lab==='Completions'?'Comps':lab==='Receptions'?'Catches':lab)+' allowed','#'+O.rk[k],window.SWP.tone(O.rk[k],32),f1(O.al[k])+'/g'));
   if(P.pos!=='QB')c.push(C('Target share L5',sh(15)),C('Air yds share L5',sh(19)),C('Red zone tgts',sum(P.logs,16),'','L5 '+sum(l5,16)));
   c.push(C('Red zone carries',sum(P.logs,17),'','L5 '+sum(l5,17)),C('Goal-line touches',sum(P.logs,18)));
   return window.SWP.matchup({opp,grade:grade(oppRank(P,m)),n:32,cols:3,cells:c})}
@@ -5421,7 +5421,7 @@ function teamTT(t){const g=window.XT&&window.XT.gameOdds?(()=>{const G=gameOf(t)
   const im=a=>a>0?100/(a+100):-a/(-a+100),pa=im(g.ml.a[0]),ph=im(g.ml.h[0]),G=gameOf(t),pw=(G.away===t?pa:ph)/(pa+ph),tot=g.tot.o[0];return tot*(.5+(pw-.5)*.55)}
 /* the matchup card, and the goalie and shots card: the old Key stats box split in two, each number once */
 function muCard(P,m,opp){const O=HD.teams[opp],X=TX(opp),tt=teamTT(P.t),C=window.SWP.cell,rk=(l,r,v)=>r?C(l,'#'+r,window.SWP.tone(r,32),v):C(l,v||'–');
-  return window.SWP.matchup({opp,grade:grade(oppRank(P,m)),n:32,cols:3,cells:[rk((m.k==='sog'?'Shots':m.l)+' allowed',O.rk[m.al],f1(O.al[m.al])+'/g'),rk('Attempts allowed',X.rk_ca,X.ca!=null?f1(X.ca)+'/g':''),rk('xGoals allowed',X.rk_xga,X.xga!=null?X.xga.toFixed(2)+'/g':''),rk('Penalties taken',X.rk_pk,X.pk!=null?X.pk.toFixed(1)+'/g':''),C(P.t+' proj. goals',tt?tt.toFixed(1):'–',tt?(tt>=3.3?'gt-g':tt<2.7?'gt-r':''):'')]})}
+  return window.SWP.matchup({opp,grade:grade(oppRank(P,m)),n:32,cols:3,cells:[rk((m.k==='sog'?'Shots':m.k==='blk'?'Blocks':m.l)+' allowed',O.rk[m.al],f1(O.al[m.al])+'/g'),rk('Attempts allowed',X.rk_ca,X.ca!=null?f1(X.ca)+'/g':''),rk('xGoals allowed',X.rk_xga,X.xga!=null?X.xga.toFixed(2)+'/g':''),rk('Penalties taken',X.rk_pk,X.pk!=null?X.pk.toFixed(1)+'/g':''),C(P.t+' proj. goals',tt?tt.toFixed(1):'–',tt?(tt>=3.3?'gt-g':tt<2.7?'gt-r':''):'')]})}
 function shotCard(P,opp){const L=P.logs.slice(-10),gl=likelyG(opp),lg=HD.league,C=window.SWP.cell,star=n=>esc(n)+((P.lmt||[]).includes(n)?' ★':'');
   return`<div class="rsh">Goalie and shots<small>His last 10 games</small></div>${gl?`<div class="zhd"><b class="${gl.sv<lg.sv?'gt-g':gl.sv>lg.sv+.01?'gt-r':'gt-y'}">${gl.sv.toFixed(3).slice(1)}</b><span>save % for ${esc(gl.n)}, the likely ${opp} goalie (${gl.why}${gl.backup?', backup':''}). League is ${lg.sv.toFixed(3).slice(1)}.</span></div>`:''}
   <div class="rsg c3">${C('Shot attempts',f1(tAvg(L,13)),'','/g')}${C('Shots on goal',f1(tAvg(L,6)),'','/g')}${C('Expected goals',tAvg(L,14).toFixed(2),'','/g')}${C('Ice time',f1(tAvg(L,9)),'','min')}${C('Power-play time',tAvg(L,15).toFixed(1),'','min')}${C('PP points',L.reduce((a,l)=>a+(+l[16]||0),0))}</div>
