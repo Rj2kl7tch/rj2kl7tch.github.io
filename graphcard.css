@@ -28,7 +28,7 @@
 .prochart .pcb.hit,#nxbig .rjb.hit{fill:#39ff88;stroke:none}
 .prochart .pcb.miss,#nxbig .rjb.miss{fill:#17171c;stroke:#6f737e;stroke-width:1.2}
 .prochart .pcv,.prochart .pcpj text{font-weight:700;paint-order:stroke;stroke:#0b0b0d;stroke-width:3.5px;stroke-linejoin:round}
-.prochart .pcv.hit{fill:#39ff88}.prochart .pcv.miss{fill:#c4c7ce}
+.prochart .pcv.hit{fill:#39ff88}.prochart .pcv.hit.in{fill:#04130a;stroke:none}.prochart .pcv.miss{fill:#c4c7ce}
 .prochart .pcpr{fill:#fff}.prochart .pcpr.mvd{fill:#39ff88}
 .prochart .pcl:focus .pcpr{stroke:#39ff88!important;stroke-width:2}
 .prochart .pcpt{fill:#000;font-weight:800}

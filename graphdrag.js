@@ -17,6 +17,8 @@ function paint(svg,I,l){const y=yOf(I,l);
   const r=svg.querySelector('.pcpr');if(r)r.setAttribute('y',y-11);const t=svg.querySelector('.pcpt');if(t){t.setAttribute('y',y+4.5);const s=Number.isInteger(l)?String(l):l.toFixed(1);t.textContent=s;t.style.fontSize=s.length>4?'11.5px':'13px'}
   const h=svg.querySelector('.pclh');if(h)h.setAttribute('y',y-22);
   const N=svg.querySelectorAll('.pcv');svg.querySelectorAll('.pcg').forEach((g,i)=>{const ok=hit(I,+g.dataset.v,l);[g.querySelector('.pcb'),N[i]].forEach(e=>{if(e){e.classList.toggle('hit',ok);e.classList.toggle('miss',!ok)}})});
+  if(window.rjNum)N.forEach(e=>{const q=window.rjNum(I.base,+e.dataset.ht,+e.dataset.fs,y);e.setAttribute('y',q.y.toFixed(1));e.style.fontSize=q.fs.toFixed(1)+'px';e.classList.toggle('in',q.in)});
+  const pj=svg.querySelector('.pcpj');if(pj&&window.rjPj){const yp=+pj.dataset.y,up=window.rjPj(yp,y,I.base),T=pj.querySelectorAll('text');T[0].setAttribute('y',up[0]);T[1].setAttribute('y',up[1])}
   /* the big hit rate, the averages against the line and the L5/L10 rates */
   const box=svg.closest('#dchart')||svg.closest('#dchartbox');if(box&&window.GC)window.GC.live(box,l);
   const vb=(svg.parentNode&&svg.parentNode.querySelector('.vlbar'));if(vb){vb.classList.add('mvd');const s=Number.isInteger(l)?String(l):l.toFixed(1);vb.querySelector('.vll b').textContent=s;
