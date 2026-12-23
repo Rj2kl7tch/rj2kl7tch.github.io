@@ -19,10 +19,11 @@ cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/R
      const a=document.querySelector('#'+d+' .gcard .stepper .mu').getBoundingClientRect(),c=document.querySelector('#'+d+' .sidetog').getBoundingClientRect();return{bad:[...new Set(bad)].slice(0,6),projHitsToggle:a.right>c.left,pageScrollsSideways:document.documentElement.scrollWidth>W}},det);L(sp,w,'overflow',tag,JSON.stringify(o))};
   const pic=async name=>{await p.evaluate(()=>{[...document.querySelectorAll('.rjbar,.aifab'),...[...document.querySelectorAll('.snb')].map(x=>x.parentElement)].forEach(e=>e.style.visibility='hidden')});const r=await p.evaluate(d=>{const e=document.getElementById(d),g=document.getElementById('gtm').getBoundingClientRect(),t=e.getBoundingClientRect();return{y:t.top+scrollY-4,h:g.bottom-t.top+10}},det);
     await p.screenshot({path:`${OUT}/gc-${sp}-${w}-${name}.png`,fullPage:true,clip:{x:0,y:Math.max(0,r.y),width:w,height:r.h}})};
-  L('=====',sp,w,nm);await st('start');await ov('start');await pic('1');
+  L('=====',sp,w,nm);
+  L(sp,w,'gone check',JSON.stringify(await p.evaluate(d=>{const e=document.getElementById(d),t=e.innerText;return{slider:!!e.querySelector('#wi'),converts:/Converts/.test(t),vsline:/vs line/i.test(t),quick:!!document.querySelector('.gquick')||/Tough matchups|Good matchups/.test(t),heads:[...e.querySelectorAll('h3,h5')].map(x=>x.innerText.replace(/\s+/g,' ')).join(' / ')}},det)));await st('start');await ov('start');await pic('1');
   // matchup filter: open, Good, check each game against the page's own ranks
   await p.click('#dflt .fchip[data-f]');await p.waitForTimeout(400);await st('matchup chip open');
-  await p.click('#dflt .gquick button:last-child');await p.waitForTimeout(400);await st('Good matchups');await ov('filter');await pic('2');
+  await p.evaluate(()=>{const e=document.querySelector('#dflt .gsl .lo');e.value=Math.round(+e.max*2/3)+1;e.dispatchEvent(new Event('input',{bubbles:true}))});await p.waitForTimeout(400);await st('defense slider to the easy third');await ov('filter');await pic('2');
   // slider move by keyboard on the low handle
   await p.focus('#dflt .gsl .lo');for(let i=0;i<4;i++)await p.keyboard.press('ArrowLeft');await p.waitForTimeout(300);await st('low handle -4');L(sp,w,'focus still on slider',await p.evaluate(()=>document.activeElement.className));
   // second filter stacks, then remove by pill
@@ -42,6 +43,7 @@ cp.execFileSync('git',['clone','-q','--depth','1','-b',REF,'https://github.com/R
   // every other stat opens
   const n=await p.evaluate(d=>document.querySelectorAll('#'+d+' .scroll .mk').length,det);let bad=0;for(let i=0;i<n;i++){await p.evaluate(([d,i])=>document.querySelectorAll('#'+d+' .scroll .mk')[i].click(),[det,i]);await p.waitForTimeout(150);if(!(await p.$('.gcard .prochart')))bad++;await p.click('#dflt .fchip[data-f]');await p.waitForTimeout(60);const more=await p.$('#dflt .gmore');if(more&&/More/.test(await more.innerText()))await more.click();
     const c=await p.$$eval('#dflt .fchip[data-f]',a=>a.length);for(let j=0;j<c;j++){await p.evaluate(j=>document.querySelectorAll('#dflt .fchip[data-f]')[j].click(),j);await p.waitForTimeout(30)}}
+  if(w===390&&sp!=='nhl')for(let i=0;i<n;i++){await p.evaluate(([d,i])=>document.querySelectorAll('#'+d+' .scroll .mk')[i].click(),[det,i]);await p.waitForTimeout(150);const pj=await p.evaluate(d=>({stat:document.querySelector('#'+d+' .scroll .mk.on').innerText,top:document.querySelector('#'+d+' .gcard .stepper .mu').innerText,slot:(document.querySelector('.pcpj')||{}).textContent}),det);await p.click('#drun');await p.waitForTimeout(400);L(sp,w,'sim',JSON.stringify(pj),(await p.evaluate(()=>document.getElementById('dres').innerText)).replace(/\s+/g,' ').slice(0,230));if(i===0)await(await p.$('#dres')).screenshot({path:`${OUT}/gc-${sp}-sim.png`})}
   L(sp,w,'stats opened',n,'without a graph',bad);
   L(sp,w,'errors',errs.length?errs.join(' | '):'none');await ctx.close()}
  fs.writeFileSync(OUT+'/gc-log'+(process.env.GCW||'')+'.txt',log.join('\n'));await b.close()})().catch(e=>{fs.writeFileSync(OUT+'/gc-log'+(process.env.GCW||'')+'.txt',log.join('\n')+'\nCRASH '+e.stack);process.exit(0)});
