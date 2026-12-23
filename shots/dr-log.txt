@@ -3,37 +3,37 @@ nba before {"line":29.5,"posted":29.5,"bars":"34,17,28,38,25,35,35,19,48,29","by
 nba mid-drag (finger still down) {"line":29.5,"posted":29.5,"bars":"34,17,28,38,25,35,35,19,48,29","byHand":"5/10","shown":"0% 0/10","rates":"","bar":"Line\n49.5\nNo book has posted this line\nDrag to move it","y":136}
 nba after release {"line":49.5,"posted":29.5,"bars":"34,17,28,38,25,35,35,19,48,29","byHand":"0/10","shown":"0% 0/10","rates":"","bar":"Line\n49.5\nNo book has posted this line\nReset to 29.5","y":136}
 nba page scrolled during drag? no
-nba after swipe on bars {"line":49.5,"posted":29.5,"bars":"34,17,28,38,25,35,35,19,48,29","byHand":"0/10","shown":"0% 0/10","rates":"","bar":"Line\n49.5\nNo book has posted this line\nReset to 29.5","y":350}
+nba after swipe on bars {"line":49.5,"posted":29.5,"bars":"34,17,28,38,25,35,35,19,48,29","byHand":"0/10","shown":"0% 0/10","rates":"","bar":"Line\n49.5\nNo book has posted this line\nReset to 29.5","y":348}
 nba swipe scrolled page? yes line kept? true
-nba after L5 {"line":49.5,"posted":29.5,"bars":"35,35,19,48,29","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n49.5\nNo book has posted this line\nReset to 29.5","y":350}
-nba after Home only {"line":49.5,"posted":29.5,"bars":"28,38,25,35,48","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n49.5\nNo book has posted this line\nReset to 29.5","y":350}
-nba after ArrowUp {"line":50.5,"posted":29.5,"bars":"28,38,25,35,48","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n50.5\nNo book has posted this line\nReset to 29.5","y":350}
-nba after Reset {"line":29.5,"posted":29.5,"bars":"28,38,25,35,48","byHand":"3/5","shown":"60% 3/5","rates":"","bar":"Line\n29.5\nDrag to move it","y":350}
+nba after L5 {"line":49.5,"posted":29.5,"bars":"35,35,19,48,29","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n49.5\nNo book has posted this line\nReset to 29.5","y":348}
+nba after Home only {"line":49.5,"posted":29.5,"bars":"28,38,25,35,48","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n49.5\nNo book has posted this line\nReset to 29.5","y":348}
+nba after ArrowUp {"line":50.5,"posted":29.5,"bars":"28,38,25,35,48","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n50.5\nNo book has posted this line\nReset to 29.5","y":348}
+nba after Reset {"line":29.5,"posted":29.5,"bars":"28,38,25,35,48","byHand":"3/5","shown":"60% 3/5","rates":"","bar":"Line\n29.5\nDrag to move it","y":348}
 nba card line after 29.5 Pts
 nba page errors none
 nfl player Kirk Cousins card line 249.5 Pass Yds
-nfl before {"line":249.5,"posted":249.5,"bars":"207,235,186,382,266,262","byHand":"3/6","shown":"50% 3/6","rates":"","bar":"Line\n249.5\nDrag to move it","y":140}
-nfl mid-drag (finger still down) {"line":249.5,"posted":249.5,"bars":"207,235,186,382,266,262","byHand":"3/6","shown":"0% 0/6","rates":"","bar":"Line\n385.5\nNo book has posted this line\nDrag to move it","y":140}
-nfl after release {"line":385.5,"posted":249.5,"bars":"207,235,186,382,266,262","byHand":"0/6","shown":"0% 0/6","rates":"","bar":"Line\n385.5\nNo book has posted this line\nReset to 249.5","y":140}
+nfl before {"line":249.5,"posted":249.5,"bars":"207,235,186,382,266,262","byHand":"3/6","shown":"50% 3/6","rates":"","bar":"Line\n249.5\nDrag to move it","y":153}
+nfl mid-drag (finger still down) {"line":249.5,"posted":249.5,"bars":"207,235,186,382,266,262","byHand":"3/6","shown":"0% 0/6","rates":"","bar":"Line\n385.5\nNo book has posted this line\nDrag to move it","y":153}
+nfl after release {"line":385.5,"posted":249.5,"bars":"207,235,186,382,266,262","byHand":"0/6","shown":"0% 0/6","rates":"","bar":"Line\n385.5\nNo book has posted this line\nReset to 249.5","y":153}
 nfl page scrolled during drag? no
-nfl after swipe on bars {"line":385.5,"posted":249.5,"bars":"207,235,186,382,266,262","byHand":"0/6","shown":"0% 0/6","rates":"","bar":"Line\n385.5\nNo book has posted this line\nReset to 249.5","y":354}
+nfl after swipe on bars {"line":385.5,"posted":249.5,"bars":"207,235,186,382,266,262","byHand":"0/6","shown":"0% 0/6","rates":"","bar":"Line\n385.5\nNo book has posted this line\nReset to 249.5","y":365}
 nfl swipe scrolled page? yes line kept? true
-nfl after L5 {"line":385.5,"posted":249.5,"bars":"235,186,382,266,262","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n385.5\nNo book has posted this line\nReset to 249.5","y":354}
-nfl after Home only {"line":385.5,"posted":249.5,"bars":"186,382,262","byHand":"0/3","shown":"0% 0/3","rates":"","bar":"Line\n385.5\nNo book has posted this line\nReset to 249.5","y":354}
-nfl after ArrowUp {"line":386.5,"posted":249.5,"bars":"186,382,262","byHand":"0/3","shown":"0% 0/3","rates":"","bar":"Line\n386.5\nNo book has posted this line\nReset to 249.5","y":354}
-nfl after Reset {"line":249.5,"posted":249.5,"bars":"186,382,262","byHand":"2/3","shown":"67% 2/3","rates":"","bar":"Line\n249.5\nDrag to move it","y":354}
+nfl after L5 {"line":385.5,"posted":249.5,"bars":"235,186,382,266,262","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n385.5\nNo book has posted this line\nReset to 249.5","y":365}
+nfl after Home only {"line":385.5,"posted":249.5,"bars":"186,382,262","byHand":"0/3","shown":"0% 0/3","rates":"","bar":"Line\n385.5\nNo book has posted this line\nReset to 249.5","y":365}
+nfl after ArrowUp {"line":386.5,"posted":249.5,"bars":"186,382,262","byHand":"0/3","shown":"0% 0/3","rates":"","bar":"Line\n386.5\nNo book has posted this line\nReset to 249.5","y":365}
+nfl after Reset {"line":249.5,"posted":249.5,"bars":"186,382,262","byHand":"2/3","shown":"67% 2/3","rates":"","bar":"Line\n249.5\nDrag to move it","y":365}
 nfl card line after 249.5 Pass Yds
 nfl page errors none
 nhl player N. Kucherov card line no card today
-nhl before {"line":3.5,"posted":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","byHand":"4/10","shown":"40% 4/10","rates":"","bar":"Line\n3.5\nDrag to move it","y":221}
-nhl mid-drag (finger still down) {"line":3.5,"posted":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","byHand":"4/10","shown":"0% 0/10","rates":"","bar":"Line\n6.5\nNo book has posted this line\nDrag to move it","y":221}
-nhl after release {"line":6.5,"posted":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","byHand":"0/10","shown":"0% 0/10","rates":"","bar":"Line\n6.5\nNo book has posted this line\nReset to 3.5","y":221}
+nhl before {"line":3.5,"posted":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","byHand":"4/10","shown":"40% 4/10","rates":"","bar":"Line\n3.5\nDrag to move it","y":234}
+nhl mid-drag (finger still down) {"line":3.5,"posted":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","byHand":"4/10","shown":"0% 0/10","rates":"","bar":"Line\n6.5\nNo book has posted this line\nDrag to move it","y":234}
+nhl after release {"line":6.5,"posted":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","byHand":"0/10","shown":"0% 0/10","rates":"","bar":"Line\n6.5\nNo book has posted this line\nReset to 3.5","y":234}
 nhl page scrolled during drag? no
-nhl after swipe on bars {"line":6.5,"posted":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","byHand":"0/10","shown":"0% 0/10","rates":"","bar":"Line\n6.5\nNo book has posted this line\nReset to 3.5","y":434}
+nhl after swipe on bars {"line":6.5,"posted":3.5,"bars":"3,0,4,3,2,0,5,6,4,3","byHand":"0/10","shown":"0% 0/10","rates":"","bar":"Line\n6.5\nNo book has posted this line\nReset to 3.5","y":445}
 nhl swipe scrolled page? yes line kept? true
-nhl after L5 {"line":6.5,"posted":3.5,"bars":"0,5,6,4,3","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n6.5\nNo book has posted this line\nReset to 3.5","y":434}
-nhl after Home only {"line":6.5,"posted":3.5,"bars":"4,3,2,5,3","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n6.5\nNo book has posted this line\nReset to 3.5","y":434}
-nhl after ArrowUp {"line":7.5,"posted":3.5,"bars":"4,3,2,5,3","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n7.5\nNo book has posted this line\nReset to 3.5","y":434}
-nhl after Reset {"line":3.5,"posted":3.5,"bars":"4,3,2,5,3","byHand":"2/5","shown":"40% 2/5","rates":"","bar":"Line\n3.5\nDrag to move it","y":434}
+nhl after L5 {"line":6.5,"posted":3.5,"bars":"0,5,6,4,3","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n6.5\nNo book has posted this line\nReset to 3.5","y":445}
+nhl after Home only {"line":6.5,"posted":3.5,"bars":"4,3,2,5,3","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n6.5\nNo book has posted this line\nReset to 3.5","y":445}
+nhl after ArrowUp {"line":7.5,"posted":3.5,"bars":"4,3,2,5,3","byHand":"0/5","shown":"0% 0/5","rates":"","bar":"Line\n7.5\nNo book has posted this line\nReset to 3.5","y":445}
+nhl after Reset {"line":3.5,"posted":3.5,"bars":"4,3,2,5,3","byHand":"2/5","shown":"40% 2/5","rates":"","bar":"Line\n3.5\nDrag to move it","y":445}
 nhl card line after ?
 nhl page errors none
