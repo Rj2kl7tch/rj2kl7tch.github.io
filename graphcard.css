@@ -1,0 +1,68 @@
+/* Graph section (RJ, Dec 23): one clean card for the graph, one small card for the filters. Goes with graphcard.js.
+   Undo: revert the "graph section" commit on main. */
+:root{--gb-g:#12924a;--gb-r:#dc2a45}
+.gcard{position:relative;margin:10px 0;padding:12px 10px 10px;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px}
+.gt-g{color:#39ff88!important}.gt-r{color:#ff5c78!important}.gt-y{color:#ffd23f!important}.gt-n{color:#9da1aa!important}
+/* top row: line stepper, projection, Over/Under */
+.gcard .stepper{margin:0!important;gap:6px;padding-right:134px;min-height:36px}
+.gcard .stepper button{width:34px;height:36px;font-size:18px;flex:none}
+.gcard .stepper input{width:58px!important;height:36px;font-size:15px;font-weight:700;padding:0 2px;flex:none}
+.gcard .stepper .mu{display:flex;flex-direction:column;margin:0!important;padding-left:2px;font-size:10px;line-height:13px;color:#9da1aa}
+.gcard .stepper .mu b{font-size:14px;line-height:17px}
+.gcard .sidetog{position:absolute;top:12px;right:10px;margin:0!important;gap:0;flex-wrap:nowrap;border:1px solid #2c2c34;border-radius:8px;overflow:hidden}
+.gcard .sidetog .seg{border:0!important;border-radius:0!important;height:34px;min-width:58px;padding:0 9px!important;color:#9da1aa!important}
+.gcard .sidetog .seg.on{background:#1c1c22!important;color:#fff!important}
+.gcard .bkx{margin:10px 0 0!important}
+.gcard .rblines{display:none} /* every book is still in the drop-down */
+/* three numbers, no boxes */
+.gcard .gst3{margin:14px 0 2px;gap:4px}
+.gcard .gst3>div{background:none!important;border:0!important;padding:0!important;text-align:center}
+.gcard .gst3 span{font-size:10.5px!important;letter-spacing:.05em!important;color:#9da1aa}
+.gcard .gst3 b{display:block;margin-top:2px;font:700 20px/26px Inter,sans-serif!important;font-variant-numeric:tabular-nums}
+.gcard .gst3 b small{font-size:12px;font-weight:600;color:#9da1aa}
+.gcard .chart{background:none!important;border:0!important;padding:0!important;margin:0}
+/* bars: solid, no pulse */
+.gcard svg.prochart rect.bg{fill:var(--gb-g)!important;animation:none!important}
+.gcard svg.prochart rect.br{fill:var(--gb-r)!important;animation:none!important}
+.gcard svg.prochart text{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+.gcard .pcv.out.ok{fill:#39ff88}.gcard .pcv.out.no{fill:#ff5c78}
+/* legend under the graph */
+.gcard .vlbar{justify-content:center;gap:6px 12px;margin:4px 0 10px;min-height:32px}
+.gcard .vlbar .vll,.gcard .vlbar .vlm{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.05em;color:#c4c7ce;text-transform:uppercase}
+.gcard .vlbar .vll::before,.gcard .vlbar .vlm::before{content:"";width:9px;height:9px;border-radius:2px;background:#ffd23f}
+.gcard .vlbar .vlm::before{background:#5cc8ff}
+.gcard .vlbar .vll b{margin:0;color:#ffd23f}
+.gcard .vlbar .vlhint,.gcard .vlbar .vlreset{margin-left:0}
+.gcard .vlbar .vlhint{color:#8a8e97}
+.gcard .vlbar .vlp.same{display:none}
+.gcard .legend{display:none}
+/* L5 / L10 / L20 with their hit rates */
+.granges{display:flex;background:#141418;border-radius:9px;padding:3px;gap:2px}
+.granges .seg{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border:0!important;border-radius:7px!important;padding:0 4px!important;color:#c4c7ce!important;font-weight:600!important}
+.granges .seg.on{background:#26262d!important;color:#fff!important}
+.granges .seg em{font-style:normal;font-weight:700}
+/* active filters */
+#gact{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#gact:empty{display:none}
+.gpill{background:#101a22;border:1px solid #2b6a8c;border-radius:8px;color:#fff;font:600 12px Inter,sans-serif;min-height:34px;padding:0 10px;cursor:pointer}
+.gpill i{font-style:normal;color:#9da1aa;margin-left:4px}
+.gcount{font:500 12px Inter,sans-serif;color:#9da1aa}
+/* filter card */
+.gfcard{margin:10px 0;padding:12px 10px;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px}
+.gfh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.gfh b{font:700 14px/18px Inter,sans-serif;color:#fff}.gfh small{font:500 11.5px Inter,sans-serif;color:#8a8e97}
+.gfcard .segs{margin:0 0 8px!important;gap:6px}
+.gfcard .segs .seg,.gfcard .fchip,.gfcard .gquick .seg{min-height:36px;border:1px solid transparent!important;border-radius:8px!important;background:#16161b!important;color:#c4c7ce!important;font-size:12.5px!important;font-weight:600!important;padding:0 11px!important}
+.gfcard .segs .seg{flex:1 1 auto;padding:0 6px!important;white-space:nowrap}.gfcard .segs .seg small{color:#8a8e97;font-size:11px}
+.gfcard .segs .seg.on{border-color:#39ff88!important;color:#fff!important}
+.gfcard .fchips{margin:0;gap:6px}
+.gfcard .fchip.on{color:#fff!important;border-color:#2b6a8c!important}
+.gfcard .fchip.view{color:#fff!important;border-color:#5cc8ff!important}
+.gfcard .fchip b{font-weight:700;margin-left:3px}
+.gfcard .gmore{background:none!important;color:#9da1aa!important}
+.gsl{margin-top:12px}.gsl .slh{font:600 13px Inter,sans-serif}.gsl .axr{color:#9da1aa}
+.gquick{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.gquick .seg.on{border-color:#5cc8ff!important;color:#fff!important}
+#gtm #nxtm{margin:10px 0;border-radius:12px;padding:10px 12px}
+.gcard button:focus-visible,.gfcard button:focus-visible,.gpill:focus-visible{outline:2px solid #39ff88;outline-offset:1px}
+@media (max-width:374px){.gcard .stepper{padding-right:112px;gap:4px}.gcard .stepper button{width:30px}.gcard .stepper input{width:50px!important}.gcard .sidetog .seg{min-width:50px;padding:0 5px!important}}
+@media (min-width:1100px){.gcard svg.prochart{max-width:720px;margin:0 auto}}
