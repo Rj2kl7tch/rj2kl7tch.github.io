@@ -31,6 +31,7 @@ jobs:
           if [ -n "$SAME" ]; then node tools/test/samechart_test.js & fi
           if [ -n "$SWT" ]; then for g in nba nfl nhl; do SWSP=$g node tools/test/swipe_test.js & done; wait; fi
           wait
+          if [ -n "$LIVET" ]; then node tools/test/live_test.js; fi
           if [ -n "$IDEAS" ]; then node tools/test/ideas_test.js; fi
           if [ -n "$DRAG" ]; then node tools/test/drag_test.js || true; fi
           if [ -n "$GCT" ]; then for g in 390 360 1366; do GCW=$g node tools/test/graphcard_test.js & done; wait; fi

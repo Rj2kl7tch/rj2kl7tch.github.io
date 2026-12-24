@@ -1,8 +1,5 @@
-TAG=
 TARGETS=none
 PAGES=home
-DSF=2
-SAME=1
-SWT=1
-SITEREF=chart-back
-# rerun 1798070694
+LIVET=1
+SITEREF=live-tab
+# 1798072197
