@@ -1,73 +1,73 @@
 ===== nhl 390 N. Kucherov
-nhl 390 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 39% over 3.5 Over 38.6% Under 61.4% Projection 3.1 Median 3 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs FLA C- #32 = easiest defense Shots allowed #1126.0/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals –"},{"c":"chart","hidden":false,"t":"Key stats N. Kucherov, last 10 games Shot attempts / g 6.6 Shots on goal / g 3.0 Expected goals / g 0.43 Ice time 20.5 min Power-play time 4.7 min PP points (L10) 6 Linemates (last 3 games): B. Point, J. Guentzel ★ · power play with: J. Guentzel ★, B. Point, J. Carlson ★, S. O'Reilly (★ = top-3 TBL scorer: J. Guentzel, J. Carlson) Tonight vs FLA · likely goalie J. Markstrom (most starts lately), league save % .892 FLA goalie J. Markstrom .900 Shot attempts allowed 55.5 #11 Expected goals allowed 3.03 #15 Power plays given / g 4.5 #31 Shots on Goal allowed 26.0 #11 TBL projected goals – Ranks: #32 = gives up the most (best for overs). Green = helps the over, red = hurts it. Projected goals come from tonight's total and moneyline. Linemates come from shared even-strength ice time in the play-by-play."}]
+nhl 390 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 38% over 3.5 Over 38.1% Under 61.9% Projection 3.1 Median 3 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs FLA C- #32 = easiest defense Shots allowed #1126.0/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals –"},{"c":"chart","hidden":false,"t":"Key stats N. Kucherov, last 10 games Shot attempts / g 6.6 Shots on goal / g 3.0 Expected goals / g 0.43 Ice time 20.5 min Power-play time 4.7 min PP points (L10) 6 Linemates (last 3 games): B. Point, J. Guentzel ★ · power play with: J. Guentzel ★, B. Point, J. Carlson ★, S. O'Reilly (★ = top-3 TBL scorer: J. Guentzel, J. Carlson) Tonight vs FLA · likely goalie J. Markstrom (most starts lately), league save % .892 FLA goalie J. Markstrom .900 Shot attempts allowed 55.5 #11 Expected goals allowed 3.03 #15 Power plays given / g 4.5 #31 Shots on Goal allowed 26.0 #11 TBL projected goals – Ranks: #32 = gives up the most (best for overs). Green = helps the over, red = hurts it. Projected goals come from tonight's total and moneyline. Linemates come from shared even-strength ice time in the play-by-play."}]
 nhl 390 left on page Key stats / Best supporting stats for this bet / Team rankings | matchup boxes 1 charts 0 sim buttons 0
 nhl 390 overflow start {"o":[],"side":false}
 nhl 390 swipe left, left, right [{"left":0,"y":579,"h":160,"on":0,"dots":3},{"left":372,"y":579,"h":142,"on":1,"dots":3},{"left":744,"y":579,"h":539,"on":2,"dots":3},{"left":372,"y":579,"h":142,"on":1,"dots":3}]
 nhl 390 page moved while swiping? no
 nhl 390 up swipe on a card: page scrolled true card kept true
-nhl 390 line drag: sim before Sim 10,000 runs 39% over 3.5 Over 38.6% Under 61.4% Projection 3.1 Median 3 Full sim
-nhl 390 while dragging 3.5>39% over 3.5 | 3.5>39% over 3.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 5.5>11% over 5.5 | 5.5>11% over 5.5
-nhl 390 after Sim 10,000 runs 11% over 5.5 Over 11.5% Under 88.5% Projection 3.1 Median 3 Full sim page moved false cards moved false
-nhl 390 back to posted 39% over 3.5
-nhl 390 full open true small Over 38.6% Under 61.4% | full Allows / game 26.0 Projection 3.1 Over 3.5 39% This is the real matchup.
-nhl 390 ice time +3: small Over 46.5% Under 53.5% Projection 3.5 Median 3 Close sim | full Allows / game 26.0 Projection 3.5 Over 3.5 47% Versus the real matchup: projection 3.1 → 3.5 (+0.4), Over chance 39% → 47%. open true
-nhl 390 Under small 61% under 3.5 | full Allows / game 26.0 Projection 3.1 Under 3.5 61% This is the real matchup.
-nhl 390 stepper + small 25% over 4.5 Over 24.7% Under 75.3% still open true
+nhl 390 line drag: sim before Sim 10,000 runs 38% over 3.5 Over 38.1% Under 61.9% Projection 3.1 Median 3 Full sim
+nhl 390 while dragging 3.5>38% over 3.5 | 3.5>38% over 3.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 5.5>12% over 5.5 | 5.5>12% over 5.5
+nhl 390 after Sim 10,000 runs 12% over 5.5 Over 11.8% Under 88.2% Projection 3.1 Median 3 Full sim page moved false cards moved false
+nhl 390 back to posted 38% over 3.5
+nhl 390 full open true small Over 38.1% Under 61.9% | full Allows / game 26.0 Projection 3.1 Over 3.5 38% This is the real matchup.
+nhl 390 ice time +3: small Over 47.4% Under 52.6% Projection 3.5 Median 3 Close sim | full Allows / game 26.0 Projection 3.5 Over 3.5 47% Versus the real matchup: projection 3.1 → 3.5 (+0.4), Over chance 38% → 47%. open true
+nhl 390 Under small 62% under 3.5 | full Allows / game 26.0 Projection 3.1 Under 3.5 62% This is the real matchup.
+nhl 390 stepper + small 25% over 4.5 Over 25.0% Under 75.0% still open true
 nhl 390 closed true
 nhl 390 last dot {"left":744,"y":711,"h":539,"on":2,"dots":3}
 nhl 390 after L5 still on card {"left":744,"y":711,"h":539,"on":2,"dots":3}
-nhl 390 stat Shots on Goal | top Proj 3.1 | Sim 10,000 runs 39% over 3.5 Over 38.6% Under 61.4% Projection 3.1 Median 3 Full sim | Matchup vs FLA C- #32 = easiest defense Shots allowed #1126.0/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
-nhl 390 stat Points | top Proj 1.1 | Sim 10,000 runs 29% over 1.5 Over 29.2% Under 70.8% Projection 1.1 Median 1 Full sim | Matchup vs FLA D+ #32 = easiest defense Points allowed #107.6/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
-nhl 390 stat Goals | top Proj 0.5 | Sim 10,000 runs 33% over 0.5 Over 33.2% Under 66.8% Projection 0.5 Median 0 Full sim | Matchup vs FLA C- #32 = easiest defense Goals allowed #122.9/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
-nhl 390 stat Assists | top Proj 0.7 | Sim 10,000 runs 52% over 0.5 Over 52.1% Under 47.9% Projection 0.7 Median 1 Full sim | Matchup vs FLA D #32 = easiest defense Assists allowed #84.7/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
-nhl 390 stat Hits | top Proj 0.3 | Sim 10,000 runs 23% over 0.5 Over 23.5% Under 76.5% Projection 0.3 Median 0 Full sim | Matchup vs FLA F #32 = easiest defense Hits allowed #419.8/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
-nhl 390 stat Blocked Shots | top Proj 0.2 | Sim 10,000 runs 22% over 0.5 Over 22.2% Under 77.8% Projection 0.2 Median 0 Full sim | Matchup vs FLA B- #32 = easiest defense Blocks allowed #1913.8/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
+nhl 390 stat Shots on Goal | top Proj 3.1 | Sim 10,000 runs 38% over 3.5 Over 38.1% Under 61.9% Projection 3.1 Median 3 Full sim | Matchup vs FLA C- #32 = easiest defense Shots allowed #1126.0/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
+nhl 390 stat Points | top Proj 1.1 | Sim 10,000 runs 29% over 1.5 Over 28.5% Under 71.5% Projection 1.1 Median 1 Full sim | Matchup vs FLA D+ #32 = easiest defense Points allowed #107.6/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
+nhl 390 stat Goals | top Proj 0.5 | Sim 10,000 runs 33% over 0.5 Over 33.3% Under 66.7% Projection 0.5 Median 0 Full sim | Matchup vs FLA C- #32 = easiest defense Goals allowed #122.9/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
+nhl 390 stat Assists | top Proj 0.7 | Sim 10,000 runs 53% over 0.5 Over 53.1% Under 46.9% Projection 0.7 Median 1 Full sim | Matchup vs FLA D #32 = easiest defense Assists allowed #84.7/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
+nhl 390 stat Hits | top Proj 0.3 | Sim 10,000 runs 24% over 0.5 Over 23.6% Under 76.4% Projection 0.3 Median 0 Full sim | Matchup vs FLA F #32 = easiest defense Hits allowed #419.8/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
+nhl 390 stat Blocked Shots | top Proj 0.2 | Sim 10,000 runs 22% over 0.5 Over 22.4% Under 77.6% Projection 0.2 Median 0 Full sim | Matchup vs FLA B- #32 = easiest defense Blocks allowed #1913.8/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals – chart hidden false
 nhl 390 player LAK|C. Perry ok shown C. Perry R | 16% over 0.5 | Matchup vs UTA C+ #32 = easiest defense Points allowed #178.6/g Attempts allowed #754.7/g xGoals allowed #72.81/g Penalties taken #254.2/g LAK proj. g | dots 3
 nhl 390 player WSH|A. Ovechkin ok shown A. Ovechkin L | 28% over 0.5 | Matchup vs CBJ B #32 = easiest defense Points allowed #208.8/g Attempts allowed #2357.7/g xGoals allowed #173.09/g Penalties taken #13.1/g WSH proj. g | dots 3
-nhl 390 player PIT|E. Malkin ok shown E. Malkin C | 55% over 0.5 | Matchup vs CAR F #32 = easiest defense Points allowed #15.6/g Attempts allowed #150.9/g xGoals allowed #12.47/g Penalties taken #234.1/g PIT proj. goa | dots 3
-nhl 390 player PIT|K. Letang ok shown K. Letang D | 28% over 0.5 | Matchup vs CAR F #32 = easiest defense Points allowed #15.6/g Attempts allowed #150.9/g xGoals allowed #12.47/g Penalties taken #234.1/g PIT proj. goa | dots 3
-nhl 390 player SJS|I. Stenberg ok shown I. Stenberg L | 28% over 1.5 | Matchup vs VGK D #32 = easiest defense Points allowed #77.5/g Attempts allowed #354.2/g xGoals allowed #92.85/g Penalties taken #23.3/g SJS proj. goal | dots 3
+nhl 390 player PIT|E. Malkin ok shown E. Malkin C | 56% over 0.5 | Matchup vs CAR F #32 = easiest defense Points allowed #15.6/g Attempts allowed #150.9/g xGoals allowed #12.47/g Penalties taken #234.1/g PIT proj. goa | dots 3
+nhl 390 player PIT|K. Letang ok shown K. Letang D | 29% over 0.5 | Matchup vs CAR F #32 = easiest defense Points allowed #15.6/g Attempts allowed #150.9/g xGoals allowed #12.47/g Penalties taken #234.1/g PIT proj. goa | dots 3
+nhl 390 player SJS|I. Stenberg ok shown I. Stenberg L | 27% over 1.5 | Matchup vs VGK D #32 = easiest defense Points allowed #77.5/g Attempts allowed #354.2/g xGoals allowed #92.85/g Penalties taken #23.3/g SJS proj. goal | dots 3
 nhl 390 errors none
 ===== nhl 360 N. Kucherov
-nhl 360 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 39% over 3.5 Over 38.7% Under 61.3% Projection 3.1 Median 3 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs FLA C- #32 = easiest defense Shots allowed #1126.0/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals –"},{"c":"chart","hidden":false,"t":"Key stats N. Kucherov, last 10 games Shot attempts / g 6.6 Shots on goal / g 3.0 Expected goals / g 0.43 Ice time 20.5 min Power-play time 4.7 min PP points (L10) 6 Linemates (last 3 games): B. Point, J. Guentzel ★ · power play with: J. Guentzel ★, B. Point, J. Carlson ★, S. O'Reilly (★ = top-3 TBL scorer: J. Guentzel, J. Carlson) Tonight vs FLA · likely goalie J. Markstrom (most starts lately), league save % .892 FLA goalie J. Markstrom .900 Shot attempts allowed 55.5 #11 Expected goals allowed 3.03 #15 Power plays given / g 4.5 #31 Shots on Goal allowed 26.0 #11 TBL projected goals – Ranks: #32 = gives up the most (best for overs). Green = helps the over, red = hurts it. Projected goals come from tonight's total and moneyline. Linemates come from shared even-strength ice time in the play-by-play."}]
+nhl 360 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 39% over 3.5 Over 38.6% Under 61.4% Projection 3.1 Median 3 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs FLA C- #32 = easiest defense Shots allowed #1126.0/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals –"},{"c":"chart","hidden":false,"t":"Key stats N. Kucherov, last 10 games Shot attempts / g 6.6 Shots on goal / g 3.0 Expected goals / g 0.43 Ice time 20.5 min Power-play time 4.7 min PP points (L10) 6 Linemates (last 3 games): B. Point, J. Guentzel ★ · power play with: J. Guentzel ★, B. Point, J. Carlson ★, S. O'Reilly (★ = top-3 TBL scorer: J. Guentzel, J. Carlson) Tonight vs FLA · likely goalie J. Markstrom (most starts lately), league save % .892 FLA goalie J. Markstrom .900 Shot attempts allowed 55.5 #11 Expected goals allowed 3.03 #15 Power plays given / g 4.5 #31 Shots on Goal allowed 26.0 #11 TBL projected goals – Ranks: #32 = gives up the most (best for overs). Green = helps the over, red = hurts it. Projected goals come from tonight's total and moneyline. Linemates come from shared even-strength ice time in the play-by-play."}]
 nhl 360 left on page Key stats / Best supporting stats for this bet / Team rankings | matchup boxes 1 charts 0 sim buttons 0
 nhl 360 overflow start {"o":[],"side":false}
 nhl 360 swipe left, left, right [{"left":0,"y":574,"h":160,"on":0,"dots":3},{"left":342,"y":574,"h":142,"on":1,"dots":3},{"left":684,"y":574,"h":593,"on":2,"dots":3},{"left":342,"y":574,"h":142,"on":1,"dots":3}]
 nhl 360 page moved while swiping? no
 nhl 360 up swipe on a card: page scrolled true card kept true
-nhl 360 line drag: sim before Sim 10,000 runs 39% over 3.5 Over 38.7% Under 61.3% Projection 3.1 Median 3 Full sim
-nhl 360 while dragging 3.5>39% over 3.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 4.5>25% over 4.5 | 5.5>12% over 5.5 | 5.5>12% over 5.5 | 5.5>12% over 5.5
-nhl 360 after Sim 10,000 runs 12% over 5.5 Over 11.6% Under 88.4% Projection 3.1 Median 3 Full sim page moved false cards moved false
+nhl 360 line drag: sim before Sim 10,000 runs 39% over 3.5 Over 38.6% Under 61.4% Projection 3.1 Median 3 Full sim
+nhl 360 while dragging 3.5>39% over 3.5 | 4.5>26% over 4.5 | 4.5>26% over 4.5 | 4.5>26% over 4.5 | 4.5>26% over 4.5 | 5.5>12% over 5.5 | 5.5>12% over 5.5 | 5.5>12% over 5.5
+nhl 360 after Sim 10,000 runs 12% over 5.5 Over 11.7% Under 88.3% Projection 3.1 Median 3 Full sim page moved false cards moved false
 nhl 360 back to posted 39% over 3.5
-nhl 360 full open true small Over 38.7% Under 61.3% | full Allows / game 26.0 Projection 3.1 Over 3.5 39% This is the real matchup.
-nhl 360 ice time +3: small Over 47.0% Under 53.0% Projection 3.5 Median 3 Close sim | full Allows / game 26.0 Projection 3.5 Over 3.5 47% Versus the real matchup: projection 3.1 → 3.5 (+0.4), Over chance 38% → 47%. open true
+nhl 360 full open true small Over 38.6% Under 61.4% | full Allows / game 26.0 Projection 3.1 Over 3.5 39% This is the real matchup.
+nhl 360 ice time +3: small Over 48.1% Under 51.9% Projection 3.5 Median 3 Close sim | full Allows / game 26.0 Projection 3.5 Over 3.5 48% Versus the real matchup: projection 3.1 → 3.5 (+0.4), Over chance 38% → 48%. open true
 nhl 360 Under small 61% under 3.5 | full Allows / game 26.0 Projection 3.1 Under 3.5 61% This is the real matchup.
-nhl 360 stepper + small 25% over 4.5 Over 24.8% Under 75.2% still open true
+nhl 360 stepper + small 26% over 4.5 Over 25.6% Under 74.4% still open true
 nhl 360 closed true
 nhl 360 last dot {"left":684,"y":706,"h":593,"on":2,"dots":3}
 nhl 360 after L5 still on card {"left":684,"y":706,"h":593,"on":2,"dots":3}
-nhl 360 stat Shots on Goal | top Proj 3.1 | Sim 10,000 runs 39% over 3.5 Over 38.7% Under 61.3% Projection 3.1 Median 3 Full sim |  chart hidden false
-nhl 360 stat Points | top Proj 1.1 | Sim 10,000 runs 29% over 1.5 Over 29.1% Under 70.9% Projection 1.1 Median 1 Full sim |  chart hidden false
-nhl 360 stat Goals | top Proj 0.5 | Sim 10,000 runs 33% over 0.5 Over 32.9% Under 67.1% Projection 0.5 Median 0 Full sim |  chart hidden false
-nhl 360 stat Assists | top Proj 0.7 | Sim 10,000 runs 54% over 0.5 Over 53.7% Under 46.3% Projection 0.7 Median 1 Full sim |  chart hidden false
-nhl 360 stat Hits | top Proj 0.3 | Sim 10,000 runs 23% over 0.5 Over 22.9% Under 77.1% Projection 0.3 Median 0 Full sim |  chart hidden false
-nhl 360 stat Blocked Shots | top Proj 0.2 | Sim 10,000 runs 21% over 0.5 Over 21.3% Under 78.7% Projection 0.2 Median 0 Full sim |  chart hidden false
+nhl 360 stat Shots on Goal | top Proj 3.1 | Sim 10,000 runs 39% over 3.5 Over 38.6% Under 61.4% Projection 3.1 Median 3 Full sim |  chart hidden false
+nhl 360 stat Points | top Proj 1.1 | Sim 10,000 runs 30% over 1.5 Over 29.9% Under 70.1% Projection 1.1 Median 1 Full sim |  chart hidden false
+nhl 360 stat Goals | top Proj 0.5 | Sim 10,000 runs 34% over 0.5 Over 33.7% Under 66.3% Projection 0.5 Median 0 Full sim |  chart hidden false
+nhl 360 stat Assists | top Proj 0.7 | Sim 10,000 runs 52% over 0.5 Over 52.4% Under 47.6% Projection 0.7 Median 1 Full sim |  chart hidden false
+nhl 360 stat Hits | top Proj 0.3 | Sim 10,000 runs 23% over 0.5 Over 23.4% Under 76.6% Projection 0.3 Median 0 Full sim |  chart hidden false
+nhl 360 stat Blocked Shots | top Proj 0.2 | Sim 10,000 runs 21% over 0.5 Over 21.5% Under 78.5% Projection 0.2 Median 0 Full sim |  chart hidden false
 nhl 360 errors none
 ===== nhl 1366 N. Kucherov
-nhl 1366 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 37% over 3.5 Over 37.5% Under 62.5% Projection 3.1 Median 3 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs FLA C- #32 = easiest defense Shots allowed #1126.0/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals –"},{"c":"chart","hidden":false,"t":"Key stats N. Kucherov, last 10 games Shot attempts / g 6.6 Shots on goal / g 3.0 Expected goals / g 0.43 Ice time 20.5 min Power-play time 4.7 min PP points (L10) 6 Linemates (last 3 games): B. Point, J. Guentzel ★ · power play with: J. Guentzel ★, B. Point, J. Carlson ★, S. O'Reilly (★ = top-3 TBL scorer: J. Guentzel, J. Carlson) Tonight vs FLA · likely goalie J. Markstrom (most starts lately), league save % .892 FLA goalie J. Markstrom .900 Shot attempts allowed 55.5 #11 Expected goals allowed 3.03 #15 Power plays given / g 4.5 #31 Shots on Goal allowed 26.0 #11 TBL projected goals – Ranks: #32 = gives up the most (best for overs). Green = helps the over, red = hurts it. Projected goals come from tonight's total and moneyline. Linemates come from shared even-strength ice time in the play-by-play."}]
+nhl 1366 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 38% over 3.5 Over 37.8% Under 62.2% Projection 3.1 Median 3 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs FLA C- #32 = easiest defense Shots allowed #1126.0/g Attempts allowed #1155.5/g xGoals allowed #153.03/g Penalties taken #314.5/g TBL proj. goals –"},{"c":"chart","hidden":false,"t":"Key stats N. Kucherov, last 10 games Shot attempts / g 6.6 Shots on goal / g 3.0 Expected goals / g 0.43 Ice time 20.5 min Power-play time 4.7 min PP points (L10) 6 Linemates (last 3 games): B. Point, J. Guentzel ★ · power play with: J. Guentzel ★, B. Point, J. Carlson ★, S. O'Reilly (★ = top-3 TBL scorer: J. Guentzel, J. Carlson) Tonight vs FLA · likely goalie J. Markstrom (most starts lately), league save % .892 FLA goalie J. Markstrom .900 Shot attempts allowed 55.5 #11 Expected goals allowed 3.03 #15 Power plays given / g 4.5 #31 Shots on Goal allowed 26.0 #11 TBL projected goals – Ranks: #32 = gives up the most (best for overs). Green = helps the over, red = hurts it. Projected goals come from tonight's total and moneyline. Linemates come from shared even-strength ice time in the play-by-play."}]
 nhl 1366 left on page Key stats / Best supporting stats for this bet / Team rankings | matchup boxes 1 charts 0 sim buttons 0
 nhl 1366 overflow start {"o":[],"side":false}
-nhl 1366 full open true small Over 37.5% Under 62.5% | full Allows / game 26.0 Projection 3.1 Over 3.5 37% This is the real matchup.
-nhl 1366 ice time +3: small Over 47.9% Under 52.1% Projection 3.5 Median 3 Close sim | full Allows / game 26.0 Projection 3.5 Over 3.5 48% Versus the real matchup: projection 3.1 → 3.5 (+0.4), Over chance 37% → 48%. open true
-nhl 1366 Under small 63% under 3.5 | full Allows / game 26.0 Projection 3.1 Under 3.5 63% This is the real matchup.
-nhl 1366 stepper + small 24% over 4.5 Over 23.8% Under 76.2% still open true
+nhl 1366 full open true small Over 37.8% Under 62.2% | full Allows / game 26.0 Projection 3.1 Over 3.5 38% This is the real matchup.
+nhl 1366 ice time +3: small Over 47.6% Under 52.4% Projection 3.5 Median 3 Close sim | full Allows / game 26.0 Projection 3.5 Over 3.5 48% Versus the real matchup: projection 3.1 → 3.5 (+0.4), Over chance 38% → 48%. open true
+nhl 1366 Under small 62% under 3.5 | full Allows / game 26.0 Projection 3.1 Under 3.5 62% This is the real matchup.
+nhl 1366 stepper + small 24% over 4.5 Over 24.5% Under 75.5% still open true
 nhl 1366 closed true
 nhl 1366 last dot {"left":2128,"y":945,"h":413,"on":2,"dots":3}
 nhl 1366 after L5 still on card {"left":2128,"y":945,"h":413,"on":2,"dots":3}
-nhl 1366 stat Shots on Goal | top Proj 3.1 | Sim 10,000 runs 37% over 3.5 Over 37.5% Under 62.5% Projection 3.1 Median 3 Full sim |  chart hidden false
-nhl 1366 stat Points | top Proj 1.1 | Sim 10,000 runs 30% over 1.5 Over 29.7% Under 70.3% Projection 1.1 Median 1 Full sim |  chart hidden false
-nhl 1366 stat Goals | top Proj 0.5 | Sim 10,000 runs 34% over 0.5 Over 33.9% Under 66.1% Projection 0.5 Median 0 Full sim |  chart hidden false
-nhl 1366 stat Assists | top Proj 0.7 | Sim 10,000 runs 53% over 0.5 Over 52.7% Under 47.3% Projection 0.7 Median 1 Full sim |  chart hidden false
-nhl 1366 stat Hits | top Proj 0.3 | Sim 10,000 runs 23% over 0.5 Over 23.4% Under 76.6% Projection 0.3 Median 0 Full sim |  chart hidden false
-nhl 1366 stat Blocked Shots | top Proj 0.2 | Sim 10,000 runs 22% over 0.5 Over 22.3% Under 77.7% Projection 0.2 Median 0 Full sim |  chart hidden false
+nhl 1366 stat Shots on Goal | top Proj 3.1 | Sim 10,000 runs 38% over 3.5 Over 37.8% Under 62.2% Projection 3.1 Median 3 Full sim |  chart hidden false
+nhl 1366 stat Points | top Proj 1.1 | Sim 10,000 runs 30% over 1.5 Over 29.6% Under 70.4% Projection 1.1 Median 1 Full sim |  chart hidden false
+nhl 1366 stat Goals | top Proj 0.5 | Sim 10,000 runs 34% over 0.5 Over 33.7% Under 66.3% Projection 0.5 Median 0 Full sim |  chart hidden false
+nhl 1366 stat Assists | top Proj 0.7 | Sim 10,000 runs 53% over 0.5 Over 53.3% Under 46.7% Projection 0.7 Median 1 Full sim |  chart hidden false
+nhl 1366 stat Hits | top Proj 0.3 | Sim 10,000 runs 24% over 0.5 Over 23.7% Under 76.3% Projection 0.3 Median 0 Full sim |  chart hidden false
+nhl 1366 stat Blocked Shots | top Proj 0.2 | Sim 10,000 runs 22% over 0.5 Over 22.4% Under 77.6% Projection 0.2 Median 0 Full sim |  chart hidden false
 nhl 1366 errors none

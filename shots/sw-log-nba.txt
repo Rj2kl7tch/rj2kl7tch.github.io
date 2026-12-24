@@ -1,90 +1,90 @@
 ===== nba 390 Ayo Dosunmu
-nba 390 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 42% over 19.5 Over 42.2% Under 57.8% Projection 18.0 Median 18 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 vs G #27 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4"},{"c":"chart","hidden":false,"t":"Shot Chart 2026 · vs MIL Season L10 L5 Shots Assists All 3PT 2PT Pts/g FGA/g FG% 23% of his points from the field are in zones where this defense is favorable 7.1 107/152 · #13 2.2 33/95 · #19 0.1 1/3 · #22 0.2 3/8 · #9 0.3 4/9 · #29 0.8 8/16 · #10 0.6 6/21 · #26 2.2 22/43 · #12 1 10/33 · #26 1.8 18/44 · #22 Restricted area — 5.1 FGA/g · 70% FG · 7.1 pts/g MIL defense is neutral here: #13 of 30 (1.32 pts per shot allowed) Weak defense Neutral Tough Box = points per game · made/att · defense rank"}]
+nba 390 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 41% over 19.5 Over 41.3% Under 58.7% Projection 18.0 Median 17 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 vs G #27 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4"},{"c":"chart","hidden":false,"t":"Shot Chart 2026 · vs MIL Season L10 L5 Shots Assists All 3PT 2PT Pts/g FGA/g FG% 23% of his points from the field are in zones where this defense is favorable 7.1 107/152 · #13 2.2 33/95 · #19 0.1 1/3 · #22 0.2 3/8 · #9 0.3 4/9 · #29 0.8 8/16 · #10 0.6 6/21 · #26 2.2 22/43 · #12 1 10/33 · #26 1.8 18/44 · #22 Restricted area — 5.1 FGA/g · 70% FG · 7.1 pts/g MIL defense is neutral here: #13 of 30 (1.32 pts per shot allowed) Weak defense Neutral Tough Box = points per game · made/att · defense rank"}]
 nba 390 left on page  | matchup boxes 1 charts 1 sim buttons 1
 nba 390 overflow start {"o":[],"side":false}
 nba 390 swipe left, left, right [{"left":0,"y":481,"h":160,"on":0,"dots":3},{"left":372,"y":481,"h":142,"on":1,"dots":3},{"left":744,"y":481,"h":528,"on":2,"dots":3},{"left":372,"y":481,"h":142,"on":1,"dots":3}]
 nba 390 page moved while swiping? no
 nba 390 up swipe on a card: page scrolled true card kept true
-nba 390 line drag: sim before Sim 10,000 runs 42% over 19.5 Over 42.2% Under 57.8% Projection 18.0 Median 18 Full sim
-nba 390 while dragging 20.5>38% over 20.5 | 22.5>28% over 22.5 | 23.5>24% over 23.5 | 25.5>16% over 25.5 | 26.5>13% over 26.5 | 27.5>10% over 27.5 | 29.5>5% over 29.5 | 30.5>4% over 30.5
-nba 390 after Sim 10,000 runs 4% over 30.5 Over 4.0% Under 96.0% Projection 18.0 Median 18 Full sim page moved false cards moved false
-nba 390 back to posted 42% over 19.5
-nba 390 full open true small Over 42.2% Under 57.8% | full 10,000 sims · 8 ms OVER 19.5 42.2% fair +137 UNDER 19.5 57.8% fair -137 Your side: Over 42.2% · sim lean: Under 57.8% ± 1.0% sampling error. 1 40 Mean 18.0 Median 18 Std dev 7.1 10th–90th 9–27 Avg min 33.5 What the model used STAT
-nba 390 run again small Over 42.1% Under 57.9% | full 10,000 sims · 11 ms OVER 19.5 42.1% fair +138 UNDER 19.5 57.9% fair -138 Your side: Over 42.1% · sim lean: Under 57.9% ± 1.0% sampling error. 0 42 Mea
-nba 390 Under small 58% under 19.5 | full 10,000 sims · 11 ms OVER 19.5 42.1% fair +138 UNDER 19.5 57.9% fair -138 Your side: Under 57.9% · sim lean: Under 57.9% ± 1.0% sampling error. 0 42 Mean 18.0 Median 17 St
-nba 390 stepper + small 38% over 20 Over 38.1% Push 4.0% Under 57.9% still open true
+nba 390 line drag: sim before Sim 10,000 runs 41% over 19.5 Over 41.3% Under 58.7% Projection 18.0 Median 17 Full sim
+nba 390 while dragging 20.5>37% over 20.5 | 22.5>28% over 22.5 | 23.5>24% over 23.5 | 25.5>15% over 25.5 | 26.5>12% over 26.5 | 27.5>9% over 27.5 | 29.5>5% over 29.5 | 30.5>4% over 30.5
+nba 390 after Sim 10,000 runs 4% over 30.5 Over 3.8% Under 96.2% Projection 18.0 Median 17 Full sim page moved false cards moved false
+nba 390 back to posted 41% over 19.5
+nba 390 full open true small Over 41.3% Under 58.7% | full 10,000 sims · 8 ms OVER 19.5 41.3% fair +142 UNDER 19.5 58.7% fair -142 Your side: Over 41.3% · sim lean: Under 58.7% ± 1.0% sampling error. 0 41 Mean 17.8 Median 17 Std dev 7.0 10th–90th 9–27 Avg min 33.5 What the model used STAT
+nba 390 run again small Over 41.7% Under 58.3% | full 10,000 sims · 55 ms OVER 19.5 41.7% fair +140 UNDER 19.5 58.3% fair -140 Your side: Over 41.7% · sim lean: Under 58.3% ± 1.0% sampling error. 0 41 Mea
+nba 390 Under small 58% under 19.5 | full 10,000 sims · 55 ms OVER 19.5 41.7% fair +140 UNDER 19.5 58.3% fair -140 Your side: Under 58.3% · sim lean: Under 58.3% ± 1.0% sampling error. 0 41 Mean 18.0 Median 18 St
+nba 390 stepper + small 37% over 20 Over 37.4% Push 4.3% Under 58.3% still open true
 nba 390 closed true
 nba 390 last dot {"left":744,"y":588,"h":528,"on":2,"dots":3}
 nba 390 after L5 still on card {"left":744,"y":588,"h":528,"on":2,"dots":3}
-nba 390 stat Points | top Proj 18.0 | Sim 10,000 runs 42% over 19.5 Over 42.1% Under 57.9% Projection 18.0 Median 17 Full sim | Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 vs G #27 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
-nba 390 stat Assists | top Proj 3.6 | Sim 10,000 runs 40% over 3.5 Over 39.8% Under 60.2% Projection 3.6 Median 3 Full sim | Matchup vs MIL A+ #30 = easiest defense Ast allowed #30 vs G #26 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Ast % est. 14.6% Ast % is worked out from box scores, not tracking data. chart hidden false
-nba 390 stat Rebounds | top Proj 4.3 | Sim 10,000 runs 31% over 4.5 Over 31.3% Under 68.8% Projection 4.3 Median 4 Full sim | Matchup vs MIL A- #30 = easiest defense Reb allowed #22 vs G #24 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Reb % est. 6.4% Reb chances 65.5 Reb % and Reb chances are worked out from box scores, not tracking data. chart hidden false
-nba 390 stat Threes | top Proj 2.1 | Sim 10,000 runs 62% over 1.5 Over 62.5% Under 37.5% Projection 2.1 Median 2 Full sim | Matchup vs MIL A+ #30 = easiest defense 3PT allowed #27 vs G #29 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
-nba 390 stat Pts+Reb+Ast | top Proj 25.9 | Sim 10,000 runs 41% over 27.5 Over 40.8% Under 59.2% Projection 25.9 Median 25 Full sim | Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 Pts vs G #27 Reb allowed #22 Reb vs G #24 Ast allowed #30 Ast vs G #26 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Ast % est. 14.6% Reb % est. 6.4% Reb chances 65.5 Ast %, Reb % and Reb chances are worked out from box scores, not tracking data. chart hidden false
+nba 390 stat Points | top Proj 18.0 | Sim 10,000 runs 42% over 19.5 Over 41.7% Under 58.3% Projection 18.0 Median 18 Full sim | Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 vs G #27 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
+nba 390 stat Assists | top Proj 3.6 | Sim 10,000 runs 41% over 3.5 Over 40.5% Under 59.5% Projection 3.6 Median 3 Full sim | Matchup vs MIL A+ #30 = easiest defense Ast allowed #30 vs G #26 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Ast % est. 14.6% Ast % is worked out from box scores, not tracking data. chart hidden false
+nba 390 stat Rebounds | top Proj 4.3 | Sim 10,000 runs 30% over 4.5 Over 30.1% Under 69.9% Projection 4.3 Median 4 Full sim | Matchup vs MIL A- #30 = easiest defense Reb allowed #22 vs G #24 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Reb % est. 6.4% Reb chances 65.5 Reb % and Reb chances are worked out from box scores, not tracking data. chart hidden false
+nba 390 stat Threes | top Proj 2.1 | Sim 10,000 runs 63% over 1.5 Over 62.7% Under 37.3% Projection 2.1 Median 2 Full sim | Matchup vs MIL A+ #30 = easiest defense 3PT allowed #27 vs G #29 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
+nba 390 stat Pts+Reb+Ast | top Proj 25.9 | Sim 10,000 runs 39% over 27.5 Over 39.4% Under 60.6% Projection 25.9 Median 24 Full sim | Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 Pts vs G #27 Reb allowed #22 Reb vs G #24 Ast allowed #30 Ast vs G #26 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Ast % est. 14.6% Reb % est. 6.4% Reb chances 65.5 Ast %, Reb % and Reb chances are worked out from box scores, not tracking data. chart hidden false
 nba 390 stat Pts+Reb | top Proj 22.3 | Sim 10,000 runs 41% over 23.5 Over 41.1% Under 58.9% Projection 22.3 Median 21 Full sim | Matchup vs MIL A #30 = easiest defense Pts allowed #30 Pts vs G #27 Reb allowed #22 Reb vs G #24 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Reb % est. 6.4% Reb chances 65.5 Reb % and Reb chances are worked out from box scores, not tracking data. chart hidden false
-nba 390 stat Pts+Ast | top Proj 21.6 | Sim 10,000 runs 43% over 22.5 Over 42.7% Under 57.3% Projection 21.6 Median 21 Full sim | Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 Pts vs G #27 Ast allowed #30 Ast vs G #26 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Ast % est. 14.6% Ast % is worked out from box scores, not tracking data. chart hidden false
-nba 390 stat Reb+Ast | top Proj 7.9 | Sim 10,000 runs 36% over 8.5 Over 36.1% Under 63.9% Projection 7.9 Median 7 Full sim | Matchup vs MIL A #30 = easiest defense Reb allowed #22 Reb vs G #24 Ast allowed #30 Ast vs G #26 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Ast % est. 14.6% Reb % est. 6.4% Reb chances 65.5 Ast %, Reb % and Reb chances are worked out from box scores, not tracking data. chart hidden false
-nba 390 stat Steals | top Proj 1.0 | Sim 10,000 runs 27% over 1.5 Over 27.4% Under 72.6% Projection 1.0 Median 1 Full sim | Matchup vs MIL B- #30 = easiest defense Stl allowed #15 vs G #21 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
-nba 390 stat Blocks | top Proj 0.6 | Sim 10,000 runs 30% over 0.5 Over 30.4% Under 69.5% Projection 0.6 Median 0 Full sim | Matchup vs MIL A+ #30 = easiest defense Blk allowed #24 vs G #30 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
-nba 390 stat Turnovers | top Proj 1.7 | Sim 10,000 runs 46% over 1.5 Over 46.5% Under 53.5% Projection 1.7 Median 1 Full sim | Matchup vs MIL F #30 = easiest defense TO allowed #4 vs G #3 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
-nba 390 stat Stl+Blk | top Proj 1.6 | Sim 10,000 runs 48% over 1.5 Over 47.6% Under 52.4% Projection 1.6 Median 1 Full sim | Matchup vs MIL B+ #30 = easiest defense Stl allowed #15 Stl vs G #21 Blk allowed #24 Blk vs G #30 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
-nba 390 player ATL|Dyson Daniels ok shown Dyson Daniels G | 36% over 6.5 | Matchup vs DET D- #30 = easiest defense Ast allowed #4 vs G #4 Def rating #8 Off rating #19 Pace #26 Usage 13.5% Min L5 31.8 Ast % est. 23.3% Ast % is | dots 3
-nba 390 player ATL|Onyeka Okongwu ok shown Onyeka Okongwu F | 48% over 2.5 | Matchup vs DET D- #30 = easiest defense Ast allowed #4 vs F #5 Def rating #8 Off rating #19 Pace #26 Usage 18.5% Min L5 28.8 Ast % est. 11.7% Ast % is | dots 3
+nba 390 stat Pts+Ast | top Proj 21.6 | Sim 10,000 runs 43% over 22.5 Over 42.8% Under 57.2% Projection 21.6 Median 21 Full sim | Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 Pts vs G #27 Ast allowed #30 Ast vs G #26 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Ast % est. 14.6% Ast % is worked out from box scores, not tracking data. chart hidden false
+nba 390 stat Reb+Ast | top Proj 7.9 | Sim 10,000 runs 35% over 8.5 Over 35.4% Under 64.6% Projection 7.9 Median 7 Full sim | Matchup vs MIL A #30 = easiest defense Reb allowed #22 Reb vs G #24 Ast allowed #30 Ast vs G #26 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 Ast % est. 14.6% Reb % est. 6.4% Reb chances 65.5 Ast %, Reb % and Reb chances are worked out from box scores, not tracking data. chart hidden false
+nba 390 stat Steals | top Proj 1.0 | Sim 10,000 runs 28% over 1.5 Over 27.7% Under 72.3% Projection 1.0 Median 1 Full sim | Matchup vs MIL B- #30 = easiest defense Stl allowed #15 vs G #21 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
+nba 390 stat Blocks | top Proj 0.6 | Sim 10,000 runs 31% over 0.5 Over 31.0% Under 69.0% Projection 0.6 Median 0 Full sim | Matchup vs MIL A+ #30 = easiest defense Blk allowed #24 vs G #30 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
+nba 390 stat Turnovers | top Proj 1.7 | Sim 10,000 runs 46% over 1.5 Over 45.8% Under 54.3% Projection 1.7 Median 1 Full sim | Matchup vs MIL F #30 = easiest defense TO allowed #4 vs G #3 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
+nba 390 stat Stl+Blk | top Proj 1.6 | Sim 10,000 runs 48% over 1.5 Over 47.9% Under 52.1% Projection 1.6 Median 1 Full sim | Matchup vs MIL B+ #30 = easiest defense Stl allowed #15 Stl vs G #21 Blk allowed #24 Blk vs G #30 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4 chart hidden false
+nba 390 player ATL|Dyson Daniels ok shown Dyson Daniels G | 38% over 6.5 | Matchup vs DET D- #30 = easiest defense Ast allowed #4 vs G #4 Def rating #8 Off rating #19 Pace #26 Usage 13.5% Min L5 31.8 Ast % est. 23.3% Ast % is | dots 3
+nba 390 player ATL|Onyeka Okongwu ok shown Onyeka Okongwu F | 49% over 2.5 | Matchup vs DET D- #30 = easiest defense Ast allowed #4 vs F #5 Def rating #8 Off rating #19 Pace #26 Usage 18.5% Min L5 28.8 Ast % est. 11.7% Ast % is | dots 3
 nba 390 player ATL|Jock Landale ok shown Jock Landale C | 38% over 1.5 | Matchup vs DET D #30 = easiest defense Ast allowed #4 vs C #10 Def rating #8 Off rating #19 Pace #26 Usage 16.8% Min L5 17.4 Ast % est. 12.6% Ast % is | dots 3
-nba 390 player WSH|Deandre Ayton ok shown Deandre Ayton C | 28% over 0.5 | Matchup vs CLE A- #30 = easiest defense Ast allowed #22 vs C #22 Def rating #26 Off rating #21 Pace #18 Usage 11.7% Min L5 13.2 Ast % est. 6.3% Ast %  | dots 3
+nba 390 player WSH|Deandre Ayton ok shown Deandre Ayton C | 29% over 0.5 | Matchup vs CLE A- #30 = easiest defense Ast allowed #22 vs C #22 Def rating #26 Off rating #21 Pace #18 Usage 11.7% Min L5 13.2 Ast % est. 6.3% Ast %  | dots 3
 nba 390 errors none
 ===== nba 360 Ayo Dosunmu
-nba 360 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 41% over 19.5 Over 41.3% Under 58.7% Projection 18.0 Median 17 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 vs G #27 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4"},{"c":"chart","hidden":false,"t":"Shot Chart 2026 · vs MIL Season L10 L5 Shots Assists All 3PT 2PT Pts/g FGA/g FG% 23% of his points from the field are in zones where this defense is favorable 7.1 107/152 · #13 2.2 33/95 · #19 0.1 1/3 · #22 0.2 3/8 · #9 0.3 4/9 · #29 0.8 8/16 · #10 0.6 6/21 · #26 2.2 22/43 · #12 1 10/33 · #26 1.8 18/44 · #22 Restricted area — 5.1 FGA/g · 70% FG · 7.1 pts/g MIL defense is neutral here: #13 of 30 (1.32 pts per shot allowed) Weak defense Neutral Tough Box = points per game · made/att · defense rank"}]
+nba 360 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 43% over 19.5 Over 42.6% Under 57.4% Projection 18.0 Median 18 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 vs G #27 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4"},{"c":"chart","hidden":false,"t":"Shot Chart 2026 · vs MIL Season L10 L5 Shots Assists All 3PT 2PT Pts/g FGA/g FG% 23% of his points from the field are in zones where this defense is favorable 7.1 107/152 · #13 2.2 33/95 · #19 0.1 1/3 · #22 0.2 3/8 · #9 0.3 4/9 · #29 0.8 8/16 · #10 0.6 6/21 · #26 2.2 22/43 · #12 1 10/33 · #26 1.8 18/44 · #22 Restricted area — 5.1 FGA/g · 70% FG · 7.1 pts/g MIL defense is neutral here: #13 of 30 (1.32 pts per shot allowed) Weak defense Neutral Tough Box = points per game · made/att · defense rank"}]
 nba 360 left on page  | matchup boxes 1 charts 1 sim buttons 1
 nba 360 overflow start {"o":[],"side":false}
 nba 360 swipe left, left, right [{"left":0,"y":500,"h":160,"on":0,"dots":3},{"left":342,"y":500,"h":142,"on":1,"dots":3},{"left":684,"y":500,"h":572,"on":2,"dots":3},{"left":342,"y":500,"h":142,"on":1,"dots":3}]
 nba 360 page moved while swiping? no
 nba 360 up swipe on a card: page scrolled true card kept true
-nba 360 line drag: sim before Sim 10,000 runs 41% over 19.5 Over 41.3% Under 58.7% Projection 18.0 Median 17 Full sim
-nba 360 while dragging 21.5>33% over 21.5 | 22.5>28% over 22.5 | 24.5>20% over 24.5 | 25.5>16% over 25.5 | 27.5>9% over 27.5 | 28.5>7% over 28.5 | 30.5>4% over 30.5 | 31.5>3% over 31.5
-nba 360 after Sim 10,000 runs 3% over 31.5 Over 2.8% Under 97.2% Projection 18.0 Median 17 Full sim page moved false cards moved false
-nba 360 back to posted 41% over 19.5
-nba 360 full open true small Over 41.3% Under 58.7% | full 10,000 sims · 6 ms OVER 19.5 41.3% fair +142 UNDER 19.5 58.7% fair -142 Your side: Over 41.3% · sim lean: Under 58.7% ± 1.0% sampling error. 0 41 Mean 17.9 Median 17 Std dev 7.1 10th–90th 9–27 Avg min 33.5 What the model used STAT
-nba 360 run again small Over 41.9% Under 58.1% | full 10,000 sims · 12 ms OVER 19.5 41.9% fair +138 UNDER 19.5 58.1% fair -138 Your side: Over 41.9% · sim lean: Under 58.1% ± 1.0% sampling error. 0 41 Mea
-nba 360 Under small 58% under 19.5 | full 10,000 sims · 12 ms OVER 19.5 41.9% fair +138 UNDER 19.5 58.1% fair -138 Your side: Under 58.1% · sim lean: Under 58.1% ± 1.0% sampling error. 0 41 Mean 18.0 Median 18 St
-nba 360 stepper + small 38% over 20 Over 37.8% Push 4.1% Under 58.1% still open true
+nba 360 line drag: sim before Sim 10,000 runs 43% over 19.5 Over 42.6% Under 57.4% Projection 18.0 Median 18 Full sim
+nba 360 while dragging 21.5>34% over 21.5 | 22.5>29% over 22.5 | 24.5>20% over 24.5 | 25.5>16% over 25.5 | 27.5>9% over 27.5 | 28.5>7% over 28.5 | 30.5>4% over 30.5 | 31.5>3% over 31.5
+nba 360 after Sim 10,000 runs 3% over 31.5 Over 2.9% Under 97.1% Projection 18.0 Median 18 Full sim page moved false cards moved false
+nba 360 back to posted 43% over 19.5
+nba 360 full open true small Over 42.6% Under 57.4% | full 10,000 sims · 7 ms OVER 19.5 42.6% fair +135 UNDER 19.5 57.4% fair -135 Your side: Over 42.6% · sim lean: Under 57.4% ± 1.0% sampling error. 0 40 Mean 18.0 Median 18 Std dev 7.1 10th–90th 9–27 Avg min 33.6 What the model used STAT
+nba 360 run again small Over 41.9% Under 58.1% | full 10,000 sims · 10 ms OVER 19.5 41.9% fair +139 UNDER 19.5 58.1% fair -139 Your side: Over 41.9% · sim lean: Under 58.1% ± 1.0% sampling error. 0 43 Mea
+nba 360 Under small 58% under 19.5 | full 10,000 sims · 10 ms OVER 19.5 41.9% fair +139 UNDER 19.5 58.1% fair -139 Your side: Under 58.1% · sim lean: Under 58.1% ± 1.0% sampling error. 0 43 Mean 17.9 Median 18 St
+nba 360 stepper + small 37% over 20 Over 37.5% Push 4.4% Under 58.1% still open true
 nba 360 closed true
 nba 360 last dot {"left":684,"y":605,"h":572,"on":2,"dots":3}
 nba 360 after L5 still on card {"left":684,"y":605,"h":572,"on":2,"dots":3}
 nba 360 stat Points | top Proj 18.0 | Sim 10,000 runs 42% over 19.5 Over 41.9% Under 58.1% Projection 18.0 Median 18 Full sim |  chart hidden false
-nba 360 stat Assists | top Proj 3.6 | Sim 10,000 runs 40% over 3.5 Over 39.8% Under 60.2% Projection 3.6 Median 3 Full sim |  chart hidden false
-nba 360 stat Rebounds | top Proj 4.3 | Sim 10,000 runs 31% over 4.5 Over 30.7% Under 69.3% Projection 4.3 Median 4 Full sim |  chart hidden false
-nba 360 stat Threes | top Proj 2.1 | Sim 10,000 runs 62% over 1.5 Over 62.2% Under 37.8% Projection 2.1 Median 2 Full sim |  chart hidden false
-nba 360 stat Pts+Reb+Ast | top Proj 25.9 | Sim 10,000 runs 40% over 27.5 Over 40.1% Under 59.9% Projection 25.9 Median 24 Full sim |  chart hidden false
-nba 360 stat Pts+Reb | top Proj 22.3 | Sim 10,000 runs 42% over 23.5 Over 41.7% Under 58.3% Projection 22.3 Median 21 Full sim |  chart hidden false
-nba 360 stat Pts+Ast | top Proj 21.6 | Sim 10,000 runs 42% over 22.5 Over 42.2% Under 57.8% Projection 21.6 Median 20 Full sim |  chart hidden false
-nba 360 stat Reb+Ast | top Proj 7.9 | Sim 10,000 runs 36% over 8.5 Over 35.7% Under 64.3% Projection 7.9 Median 7 Full sim |  chart hidden false
-nba 360 stat Steals | top Proj 1.0 | Sim 10,000 runs 28% over 1.5 Over 27.6% Under 72.4% Projection 1.0 Median 1 Full sim |  chart hidden false
-nba 360 stat Blocks | top Proj 0.6 | Sim 10,000 runs 30% over 0.5 Over 30.2% Under 69.8% Projection 0.6 Median 0 Full sim |  chart hidden false
-nba 360 stat Turnovers | top Proj 1.7 | Sim 10,000 runs 47% over 1.5 Over 46.5% Under 53.5% Projection 1.7 Median 1 Full sim |  chart hidden false
-nba 360 stat Stl+Blk | top Proj 1.6 | Sim 10,000 runs 47% over 1.5 Over 47.4% Under 52.6% Projection 1.6 Median 1 Full sim |  chart hidden false
+nba 360 stat Assists | top Proj 3.6 | Sim 10,000 runs 40% over 3.5 Over 39.9% Under 60.2% Projection 3.6 Median 3 Full sim |  chart hidden false
+nba 360 stat Rebounds | top Proj 4.3 | Sim 10,000 runs 31% over 4.5 Over 30.8% Under 69.3% Projection 4.3 Median 4 Full sim |  chart hidden false
+nba 360 stat Threes | top Proj 2.1 | Sim 10,000 runs 61% over 1.5 Over 61.2% Under 38.8% Projection 2.1 Median 2 Full sim |  chart hidden false
+nba 360 stat Pts+Reb+Ast | top Proj 25.9 | Sim 10,000 runs 39% over 27.5 Over 39.5% Under 60.5% Projection 25.9 Median 24 Full sim |  chart hidden false
+nba 360 stat Pts+Reb | top Proj 22.3 | Sim 10,000 runs 41% over 23.5 Over 41.5% Under 58.5% Projection 22.3 Median 21 Full sim |  chart hidden false
+nba 360 stat Pts+Ast | top Proj 21.6 | Sim 10,000 runs 43% over 22.5 Over 42.6% Under 57.4% Projection 21.6 Median 21 Full sim |  chart hidden false
+nba 360 stat Reb+Ast | top Proj 7.9 | Sim 10,000 runs 35% over 8.5 Over 35.0% Under 65.0% Projection 7.9 Median 7 Full sim |  chart hidden false
+nba 360 stat Steals | top Proj 1.0 | Sim 10,000 runs 28% over 1.5 Over 27.9% Under 72.1% Projection 1.0 Median 1 Full sim |  chart hidden false
+nba 360 stat Blocks | top Proj 0.6 | Sim 10,000 runs 30% over 0.5 Over 30.3% Under 69.7% Projection 0.6 Median 0 Full sim |  chart hidden false
+nba 360 stat Turnovers | top Proj 1.7 | Sim 10,000 runs 46% over 1.5 Over 45.7% Under 54.3% Projection 1.7 Median 1 Full sim |  chart hidden false
+nba 360 stat Stl+Blk | top Proj 1.6 | Sim 10,000 runs 47% over 1.5 Over 47.1% Under 52.9% Projection 1.6 Median 1 Full sim |  chart hidden false
 nba 360 errors none
 ===== nba 1366 Ayo Dosunmu
-nba 1366 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 42% over 19.5 Over 42.3% Under 57.7% Projection 18.0 Median 18 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 vs G #27 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4"},{"c":"chart","hidden":false,"t":"Shot Chart 2026 · vs MIL Season L10 L5 Shots Assists All 3PT 2PT Pts/g FGA/g FG% 23% of his points from the field are in zones where this defense is favorable 7.1 107/152 · #13 2.2 33/95 · #19 0.1 1/3 · #22 0.2 3/8 · #9 0.3 4/9 · #29 0.8 8/16 · #10 0.6 6/21 · #26 2.2 22/43 · #12 1 10/33 · #26 1.8 18/44 · #22 Restricted area — 5.1 FGA/g · 70% FG · 7.1 pts/g MIL defense is neutral here: #13 of 30 (1.32 pts per shot allowed) Weak defense Neutral Tough Box = points per game · made/att · defense rank"}]
+nba 1366 cards [{"c":"sim","hidden":false,"t":"Sim 10,000 runs 42% over 19.5 Over 42.1% Under 57.9% Projection 18.0 Median 18 Full sim"},{"c":"mu","hidden":false,"t":"Matchup vs MIL A+ #30 = easiest defense Pts allowed #30 vs G #27 Def rating #30 Off rating #17 Pace #9 Usage 21.7% Min L5 35.4"},{"c":"chart","hidden":false,"t":"Shot Chart 2026 · vs MIL Season L10 L5 Shots Assists All 3PT 2PT Pts/g FGA/g FG% 23% of his points from the field are in zones where this defense is favorable 7.1 107/152 · #13 2.2 33/95 · #19 0.1 1/3 · #22 0.2 3/8 · #9 0.3 4/9 · #29 0.8 8/16 · #10 0.6 6/21 · #26 2.2 22/43 · #12 1 10/33 · #26 1.8 18/44 · #22 Restricted area — 5.1 FGA/g · 70% FG · 7.1 pts/g MIL defense is neutral here: #13 of 30 (1.32 pts per shot allowed) Weak defense Neutral Tough Box = points per game · made/att · defense rank"}]
 nba 1366 left on page  | matchup boxes 1 charts 1 sim buttons 1
 nba 1366 overflow start {"o":[],"side":false}
-nba 1366 full open true small Over 42.3% Under 57.7% | full 10,000 sims · 9 ms OVER 19.5 42.3% fair +136 UNDER 19.5 57.7% fair -136 Your side: Over 42.3% · sim lean: Under 57.7% ± 1.0% sampling error. 1 42 Mean 18.0 Median 18 Std dev 7.1 10th–90th 9–27 Avg min 33.6 What the model used STAT
-nba 1366 run again small Over 42.5% Under 57.5% | full 10,000 sims · 9 ms OVER 19.5 42.5% fair +135 UNDER 19.5 57.5% fair -135 Your side: Over 42.5% · sim lean: Under 57.5% ± 1.0% sampling error. 0 42 Mean
-nba 1366 Under small 57% under 19.5 | full 10,000 sims · 9 ms OVER 19.5 42.5% fair +135 UNDER 19.5 57.5% fair -135 Your side: Under 57.5% · sim lean: Under 57.5% ± 1.0% sampling error. 0 42 Mean 18.1 Median 18 Std
-nba 1366 stepper + small 38% over 20 Over 38.3% Push 4.2% Under 57.5% still open true
+nba 1366 full open true small Over 42.1% Under 57.9% | full 10,000 sims · 8 ms OVER 19.5 42.1% fair +138 UNDER 19.5 57.9% fair -138 Your side: Over 42.1% · sim lean: Under 57.9% ± 1.0% sampling error. 0 41 Mean 17.9 Median 18 Std dev 7.1 10th–90th 9–27 Avg min 33.6 What the model used STAT
+nba 1366 run again small Over 42.3% Under 57.7% | full 10,000 sims · 8 ms OVER 19.5 42.3% fair +136 UNDER 19.5 57.7% fair -136 Your side: Over 42.3% · sim lean: Under 57.7% ± 1.0% sampling error. 0 41 Mean
+nba 1366 Under small 58% under 19.5 | full 10,000 sims · 8 ms OVER 19.5 42.3% fair +136 UNDER 19.5 57.7% fair -136 Your side: Under 57.7% · sim lean: Under 57.7% ± 1.0% sampling error. 0 41 Mean 18.0 Median 18 Std
+nba 1366 stepper + small 38% over 20 Over 37.9% Push 4.4% Under 57.7% still open true
 nba 1366 closed true
 nba 1366 last dot {"left":2128,"y":684,"h":941,"on":2,"dots":3}
 nba 1366 after L5 still on card {"left":2128,"y":684,"h":941,"on":2,"dots":3}
-nba 1366 stat Points | top Proj 18.0 | Sim 10,000 runs 43% over 19.5 Over 42.5% Under 57.5% Projection 18.0 Median 18 Full sim |  chart hidden false
-nba 1366 stat Assists | top Proj 3.6 | Sim 10,000 runs 40% over 3.5 Over 40.1% Under 59.9% Projection 3.6 Median 3 Full sim |  chart hidden false
-nba 1366 stat Rebounds | top Proj 4.3 | Sim 10,000 runs 30% over 4.5 Over 30.3% Under 69.7% Projection 4.3 Median 4 Full sim |  chart hidden false
-nba 1366 stat Threes | top Proj 2.1 | Sim 10,000 runs 62% over 1.5 Over 62.4% Under 37.6% Projection 2.1 Median 2 Full sim |  chart hidden false
-nba 1366 stat Pts+Reb+Ast | top Proj 25.9 | Sim 10,000 runs 40% over 27.5 Over 40.0% Under 60.0% Projection 25.9 Median 24 Full sim |  chart hidden false
-nba 1366 stat Pts+Reb | top Proj 22.3 | Sim 10,000 runs 40% over 23.5 Over 40.3% Under 59.7% Projection 22.3 Median 21 Full sim |  chart hidden false
-nba 1366 stat Pts+Ast | top Proj 21.6 | Sim 10,000 runs 42% over 22.5 Over 41.9% Under 58.1% Projection 21.6 Median 20 Full sim |  chart hidden false
-nba 1366 stat Reb+Ast | top Proj 7.9 | Sim 10,000 runs 36% over 8.5 Over 36.3% Under 63.7% Projection 7.9 Median 7 Full sim |  chart hidden false
+nba 1366 stat Points | top Proj 18.0 | Sim 10,000 runs 42% over 19.5 Over 42.3% Under 57.7% Projection 18.0 Median 18 Full sim |  chart hidden false
+nba 1366 stat Assists | top Proj 3.6 | Sim 10,000 runs 41% over 3.5 Over 41.0% Under 59.0% Projection 3.6 Median 3 Full sim |  chart hidden false
+nba 1366 stat Rebounds | top Proj 4.3 | Sim 10,000 runs 31% over 4.5 Over 31.0% Under 69.0% Projection 4.3 Median 4 Full sim |  chart hidden false
+nba 1366 stat Threes | top Proj 2.1 | Sim 10,000 runs 62% over 1.5 Over 62.0% Under 38.0% Projection 2.1 Median 2 Full sim |  chart hidden false
+nba 1366 stat Pts+Reb+Ast | top Proj 25.9 | Sim 10,000 runs 40% over 27.5 Over 40.3% Under 59.7% Projection 25.9 Median 25 Full sim |  chart hidden false
+nba 1366 stat Pts+Reb | top Proj 22.3 | Sim 10,000 runs 42% over 23.5 Over 41.5% Under 58.5% Projection 22.3 Median 21 Full sim |  chart hidden false
+nba 1366 stat Pts+Ast | top Proj 21.6 | Sim 10,000 runs 43% over 22.5 Over 43.0% Under 57.0% Projection 21.6 Median 21 Full sim |  chart hidden false
+nba 1366 stat Reb+Ast | top Proj 7.9 | Sim 10,000 runs 36% over 8.5 Over 35.5% Under 64.5% Projection 7.9 Median 7 Full sim |  chart hidden false
 nba 1366 stat Steals | top Proj 1.0 | Sim 10,000 runs 27% over 1.5 Over 27.5% Under 72.5% Projection 1.0 Median 1 Full sim |  chart hidden false
-nba 1366 stat Blocks | top Proj 0.6 | Sim 10,000 runs 31% over 0.5 Over 31.1% Under 69.0% Projection 0.6 Median 0 Full sim |  chart hidden false
-nba 1366 stat Turnovers | top Proj 1.7 | Sim 10,000 runs 46% over 1.5 Over 45.7% Under 54.3% Projection 1.7 Median 1 Full sim |  chart hidden false
-nba 1366 stat Stl+Blk | top Proj 1.6 | Sim 10,000 runs 47% over 1.5 Over 47.0% Under 53.0% Projection 1.6 Median 1 Full sim |  chart hidden false
+nba 1366 stat Blocks | top Proj 0.6 | Sim 10,000 runs 31% over 0.5 Over 30.8% Under 69.3% Projection 0.6 Median 0 Full sim |  chart hidden false
+nba 1366 stat Turnovers | top Proj 1.7 | Sim 10,000 runs 46% over 1.5 Over 45.6% Under 54.4% Projection 1.7 Median 1 Full sim |  chart hidden false
+nba 1366 stat Stl+Blk | top Proj 1.6 | Sim 10,000 runs 48% over 1.5 Over 47.6% Under 52.4% Projection 1.6 Median 1 Full sim |  chart hidden false
 nba 1366 errors none
