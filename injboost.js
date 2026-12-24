@@ -65,14 +65,19 @@
         var top=Object.keys(best).map(function(k){return best[k]}).sort(function(a,b){return((b.line!=null)-(a.line!=null))||((b.edge||0)-(a.edge||0))||(b.pct-a.pct)}).slice(0,4);
         if(!top.length)return;
         var sk=streak(sp,team,O);
-        out.push({sp:sp,t:t,opp:g.away===t?g.home:g.away,O:O,st:r[2],note:r[3]||'',streak:sk,isNew:sk<=2,mates:top})})})});
+        out.push({sp:sp,t:t,day:dayWord(sp,g),opp:g.away===t?g.home:g.away,O:O,st:r[2],note:r[3]||'',streak:sk,isNew:sk<=2,mates:top})})})});
     return out.sort(function(a,b){var sc=function(x){var m=x.mates[0];return m.line!=null?10+m.edge:m.pct};return(b.isNew-a.isNew)||(sc(b)-sc(a))})}
 
   function ago(ts){if(!ts)return'';var t=new Date(ts);if(isNaN(t))return'';
     return t.toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'})+' ET'}
   function when(x){return x.streak===0?'Newly out (played last game)':x.isNew?'Newly out (missed '+(x.streak===1?'last game':'last '+x.streak+' games')+')':'Out '+x.streak+' straight games'}
+  /* the day of that team's game: "Tonight" or "Today" only when it's really today (Eastern), otherwise the weekday or date */
+  function dayWord(sp,g){try{var d=sp==='nfl'?g.day:sp==='nba'?window.NBAD.day:window.NHLH.HD.day,t=String((sp==='nfl'?g.time:g.tip||g.time)||'');if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return'Line';
+    var now=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()),diff=Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(now+'T12:00:00Z'))/864e5),D=new Date(d+'T12:00:00Z');
+    if(diff===0){var h=t.match(/^(\d+)/),hr=h?+h[1]%(/[AP]M/i.test(t)?12:24)+(/PM/i.test(t)?12:0):20;return hr<17?'Today':'Tonight'}
+    return D.toLocaleDateString('en-US',diff>0&&diff<7?{timeZone:'UTC',weekday:'long'}:{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'})}catch(e){return'Line'}}
   function mateBtn(x,m){
-    var pr=m.line!=null?'Tonight: <b>O '+m.line+'</b>'+(m.o!=null?' '+fo(m.o)+(m.ob?' '+esc(m.ob):''):'')+' \u00B7 over in <b>'+m.hit+' of '+m.nwo+'</b> without him ('+m.hitw+' of '+m.nw+' with him)':'No book has posted this line yet';
+    var pr=m.line!=null?esc(x.day)+': <b>O '+m.line+'</b>'+(m.o!=null?' '+fo(m.o)+(m.ob?' '+esc(m.ob):''):'')+' \u00B7 over in <b>'+m.hit+' of '+m.nwo+'</b> without him ('+m.hitw+' of '+m.nw+' with him)':'No book has posted this line yet';
     return'<button type="button" class="ibm" data-ib="'+esc([x.sp,m.P.t+'|'+m.P.n,m.k,x.O.n].join('~'))+'"><span class="ibn"><b>'+esc(m.P.n)+'</b> \u00B7 '+esc(m.lab)+'</span>'+
       '<span class="ibv">'+f1(m.w)+' with \u2192 <b>'+f1(m.wo)+'</b> without <em>+'+f1(m.d)+'</em></span>'+
       '<span class="ibs">'+m.nwo+' games without him \u00B7 '+m.nw+' with</span><span class="ibp">'+pr+'</span></button>'}
@@ -81,7 +86,7 @@
   function foot(sp){var ts=injTs(sp);return'<p class="note">Injury status from ESPN'+(ts?', updated '+esc(ago(ts)):'')+'. Averages are this season: games he played vs games he missed. Only stats with '+MINW+'+ games with him and '+minwo(sp)+'+ without him. Small samples can swing. Tap a player to open his graph with the "without" filter on'+(sp==='nfl'?'':' (the graph holds his last '+(sp==='nba'?20:30)+' games, so it can show fewer of them)')+'.</p>'}
 
   function page(sp){var R=list(sp),N=15;
-    return(R.length>N?'<p class="ibw">Showing the '+N+' biggest of '+R.length+' players out tonight, newly out first.</p>':'')+(R.length?R.slice(0,N).map(card).join(''):'<div class="empty">Nobody listed out tonight has missed enough games to measure what his teammates do without him.</div>')+foot(sp)}
+    return(R.length>N?'<p class="ibw">Showing the '+N+' biggest of '+R.length+' players out, newly out first.</p>':'')+(R.length?R.slice(0,N).map(card).join(''):'<div class="empty">Nobody listed out has missed enough games to measure what his teammates do without him.</div>')+foot(sp)}
   function home(sp){var R=list(sp);if(!R.length)return'';
     return'<section class="ibhome"><div class="ibhh"><b>Injury boost</b><button type="button" class="ibmore" data-go="injimp">See all \u203A</button></div>'+R.slice(0,3).map(function(x){var m=x.mates[0];
       return'<div class="ibhr"><small>'+esc(x.O.n)+' ('+esc(x.t)+') '+esc(String(x.st).toLowerCase())+(x.isNew?' \u00B7 new':'')+'</small>'+mateBtn(x,m)+'</div>'}).join('')+'</section>'}
