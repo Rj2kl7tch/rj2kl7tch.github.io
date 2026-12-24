@@ -177,6 +177,90 @@ async function probeBooks(env) {
     console.log(JSON.stringify({ ev: 'probe_books', status, events: ev.length, bytes, ms: Date.now() - t0, books: per }));
   } catch (e) { console.log(JSON.stringify({ ev: 'probe_books_error', status: e.status || null, error: String(e.message || e).slice(0, 200) })); }
 }
+/* ---- NBA Live tab (Dec 23): /api/live = tonight's games with score and period; /api/live/game?id= = one game's player stats,
+   last pregame line and live prices; /api/live/quarters?id= = points by quarter for the player view.
+   One game is loaded at a time, only while someone has it open, so the daily request limit holds. */
+const LB = { draftkings: 'dk', fanatics: 'fn', fanduel: 'fd', betmgm: 'mgm' };
+const LM = { player_points: 'pts', player_rebounds: 'reb', player_assists: 'ast', player_threes: 'tpm', player_points_rebounds_assists: 'pra' };
+const LS = { points: 'pts', rebounds: 'reb', assists: 'ast', threes: 'tpm', points_rebounds_assists: 'pra', minutes: 'min', personal_fouls: 'pf', field_goals_made: 'fgm', field_goals_attempted: 'fga', free_throws_made: 'ftm', free_throws_attempted: 'fta' };
+const NBAP = '/sports/basketball_nba';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function plr(env, path, q) { try { return await pl(env, path, q); } catch (e) { if (e.status !== 503 && e.status !== 502) throw e; await wait(700); return pl(env, path, q); } }
+// cached value while fresh; otherwise fetch once for everyone; on an error show the last good copy, marked old
+async function held(k, ttl, keep, fn) {
+  const c = await cget(k), age = c ? (Date.now() - Date.parse(c.at)) / 1000 : 1e9;
+  if (c && age < ttl) return c;
+  try { const v = { v: await fn(), at: new Date().toISOString() }; await cput(k, v, keep); return v; } catch (e) { console.log(JSON.stringify({ ev: 'live_error', k, error: String(e.message || e).slice(0, 160) })); if (c && age < 900) return { ...c, old: true }; throw e; }
+}
+// under 400 requests left today: refresh less often
+async function slow() { const u = await cget('usage'); return u && u.remaining != null && u.remaining < 400 && u.reset * 1000 > Date.now() ? 4 : 1; }
+const ab = (url, name) => { const m = /\/500\/([a-z]+)\.png/.exec(url || ''); return m ? m[1].toUpperCase() : name; };
+async function liveGames(env) {
+  const x = await slow();
+  return held('live-games', 40 * x, 3 * 3600, async () => {
+    const { data } = await plr(env, NBAP + '/scores', { daysFrom: 1 });
+    const now = Date.now(), up = [], g = [];
+    for (const e of data || []) {
+      const G = { id: String(e.id), a: ab(e.away_team_logo_url, e.away_team), h: ab(e.home_team_logo_url, e.home_team), t: e.commence_time };
+      if (e.status === 'in_progress') g.push({ ...G, as: e.away_score, hs: e.home_score, q: e.period || null, c: e.clock || null });
+      else if (e.status === 'upcoming' && Date.parse(e.commence_time) > now - 30 * 60e3 && Date.parse(e.commence_time) < now + 4 * 86400e3) up.push(G);
+    }
+    g.sort((a, b) => Date.parse(a.t) - Date.parse(b.t)); up.sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
+    return { g, next: up.slice(0, 3) };
+  });
+}
+// last line each book had before tip; first of DraftKings, Fanatics, FanDuel, BetMGM that posted one
+async function pregame(env, id) {
+  const r = await held('live-pre-' + id, 6 * 3600, 12 * 3600, async () => {
+    const { data } = await plr(env, `${NBAP}/events/${id}/odds/closing`, { markets: Object.keys(LM).join(','), bookmakers: Object.keys(LB).join(',') });
+    const out = {};
+    for (const bk of Object.keys(LB)) { const b = (data.bookmakers || []).find(x => x.key === bk); if (!b) continue;
+      for (const m of b.markets || []) { const k = LM[m.key]; if (!k || m.period || (m.line_type && m.line_type !== 'main')) continue;
+        for (const o of m.outcomes || []) { if (o.point == null || !o.player_id && !o.description || !/^over/i.test(o.name)) continue; const w = o.description; const P = out[w] = out[w] || {}; if (!P[k]) P[k] = [+o.point, LB[bk]]; } } }
+    if (!Object.keys(out).length) throw new Error('no closing lines yet');
+    return out;
+  });
+  return r.v;
+}
+async function liveOdds(env, id, x) {
+  return held('live-odds-' + id, 50 * x, 3600, async () => {
+    const { data, bytes } = await plr(env, `${NBAP}/events/${id}/odds`, { markets: Object.keys(LM).join(','), bookmakers: Object.keys(LB).join(',') });
+    const now = Date.now(), R = {}; let seen = 0; const used = {}, dropped = {};
+    for (const b of data.bookmakers || []) { const bk = LB[b.key]; if (!bk || b.pregame_only) continue;
+      for (const m of b.markets || []) { const k = LM[m.key]; if (!k || m.period || m.suspended_at || (m.line_type && m.line_type !== 'main')) continue;
+        const u = Date.parse(m.last_update || 0);
+        if (!(now - u < 150e3)) { dropped[bk] = (dropped[bk] || 0) + 1; continue; }   // not re-read in 2.5 minutes: not a live price
+        let o = null, un = null, pt = null, who = null, pid = null;
+        for (const q of m.outcomes || []) { if (q.last_seen_at && now - Date.parse(q.last_seen_at) > 150e3) continue; if (/^over/i.test(q.name)) { o = price(q); pt = num(q.point); } else if (/^under/i.test(q.name)) { un = price(q); if (pt == null) pt = num(q.point); } who = q.description || who; pid = q.player_id || pid; }
+        if (!who || pt == null) continue; seen = Math.max(seen, u); used[bk] = (used[bk] || 0) + 1;
+        const P = R[who] = R[who] || { pid, m: {} }; const L = P.m[k] = P.m[k] || {}; const g = L[pt] = L[pt] || { l: pt, n: 0, o: null, u: null }; g.n++;
+        if (o != null && (!g.o || o > g.o[0])) g.o = [o, bk]; if (un != null && (!g.u || un > g.u[0])) g.u = [un, bk]; } }
+    for (const P of Object.values(R)) for (const k of Object.keys(P.m)) P.m[k] = Object.values(P.m[k]).sort((a, b) => b.n - a.n || a.l - b.l).slice(0, 4);
+    console.log(JSON.stringify({ ev: 'live_odds', id, bytes, players: Object.keys(R).length, used, dropped }));
+    return { R, seen: seen ? new Date(seen).toISOString() : null };
+  });
+}
+async function liveGame(env, id) {
+  const all = await liveGames(env), G = all.v.g.find(g => g.id === id); if (!G) return { ok: false, error: 'not_live' };
+  const x = await slow();
+  const [st, od, pre] = await Promise.all([
+    held('live-stats-' + id, 60 * x, 3600, async () => { const { data } = await plr(env, `${NBAP}/events/${id}/stats`); const P = {}; for (const s of data.stats || []) { const k = LS[s.stat_type]; if (!k || !s.player_name) continue; const p = P[s.player_name] = P[s.player_name] || { pid: s.player_id || null, tm: s.team_abbr }; p[k] = s.stat_value; } return P; }).catch(() => null),
+    liveOdds(env, id, x).catch(() => null), pregame(env, id).catch(() => null)]);
+  if (!st) return { ok: false, error: 'stats', g: G };
+  const byId = {}; for (const [n, o] of Object.entries(od ? od.v.R : {})) { if (o.pid) byId[o.pid] = [n, o]; byId['n:' + n] = [n, o]; }
+  const p = Object.entries(st.v).map(([n, s]) => { const { pid, tm, ...r } = s; const m = (pid && byId[pid]) || byId['n:' + n]; return { n, pid, tm, s: r, pre: pre && (pre[n] || (m && pre[m[0]])) || {}, lv: m ? m[1].m : {} }; }).filter(q => (q.s.min || 0) > 0);
+  return { ok: true, g: G, p, pre: !!pre, stats_at: st.at, odds_at: od && od.v.seen, odds_old: !od || !!od.old, stats_old: !!st.old };
+}
+async function quarters(env, id) {
+  const all = await liveGames(env), G = all.v.g.find(g => g.id === id); if (!G) return { ok: false, error: 'not_live' };
+  const r = await held(`live-qtr-${id}-${G.q}`, 6 * 3600, 6 * 3600, async () => {
+    const { data } = await plr(env, `${NBAP}/events/${id}/plays`); const P = {}, add = (pid, q, k, v) => { if (!pid || !v) return; const a = P[pid] = P[pid] || {}; const b = a[q] = a[q] || { pts: 0, reb: 0, ast: 0, tpm: 0 }; b[k] += v; };
+    let mx = 0; for (const e of data.plays || []) { const q = e.period; mx = Math.max(mx, q || 0); if (e.points) { add(e.player_id, q, 'pts', e.points); if (e.type === '3pt') add(e.player_id, q, 'tpm', 1); if (e.assist_player_id) add(e.assist_player_id, q, 'ast', 1); } if (e.type === 'rebound') add(e.player_id, q, 'reb', 1); }
+    const want = /half|^ht/i.test(G.q || '') ? 2 : +(/(\d)/.exec(G.q || '') || [0, 0])[1]; if (mx < want) throw new Error('plays behind the score');   // try again next time
+    return { P, mx, status: data.game_status };
+  });
+  return { ok: true, q: G.q, ...r.v };
+}
 const json = (v, status = 200, extra = {}) => new Response(JSON.stringify(v), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store', ...extra } });
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(probeBooks(env)); },
@@ -216,6 +300,16 @@ export default {
     }
     if (!SPORTS[sport]) return json({ ok: false, error: 'unknown sport' }, 400);
     if (p === '/api/odds') return json(await getOdds(env, sport, false, ctx));
+    if (p.startsWith('/api/live')) {
+      if (sport !== 'nba') return json({ ok: false, error: 'nba only' }, 400);
+      const id = url.searchParams.get('id') || '';
+      try {
+        if (p === '/api/live') { const r = await liveGames(env); return json({ ok: true, at: r.at, old: !!r.old, ...r.v }); }
+        if (!/^\d+$/.test(id)) return json({ ok: false, error: 'id needed' }, 400);
+        if (p === '/api/live/game') return json(await liveGame(env, id));
+        if (p === '/api/live/quarters') return json(await quarters(env, id));
+      } catch (e) { return json({ ok: false, error: 'feed', status: e.status || null }, 502); }
+    }
     if (p === '/api/history') {
       const ev = url.searchParams.get('event'), mk = url.searchParams.get('market') || 'player_points', who = (url.searchParams.get('player') || '').toLowerCase();
       if (!ev || !/^[\w-]+$/.test(ev)) return json({ ok: false, error: 'event needed' }, 400);
