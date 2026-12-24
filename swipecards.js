@@ -5,7 +5,7 @@ window.SWP=(function(){
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
 const S={key:'',i:0,open:false,sim:null,full:null},GAP=10;
-let RO=null;
+let RO=null,hold=0;
 const cards=()=>[...document.querySelectorAll('#rsw .rsc')].filter(c=>!c.hidden);
 const pc=x=>(x*100).toFixed(1)+'%';
 /* rank colors: high rank = easy defense */
@@ -31,7 +31,8 @@ function sync(){const c=document.querySelector('#rsw .rsc[data-c="chart"]');if(!
     if(was!==c.hidden){if(S.i>=cards().length)S.i=cards().length-1;go(S.i)}}
   dots();fit()}
 function mount(){const t=document.querySelector('#rsw .rst');if(!t)return;
-  t.addEventListener('scroll',()=>{const x=fit();if(x==null)return;const i=Math.round(x);if(i!==S.i){S.i=i;dots()}},{passive:true});
+  t.addEventListener('scroll',()=>{const x=fit();if(x==null||performance.now()<hold)return;const i=Math.round(x);if(i!==S.i){S.i=i;dots()}},{passive:true});
+  t.addEventListener('touchstart',()=>{hold=0},{passive:true});
   if(RO)RO.disconnect();if(window.ResizeObserver){let w=t.clientWidth;RO=new ResizeObserver(()=>{if(t.clientWidth!==w){w=t.clientWidth;go(S.i)}else fit()});t.querySelectorAll('.rsc').forEach(c=>RO.observe(c));RO.observe(t)}
   sync();go(S.i)}
 /* small sim. s: score(line) gives {over,under,push}, plus proj, med, n and lab. It never re-runs when the line moves, it re-counts. */
@@ -41,6 +42,8 @@ function paint(line){const el=$('rsim'),s=S.sim;if(!el||!s)return;const r=s.scor
   el.innerHTML=`<div class="rsh">Sim<small>${s.n.toLocaleString()} runs</small></div><div class="rss"><div class="rsb"><b class="gt-${k}">${Math.round(p*100)}%</b><span>${un?'under':'over'} ${ln}</span></div><div class="rsr"><div class="rsp">${bar(r.over,!un)}${bar(r.push,false)}${bar(r.under,un)}</div><div class="rsl"><span>Over ${pc(r.over)}</span>${r.push>0?`<span>Push ${pc(r.push)}</span>`:''}<span>Under ${pc(r.under)}</span></div></div></div><div class="rsf"><span>Projection <b>${s.proj}</b></span><span>Median <b>${s.med}</b></span><button type="button" data-rsfull="${S.open?0:1}" aria-expanded="${S.open}">${S.open?'Close sim':'Full sim'}</button></div>`;
   fit()}
 function toggle(on){S.open=on;const f=$('rsfull');if(!f)return;f.hidden=!on;document.querySelectorAll('#rsim [data-rsfull]').forEach(b=>{b.dataset.rsfull=on?0:1;b.textContent=on?'Close sim':'Full sim';b.setAttribute('aria-expanded',on)});if(on&&S.full)S.full()}
+/* turning the phone or resizing can nudge the strip: that isn't a swipe, so stay on the same card */
+addEventListener('resize',()=>{if(!document.querySelector('#rsw .rst'))return;const h=hold=performance.now()+400;setTimeout(()=>{if(hold===h){hold=0;go(S.i)}},380)});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-rsfull]');if(f){toggle(f.dataset.rsfull==='1');return}
   const d=e.target.closest('[data-rsi]');if(d){go(+d.dataset.rsi,true);return}});
 return{html,mount,sync,sim,line:paint,cell,tone,matchup,get open(){return S.open},onFull:f=>{S.full=f}}})();
