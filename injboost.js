@@ -95,6 +95,8 @@
   addEventListener('hashchange',later);addEventListener('rbsl',function(){later();if(location.hash==='#injimp'){var o=document.getElementById('injout');if(o)try{o.innerHTML=page(sport())}catch(e){}}});addEventListener('rjinj',function(){later();if(location.hash==='#injimp'){var o=document.getElementById('injout');if(o)try{o.innerHTML=page(sport())}catch(e){}}});addEventListener('load',function(){later();setTimeout(drawHome,2500);setTimeout(drawHome,6000)});
   document.addEventListener('change',function(e){if(e.target&&e.target.id==='sportsel')later()});
 
+  /* See all: this section is drawn after index.html binds its data-go buttons, so it needs its own click */
+  document.addEventListener('click',function(e){var b=e.target.closest('.ibmore');if(b)location.hash=b.dataset.go});
   document.addEventListener('click',function(e){var b=e.target.closest('[data-ib]');if(!b)return;e.preventDefault();e.stopPropagation();
     var a=b.dataset.ib.split('~'),sp=a[0],id=a[1],k=a[2],on=a[3],X=window.XT;
     var M=(window.RBTM.players(sp)||[]).find(function(p){return p.t+'|'+p.n===id}),O=M&&(window.RBTM.mates(sp,M)||[]).find(function(p){return same(p.n,on)});
