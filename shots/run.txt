@@ -1,4 +1,4 @@
 TARGETS=none
 PAGES=home
-SEASON=1
-SITEREF=site-fixes
+SCORES=1
+SITEREF=scores-live
