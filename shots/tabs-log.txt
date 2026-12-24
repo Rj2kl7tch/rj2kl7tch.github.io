@@ -1,0 +1,111 @@
+drop-teammate 1440 nba Players opens #player pg-player "Player Profile" 3708 chars, 0 boost cards
+drop-teammate 1440 nba TABS Profile | Injury boost | Minutes & usage | Compare | Splits | Milestones
+drop-teammate 1440 nba   tab Profile -> #player pg-player "Player Profile" 3708 chars, 0 boost cards
+drop-teammate 1440 nba   tab Injury boost -> #injimp pg-injimp "Injury Boost" 10066 chars, 15 boost cards
+drop-teammate 1440 nba   tab Minutes & usage -> #role pg-role "Minutes & Usage" 3479 chars, 0 boost cards
+drop-teammate 1440 nba   tab Compare -> #compare pg-compare "Player Compare" 556 chars, 0 boost cards
+drop-teammate 1440 nba   tab Splits -> #psplit pg-psplit "Player Splits" 181 chars, 0 boost cards
+drop-teammate 1440 nba   tab Milestones -> #milestones pg-milestones "Milestones" 13792 chars, 0 boost cards
+drop-teammate 1440 nba old link while open -> #injimp pg-injimp "Injury Boost" 10066 chars, 15 boost cards
+drop-teammate 1440 nba old link fresh -> #injimp pg-injimp "Injury Boost" 10066 chars, 15 boost cards
+drop-teammate 1440 nba Players when last tab was Teammate out -> #player pg-player "Player Profile" 3707 chars, 0 boost cards
+drop-teammate 1440 nba   neighbour streaks #streaks pg-streaks "Streak Finder" 4980 chars, 0 boost cards
+drop-teammate 1440 nba   neighbour builder #builder pg-builder "Parlay Builder" 481 chars, 0 boost cards
+drop-teammate 1440 nba   neighbour corr #corr pg-corr "Correlated Ideas" 2818 chars, 0 boost cards
+drop-teammate 1440 nba   neighbour dvp #dvp pg-dvp "Defense vs Position" 1169 chars, 0 boost cards
+drop-teammate 1440 nba   neighbour start #start pg-start "Start Here" 1889 chars, 0 boost cards
+drop-teammate 1440 nba says teammate-out anywhere: false
+drop-teammate 1440 nba See all -> #injimp pg-injimp "Injury Boost" 10066 chars, 15 boost cards
+drop-teammate 1440 nba page errors none
+drop-teammate 1440 nfl Players opens #player pg-player "Player Profile" 1684 chars, 0 boost cards
+drop-teammate 1440 nfl TABS Profile | Injury boost | Compare | Milestones
+drop-teammate 1440 nfl   tab Profile -> #player pg-player "Player Profile" 1684 chars, 0 boost cards
+drop-teammate 1440 nfl   tab Injury boost -> #injimp pg-injimp "Injury Boost" 2782 chars, 6 boost cards
+drop-teammate 1440 nfl   tab Compare -> #compare pg-compare "Player Compare" 534 chars, 0 boost cards
+drop-teammate 1440 nfl   tab Milestones -> #milestones pg-milestones "Milestones" 15001 chars, 0 boost cards
+drop-teammate 1440 nfl old link while open -> #injimp pg-injimp "Injury Boost" 2782 chars, 6 boost cards
+drop-teammate 1440 nfl old link fresh -> #injimp pg-injimp "Injury Boost" 490 chars, 0 boost cards
+drop-teammate 1440 nfl Players when last tab was Teammate out -> #player pg-player "Player Profile" 1684 chars, 0 boost cards
+drop-teammate 1440 nfl   neighbour streaks #streaks pg-streaks "Streak Finder" 6251 chars, 0 boost cards
+drop-teammate 1440 nfl   neighbour builder #builder pg-builder "Parlay Builder" 481 chars, 0 boost cards
+drop-teammate 1440 nfl   neighbour corr #corr pg-corr "Correlated Ideas" 2897 chars, 0 boost cards
+drop-teammate 1440 nfl   neighbour dvp #dvp pg-dvp "Defense vs Position" 1253 chars, 0 boost cards
+drop-teammate 1440 nfl   neighbour start #start pg-start "Start Here" 1889 chars, 0 boost cards
+drop-teammate 1440 nfl says teammate-out anywhere: false
+drop-teammate 1440 nfl See all -> #injimp pg-injimp "Injury Boost" 2782 chars, 6 boost cards
+drop-teammate 1440 nfl page errors none
+drop-teammate 1440 nhl Players opens #player pg-player "Player Profile" 501 chars, 0 boost cards
+drop-teammate 1440 nhl TABS Profile | Injury boost | Minutes & usage | Compare | Milestones
+drop-teammate 1440 nhl   tab Profile -> #player pg-player "Player Profile" 501 chars, 0 boost cards
+drop-teammate 1440 nhl   tab Injury boost -> #injimp pg-injimp "Injury Boost" 8341 chars, 15 boost cards
+drop-teammate 1440 nhl   tab Minutes & usage -> #role pg-role "Minutes & Usage" 2341 chars, 0 boost cards
+drop-teammate 1440 nhl   tab Compare -> #compare pg-compare "Player Compare" 541 chars, 0 boost cards
+drop-teammate 1440 nhl   tab Milestones -> #milestones pg-milestones "Milestones" 6922 chars, 0 boost cards
+drop-teammate 1440 nhl old link while open -> #injimp pg-injimp "Injury Boost" 8341 chars, 15 boost cards
+drop-teammate 1440 nhl old link fresh -> #injimp pg-injimp "Injury Boost" 8341 chars, 15 boost cards
+drop-teammate 1440 nhl Players when last tab was Teammate out -> #player pg-player "Player Profile" 501 chars, 0 boost cards
+drop-teammate 1440 nhl   neighbour streaks #streaks pg-streaks "Streak Finder" 4657 chars, 0 boost cards
+drop-teammate 1440 nhl   neighbour builder #builder pg-builder "Parlay Builder" 481 chars, 0 boost cards
+drop-teammate 1440 nhl   neighbour corr #corr pg-corr "Correlated Ideas" 575 chars, 0 boost cards
+drop-teammate 1440 nhl   neighbour dvp #dvp pg-dvp "Defense vs Position" 998 chars, 0 boost cards
+drop-teammate 1440 nhl   neighbour start #start pg-start "Start Here" 1889 chars, 0 boost cards
+drop-teammate 1440 nhl says teammate-out anywhere: false
+drop-teammate 1440 nhl See all -> #injimp pg-injimp "Injury Boost" 8341 chars, 15 boost cards
+drop-teammate 1440 nhl page errors none
+drop-teammate 390 nba More text: Players | Profiles, injury boost, minutes, compare, milestones
+drop-teammate 390 nba Players opens #player pg-player "Player Profile" 3708 chars, 0 boost cards
+drop-teammate 390 nba TABS Profile | Injury boost | Minutes & usage | Compare | Splits | Milestones
+drop-teammate 390 nba   tab Profile -> #player pg-player "Player Profile" 3708 chars, 0 boost cards
+drop-teammate 390 nba   tab Injury boost -> #injimp pg-injimp "Injury Boost" 10066 chars, 15 boost cards
+drop-teammate 390 nba   tab Minutes & usage -> #role pg-role "Minutes & Usage" 3479 chars, 0 boost cards
+drop-teammate 390 nba   tab Compare -> #compare pg-compare "Player Compare" 556 chars, 0 boost cards
+drop-teammate 390 nba   tab Splits -> #psplit pg-psplit "Player Splits" 181 chars, 0 boost cards
+drop-teammate 390 nba   tab Milestones -> #milestones pg-milestones "Milestones" 13792 chars, 0 boost cards
+drop-teammate 390 nba old link while open -> #injimp pg-injimp "Injury Boost" 10066 chars, 15 boost cards
+drop-teammate 390 nba old link fresh -> #injimp pg-injimp "Injury Boost" 10066 chars, 15 boost cards
+drop-teammate 390 nba Players when last tab was Teammate out -> #player pg-player "Player Profile" 3707 chars, 0 boost cards
+drop-teammate 390 nba   neighbour streaks #streaks pg-streaks "Streak Finder" 4980 chars, 0 boost cards
+drop-teammate 390 nba   neighbour builder #builder pg-builder "Parlay Builder" 481 chars, 0 boost cards
+drop-teammate 390 nba   neighbour corr #corr pg-corr "Correlated Ideas" 2818 chars, 0 boost cards
+drop-teammate 390 nba   neighbour dvp #dvp pg-dvp "Defense vs Position" 1169 chars, 0 boost cards
+drop-teammate 390 nba   neighbour start #start pg-start "Start Here" 1889 chars, 0 boost cards
+drop-teammate 390 nba says teammate-out anywhere: false
+drop-teammate 390 nba See all -> #injimp pg-injimp "Injury Boost" 10066 chars, 15 boost cards
+drop-teammate 390 nba page errors none
+drop-teammate 390 nfl More text: Players | Profiles, injury boost, minutes, compare, milestones
+drop-teammate 390 nfl Players opens #player pg-player "Player Profile" 1684 chars, 0 boost cards
+drop-teammate 390 nfl TABS Profile | Injury boost | Compare | Milestones
+drop-teammate 390 nfl   tab Profile -> #player pg-player "Player Profile" 1684 chars, 0 boost cards
+drop-teammate 390 nfl   tab Injury boost -> #injimp pg-injimp "Injury Boost" 2782 chars, 6 boost cards
+drop-teammate 390 nfl   tab Compare -> #compare pg-compare "Player Compare" 534 chars, 0 boost cards
+drop-teammate 390 nfl   tab Milestones -> #milestones pg-milestones "Milestones" 15001 chars, 0 boost cards
+drop-teammate 390 nfl old link while open -> #injimp pg-injimp "Injury Boost" 2782 chars, 6 boost cards
+drop-teammate 390 nfl old link fresh -> #injimp pg-injimp "Injury Boost" 490 chars, 0 boost cards
+drop-teammate 390 nfl Players when last tab was Teammate out -> #player pg-player "Player Profile" 1684 chars, 0 boost cards
+drop-teammate 390 nfl   neighbour streaks #streaks pg-streaks "Streak Finder" 6251 chars, 0 boost cards
+drop-teammate 390 nfl   neighbour builder #builder pg-builder "Parlay Builder" 481 chars, 0 boost cards
+drop-teammate 390 nfl   neighbour corr #corr pg-corr "Correlated Ideas" 2897 chars, 0 boost cards
+drop-teammate 390 nfl   neighbour dvp #dvp pg-dvp "Defense vs Position" 1253 chars, 0 boost cards
+drop-teammate 390 nfl   neighbour start #start pg-start "Start Here" 1889 chars, 0 boost cards
+drop-teammate 390 nfl says teammate-out anywhere: false
+drop-teammate 390 nfl See all -> #injimp pg-injimp "Injury Boost" 2782 chars, 6 boost cards
+drop-teammate 390 nfl page errors none
+drop-teammate 390 nhl More text: Players | Profiles, injury boost, minutes, compare, milestones
+drop-teammate 390 nhl Players opens #player pg-player "Player Profile" 501 chars, 0 boost cards
+drop-teammate 390 nhl TABS Profile | Injury boost | Minutes & usage | Compare | Milestones
+drop-teammate 390 nhl   tab Profile -> #player pg-player "Player Profile" 501 chars, 0 boost cards
+drop-teammate 390 nhl   tab Injury boost -> #injimp pg-injimp "Injury Boost" 8341 chars, 15 boost cards
+drop-teammate 390 nhl   tab Minutes & usage -> #role pg-role "Minutes & Usage" 2341 chars, 0 boost cards
+drop-teammate 390 nhl   tab Compare -> #compare pg-compare "Player Compare" 541 chars, 0 boost cards
+drop-teammate 390 nhl   tab Milestones -> #milestones pg-milestones "Milestones" 6922 chars, 0 boost cards
+drop-teammate 390 nhl old link while open -> #injimp pg-injimp "Injury Boost" 8341 chars, 15 boost cards
+drop-teammate 390 nhl old link fresh -> #injimp pg-injimp "Injury Boost" 8341 chars, 15 boost cards
+drop-teammate 390 nhl Players when last tab was Teammate out -> #player pg-player "Player Profile" 501 chars, 0 boost cards
+drop-teammate 390 nhl   neighbour streaks #streaks pg-streaks "Streak Finder" 4657 chars, 0 boost cards
+drop-teammate 390 nhl   neighbour builder #builder pg-builder "Parlay Builder" 481 chars, 0 boost cards
+drop-teammate 390 nhl   neighbour corr #corr pg-corr "Correlated Ideas" 575 chars, 0 boost cards
+drop-teammate 390 nhl   neighbour dvp #dvp pg-dvp "Defense vs Position" 998 chars, 0 boost cards
+drop-teammate 390 nhl   neighbour start #start pg-start "Start Here" 1889 chars, 0 boost cards
+drop-teammate 390 nhl says teammate-out anywhere: false
+drop-teammate 390 nhl See all -> #injimp pg-injimp "Injury Boost" 8341 chars, 15 boost cards
+drop-teammate 390 nhl page errors none
