@@ -1,0 +1,215 @@
+## 390 nba MIN|Ayo Dosunmu pts page logs 20 | season file 30
+  start {"big":"40% 4 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 40% | L20 45% | Season 40%","split":"All 30 | Home 17 | Away 13 | vs MIL 1","pills":""}
+  Season {"big":"40% 12 of 30 went over","bars":30,"nums":28,"boxes":"L5 40% | L10 40% | L20 45% | *Season 40%","split":"All 30 | Home 17 | Away 13 | vs MIL 1","pills":""}
+   home 35% 6 of 17 went over bars 17 | All 30 | Home 17 | Away 13 | vs MIL 1
+   away 46% 6 of 13 went over bars 13 | All 30 | Home 17 | Away 13 | vs MIL 1
+   h2h 0% 0 of 1 went over bars 1 | All 30 | Home 17 | Away 13 | vs MIL 1
+   all 40% 12 of 30 went over bars 30 | All 30 | Home 17 | Away 13 | vs MIL 1
+  filter dvp Defense vs G #1 to #30 -> half | 42% 8 of 19 went over | bars 19 | Defense vs G: #16 to #30 ✕ 19 of 30 games fit | 0 bad labels
+  filter ork Team defense #1 to #30 -> half | 33% 6 of 18 went over | bars 18 | Team defense: #16 to #30 ✕ 18 of 30 games fit | 0 bad labels
+  filter min Minutes 23 to 42 -> half | 59% 10 of 17 went over | bars 17 | Minutes: 32.5 to 42 ✕ 17 of 30 games fit | 0 bad labels
+  filter fga FGA 7 to 20 -> half | 60% 9 of 15 went over | bars 15 | FGA: 14 to 20 ✕ 15 of 30 games fit | 0 bad labels
+  filter usg Usage % 15.5 to 30.5 -> half | 73% 8 of 11 went over | bars 11 | Usage %: 23 to 30.5 ✕ 11 of 30 games fit | 0 bad labels
+  without ["Jaylen Clark",{"w":15,"wo":15,"?":0}] -> 40% 6 of 15 went over bars 15
+  sim Sim 10,000 runs 42% over 19.5 Over 41.7% Under 58.3% Projection 18.0 Median 18 Full sim
+  page errors none
+## 390 nba OKC|Isaiah Hartenstein pra page logs 20 | season file 27
+  start {"big":"40% 4 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 40% | L20 35% | Season 33%","split":"All 27 | Home 11 | Away 16 | vs NO 1","pills":""}
+  Season {"big":"33% 9 of 27 went over","bars":27,"nums":23,"boxes":"L5 40% | L10 40% | L20 35% | *Season 33%","split":"All 27 | Home 11 | Away 16 | vs NO 1","pills":""}
+   home 36% 4 of 11 went over bars 11 | All 27 | Home 11 | Away 16 | vs NO 1
+   away 31% 5 of 16 went over bars 16 | All 27 | Home 11 | Away 16 | vs NO 1
+   h2h 0% 0 of 1 went over bars 1 | All 27 | Home 11 | Away 16 | vs NO 1
+   all 33% 9 of 27 went over bars 27 | All 27 | Home 11 | Away 16 | vs NO 1
+  filter dvp Defense vs C #1 to #30 -> half | 43% 6 of 14 went over | bars 14 | Defense vs C: #16 to #30 ✕ 14 of 27 games fit | 0 bad labels
+  filter ork Team defense #1 to #30 -> half | 25% 3 of 12 went over | bars 12 | Team defense: #16 to #30 ✕ 12 of 27 games fit | 0 bad labels
+  filter min Minutes 17 to 34 -> half | 45% 9 of 20 went over | bars 20 | Minutes: 25.5 to 34 ✕ 20 of 27 games fit | 0 bad labels
+  filter av Rebound chances (est.) 32.5 to 72 -> half | 40% 8 of 20 went over | bars 20 | Rebound chances (est.): 52.5 to 72 ✕ 20 of 27 games fit | 0 bad labels
+  filter fga FGA 1 to 14 -> half | 44% 4 of 9 went over | bars 9 | FGA: 8 to 14 ✕ 9 of 27 games fit | 0 bad labels
+  filter usg Usage % 4.5 to 24.5 -> half | 54% 7 of 13 went over | bars 13 | Usage %: 14.5 to 24.5 ✕ 13 of 27 games fit | 0 bad labels
+  without ["Nikola Topic",{"w":7,"wo":20,"?":0}] -> 25% 5 of 20 went over bars 20
+  sim Sim 10,000 runs 41% over 25.5 Over 40.6% Under 59.4% Projection 24.1 Median 24 Full sim
+  page errors none
+## 390 nba SA|Julian Champagnie pts page logs 20 | season file 32
+  start {"big":"20% 2 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 20% | L20 40% | Season 44%","split":"All 32 | Home 16 | Away 16 | vs BKN 0","pills":""}
+  Season {"big":"44% 14 of 32 went over","bars":32,"nums":32,"boxes":"L5 40% | L10 20% | L20 40% | *Season 44%","split":"All 32 | Home 16 | Away 16 | vs BKN 0","pills":""}
+   home 38% 6 of 16 went over bars 16 | All 32 | Home 16 | Away 16 | vs BKN 0
+   away 50% 8 of 16 went over bars 16 | All 32 | Home 16 | Away 16 | vs BKN 0
+   h2h — 0 of 0 went over bars 0 | All 32 | Home 16 | Away 16 | vs BKN 0
+   all 44% 14 of 32 went over bars 32 | All 32 | Home 16 | Away 16 | vs BKN 0
+  filter dvp Defense vs F #1 to #30 -> half | 40% 8 of 20 went over | bars 20 | Defense vs F: #16 to #30 ✕ 20 of 32 games fit | 0 bad labels
+  filter ork Team defense #1 to #30 -> half | 45% 10 of 22 went over | bars 22 | Team defense: #16 to #30 ✕ 22 of 32 games fit | 0 bad labels
+  filter min Minutes 21 to 37 -> half | 50% 9 of 18 went over | bars 18 | Minutes: 29 to 37 ✕ 18 of 32 games fit | 0 bad labels
+  filter fga FGA 4 to 14 -> half | 71% 10 of 14 went over | bars 14 | FGA: 9 to 14 ✕ 14 of 32 games fit | 0 bad labels
+  filter usg Usage % 5.5 to 26 -> half | 73% 8 of 11 went over | bars 11 | Usage %: 16 to 26 ✕ 11 of 32 games fit | 0 bad labels
+  without ["Tobias Harris",{"w":4,"wo":28,"?":0}] -> 46% 13 of 28 went over bars 28
+  sim Sim 10,000 runs 34% over 10.5 Over 33.9% Under 66.1% Projection 9.7 Median 7 Full sim
+  page errors none
+## 390 nba BKN|Trey Murphy III pts page logs 4 | season file 4
+  start {"big":"50% 2 of 4 went over","bars":4,"nums":4,"boxes":"L5 50% | *L10 50% | Season 50%","split":"All 4 | Home 4 | Away 0 | vs SA 0","pills":""}
+  Season {"big":"50% 2 of 4 went over","bars":4,"nums":4,"boxes":"L5 50% | L10 50% | *Season 50%","split":"All 4 | Home 4 | Away 0 | vs SA 0","pills":""}
+   home 50% 2 of 4 went over bars 4 | All 4 | Home 4 | Away 0 | vs SA 0
+   away — 0 of 0 went over bars 0 | All 4 | Home 4 | Away 0 | vs SA 0
+   h2h — 0 of 0 went over bars 0 | All 4 | Home 4 | Away 0 | vs SA 0
+   all 50% 2 of 4 went over bars 4 | All 4 | Home 4 | Away 0 | vs SA 0
+  filter dvp Defense vs F #1 to #30 -> half | 0% 0 of 1 went over | bars 1 | Defense vs F: #16 to #30 ✕ 1 of 4 games fit | 0 bad labels
+  filter ork Team defense #1 to #30 -> half | — 0 of 0 went over | bars 0 | Team defense: #16 to #30 ✕ 0 of 4 games fit | 0 bad labels
+  filter min Minutes 33 to 35 -> half | 0% 0 of 2 went over | bars 2 | Minutes: 34 to 35 ✕ 2 of 4 games fit | 0 bad labels
+  filter fga FGA 9 to 14 -> half | 50% 1 of 2 went over | bars 2 | FGA: 12 to 14 ✕ 2 of 4 games fit | 0 bad labels
+  filter usg Usage % 16.5 to 25 -> half | 100% 1 of 1 went over | bars 1 | Usage %: 21 to 25 ✕ 1 of 4 games fit | 0 bad labels
+  without null -> 50% 2 of 4 went over bars 4
+  sim Sim 10,000 runs 52% over 15.5 Over 51.5% Under 48.5% Projection 16.3 Median 16 Full sim
+  page errors none
+## 390 nfl CHI|Kalif Raymond rcy page logs 14 | season file -
+  start {"big":"30% 3 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 30% | Season 43%","split":"All 14 | Home 7 | Away 7 | vs GB 1","pills":""}
+  Season {"big":"43% 6 of 14 went over","bars":14,"nums":14,"boxes":"L5 40% | L10 30% | *Season 43%","split":"All 14 | Home 7 | Away 7 | vs GB 1","pills":""}
+   home 43% 3 of 7 went over bars 7 | All 14 | Home 7 | Away 7 | vs GB 1
+   away 43% 3 of 7 went over bars 7 | All 14 | Home 7 | Away 7 | vs GB 1
+   h2h 0% 0 of 1 went over bars 1 | All 14 | Home 7 | Away 7 | vs GB 1
+   all 43% 6 of 14 went over bars 14 | All 14 | Home 7 | Away 7 | vs GB 1
+  filter opr Defense vs WR #1 to #32 -> half | 50% 4 of 8 went over | bars 8 | Defense vs WR: #17 to #32 ✕ 8 of 14 games fit | 0 bad labels
+  filter tgt Targets 2 to 9 -> half | 100% 5 of 5 went over | bars 5 | Targets: 6 to 9 ✕ 5 of 14 games fit | 0 bad labels
+  filter tsh Target share % 6 to 35 -> half | 100% 2 of 2 went over | bars 2 | Target share %: 21 to 35 ✕ 2 of 14 games fit | 0 bad labels
+  filter rzt Red zone targets 0 to 1 -> half | 67% 4 of 6 went over | bars 6 | Red zone targets: 1 to 1 ✕ 6 of 14 games fit | 0 bad labels
+  filter ays Air yards share % -3 to 34 -> half | 83% 5 of 6 went over | bars 6 | Air yards share %: 16 to 34 ✕ 6 of 14 games fit | 0 bad labels
+  filter tpass Team pass plays 25 to 48 -> half | 50% 3 of 6 went over | bars 6 | Team pass plays: 37 to 48 ✕ 6 of 14 games fit | 0 bad labels
+  without ["Roschon Johnson",{"w":9,"wo":5,"?":0}] -> 60% 3 of 5 went over bars 5
+  sim Sim 10,000 runs 43% over 24.5 Over 43.3% Under 56.7% Projection 30.1 Median 19 Full sim
+  page errors none
+## 390 nhl SJS|D. Orlov sog page logs 30 | season file 40
+  start {"big":"30% 3 of 10 went over","bars":10,"nums":10,"boxes":"L5 20% | *L10 30% | L20 35% | Season 28%","split":"All 40 | Home 18 | Away 22 | vs VGK 2","pills":""}
+  Season {"big":"28% 11 of 40 went over","bars":40,"nums":40,"boxes":"L5 20% | L10 30% | L20 35% | *Season 28%","split":"All 40 | Home 18 | Away 22 | vs VGK 2","pills":""}
+   home 22% 4 of 18 went over bars 18 | All 40 | Home 18 | Away 22 | vs VGK 2
+   away 32% 7 of 22 went over bars 22 | All 40 | Home 18 | Away 22 | vs VGK 2
+   h2h 100% 2 of 2 went over bars 2 | All 40 | Home 18 | Away 22 | vs VGK 2
+   all 28% 11 of 40 went over bars 40 | All 40 | Home 18 | Away 22 | vs VGK 2
+  filter opr Team defense #1 to #32 -> half | 21% 5 of 24 went over | bars 24 | Team defense: #17 to #32 ✕ 24 of 40 games fit | 0 bad labels
+  filter att Shot attempts 0 to 7 -> half | 100% 4 of 4 went over | bars 4 | Shot attempts: 4 to 7 ✕ 4 of 40 games fit | 0 bad labels
+  filter toi Ice time (min) 12.5 to 21 -> half | 32% 8 of 25 went over | bars 25 | Ice time (min): 17 to 21 ✕ 25 of 40 games fit | 0 bad labels
+  filter pp Power-play min 0 to 6.5 -> half | 44% 4 of 9 went over | bars 9 | Power-play min: 3.5 to 6.5 ✕ 9 of 40 games fit | 0 bad labels
+  without ["E. Pohlkamp",{"w":11,"wo":29,"?":0}] -> 28% 8 of 29 went over bars 29
+  sim Sim 10,000 runs 30% over 1.5 Over 30.0% Under 70.0% Projection 1.2 Median 1 Full sim
+  page errors none
+## 390 nhl SJS|D. Orlov blk page logs 30 | season file 40
+  start {"big":"30% 3 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 30% | L20 45% | Season 53%","split":"All 40 | Home 18 | Away 22 | vs VGK 2","pills":""}
+  Season {"big":"53% 21 of 40 went over","bars":40,"nums":40,"boxes":"L5 40% | L10 30% | L20 45% | *Season 53%","split":"All 40 | Home 18 | Away 22 | vs VGK 2","pills":""}
+   home 39% 7 of 18 went over bars 18 | All 40 | Home 18 | Away 22 | vs VGK 2
+   away 64% 14 of 22 went over bars 22 | All 40 | Home 18 | Away 22 | vs VGK 2
+   h2h 50% 1 of 2 went over bars 2 | All 40 | Home 18 | Away 22 | vs VGK 2
+   all 53% 21 of 40 went over bars 40 | All 40 | Home 18 | Away 22 | vs VGK 2
+  filter opr Team defense #1 to #32 -> half | 57% 12 of 21 went over | bars 21 | Team defense: #17 to #32 ✕ 21 of 40 games fit | 0 bad labels
+  filter toi Ice time (min) 12.5 to 21 -> half | 48% 12 of 25 went over | bars 25 | Ice time (min): 17 to 21 ✕ 25 of 40 games fit | 0 bad labels
+  filter sog Shots on goal 0 to 3 -> half | 64% 7 of 11 went over | bars 11 | Shots on goal: 2 to 3 ✕ 11 of 40 games fit | 0 bad labels
+  filter att Shot attempts 0 to 7 -> half | 50% 2 of 4 went over | bars 4 | Shot attempts: 4 to 7 ✕ 4 of 40 games fit | 0 bad labels
+  filter pp Power-play min 0 to 6.5 -> half | 44% 4 of 9 went over | bars 9 | Power-play min: 3.5 to 6.5 ✕ 9 of 40 games fit | 0 bad labels
+  without ["E. Pohlkamp",{"w":11,"wo":29,"?":0}] -> 52% 15 of 29 went over bars 29
+  sim Sim 10,000 runs 42% over 0.5 Over 41.9% Under 58.1% Projection 0.4 Median 0 Full sim
+  page errors none
+## 1440 nba MIN|Ayo Dosunmu pts page logs 20 | season file 30
+  start {"big":"40% 4 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 40% | L20 45% | Season 40%","split":"All 30 | Home 17 | Away 13 | vs MIL 1","pills":""}
+  Season {"big":"40% 12 of 30 went over","bars":30,"nums":28,"boxes":"L5 40% | L10 40% | L20 45% | *Season 40%","split":"All 30 | Home 17 | Away 13 | vs MIL 1","pills":""}
+   home 35% 6 of 17 went over bars 17 | All 30 | Home 17 | Away 13 | vs MIL 1
+   away 46% 6 of 13 went over bars 13 | All 30 | Home 17 | Away 13 | vs MIL 1
+   h2h 0% 0 of 1 went over bars 1 | All 30 | Home 17 | Away 13 | vs MIL 1
+   all 40% 12 of 30 went over bars 30 | All 30 | Home 17 | Away 13 | vs MIL 1
+  filter dvp Defense vs G #1 to #30 -> half | 42% 8 of 19 went over | bars 19 | Defense vs G: #16 to #30 ✕ 19 of 30 games fit | 0 bad labels
+  filter ork Team defense #1 to #30 -> half | 33% 6 of 18 went over | bars 18 | Team defense: #16 to #30 ✕ 18 of 30 games fit | 0 bad labels
+  filter min Minutes 23 to 42 -> half | 59% 10 of 17 went over | bars 17 | Minutes: 32.5 to 42 ✕ 17 of 30 games fit | 0 bad labels
+  filter fga FGA 7 to 20 -> half | 60% 9 of 15 went over | bars 15 | FGA: 14 to 20 ✕ 15 of 30 games fit | 0 bad labels
+  filter usg Usage % 15.5 to 30.5 -> half | 73% 8 of 11 went over | bars 11 | Usage %: 23 to 30.5 ✕ 11 of 30 games fit | 0 bad labels
+  without ["Jaylen Clark",{"w":15,"wo":15,"?":0}] -> 40% 6 of 15 went over bars 15
+  sim Sim 10,000 runs 42% over 19.5 Over 42.1% Under 57.9% Projection 18.0 Median 17 Full sim
+  page errors none
+## 1440 nba OKC|Isaiah Hartenstein pra page logs 20 | season file 27
+  start {"big":"40% 4 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 40% | L20 35% | Season 33%","split":"All 27 | Home 11 | Away 16 | vs NO 1","pills":""}
+  Season {"big":"33% 9 of 27 went over","bars":27,"nums":23,"boxes":"L5 40% | L10 40% | L20 35% | *Season 33%","split":"All 27 | Home 11 | Away 16 | vs NO 1","pills":""}
+   home 36% 4 of 11 went over bars 11 | All 27 | Home 11 | Away 16 | vs NO 1
+   away 31% 5 of 16 went over bars 16 | All 27 | Home 11 | Away 16 | vs NO 1
+   h2h 0% 0 of 1 went over bars 1 | All 27 | Home 11 | Away 16 | vs NO 1
+   all 33% 9 of 27 went over bars 27 | All 27 | Home 11 | Away 16 | vs NO 1
+  filter dvp Defense vs C #1 to #30 -> half | 43% 6 of 14 went over | bars 14 | Defense vs C: #16 to #30 ✕ 14 of 27 games fit | 0 bad labels
+  filter ork Team defense #1 to #30 -> half | 25% 3 of 12 went over | bars 12 | Team defense: #16 to #30 ✕ 12 of 27 games fit | 0 bad labels
+  filter min Minutes 17 to 34 -> half | 45% 9 of 20 went over | bars 20 | Minutes: 25.5 to 34 ✕ 20 of 27 games fit | 0 bad labels
+  filter av Rebound chances (est.) 32.5 to 72 -> half | 40% 8 of 20 went over | bars 20 | Rebound chances (est.): 52.5 to 72 ✕ 20 of 27 games fit | 0 bad labels
+  filter fga FGA 1 to 14 -> half | 44% 4 of 9 went over | bars 9 | FGA: 8 to 14 ✕ 9 of 27 games fit | 0 bad labels
+  filter usg Usage % 4.5 to 24.5 -> half | 54% 7 of 13 went over | bars 13 | Usage %: 14.5 to 24.5 ✕ 13 of 27 games fit | 0 bad labels
+  without ["Nikola Topic",{"w":7,"wo":20,"?":0}] -> 25% 5 of 20 went over bars 20
+  sim Sim 10,000 runs 41% over 25.5 Over 40.8% Under 59.2% Projection 24.1 Median 24 Full sim
+  page errors none
+## 1440 nba SA|Julian Champagnie pts page logs 20 | season file 32
+  start {"big":"20% 2 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 20% | L20 40% | Season 44%","split":"All 32 | Home 16 | Away 16 | vs BKN 0","pills":""}
+  Season {"big":"44% 14 of 32 went over","bars":32,"nums":32,"boxes":"L5 40% | L10 20% | L20 40% | *Season 44%","split":"All 32 | Home 16 | Away 16 | vs BKN 0","pills":""}
+   home 38% 6 of 16 went over bars 16 | All 32 | Home 16 | Away 16 | vs BKN 0
+   away 50% 8 of 16 went over bars 16 | All 32 | Home 16 | Away 16 | vs BKN 0
+   h2h — 0 of 0 went over bars 0 | All 32 | Home 16 | Away 16 | vs BKN 0
+   all 44% 14 of 32 went over bars 32 | All 32 | Home 16 | Away 16 | vs BKN 0
+  filter dvp Defense vs F #1 to #30 -> half | 40% 8 of 20 went over | bars 20 | Defense vs F: #16 to #30 ✕ 20 of 32 games fit | 0 bad labels
+  filter ork Team defense #1 to #30 -> half | 45% 10 of 22 went over | bars 22 | Team defense: #16 to #30 ✕ 22 of 32 games fit | 0 bad labels
+  filter min Minutes 21 to 37 -> half | 50% 9 of 18 went over | bars 18 | Minutes: 29 to 37 ✕ 18 of 32 games fit | 0 bad labels
+  filter fga FGA 4 to 14 -> half | 71% 10 of 14 went over | bars 14 | FGA: 9 to 14 ✕ 14 of 32 games fit | 0 bad labels
+  filter usg Usage % 5.5 to 26 -> half | 73% 8 of 11 went over | bars 11 | Usage %: 16 to 26 ✕ 11 of 32 games fit | 0 bad labels
+  without ["Tobias Harris",{"w":4,"wo":28,"?":0}] -> 46% 13 of 28 went over bars 28
+  sim Sim 10,000 runs 34% over 10.5 Over 33.9% Under 66.1% Projection 9.7 Median 7 Full sim
+  page errors none
+## 1440 nba BKN|Trey Murphy III pts page logs 4 | season file 4
+  start {"big":"50% 2 of 4 went over","bars":4,"nums":4,"boxes":"L5 50% | *L10 50% | Season 50%","split":"All 4 | Home 4 | Away 0 | vs SA 0","pills":""}
+  Season {"big":"50% 2 of 4 went over","bars":4,"nums":4,"boxes":"L5 50% | L10 50% | *Season 50%","split":"All 4 | Home 4 | Away 0 | vs SA 0","pills":""}
+   home 50% 2 of 4 went over bars 4 | All 4 | Home 4 | Away 0 | vs SA 0
+   away — 0 of 0 went over bars 0 | All 4 | Home 4 | Away 0 | vs SA 0
+   h2h — 0 of 0 went over bars 0 | All 4 | Home 4 | Away 0 | vs SA 0
+   all 50% 2 of 4 went over bars 4 | All 4 | Home 4 | Away 0 | vs SA 0
+  filter dvp Defense vs F #1 to #30 -> half | 0% 0 of 1 went over | bars 1 | Defense vs F: #16 to #30 ✕ 1 of 4 games fit | 0 bad labels
+  filter ork Team defense #1 to #30 -> half | — 0 of 0 went over | bars 0 | Team defense: #16 to #30 ✕ 0 of 4 games fit | 0 bad labels
+  filter min Minutes 33 to 35 -> half | 0% 0 of 2 went over | bars 2 | Minutes: 34 to 35 ✕ 2 of 4 games fit | 0 bad labels
+  filter fga FGA 9 to 14 -> half | 50% 1 of 2 went over | bars 2 | FGA: 12 to 14 ✕ 2 of 4 games fit | 0 bad labels
+  filter usg Usage % 16.5 to 25 -> half | 100% 1 of 1 went over | bars 1 | Usage %: 21 to 25 ✕ 1 of 4 games fit | 0 bad labels
+  without null -> 50% 2 of 4 went over bars 4
+  sim Sim 10,000 runs 51% over 15.5 Over 50.8% Under 49.2% Projection 16.3 Median 16 Full sim
+  page errors none
+## 1440 nfl CHI|Kalif Raymond rcy page logs 14 | season file -
+  start {"big":"30% 3 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 30% | Season 43%","split":"All 14 | Home 7 | Away 7 | vs GB 1","pills":""}
+  Season {"big":"43% 6 of 14 went over","bars":14,"nums":14,"boxes":"L5 40% | L10 30% | *Season 43%","split":"All 14 | Home 7 | Away 7 | vs GB 1","pills":""}
+   home 43% 3 of 7 went over bars 7 | All 14 | Home 7 | Away 7 | vs GB 1
+   away 43% 3 of 7 went over bars 7 | All 14 | Home 7 | Away 7 | vs GB 1
+   h2h 0% 0 of 1 went over bars 1 | All 14 | Home 7 | Away 7 | vs GB 1
+   all 43% 6 of 14 went over bars 14 | All 14 | Home 7 | Away 7 | vs GB 1
+  filter opr Defense vs WR #1 to #32 -> half | 50% 4 of 8 went over | bars 8 | Defense vs WR: #17 to #32 ✕ 8 of 14 games fit | 0 bad labels
+  filter tgt Targets 2 to 9 -> half | 100% 5 of 5 went over | bars 5 | Targets: 6 to 9 ✕ 5 of 14 games fit | 0 bad labels
+  filter tsh Target share % 6 to 35 -> half | 100% 2 of 2 went over | bars 2 | Target share %: 21 to 35 ✕ 2 of 14 games fit | 0 bad labels
+  filter rzt Red zone targets 0 to 1 -> half | 67% 4 of 6 went over | bars 6 | Red zone targets: 1 to 1 ✕ 6 of 14 games fit | 0 bad labels
+  filter ays Air yards share % -3 to 34 -> half | 83% 5 of 6 went over | bars 6 | Air yards share %: 16 to 34 ✕ 6 of 14 games fit | 0 bad labels
+  filter tpass Team pass plays 25 to 48 -> half | 50% 3 of 6 went over | bars 6 | Team pass plays: 37 to 48 ✕ 6 of 14 games fit | 0 bad labels
+  without ["Roschon Johnson",{"w":9,"wo":5,"?":0}] -> 60% 3 of 5 went over bars 5
+  sim Sim 10,000 runs 44% over 24.5 Over 44.3% Under 55.7% Projection 30.1 Median 19 Full sim
+  page errors none
+## 1440 nhl SJS|D. Orlov sog page logs 30 | season file 40
+  start {"big":"30% 3 of 10 went over","bars":10,"nums":10,"boxes":"L5 20% | *L10 30% | L20 35% | Season 28%","split":"All 40 | Home 18 | Away 22 | vs VGK 2","pills":""}
+  Season {"big":"28% 11 of 40 went over","bars":40,"nums":40,"boxes":"L5 20% | L10 30% | L20 35% | *Season 28%","split":"All 40 | Home 18 | Away 22 | vs VGK 2","pills":""}
+   home 22% 4 of 18 went over bars 18 | All 40 | Home 18 | Away 22 | vs VGK 2
+   away 32% 7 of 22 went over bars 22 | All 40 | Home 18 | Away 22 | vs VGK 2
+   h2h 100% 2 of 2 went over bars 2 | All 40 | Home 18 | Away 22 | vs VGK 2
+   all 28% 11 of 40 went over bars 40 | All 40 | Home 18 | Away 22 | vs VGK 2
+  filter opr Team defense #1 to #32 -> half | 21% 5 of 24 went over | bars 24 | Team defense: #17 to #32 ✕ 24 of 40 games fit | 0 bad labels
+  filter att Shot attempts 0 to 7 -> half | 100% 4 of 4 went over | bars 4 | Shot attempts: 4 to 7 ✕ 4 of 40 games fit | 0 bad labels
+  filter toi Ice time (min) 12.5 to 21 -> half | 32% 8 of 25 went over | bars 25 | Ice time (min): 17 to 21 ✕ 25 of 40 games fit | 0 bad labels
+  filter pp Power-play min 0 to 6.5 -> half | 44% 4 of 9 went over | bars 9 | Power-play min: 3.5 to 6.5 ✕ 9 of 40 games fit | 0 bad labels
+  without ["E. Pohlkamp",{"w":11,"wo":29,"?":0}] -> 28% 8 of 29 went over bars 29
+  sim Sim 10,000 runs 29% over 1.5 Over 29.4% Under 70.6% Projection 1.2 Median 1 Full sim
+  page errors none
+## 1440 nhl SJS|D. Orlov blk page logs 30 | season file 40
+  start {"big":"30% 3 of 10 went over","bars":10,"nums":10,"boxes":"L5 40% | *L10 30% | L20 45% | Season 53%","split":"All 40 | Home 18 | Away 22 | vs VGK 2","pills":""}
+  Season {"big":"53% 21 of 40 went over","bars":40,"nums":40,"boxes":"L5 40% | L10 30% | L20 45% | *Season 53%","split":"All 40 | Home 18 | Away 22 | vs VGK 2","pills":""}
+   home 39% 7 of 18 went over bars 18 | All 40 | Home 18 | Away 22 | vs VGK 2
+   away 64% 14 of 22 went over bars 22 | All 40 | Home 18 | Away 22 | vs VGK 2
+   h2h 50% 1 of 2 went over bars 2 | All 40 | Home 18 | Away 22 | vs VGK 2
+   all 53% 21 of 40 went over bars 40 | All 40 | Home 18 | Away 22 | vs VGK 2
+  filter opr Team defense #1 to #32 -> half | 57% 12 of 21 went over | bars 21 | Team defense: #17 to #32 ✕ 21 of 40 games fit | 0 bad labels
+  filter toi Ice time (min) 12.5 to 21 -> half | 48% 12 of 25 went over | bars 25 | Ice time (min): 17 to 21 ✕ 25 of 40 games fit | 0 bad labels
+  filter sog Shots on goal 0 to 3 -> half | 64% 7 of 11 went over | bars 11 | Shots on goal: 2 to 3 ✕ 11 of 40 games fit | 0 bad labels
+  filter att Shot attempts 0 to 7 -> half | 50% 2 of 4 went over | bars 4 | Shot attempts: 4 to 7 ✕ 4 of 40 games fit | 0 bad labels
+  filter pp Power-play min 0 to 6.5 -> half | 44% 4 of 9 went over | bars 9 | Power-play min: 3.5 to 6.5 ✕ 9 of 40 games fit | 0 bad labels
+  without ["E. Pohlkamp",{"w":11,"wo":29,"?":0}] -> 52% 15 of 29 went over bars 29
+  sim Sim 10,000 runs 41% over 0.5 Over 41.4% Under 58.6% Projection 0.4 Median 0 Full sim
+  page errors none
+boost fresh nba {"cards":15,"lead":"Who's out and which teammates have done more without them, with the line for that game.","days":["Tonight:","No book has posted this line yet"],"team":["OKC vs NO Tonight:","NO vs OKC Tonight:","WSH vs CLE Tonight:","MIN vs MIL Tonight:","SAC vs DAL Tonight:","TOR vs MEM Tonight:"],"tonight":true}
+boost fresh nfl {"cards":6,"lead":"Who's out and which teammates have done more without them, with the line for that game.","days":["Thursday:","Sunday:","No book has posted this line yet"],"team":["PHI vs HOU Thursday:","PIT vs CAR Sunday:","PHI vs HOU Thursday:","NE vs NYJ Sunday:","DAL vs JAX Sunday:","NO vs ARI Sunday:"],"tonight":false}
+boost fresh nhl {"cards":15,"lead":"Who's out and which teammates have done more without them, with the line for that game.","days":["No book has posted this line yet"],"team":["VAN vs CGY No book has posted this line yet","BUF vs NJD No book has posted this line yet","PIT vs CAR No book has posted this line yet","TBL vs FLA No book has posted this line yet","MTL vs TOR No book has posted this line yet","TBL vs FLA No book has posted this line yet"],"tonight":false}
