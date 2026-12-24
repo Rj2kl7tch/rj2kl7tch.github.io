@@ -1752,6 +1752,7 @@ a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-s
 <div id="plist"></div><div id="pdetail" hidden></div>
 </main>
 
+<main id="pg-livenow" class="page" hidden><h1>Live <span>Props</span></h1><div id="lvout"></div></main>
 <main id="pg-trends" class="page" hidden>
 <h1>Trending <span>Up</span></h1><p class="lead">Players whose usage, shots, rebound chances, potential assists and stats are up over their recent games versus their season average (through Nov 18).</p>
 <div class="segs" id="tw" role="group" aria-label="Recent games window"></div>
@@ -3758,7 +3759,7 @@ const G={
  home:{l:'Home',...T3([['home','Today'],['start','Start here'],['brief','Briefing'],['three',"Tonight's 3"]],
        [['nhome','Today'],['start','Start here'],['brief','Briefing'],['three',"Tonight's 3"]],
        [['nhhome','Today'],['start','Start here'],['brief','Briefing'],['three',"Tonight's 3"]])},
- props:{l:'Props',...T3([['props','All props'],['find','Find a play'],...OLDP,['trends','Trending','find']],
+ props:{l:'Props',...T3([['props','All props'],['livenow','Live'],['find','Find a play'],...OLDP,['trends','Trending','find']],
         [['nprops','All props'],['find','Find a play'],['td','TD Finder'],...OLDP,['ntrend','Trending','find']],
         [['nhprops','All props'],['find','Find a play'],...OLDP.filter(x=>x[0]!=='roi'),['nhroi','Best ROI','find']])},
  games:{l:'Games',...T3([['game','Game pages'],['gsim','Game sim'],['matchups','Matchups'],['h2h','Side by side'],['slate','Slate'],['pace','Pace & totals'],['sim','Simulator']],
@@ -4544,7 +4545,7 @@ const hrCls=(h,n)=>n?(h/n>=.6?'h':h/n>=.4?'m':'l'):'m';
 const fmtO=p=>{const a=S.amer(p);return a==null?'—':(a>0?'+'+a:''+a)};
 const moe=(p,n)=>(1.96*Math.sqrt(Math.max(p*(1-p),.0001)/n)*100).toFixed(1);
 /* nav */
-const GONE=['wnhome','mlhome'],SHP=['gsim','wx','find','game','start','brief','injimp','player','h2h','evcalc','compare','pod','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','milestones','td'],NBAP=['home','props','fb','f3','qh','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
+const GONE=['wnhome','mlhome'],SHP=['gsim','wx','find','game','start','brief','injimp','player','h2h','evcalc','compare','pod','ev','cards','moves','roi','check','finder','three','slate','settings','streaks','teammate','builder','corr','dvp','pace','role','parlay','milestones','td'],NBAP=['home','props','livenow','fb','f3','qh','trends','matchups','sim','live','psplit'].concat(SHP),NFLP=['nhome','nprops','nmatch','ntrend','nsim','nblitz','ndeep','live'].concat(SHP),NHLP=['nhhome','nhprops','nhmatch','nhsim','nhroi','live'].concat(SHP),WNP=['wnhome'].concat(SHP),MLP=['mlhome'].concat(SHP),SPL={nba:NBAP,nfl:NFLP,nhl:NHLP},SPOK=sp=>SPL[sp]?sp:'nba';
 const PAGES=[...new Set(NBAP.concat(NFLP,NHLP,WNP,MLP,GONE))].filter(p=>document.getElementById('pg-'+p));
 let SPORT='nba';try{SPORT=SPOK(localStorage.getItem('sport'))}catch(e){}
 const DR=$('drawer'),SC=$('scrim'),MB=$('menubtn');
@@ -7028,5 +7029,6 @@ addEventListener('hashchange',run);const s=$('sportsel');if(s)s.addEventListener
 <script src="graphdrag.js?v=5" defer></script><script src="propline.js?v=9"></script>
 <script src="today-games.js?v=20261221a"></script>
 <script src="upgrades.js?v=5"></script>
+<link rel="stylesheet" href="live.css?v=1"><script src="live.js?v=1"></script>
 <script>XT.init()</script>
 </body></html>

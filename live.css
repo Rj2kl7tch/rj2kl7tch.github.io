@@ -1,0 +1,40 @@
+/* NBA Live tab (goes with live.js) */
+#pg-livenow{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+#lvout{max-width:640px;margin:0 auto}
+#lvout button{appearance:none;font:inherit;color:inherit;cursor:pointer}
+#lvout button:focus-visible{outline:2px solid #39ff88;outline-offset:2px}
+.lvm{width:14px;height:11px;fill:#39ff88;vertical-align:-1px;margin-right:6px;flex:none}
+.lvg{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.lvg::-webkit-scrollbar{display:none}
+.lvg button{flex:1 0 108px;min-width:108px;max-width:180px;text-align:left;padding:10px;border:1px solid #24242b;border-radius:10px;background:#0b0b0d}
+.lvg button.on{border-color:#39ff88;background:#141418}
+.lvg small{display:flex;align-items:center;font-size:12px;font-weight:600;color:#c4c7ce;margin-bottom:6px;white-space:nowrap}.lvg .on small{color:#39ff88}
+.lvg span{display:flex;justify-content:space-between;font-size:14px;line-height:22px;font-weight:700;color:#9da1aa}.lvg span.w{color:#f3f4f6}
+.lvs{margin:2px 0 10px!important}
+.lvr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 8px;font-size:12px;color:#9da1aa}.lvr b{font-size:14px;color:#f3f4f6}.lvr.in{margin:0 0 10px}
+.lvc{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;padding:12px!important;border:1px solid #1f1f25!important;border-radius:12px!important;background:#0b0b0d!important;color:#f3f4f6}
+.lvh{display:flex;align-items:center;gap:10px}.lvt{flex:none;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);text-shadow:none!important}
+.lvw{flex:1;min-width:0}.lvw b{display:block;font-size:15.5px;line-height:20px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lvw small{font-size:12px;color:#9da1aa}
+.lvn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 0 6px;font-size:12.5px;color:#9da1aa}
+.lvn b{font-size:31px;line-height:34px;font-weight:800;letter-spacing:-.02em;color:#f3f4f6;margin-right:3px}.lvn span+span b{margin:0 0 0 4px}
+.lvn b.g,.lv3 b.g{color:#39ff88}.lvn b.y{color:#ffd23f}.lvn b.r{color:#ff4d6d}
+.lvb{display:block;position:relative;height:11px;background:#1a1a20;transform:skewX(-20deg);margin:0 2px}.lvb i{position:absolute;left:0;top:0;bottom:0}
+.lvb em{position:absolute;top:-4px;bottom:-4px;width:2.5px;margin-left:-1px;background:#fff;transform:skewX(20deg)}
+.lvb .v{background:#9da1aa}.lvb .p{background:#33343c}.lvb.g .v{background:#39ff88}.lvb.g .p{background:#17603a}.lvb.y .v{background:#ffd23f}.lvb.y .p{background:#5e4f18}.lvb.r .v{background:#ff4d6d}.lvb.r .p{background:#5f2230}
+.lvl{position:relative;height:18px;margin:7px 0 8px;font-size:11.5px;font-weight:600}.lvl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.lvo{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 11px;border:1px solid #24242b;border-radius:8px;background:#141418}.lvo+.lvo{margin-top:7px}
+.lvo small{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#9da1aa;white-space:nowrap}.lvo small.e{margin-left:auto;letter-spacing:0;font-weight:500;font-size:11.5px}
+.lvo strong{font-size:16px;font-weight:700;min-width:36px}.lvo span{white-space:nowrap}.lvo b{font-size:13.5px;font-weight:700}.lvo b.o{color:#2ee59d}.lvo b.u{color:#ff8a75}.lvo b.na{color:#777b85}.lvo i{font-style:normal;font-size:11px;font-weight:600;color:#9da1aa;margin-left:4px}
+.lvf{margin:6px 2px 10px;font-size:11.5px;line-height:16px;color:#9da1aa}.lvc .lvf{margin:8px 0 0}
+.lve{text-align:center;padding:34px 16px;border:1px solid #1f1f25;border-radius:12px;background:#0b0b0d;margin:10px 0}.lve>.lvm{width:28px;height:22px;margin:0 0 10px}.lve>b{display:block;font-size:16px;color:#f3f4f6}.lve p{margin:6px 0 0;font-size:13.5px;color:#c4c7ce}
+.lvtop{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.lvback{flex:none;width:44px;height:44px;border:1px solid #24242b!important;border-radius:10px;background:#0b0b0d!important;display:grid;place-items:center}.lvback svg{width:22px;height:22px;fill:none;stroke:#f3f4f6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lvtop b{font-size:17px}.lvtop i{font-style:normal;font-weight:600;color:#9da1aa}.lvtop small{display:block;font-size:12.5px;font-weight:600;color:#c4c7ce;margin-top:2px}
+.lvc.big .lvn{margin-top:0;font-size:14px}.lvc.big .lvn b{font-size:44px;line-height:46px}
+.lvm2{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;min-height:24px}
+.lvsvg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible;font-family:Inter,sans-serif}
+.lvsvg path{fill:#2ee57d}.lvsvg path.now{fill:#39ff88}.lvsvg path.fin{fill:url(#lvfade);stroke:#39ff88;stroke-opacity:.55;stroke-width:1}
+.lvsvg text{text-anchor:middle}.lvsvg .n{font-size:15px;font-weight:700;fill:#39ff88;paint-order:stroke;stroke:#0b0b0d;stroke-width:4px;stroke-linejoin:round}.lvsvg .n.fin{fill:#fff}
+.lvsvg .f{font-size:12.5px;font-weight:500;fill:#9da1aa}.lvsvg .f.now{fill:#f3f4f6;font-weight:700}.lvsvg .f.fin{fill:#39ff88;font-weight:700}
+.lvsvg .ax{stroke:#2c2c34}.lvsvg line.pre{stroke:#fff;stroke-width:1.6}.lvsvg line.liv{stroke:#ffd23f;stroke-width:1.4;stroke-dasharray:5 4}
+.lvsvg g.pre rect{fill:#fff}.lvsvg g.liv rect{fill:#ffd23f}.lvsvg .tv{font-size:12.5px;font-weight:700;fill:#000}.lvsvg .tl{font-size:10px;font-weight:600;fill:#c4c7ce}.lvsvg g.liv .tl{fill:#ffd23f}
+.lvc.st{display:flex;justify-content:space-between;gap:8px}.lvc.st span{font-size:11.5px;color:#9da1aa;white-space:nowrap}.lvc.st small{display:block;font-size:11.5px;margin-bottom:3px}.lvc.st b{font-size:18px;color:#f3f4f6}
+.lv3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lv3 button{border:0!important;background:none!important;padding:0!important;text-align:left;font-size:12.5px!important;font-weight:600;color:#9da1aa!important}.lv3 small{display:block;font-size:11.5px;font-weight:500;margin-bottom:2px}.lv3 b{font-size:19px;color:#f3f4f6}.lv3 .lvb{height:7px;margin-top:6px}
