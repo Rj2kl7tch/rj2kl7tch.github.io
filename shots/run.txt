@@ -1,3 +1,4 @@
 TARGETS=none
 PAGES=home
-SWPROBE=1
+TABST=1
+SREFS=drop-teammate
