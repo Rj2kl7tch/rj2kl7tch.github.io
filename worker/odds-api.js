@@ -256,6 +256,7 @@ async function quarters(env, id) {
   const r = await held(`live-qtr-${id}-${G.q}`, 6 * 3600, 6 * 3600, async () => {
     const { data } = await plr(env, `${NBAP}/events/${id}/plays`); const P = {}, add = (pid, q, k, v) => { if (!pid || !v) return; const a = P[pid] = P[pid] || {}; const b = a[q] = a[q] || { pts: 0, reb: 0, ast: 0, tpm: 0 }; b[k] += v; };
     let mx = 0; for (const e of data.plays || []) { const q = e.period; mx = Math.max(mx, q || 0); if (e.points) { add(e.player_id, q, 'pts', e.points); if (e.type === '3pt') add(e.player_id, q, 'tpm', 1); if (e.assist_player_id) add(e.assist_player_id, q, 'ast', 1); } if (e.type === 'rebound') add(e.player_id, q, 'reb', 1); }
+    const want = /half|^ht/i.test(G.q || '') ? 2 : +(/(\d)/.exec(G.q || '') || [0, 0])[1]; if (mx < want) throw new Error('plays behind the score');   // try again next time
     return { P, mx, status: data.game_status };
   });
   return { ok: true, q: G.q, ...r.v };
