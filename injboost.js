@@ -83,7 +83,7 @@
       '<span class="ibs">'+m.nwo+' games without him \u00B7 '+m.nw+' with</span><span class="ibp">'+pr+'</span></button>'}
   function card(x){return'<section class="ibx'+(x.isNew?' new':'')+'"><div class="ibh"><b>'+esc(x.O.n)+'</b> <small>'+esc(x.t)+' vs '+esc(x.opp)+'</small><span class="ibst">'+esc(x.st)+'</span></div>'+
       '<p class="ibw">'+when(x)+'</p>'+x.mates.map(function(m){return mateBtn(x,m)}).join('')+'</section>'}
-  function foot(sp){var ts=injTs(sp);return'<p class="note">Injury status from ESPN'+(ts?', updated '+esc(ago(ts)):'')+'. Averages are this season: games he played vs games he missed. Only stats with '+MINW+'+ games with him and '+minwo(sp)+'+ without him. Small samples can swing. Tap a player to open his graph with the "without" filter on'+(sp==='nfl'?'':' (the graph holds his last '+(sp==='nba'?20:30)+' games, so it can show fewer of them)')+'.</p>'}
+  function foot(sp){var ts=injTs(sp);return'<p class="note">Injury status from ESPN'+(ts?', updated '+esc(ago(ts)):'')+'. Averages are this season: games he played vs games he missed. Only stats with '+MINW+'+ games with him and '+minwo(sp)+'+ without him. Small samples can swing. Tap a player to open his graph with the "without" filter on'+'.</p>'}
 
   function page(sp){var R=list(sp),N=15;
     return(R.length>N?'<p class="ibw">Showing the '+N+' biggest of '+R.length+' players out, newly out first.</p>':'')+(R.length?R.slice(0,N).map(card).join(''):'<div class="empty">Nobody listed out has missed enough games to measure what his teammates do without him.</div>')+foot(sp)}

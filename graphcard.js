@@ -12,17 +12,17 @@ function hero(d,l,side){const vals=d.vals?d.vals.split(',').map(Number):[],n=val
   return`<div class="ghbig"><b class="gt-${tone(h,n)}">${n?Math.round(h/n*100)+'%':'—'}</b><span><strong>${h} of ${n}</strong> went ${side==='Under'?'under':'over'}</span></div><div class="ghavg">${row(d.sl,sea)}${row('These games',av)}</div>`}
 function stats(o){const d={vals:o.vals.join(','),season:o.season==null||isNaN(o.season)?'':String(o.season),sl:(o.sl||'Season avg').replace(/ avg$/,'')};
   return`<div class="ghero" data-vals="${d.vals}" data-season="${d.season}" data-sl="${esc(d.sl)}" data-side="${o.side==='Under'?'Under':'Over'}">${hero(d,o.line,o.side)}</div>`}
-/* L5 / L10 / L20 / All, each with its own hit rate (these replace the old L5 and L10 row above the bars) */
-function ranges(id,ks,cur,vals,line){return`<div class="granges" id="${id}" role="group" aria-label="How many games">${ks.map(k=>{const a=k>=99?vals:vals.slice(-k),h=a.filter(v=>hit(v,line)).length;
-  return`<button type="button" class="seg${k===cur?' on':''}" data-v="${k}" data-n="${k}" aria-pressed="${k===cur}" data-vals="${a.join(',')}"><span>${k>=99?'All':'L'+k}</span><em class="gt-${tone(h,a.length)}">${a.length?Math.round(h/a.length*100)+'%':'—'}</em></button>`}).join('')}</div>`}
+/* L5 / L10 / L20 / Season (every game that fits the filters), each with its own hit rate (these replace the old L5 and L10 row above the bars) */
+function ranges(id,ks,cur,vals,line){if(!ks.includes(cur))cur=99;return`<div class="granges" id="${id}" role="group" aria-label="How many games">${ks.map(k=>{const a=k>=99?vals:vals.slice(-k),h=a.filter(v=>hit(v,line)).length;
+  return`<button type="button" class="seg${k===cur?' on':''}" data-v="${k}" data-n="${k}" aria-pressed="${k===cur}" data-vals="${a.join(',')}"><span>${k>=99?'Season':'L'+k}</span><em class="gt-${tone(h,a.length)}">${a.length?Math.round(h/a.length*100)+'%':'—'}</em></button>`}).join('')}</div>`}
 /* called by graphdrag.js while the line moves */
 function live(box,l){if(!box)return;box.querySelectorAll('.granges [data-vals]').forEach(b=>{const a=b.dataset.vals?b.dataset.vals.split(',').map(Number):[],h=a.filter(v=>hit(v,l)).length,e=b.querySelector('em');if(e){e.textContent=a.length?Math.round(h/a.length*100)+'%':'—';e.className='gt-'+tone(h,a.length)}});
   const g=box.querySelector('.ghero');if(g)g.innerHTML=hero(g.dataset,l,g.dataset.side)}
 /* filter card. c: sp, logs, opp, io, ih, main, more, def(id)->{l,rk,mx,now,st}, val(id,log), flt, fm(), setFm(id), redraw() */
-function full(c,id){const d=c.def(id);if(d.rk)return[1,d.mx];const v=c.logs.map(l=>c.val(id,l)),st=d.st||1;return v.length?[Math.floor(Math.min(...v)/st)*st,Math.ceil(Math.max(...v)/st)*st]:[0,1]}
+function full(c,id){const d=c.def(id);if(d.rk)return[1,d.mx];const v=c.logs.map(l=>c.val(id,l)).filter(x=>x!=null&&!isNaN(x)),st=d.st||1;return v.length?[Math.floor(Math.min(...v)/st)*st,Math.ceil(Math.max(...v)/st)*st]:[0,1]}
 const rng=(d,r)=>d.rk?`#${r[0]} to #${r[1]}`:`${r[0]} to ${r[1]}`;
 const rkc=d=>d.now==null?'':d.now>d.mx*2/3?'g':d.now<=d.mx/3?'r':'y';
-function pass(c,L){for(const[id,[lo,hi]]of Object.entries(c.flt))L=L.filter(l=>{const v=c.val(id,l);return v>=lo-1e-9&&v<=hi+1e-9});return L}
+function pass(c,L){for(const[id,[lo,hi]]of Object.entries(c.flt))L=L.filter(l=>{const v=c.val(id,l);return v!=null&&v>=lo-1e-9&&v<=hi+1e-9});return L}
 function pills(c){const el=document.getElementById('gact');if(!el)return;const ids=Object.keys(c.flt),X=window.XT||{};
   if(!ids.length){el.innerHTML='';return}
   const n=pass(c,X.splitOf?X.splitOf(c.logs,c.opp,c.io,c.ih):c.logs).length;
@@ -45,6 +45,8 @@ function filters(c){const el=document.getElementById('dflt');if(!el)return;pills
   paint();const upd=()=>{const[l,h]=paint();set(id,l,h);const ch=el.querySelector(`[data-f="${id}"]`);if(ch)ch.classList.toggle('on',!!c.flt[id]);c.redraw();pills(c)};
   lo.oninput=upd;hi.oninput=upd}
 /* what proChart needs to draw the open filter as a row of numbers under the bars */
-function overlay(c,L){const id=c.fm();if(!id||!L.length)return{};const d=c.def(id),mv=L.map(l=>c.val(id,l));
-  return{mv,mvo:{l:d.l,rk:!!d.rk,lo:d.rk?1:Math.min(...mv),hi:d.rk?d.mx:Math.max(...mv),now:d.rk?d.now:null}}}
-return{stats,ranges,filters,pass,overlay,live,tone}})();
+function overlay(c,L){const id=c.fm();if(!id||!L.length)return{};const d=c.def(id),mv=L.map(l=>c.val(id,l)),ok=mv.filter(x=>x!=null);if(!ok.length)return{};
+  return{mv,mvo:{l:d.l,rk:!!d.rk,lo:d.rk?1:Math.min(...ok),hi:d.rk?d.mx:Math.max(...ok),now:d.rk?d.now:null}}}
+/* which boxes to offer: L20 only when he has more than 20 games (otherwise it is the season) */
+const keys=n=>[5,10].concat(n>20?[20]:[],99);
+return{keys,stats,ranges,filters,pass,overlay,live,tone}})();

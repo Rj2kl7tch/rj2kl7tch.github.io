@@ -166,12 +166,18 @@
   var SL=null,mmd2=function(d){var a=String(d).split('-');return(+a[0]<8?12+ +a[0]:+a[0])*100+ +a[1]};
   try{fetch('data/seasonlogs.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.nba){SL=d;try{dispatchEvent(new Event('rbsl'))}catch(_){}document.querySelectorAll('[data-rbs]').forEach(function(x){x.removeAttribute('data-rbs')});var o=document.getElementById('rbbd');if(o)o.dataset.sig='';run()}}).catch(function(){})}catch(e){}
   var SLC={};window.RBFULL=function(sp,P){return fullLogs(sp,P)};
+  /* older NBA games: opponent ranks are today's ranks for that team, the same ones the page puts on its own logs */
+  var RK=['pts','reb','ast','tpm','stl','blk','tov'];
+  function fill(sp,P,l){if(sp!=='nba')return l;var c=l.slice(),T=(window.NBAD.teams||{})[l[9]]||{},pr=(T.prk||{})[P.pos];while(c.length<18)c.push(null);
+    if(T.rk)c[16]=RK.map(function(k){return T.rk[k]});if(pr)c[17]=RK.map(function(k){return pr[k]});return c}
+  /* every game this season when the file has them, otherwise the games on the page (NFL always has them all) */
+  window.RBSEA=function(sp,P){var f=null;try{f=fullLogs(sp,P)}catch(e){}return f&&f.length?f:P.logs};
   function fullLogs(sp,P){if(!SL||!SL[sp]||!P||!P.logs||!P.logs.length)return null;var ck=sp+'|'+P.t+'|'+P.n+'|'+P.logs.length;if(ck in SLC)return SLC[ck];
     var L=SL[sp][P.t+'|'+P.n],di=sp==='nba'?11:0,oi=sp==='nba'?9:1,res=null;
     if(L&&L.length){var first=mmd2(P.logs[0][di]),last=mmd2(P.logs[P.logs.length-1][di]);
       var mid=L.filter(function(l){var x=mmd2(l[di]);return x>=first&&x<=last});
       var same=mid.length===P.logs.length&&mid.every(function(l,i){return l[di]===P.logs[i][di]&&l[oi]===P.logs[i][oi]});
-      if(same){var older=L.filter(function(l){return mmd2(l[di])<first});res=older.concat(P.logs)}}
+      if(same){var older=L.filter(function(l){return mmd2(l[di])<first});res=older.map(function(l){return fill(sp,P,l)}).concat(P.logs)}}
     SLC[ck]=res;return res}
   function vals(sp,P,k,logs){try{if(sp==='nba')return window.NBAH.logsOf({logs:logs},k,logs.length).map(function(x){return x.v});
     var M=(sp==='nfl'?window.NFLH:window.NHLH).M[k];return logs.map(function(l){return+M.g(l)}).filter(function(x){return!isNaN(x)})}catch(e){return null}}

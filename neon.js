@@ -104,8 +104,10 @@
   var SPK={nba:{key:function(l){return l[11]+'|'+l[9]},ord:function(l){return mmd(l[11])},play:function(l){return(+l[0]||0)>0},full:function(T){return T.logs.length>=(T.gp||0)},sz:function(T){return T.mp||0}},
     nfl:{key:function(l){return l[0]+'|'+l[1]},ord:function(l){return +l[0]},play:function(){return true},full:function(T){return T.logs.length>=(T.gp||0)},sz:function(T){return T.gp||0}},
     nhl:{key:function(l){return l[0]+'|'+l[1]},ord:function(l){return mmd(l[0])},play:function(l){return(+l[9]||0)>0},full:function(T){return T.logs.length>=(T.gpn||0)},sz:function(T){return parseFloat(T.toi)||0}}};
-  function findLogsOwner(L){var sp=['nba','nfl','nhl'];for(var i=0;i<sp.length;i++){var ps=players(sp[i])||[];for(var j=0;j<ps.length;j++)if(ps[j].logs===L)return{sp:sp[i],P:ps[j]}}return null}
-  function tmState(sp,P,T){var K=SPK[sp],have={},first=Infinity;T.logs.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});var full=K.full(T);
+  /* every game this season (upgrades.js RBSEA), so the teammate filter covers the same games as the graph */
+  function sea(sp,P){return window.RBSEA?window.RBSEA(sp,P):P.logs}
+  function findLogsOwner(L){var sp=['nba','nfl','nhl'];for(var i=0;i<sp.length;i++){var ps=players(sp[i])||[];for(var j=0;j<ps.length;j++)if(ps[j].logs===L||(ps[j].logs&&L.length>ps[j].logs.length&&ps[j].logs[ps[j].logs.length-1]===L[L.length-1]&&sea(sp[i],ps[j])===L))return{sp:sp[i],P:ps[j]}}return null}
+  function tmState(sp,P,T){var K=SPK[sp],have={},first=Infinity,TL=sea(sp,T);TL.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});var full=K.full(T)||TL!==T.logs;
     return function(l){if(have[K.key(l)])return'w';if(!full&&K.ord(l)<first)return'?';return'wo'}}
   function mates(sp,P){return(players(sp)||[]).filter(function(x){return x.t===P.t&&x.n!==P.n&&x.logs&&x.logs.length}).sort(function(a,b){return SPK[sp].sz(b)-SPK[sp].sz(a)})}
   window.RBTM={state:tmState,mates:mates,K:SPK,players:players};
@@ -143,7 +145,7 @@
           (i?'<span class="tms '+i.c+'"><em></em>'+esc1(i.s)+'</span>':'<span class="tms ok">Not on report</span>')+(on?'<span class="tmk">\u2713</span>':'')+'</button>'}).join('')+tail:'<p class="tme">No teammate matches.</p>'};
       var sec=function(w,label){var isOpen=S.open[w]||(cur&&cur.w===w);return'<div class="tmsec'+(isOpen?' open':'')+'" data-sec="'+w+'"><button type="button" class="tmh" data-tog="'+w+'" aria-expanded="'+(isOpen?'true':'false')+'"><span>'+label+(cur&&cur.w===w&&sel?' <small>'+esc1(sel.n)+'</small>':'')+'</span><i>'+(isOpen?'\u25B4':'\u25BE')+'</i></button>'+
         (isOpen?'<div class="tmb"><div class="tml">'+esc1(o.P.t)+' \u00B7 Teammates</div>'+rows(w)+'</div>':'')+'</div>'};
-      var cnt='';if(sel){var st=tmState(o.sp,o.P,sel),c={w:0,wo:0,'?':0};o.P.logs.forEach(function(l){c[st(l)]++});
+      var cnt='';if(sel){var st=tmState(o.sp,o.P,sel),c={w:0,wo:0,'?':0};sea(o.sp,o.P).forEach(function(l){c[st(l)]++});
         cnt='<p>With '+esc1(sel.n)+' <b>'+c.w+'</b> games \u00B7 without <b>'+c.wo+'</b>'+(c['?']?' \u00B7 '+c['?']+' older games left out (no log for him back then)':'')+'. Showing games '+(cur.w==='w'?'with':'without')+' him.</p>'}
       else cnt='<p>Tap a teammate to see only the games he missed, or only the games he played.</p>';
       var sum=sel?(cur.w==='w'?'With ':'Without ')+esc1(sel.n):'Off';el.classList.toggle('shut',!S.box);
