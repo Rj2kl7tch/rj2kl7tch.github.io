@@ -1,0 +1,90 @@
+main 1440 nba DOES NOTHING {"hash":"#home","page":"pg-home","sport":"nba","cards":0,"first":"","homeSection":true}
+main 1440 nba page errors none
+main 1440 nfl DOES NOTHING {"hash":"#nhome","page":"pg-nhome","sport":"nfl","cards":0,"first":"","homeSection":true}
+main 1440 nfl page errors none
+main 1440 nhl DOES NOTHING {"hash":"#nhhome","page":"pg-nhhome","sport":"nhl","cards":0,"first":"","homeSection":true}
+main 1440 nhl page errors none
+main 390 nba DOES NOTHING {"hash":"#home","page":"pg-home","sport":"nba","cards":0,"first":"","homeSection":true}
+main 390 nba page errors none
+main 390 nfl DOES NOTHING {"hash":"#nhome","page":"pg-nhome","sport":"nfl","cards":0,"first":"","homeSection":true}
+main 390 nfl page errors none
+main 390 nhl DOES NOTHING {"hash":"#nhhome","page":"pg-nhhome","sport":"nhl","cards":0,"first":"","homeSection":true}
+main 390 nhl page errors none
+seeall-fix 1440 nba OPENS {"hash":"#injimp","page":"pg-injimp","sport":"nba","cards":15,"first":"Showing the 15 biggest of 32 players out tonight, newly out first. Ajay Mitchell OKC vs NO Out Newly out (miss","homeSection":false}
+seeall-fix 1440 nba BACK ok {"hash":"#home","page":"pg-home","sport":"nba","cards":0,"first":"","homeSection":true}
+seeall-fix 1440 nba AGAIN pg-injimp
+seeall-fix 1440 nba SWITCH to nhl ok {"hash":"#injimp","page":"pg-injimp","sport":"nhl","cards":15,"first":"Showing the 15 biggest of 32 players out tonight, newly out first. E. Pettersson VAN vs CGY Out Newly out (mis","homeSection":false}
+seeall-fix 1440 nba other links on Home [["home","Today"],["start","Start here"],["brief","Briefing"],["three","Tonight's 3"],["injimp","Check injury news 7 questionable or doub"],["find","Tonight's top plays 21 with positive ROI"],["parlay","Build the slip Add legs with the ☆ on an"]]
+seeall-fix 1440 nba    Today -> #home
+seeall-fix 1440 nba    Start here -> #start
+seeall-fix 1440 nba    Briefing -> #brief
+seeall-fix 1440 nba    Tonight's 3 -> #three
+seeall-fix 1440 nba    Check injury news 7 questionable or doub -> #injimp
+seeall-fix 1440 nba    Tonight's top plays 21 with positive ROI -> #find
+seeall-fix 1440 nba    Build the slip Add legs with the ☆ on an -> #parlay
+seeall-fix 1440 nba page errors none
+seeall-fix 1440 nfl OPENS {"hash":"#injimp","page":"pg-injimp","sport":"nfl","cards":6,"first":"Will Shipley PHI vs HOU Out Newly out (played last game) Dallas Goedert · Receptions 2.6 with → 5.0 without +2","homeSection":false}
+seeall-fix 1440 nfl BACK ok {"hash":"#nhome","page":"pg-nhome","sport":"nfl","cards":0,"first":"","homeSection":true}
+seeall-fix 1440 nfl AGAIN pg-injimp
+seeall-fix 1440 nfl SWITCH to nba no section
+seeall-fix 1440 nfl other links on Home [["nhome","Today"],["start","Start here"],["brief","Briefing"],["three","Tonight's 3"],["injimp","Check injury news Nobody questionable ri"],["find","Tonight's top plays 1 with positive ROI"],["parlay","Build the slip Add legs with the ☆ on an"]]
+seeall-fix 1440 nfl    Today -> #nhome
+seeall-fix 1440 nfl    Start here -> #start
+seeall-fix 1440 nfl    Briefing -> #brief
+seeall-fix 1440 nfl    Tonight's 3 -> #three
+seeall-fix 1440 nfl    Check injury news Nobody questionable ri -> #injimp
+seeall-fix 1440 nfl    Tonight's top plays 1 with positive ROI -> #find
+seeall-fix 1440 nfl    Build the slip Add legs with the ☆ on an -> #parlay
+seeall-fix 1440 nfl page errors none
+seeall-fix 1440 nhl OPENS {"hash":"#injimp","page":"pg-injimp","sport":"nhl","cards":15,"first":"Showing the 15 biggest of 32 players out tonight, newly out first. E. Pettersson VAN vs CGY Out Newly out (mis","homeSection":false}
+seeall-fix 1440 nhl BACK ok {"hash":"#nhhome","page":"pg-nhhome","sport":"nhl","cards":0,"first":"","homeSection":true}
+seeall-fix 1440 nhl AGAIN pg-injimp
+seeall-fix 1440 nhl SWITCH to nba no section
+seeall-fix 1440 nhl other links on Home [["nhhome","Today"],["start","Start here"],["brief","Briefing"],["three","Tonight's 3"],["injimp","Check injury news 18 questionable or dou"],["find","Tonight's top plays None yet: props usua"],["parlay","Build the slip Add legs with the ☆ on an"]]
+seeall-fix 1440 nhl    Today -> #nhhome
+seeall-fix 1440 nhl    Start here -> #start
+seeall-fix 1440 nhl    Briefing -> #brief
+seeall-fix 1440 nhl    Tonight's 3 -> #three
+seeall-fix 1440 nhl    Check injury news 18 questionable or dou -> #injimp
+seeall-fix 1440 nhl    Tonight's top plays None yet: props usua -> #find
+seeall-fix 1440 nhl    Build the slip Add legs with the ☆ on an -> #parlay
+seeall-fix 1440 nhl page errors none
+seeall-fix 390 nba OPENS {"hash":"#injimp","page":"pg-injimp","sport":"nba","cards":15,"first":"Showing the 15 biggest of 32 players out tonight, newly out first. Ajay Mitchell OKC vs NO Out Newly out (miss","homeSection":false}
+seeall-fix 390 nba BACK ok {"hash":"#home","page":"pg-home","sport":"nba","cards":0,"first":"","homeSection":true}
+seeall-fix 390 nba AGAIN pg-injimp
+seeall-fix 390 nba SWITCH to nhl ok {"hash":"#injimp","page":"pg-injimp","sport":"nhl","cards":15,"first":"Showing the 15 biggest of 32 players out tonight, newly out first. E. Pettersson VAN vs CGY Out Newly out (mis","homeSection":false}
+seeall-fix 390 nba other links on Home [["home","Today"],["start","Start here"],["brief","Briefing"],["three","Tonight's 3"],["injimp","Check injury news 7 questionable or doub"],["find","Tonight's top plays 21 with positive ROI"],["parlay","Build the slip Add legs with the ☆ on an"]]
+seeall-fix 390 nba    Today -> #home
+seeall-fix 390 nba    Start here -> #start
+seeall-fix 390 nba    Briefing -> #brief
+seeall-fix 390 nba    Tonight's 3 -> #three
+seeall-fix 390 nba    Check injury news 7 questionable or doub -> #injimp
+seeall-fix 390 nba    Tonight's top plays 21 with positive ROI -> #find
+seeall-fix 390 nba    Build the slip Add legs with the ☆ on an -> #parlay
+seeall-fix 390 nba page errors none
+seeall-fix 390 nfl OPENS {"hash":"#injimp","page":"pg-injimp","sport":"nfl","cards":6,"first":"Will Shipley PHI vs HOU Out Newly out (played last game) Dallas Goedert · Receptions 2.6 with → 5.0 without +2","homeSection":false}
+seeall-fix 390 nfl BACK ok {"hash":"#nhome","page":"pg-nhome","sport":"nfl","cards":0,"first":"","homeSection":true}
+seeall-fix 390 nfl AGAIN pg-injimp
+seeall-fix 390 nfl SWITCH to nba no section
+seeall-fix 390 nfl other links on Home [["nhome","Today"],["start","Start here"],["brief","Briefing"],["three","Tonight's 3"],["injimp","Check injury news Nobody questionable ri"],["find","Tonight's top plays 1 with positive ROI"],["parlay","Build the slip Add legs with the ☆ on an"]]
+seeall-fix 390 nfl    Today -> #nhome
+seeall-fix 390 nfl    Start here -> #start
+seeall-fix 390 nfl    Briefing -> #brief
+seeall-fix 390 nfl    Tonight's 3 -> #three
+seeall-fix 390 nfl    Check injury news Nobody questionable ri -> #injimp
+seeall-fix 390 nfl    Tonight's top plays 1 with positive ROI -> #find
+seeall-fix 390 nfl    Build the slip Add legs with the ☆ on an -> #parlay
+seeall-fix 390 nfl page errors none
+seeall-fix 390 nhl OPENS {"hash":"#injimp","page":"pg-injimp","sport":"nhl","cards":15,"first":"Showing the 15 biggest of 32 players out tonight, newly out first. E. Pettersson VAN vs CGY Out Newly out (mis","homeSection":false}
+seeall-fix 390 nhl BACK ok {"hash":"#nhhome","page":"pg-nhhome","sport":"nhl","cards":0,"first":"","homeSection":true}
+seeall-fix 390 nhl AGAIN pg-injimp
+seeall-fix 390 nhl SWITCH to nba no section
+seeall-fix 390 nhl other links on Home [["nhhome","Today"],["start","Start here"],["brief","Briefing"],["three","Tonight's 3"],["injimp","Check injury news 18 questionable or dou"],["find","Tonight's top plays None yet: props usua"],["parlay","Build the slip Add legs with the ☆ on an"]]
+seeall-fix 390 nhl    Today -> #nhhome
+seeall-fix 390 nhl    Start here -> #start
+seeall-fix 390 nhl    Briefing -> #brief
+seeall-fix 390 nhl    Tonight's 3 -> #three
+seeall-fix 390 nhl    Check injury news 18 questionable or dou -> #injimp
+seeall-fix 390 nhl    Tonight's top plays None yet: props usua -> #find
+seeall-fix 390 nhl    Build the slip Add legs with the ☆ on an -> #parlay
+seeall-fix 390 nhl page errors none
