@@ -1,0 +1,37 @@
+morning copy NBA Dec 23: 15 up,up,up,up,up,up,up,up,up,up,up,up,up,up,up
+390 live {"top":"Wednesday, December 23, 2026 · Today / 16 games · 6 final · 8 live · 2 upcoming","chips":"All 16 NBA 15 NFL 0 NHL 1","foot":"Scores update every minute. Times are Eastern. Updated 10:40 PM ET.","cards":16,"first":["NBA LIVE DET 63 ATL 58","NBA POSTPONED CHA ORL","NBA FINAL CLE 106 WSH 99","NBA FINAL POR 107 BOS 99","NBA LIVE SA 67 BKN 58","NBA LIVE CHI 68 MIA 58","NBA LIVE HOU 69 PHI 58"],"left":4}
+390 live calls nba 20261222-20261223, nfl 20261222-20261223, nhl 20261222-20261223
+390 live after a minute: strip was at 9 {"top":"Wednesday, December 23, 2026 · Today / 16 games · 6 final · 8 live · 2 upcoming","chips":"All 16 NBA 15 NFL 0 NHL 1","foot":"Scores update every minute. Times are Eastern. Updated 10:41 PM ET.","cards":16,"first":["NBA LIVE DET 70 ATL 58","NBA POSTPONED CHA ORL","NBA FINAL CLE 106 WSH 99","NBA FINAL POR 107 BOS 99","NBA LIVE SA 74 BKN 58","NBA LIVE CHI 75 MIA 58","NBA LIVE HOU 76 PHI 58"],"left":34} new calls nba 20261222-20261223, nhl 20261222-20261223
+390 live chip nba Wednesday, December 23, 2026 · Today / 15 games · 6 final · 7 live · 2 upcoming 15 NBA LIVE DET 70 ATL 58 ; NBA POSTPONED CHA ORL ; NBA FINAL CLE 106 WSH 99
+390 live chip nhl Wednesday, December 23, 2026 · Today / 1 game · 1 live 1 NHL LIVE LAK 2 UTAH 1
+390 live chip nfl Wednesday, December 23, 2026 · Today / 0 games 0 
+390 live chip all Wednesday, December 23, 2026 · Today / 16 games · 6 final · 8 live · 2 upcoming 16 NBA LIVE DET 70 ATL 58 ; NBA POSTPONED CHA ORL ; NBA FINAL CLE 106 WSH 99
+390 live day before Tuesday, December 22, 2026 / 14 games · 14 final
+390 live back Wednesday, December 23, 2026 · Today / 16 games · 6 final · 8 live · 2 upcoming
+390 live calls while off Home: 0
+390 live calls on return: 0
+390 live page errors none
+390 down {"top":"Wednesday, December 23, 2026 · Today / 15 games · 15 upcoming","chips":"All 15 NBA 15 NFL 0 NHL 0","foot":"Scores update with each refresh. Times are Eastern. Updated 2026-12-23 08:15 ET.","cards":15,"first":["NBA 7:10 PM ET DET ATL","NBA 7:10 PM ET CHA ORL","NBA 7:10 PM ET CLE WSH","NBA 7:40 PM ET POR BOS","NBA 7:40 PM ET SA BKN","NBA 7:40 PM ET CHI MIA","NBA 7:40 PM ET HOU PHI"],"left":4}
+390 down page errors none
+390 nhldown {"top":"Wednesday, December 23, 2026 · Today / 15 games · 15 upcoming","chips":"All 15 NBA 15 NFL 0 NHL 0","foot":"Scores update with each refresh. Times are Eastern. Updated 2026-12-23 08:15 ET.","cards":15,"first":["NBA 7:10 PM ET DET ATL","NBA 7:10 PM ET CHA ORL","NBA 7:10 PM ET CLE WSH","NBA 7:40 PM ET POR BOS","NBA 7:40 PM ET SA BKN","NBA 7:40 PM ET CHI MIA","NBA 7:40 PM ET HOU PHI"],"left":3}
+390 nhldown page errors none
+390 shape {"top":"Wednesday, December 23, 2026 · Today / 15 games · 15 upcoming","chips":"All 15 NBA 15 NFL 0 NHL 0","foot":"Scores update with each refresh. Times are Eastern. Updated 2026-12-23 08:15 ET.","cards":15,"first":["NBA 7:10 PM ET DET ATL","NBA 7:10 PM ET CHA ORL","NBA 7:10 PM ET CLE WSH","NBA 7:40 PM ET POR BOS","NBA 7:40 PM ET SA BKN","NBA 7:40 PM ET CHI MIA","NBA 7:40 PM ET HOU PHI"],"left":3}
+390 shape page errors none
+1440 live {"top":"Wednesday, December 23, 2026 · Today / 15 games · 15 upcoming","chips":"All 15 NBA 15 NFL 0 NHL 0","foot":"Scores update with each refresh. Times are Eastern. Updated 2026-12-23 08:15 ET.","cards":15,"first":["NBA 7:10 PM ET DET ATL","NBA 7:10 PM ET CHA ORL","NBA 7:10 PM ET CLE WSH","NBA 7:40 PM ET POR BOS","NBA 7:40 PM ET SA BKN","NBA 7:40 PM ET CHI MIA","NBA 7:40 PM ET HOU PHI"],"left":3}
+1440 live calls nba 20261222-20261223, nfl 20261222-20261223, nhl 20261222-20261223
+1440 live after a minute: strip was at 8 {"top":"Wednesday, December 23, 2026 · Today / 16 games · 6 final · 8 live · 2 upcoming","chips":"All 16 NBA 15 NFL 0 NHL 1","foot":"Scores update every minute. Times are Eastern. Updated 10:41 PM ET.","cards":16,"first":["NBA LIVE DET 70 ATL 58","NBA POSTPONED CHA ORL","NBA FINAL CLE 106 WSH 99","NBA FINAL POR 107 BOS 99","NBA LIVE SA 74 BKN 58","NBA LIVE CHI 75 MIA 58","NBA LIVE HOU 76 PHI 58"],"left":35} new calls nba 20261222-20261223, nhl 20261222-20261223
+1440 live chip nba Wednesday, December 23, 2026 · Today / 15 games · 6 final · 7 live · 2 upcoming 15 NBA LIVE DET 70 ATL 58 ; NBA POSTPONED CHA ORL ; NBA FINAL CLE 106 WSH 99
+1440 live chip nhl Wednesday, December 23, 2026 · Today / 1 game · 1 live 1 NHL LIVE LAK 2 UTAH 1
+1440 live chip nfl Wednesday, December 23, 2026 · Today / 0 games 0 
+1440 live chip all Wednesday, December 23, 2026 · Today / 16 games · 6 final · 8 live · 2 upcoming 16 NBA LIVE DET 70 ATL 58 ; NBA POSTPONED CHA ORL ; NBA FINAL CLE 106 WSH 99
+1440 live day before Tuesday, December 22, 2026 / 14 games · 14 final
+1440 live back Wednesday, December 23, 2026 · Today / 16 games · 6 final · 8 live · 2 upcoming
+1440 live calls while off Home: 0
+1440 live calls on return: 0
+1440 live page errors none
+1440 down {"top":"Wednesday, December 23, 2026 · Today / 15 games · 15 upcoming","chips":"All 15 NBA 15 NFL 0 NHL 0","foot":"Scores update with each refresh. Times are Eastern. Updated 2026-12-23 08:15 ET.","cards":15,"first":["NBA 7:10 PM ET DET ATL","NBA 7:10 PM ET CHA ORL","NBA 7:10 PM ET CLE WSH","NBA 7:40 PM ET POR BOS","NBA 7:40 PM ET SA BKN","NBA 7:40 PM ET CHI MIA","NBA 7:40 PM ET HOU PHI"],"left":3}
+1440 down page errors none
+1440 nhldown {"top":"Wednesday, December 23, 2026 · Today / 15 games · 15 upcoming","chips":"All 15 NBA 15 NFL 0 NHL 0","foot":"Scores update with each refresh. Times are Eastern. Updated 2026-12-23 08:15 ET.","cards":15,"first":["NBA 7:10 PM ET DET ATL","NBA 7:10 PM ET CHA ORL","NBA 7:10 PM ET CLE WSH","NBA 7:40 PM ET POR BOS","NBA 7:40 PM ET SA BKN","NBA 7:40 PM ET CHI MIA","NBA 7:40 PM ET HOU PHI"],"left":3}
+1440 nhldown page errors none
+1440 shape {"top":"Wednesday, December 23, 2026 · Today / 15 games · 15 upcoming","chips":"All 15 NBA 15 NFL 0 NHL 0","foot":"Scores update with each refresh. Times are Eastern. Updated 2026-12-23 08:15 ET.","cards":15,"first":["NBA 7:10 PM ET DET ATL","NBA 7:10 PM ET CHA ORL","NBA 7:10 PM ET CLE WSH","NBA 7:40 PM ET POR BOS","NBA 7:40 PM ET SA BKN","NBA 7:40 PM ET CHI MIA","NBA 7:40 PM ET HOU PHI"],"left":2}
+1440 shape page errors none
