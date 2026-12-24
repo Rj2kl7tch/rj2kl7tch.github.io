@@ -2647,20 +2647,20 @@ function nice(d){const x=new Date(d+'T12:00:00Z');return x.toLocaleDateString('e
 function short(d){const x=new Date(d+'T12:00:00Z');return x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
 function card(g){const fin=g.st==='final',live=g.st==='live',aw=fin&&g.as>g.hs,hw=fin&&g.hs>g.as;
   const row=(t,s,w,l)=>`<div class="sbt${w?' win':fin&&!w?' lose':''}"><b>${esc(t)}</b><span>${s==null?'':s}</span></div>`;
-  return`<button type="button" class="sbc${fin?' fin':''}${live?' live':''}" data-sp="${g.sp}"><div class="sbh"><em>${SPN[g.sp]}</em><small>${fin?'FINAL':live?'LIVE':t12(g.t)+' ET'}</small></div>${row(g.a,g.as,aw)}${row(g.h,g.hs,hw)}</button>`}
+  return`<button type="button" class="sbc${fin?' fin':''}${live?' live':''}" data-sp="${g.sp}"><div class="sbh"><em>${SPN[g.sp]}</em><small>${fin?'FINAL':live?'LIVE':g.st==='off'?'POSTPONED':t12(g.t)+' ET'}</small></div>${row(g.a,g.as,aw)}${row(g.h,g.hs,hw)}</button>`}
 
 /* slow auto-scroll ticker: seamless loop, pauses while touched or hovered, off for reduced motion */
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function drift(el){if(RM||el.dataset.dr)return;el.dataset.dr='1';
+function drift(el,left){left=left||0;if(RM){el.scrollLeft=left;return}if(el.dataset.dr)return;el.dataset.dr='1';
   const kids=[...el.children];if(kids.length<2)return;
-  let pos=0,last=0,hold=0,half=0;
+  let pos=left,last=0,hold=0,half=0;
   const setup=()=>{if(el.scrollWidth<=el.clientWidth+4){half=0;return}
     if(!el.dataset.cl){kids.forEach(k=>{const c=k.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;el.appendChild(c)});el.dataset.cl='1'}
     half=el.scrollWidth/2};
   const stop=()=>{hold=Date.now()+4000;pos=el.scrollLeft};
   ['touchstart','pointerdown','wheel','mouseenter'].forEach(ev=>el.addEventListener(ev,stop,{passive:true}));
   el.addEventListener('scroll',()=>{if(Date.now()<hold)pos=el.scrollLeft},{passive:true});
-  setup();
+  setup();if(left)el.scrollLeft=left;
   const tick=t=>{if(!el.isConnected)return;const dt=Math.min(64,t-last);last=t;
     if(el.offsetParent&&Date.now()>=hold&&!document.hidden){if(!half)setup();
       if(half){pos+=dt*0.028;if(pos>=half)pos-=half;el.scrollLeft=pos}}
@@ -2677,8 +2677,31 @@ function render(){if(!D||!D.games||!D.games.length)return;
   <div class="sbcnt">${list.length} game${list.length===1?'':'s'}${nf?` · ${nf} final`:''}${nl?` · ${nl} live`:''}${nu?` · ${nu} upcoming`:''}</div>
   <div class="sbchips">${chips}</div>
   <div class="sbstrip">${list.length?list.map(card).join(''):'<div class="mu" style="padding:14px">No games on '+short(ST.d)+'.</div>'}</div>
-  <div class="sbfoot">Scores update with each refresh. Times are Eastern.${D.asof?' Updated '+esc(D.asof)+' ET.':''}</div></div>`;
-  document.querySelectorAll('.scorebox').forEach(b=>b.innerHTML=html);document.querySelectorAll('.sbstrip').forEach(drift)}
+  <div class="sbfoot">${foot(list)}</div></div>`;
+  /* only redraw when something changed, and keep the strip where it was */
+  document.querySelectorAll('.scorebox').forEach(b=>{if(b._h===html)return;const o=b.querySelector('.sbstrip'),l=o&&b._k===ST.d+ST.sp?o.scrollLeft:0;b._h=html;b._k=ST.d+ST.sp;b.innerHTML=html;b.querySelectorAll('.sbstrip').forEach(s=>drift(s,l))})}
+/* live and final scores (RJ, Dec 23): the same public ESPN scoreboard Home already reads for its live count, straight from the visitor's
+   browser, so it uses none of the odds feed's daily requests. If it doesn't answer, the morning copy above stays and the box says so. */
+const FEED={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl'},OK={},FIX={nfl:{WSH:'WAS',LAR:'LA',JAC:'JAX'},nhl:{LA:'LAK',UTA:'UTAH'},nba:{UTA:'UTAH'}};
+const nick=n=>String(n||'').trim().split(/\s+/).pop().toLowerCase(),etP=(x,o)=>new Intl.DateTimeFormat('en-CA',Object.assign({timeZone:'America/New_York'},o)).format(x);
+function foot(list){const ts=[...new Set(list.map(g=>g.sp))],miss=ts.filter(s=>!OK[s]);if(!ts.length||miss.length===ts.length)return'Scores update with each refresh. Times are Eastern.'+(D.asof?' Updated '+esc(D.asof)+' ET.':'');
+  const at=Math.min(...ts.filter(s=>OK[s]).map(s=>OK[s]));return'Scores update every minute. Times are Eastern. Updated '+new Date(at).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET.'+(miss.length?' '+miss.map(s=>SPN[s]).join(' and ')+' from '+esc(D.asof||'this morning')+'.':'')}
+function merge(sp,ev){const T={};D.games.forEach(g=>{if(g.sp===sp){T[nick(g.an)]=g.a;T[nick(g.hn)]=g.h}});
+  ev.forEach(e=>{const c=(e.competitions||[])[0]||{},A=(c.competitors||[]).find(x=>x.homeAway==='away'),H=(c.competitors||[]).find(x=>x.homeAway==='home'),ty=((e.status||c.status||{}).type)||{},when=new Date(e.date);if(!A||!H||!A.team||!H.team||isNaN(when))return;
+    const ab=x=>T[nick(x.team.displayName)]||(FIX[sp]||{})[x.team.abbreviation]||x.team.abbreviation,d=etP(when,{}),t=etP(when,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),a=ab(A),h=ab(H);if(!a||!h)return;
+    let g=D.games.find(x=>x.sp===sp&&x.d===d&&x.a===a&&x.h===h);if(!g){g={id:'e'+e.id,sp,d,a,h,an:A.team.displayName,hn:H.team.displayName,as:null,hs:null,st:'up'};D.games.push(g)}
+    const st=ty.state==='in'?'live':ty.state==='post'?(ty.completed?'final':'off'):'up',n=x=>x.score==null||x.score===''||isNaN(+x.score)?null:+x.score;
+    if(st==='live'||st==='final'){const x=n(A),y=n(H);if(x==null||y==null)return;g.as=x;g.hs=y}else{g.as=g.hs=null;if(st==='up'&&c.timeValid!==false)g.t=t}g.st=st})}
+/* every minute while a game is on or about to start, otherwise every 10 minutes; only while the box is on screen */
+const NEXT={};
+function due(sp){const now=Date.now(),td=etDate();if(!NEXT[sp]||now>=NEXT[sp].slow)return true;if(now<NEXT[sp].t)return false;const hm=etP(new Date(now+3e5),{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  return D.games.some(g=>g.sp===sp&&(g.st==='live'||(g.st==='up'&&g.d===td&&g.t&&g.t<=hm)))}
+async function pull(){if(!D||!D.games||document.hidden||![...document.querySelectorAll('.scorebox')].some(b=>b.offsetParent))return;
+  const day=n=>etP(new Date(Date.now()+n*864e5),{}).replace(/-/g,''),want=Object.keys(FEED).filter(due);if(!want.length)return;
+  await Promise.all(want.map(async sp=>{NEXT[sp]={t:Date.now()+55e3,slow:Date.now()+6e5};
+    try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+FEED[sp]+'/scoreboard?limit=200&dates='+day(-1)+'-'+day(0),{cache:'no-store'});if(!r.ok)throw new Error('feed '+r.status);const j=await r.json();if(!Array.isArray(j.events))throw new Error('feed shape');merge(sp,j.events);OK[sp]=Date.now();render()}
+    catch(e){if(OK[sp]&&Date.now()-OK[sp]>9e5){delete OK[sp];try{render()}catch(_){}}}}))}
+setInterval(pull,6e4);setTimeout(pull,600);addEventListener('hashchange',()=>setTimeout(pull,150));document.addEventListener('visibilitychange',pull);
 document.addEventListener('click',e=>{const b=e.target.closest('.scorebox button');if(!b||!D)return;
   if(b.dataset.s){ST.sp=b.dataset.s;render();return}
   if(b.dataset.n){const ds=days(),i=ds.indexOf(ST.d)+(+b.dataset.n);if(ds[i]){ST.d=ds[i];render()}return}
