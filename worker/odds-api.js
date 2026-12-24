@@ -229,9 +229,9 @@ async function liveOdds(env, id, x) {
     for (const b of data.bookmakers || []) { const bk = LB[b.key]; if (!bk || b.pregame_only) continue;
       for (const m of b.markets || []) { const k = LM[m.key]; if (!k || m.period || m.suspended_at || (m.line_type && m.line_type !== 'main')) continue;
         const u = Date.parse(m.last_update || 0);
-        if (!(now - u < 240e3)) { dropped[bk] = (dropped[bk] || 0) + 1; continue; }   // not re-read in 4 minutes: not a live price
+        if (!(now - u < 150e3)) { dropped[bk] = (dropped[bk] || 0) + 1; continue; }   // not re-read in 2.5 minutes: not a live price
         let o = null, un = null, pt = null, who = null, pid = null;
-        for (const q of m.outcomes || []) { if (q.last_seen_at && now - Date.parse(q.last_seen_at) > 240e3) continue; if (/^over/i.test(q.name)) { o = price(q); pt = num(q.point); } else if (/^under/i.test(q.name)) { un = price(q); if (pt == null) pt = num(q.point); } who = q.description || who; pid = q.player_id || pid; }
+        for (const q of m.outcomes || []) { if (q.last_seen_at && now - Date.parse(q.last_seen_at) > 150e3) continue; if (/^over/i.test(q.name)) { o = price(q); pt = num(q.point); } else if (/^under/i.test(q.name)) { un = price(q); if (pt == null) pt = num(q.point); } who = q.description || who; pid = q.player_id || pid; }
         if (!who || pt == null) continue; seen = Math.max(seen, u); used[bk] = (used[bk] || 0) + 1;
         const P = R[who] = R[who] || { pid, m: {} }; const L = P.m[k] = P.m[k] || {}; const g = L[pt] = L[pt] || { l: pt, n: 0, o: null, u: null }; g.n++;
         if (o != null && (!g.o || o > g.o[0])) g.o = [o, bk]; if (un != null && (!g.u || un > g.u[0])) g.u = [un, bk]; } }
