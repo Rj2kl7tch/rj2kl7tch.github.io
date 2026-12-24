@@ -1,5 +1,4 @@
 TARGETS=none
 PAGES=home
-LIVET=1
-SITEREF=live-pace
-# 4
+SEEALL=1
+SREFS=main,seeall-fix
