@@ -37,7 +37,7 @@ jobs:
           if [ -n "$GCT" ]; then for g in 390 360 1366; do GCW=$g node tools/test/graphcard_test.js & done; wait; fi
           if [ -n "$IB" ]; then node tools/test/ib_test.js; fi
           if [ -n "$SEEALL" ]; then node tools/test/seeall_test.js; fi
-          if [ -n "$SCORES" ]; then node tools/test/scores_test.js; fi
+          if [ -n "$SCORES" ]; then for g in 390 1440; do SCW=$g node tools/test/scores_test.js & done; wait; fi
           if [ -n "$SEASON" ]; then node tools/test/season_test.js; fi
           if [ -n "$TABST" ]; then node tools/test/tabs_test.js; fi
           if [ -n "$SWPROBE" ]; then node tools/test/switch_probe.js; fi
