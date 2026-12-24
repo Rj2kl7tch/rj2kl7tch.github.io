@@ -1,4 +1,3 @@
 TARGETS=none
 PAGES=home
-SEEALL=1
-SREFS=main,seeall-fix
+SWPROBE=1
