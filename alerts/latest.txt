@@ -1,9 +1,6 @@
-# 2026-12-23 15:02 ET odds refresh
-✅ 7/7 NBA: RJ Barrett Under 19.5 Points +108 Kalshi · 58% hit · ROI +21% · 8:00 PM
-✅ 7/7 NBA: Desmond Bane Under 3.5 Rebounds +108 Kalshi · 58% hit · ROI +20% · 7:00 PM
-✅ 7/7 NBA: Dyson Daniels Under 0.5 Threes -138 Kalshi · 68% hit · ROI +17% · 7:00 PM
-✅ 7/7 NBA: Yaxel Lendeborg Over 3.5 Assists -113 Kalshi · 62% hit · ROI +16% · 10:30 PM
-✅ 7/7 NBA: Austin Reaves Over 5.5 Assists +117 Kalshi · 53% hit · ROI +15% · 10:00 PM
-✅ 6/6 NFL: Cam Ward Over 224.5 Pass Yds -122 Kalshi · 61% hit · ROI +11% · 4:05 PM
-✅ 7/7 NBA: Trae Young Over 7.5 Assists -178 Kalshi · 70% hit · ROI +10% · 7:00 PM
-✅ 7/7 NBA: Isaiah Hartenstein Over 11.5 Rebounds +117 Kalshi · 50% hit · ROI +8% · 8:00 PM
+# 2026-12-24 00:02 ET odds refresh
+✅ 6/6 NFL: Cam Ward Over 224.5 Pass Yds -122 Kalshi · 62% hit · ROI +13% · 4:05 PM
+✅ 6/6 NFL: Rachaad White Under 9.5 Rec Yds -186 Kalshi · 67% hit · ROI +4% · 8:00 PM
+☑️ 5/6 NFL: RJ Harvey Over 29.5 Rec Yds -127 Kalshi · 69% hit · ROI +23% · 4:30 PM · missing: Role
+☑️ 6/7 NBA: Austin Reaves Over 19.5 Points -113 Kalshi · 65% hit · ROI +23% · 10:00 PM · missing: Matchup
+☑️ 5/6 NFL: Rome Odunze Over 3.5 Receptions -138 Kalshi · 67% hit · ROI +15% · 1:00 PM · missing: Role
