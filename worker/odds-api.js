@@ -10,10 +10,7 @@ const BOOKS = { draftkings: 'dk', fanduel: 'fd', fanatics: 'fn', betmgm: 'mgm', 
 // Books asked for by name (keys confirmed from PropLine's own answers). Asking for all books returned far too much data.
 // Dec 22: US sportsbooks added after PropLine's own book list was checked (keys as PropLine sends them).
 const BOOK_LIST = ['draftkings', 'fanduel', 'fanatics', 'betmgm', 'kalshi', 'betrivers', 'hardrock', 'ballybet', 'betparx', 'thescorebet'];
-const HIDE_BOOKS = new Set(['prizepicks', 'underdog', 'dabble', 'betr', 'sleeper', 'parlayplay', 'chalkboard', 'boom']);
-const code = k => BOOKS[k] || String(k).toLowerCase().replace(/[^a-z0-9_]/g, '');
 const GAME = ['h2h', 'spreads', 'totals'];
-const inflight = new Map();
 const cache = () => caches.default;
 const ckey = k => new Request('https://cache.rjbetz.internal/' + k);
 
@@ -71,111 +68,46 @@ async function marketKeys(env, sport) {
 }
 const num = x => (x == null || x === '' || isNaN(+x) ? null : +x);
 const price = o => num(o.price_american != null ? o.price_american : o.price);
-function normalize(sport, events) {
-  const g = [];
-  for (const e of events || []) {
-    const G = { id: e.id, a: e.away_team_key || null, h: e.home_team_key || null, al: e.away_team, hl: e.home_team, t: e.commence_time, live: !!e.live, gl: {}, p: [] };
-    const P = {};
-    for (const b of e.bookmakers || []) {
-      if (!b.key || HIDE_BOOKS.has(b.key)) continue; const bk = code(b.key); if (!bk) continue;
-      for (const m of b.markets || []) {
-        const upd = m.last_update || b.last_update || null;
-        const outs = m.outcomes || [];
-        if (m.key === 'h2h') {
-          const L = G.gl[bk] = G.gl[bk] || {};
-          for (const o of outs) { const s = o.side || (o.name === e.home_team ? 'home' : o.name === e.away_team ? 'away' : null); if (s === 'home' || s === 'away') (L.ml = L.ml || {})[s[0]] = price(o); }
-          L.u = upd;
-        } else if (m.key === 'spreads') {
-          const L = G.gl[bk] = G.gl[bk] || {};
-          for (const o of outs) { const s = o.side || (o.name === e.home_team ? 'home' : o.name === e.away_team ? 'away' : null); if (s === 'home' || s === 'away') (L.sp = L.sp || {})[s[0]] = [num(o.point), price(o)]; }
-          L.u = upd;
-        } else if (m.key === 'totals') {
-          const L = G.gl[bk] = G.gl[bk] || {};
-          for (const o of outs) { const s = /^over/i.test(o.name) ? 'o' : /^under/i.test(o.name) ? 'u' : null; if (!s) continue; if (o.team || o.description) { const tm = o.team || o.description, side = tm === e.home_team || tm === e.home_team_key ? 'h' : tm === e.away_team || tm === e.away_team_key ? 'a' : null; if (side) { L.tt = L.tt || {}; (L.tt[side] = L.tt[side] || {})[s] = [num(o.point), price(o)]; } continue; } (L.tot = L.tot || {})[s] = [num(o.point), price(o)]; }
-          L.u = upd;
-        } else if (/^player_/.test(m.key)) {
-          for (const o of outs) {
-            const who = o.description || o.player || null; if (!who) continue;
-            const key = who + '|' + m.key, side = /^over/i.test(o.name) ? 'o' : /^under/i.test(o.name) ? 'u' : 'y';
-            const R = P[key] = P[key] || { n: who, tm: o.player_team || null, pid: o.player_id || null, m: m.key, bk: {} };
-            const B = R.bk[bk] = R.bk[bk] || {};
-            const pt = o.point == null ? 'y' : String(num(o.point));
-            const row = B[pt] = B[pt] || [null, null];
-            if (side === 'u') row[1] = price(o); else row[0] = price(o);
-            B._u = o.last_change_at || o.last_seen_at || upd;
-          }
-        }
-      }
-    }
-    // main line per book = the line whose over and under prices are closest together; the rest are alt lines
-    for (const R of Object.values(P)) {
-      for (const [bk, B] of Object.entries(R.bk)) {
-        const u = B._u; delete B._u;
-        const pts = Object.keys(B);
-        let best = null, bd = 1e9;
-        const hasNum = pts.some(pt => pt !== 'y');
-        for (const pt of pts) { if (hasNum && pt === 'y') continue; const [o, un] = B[pt]; const d = o != null && un != null ? Math.abs(Math.abs(o) - Math.abs(un)) : (o != null ? 500 : 1e6); if (d < bd) { bd = d; best = pt; } }
-        const alt = {}; for (const pt of pts) if (pt !== best) alt[pt] = B[pt];
-        R.bk[bk] = [best === 'y' ? null : +best, B[best][0], B[best][1], u, Object.keys(alt).length ? alt : undefined];
-      }
-      G.p.push(R);
-    }
-    g.push(G);
-  }
-  return g;
-}
-// Busy sports refresh faster: live games about every 45-50 s, games today at the plan's normal pace, nothing soon every 30 min.
-function sportTtl(base, c) {
-  if (!c || !c.g) return base;
-  if (c.g.some(x => x.live)) return Math.max(45, Math.round(base * 0.75));
-  const now = Date.now(), next = c.g.map(x => Date.parse(x.t)).filter(t => t > now).sort((a, b) => a - b)[0];
-  if (!next || next - now > 12 * 3600e3) return Math.max(base, 1800);
-  return base;
-}
-async function getOdds(env, sport, force, ctx) {
-  const k = 'odds-' + sport;
-  const c = await cget(k), ttl = sportTtl(await ttlSec(), c);
-  const age = c ? (Date.now() - Date.parse(c.fetched_at)) / 1000 : 1e9;
-  if (c && age < ttl && !force) return { ...c, age_s: Math.round(age), ttl, stale: false, cached: true };
-  let job = inflight.get(k);
-  if (!job) {
-    job = (async () => {
-      const t0 = Date.now();
-      try {
-        const keys = await marketKeys(env, sport);
-        const { data, usage, bytes, status } = await pl(env, `/sports/${SPORTS[sport]}/odds`, { markets: GAME.concat(keys).join(','), bookmakers: BOOK_LIST.join(',') });
-        const events = Array.isArray(data) ? data : (data.events || data.data || []);
-        const g = normalize(sport, events);
-        const out = { ok: true, sport, src: 'PropLine', fetched_at: new Date().toISOString(), books: [...new Set(g.flatMap(G => G.p.flatMap(R => Object.keys(R.bk))))], markets: keys, usage, g };
-        const per = {}, byMk = {}, byGame = {}; let props = 0;
-        for (const G of g) { byGame[(G.a || G.al || '?') + '@' + (G.h || G.hl || '?')] = G.p.length; for (const R of G.p) { props++; byMk[R.m] = (byMk[R.m] || 0) + 1; for (const b of Object.keys(R.bk)) per[b] = (per[b] || 0) + 1; } }
-        console.log(JSON.stringify({ ev: 'odds', sport, status, events: events.length, props, books: per, markets: byMk, games: byGame, bytes, ms: Date.now() - t0 }));
-        await cput(k, out, 6 * 3600);
-        return { ...out, age_s: 0, ttl, stale: false, cached: false };
-      } catch (e) {
-        console.log(JSON.stringify({ ev: 'odds_error', sport, status: e.status || null, error: String(e.message || e).slice(0, 200), ms: Date.now() - t0 }));
-        if (c) return { ...c, age_s: Math.round(age), ttl, stale: true, error: e.message };
-        return { ok: false, sport, error: e.message, retry_after: e.retryAfter || null };
-      } finally { inflight.delete(k); }
-    })();
-    inflight.set(k, job);
-    // keep the refresh going even if the visitor who started it leaves
-    if (ctx && ctx.waitUntil) ctx.waitUntil(job.catch(() => null));
-  }
-  // a visitor never waits on a refresh when there are earlier odds to show
-  if (c) return { ...c, age_s: Math.round(age), ttl, stale: age > ttl * 4, cached: true, refreshing: true };
-  return job;
-}
-// One-off check (cron): which books PropLine has for tonight's NBA points props. Logs book keys and counts only, no prices.
-async function probeBooks(env) {
-  const t0 = Date.now();
+// Only the stats the site shows (the MK list in propline.js; add a stat in both places). Asking for everything the feed has
+// made one NBA answer about 94 MB and ran the Worker out of memory.
+const SITE_KEYS = {
+  nba: ['player_points', 'player_rebounds', 'player_assists', 'player_threes', 'player_threes_made', 'player_3pt_made', 'player_points_rebounds_assists', 'player_pra', 'player_points_rebounds', 'player_points_assists', 'player_rebounds_assists', 'player_steals', 'player_blocks', 'player_blocks_steals', 'player_steals_blocks', 'player_turnovers'],
+  nhl: ['player_shots_on_goal', 'player_shots', 'player_points', 'player_goals', 'player_goal_scorer_anytime', 'player_assists', 'player_blocked_shots', 'player_total_saves', 'player_saves', 'player_hits'],
+  nfl: ['player_pass_yds', 'player_pass_tds', 'player_pass_completions', 'player_pass_attempts', 'player_pass_interceptions', 'player_rush_yds', 'player_rush_attempts', 'player_reception_yds', 'player_receiving_yds', 'player_receptions', 'player_rush_reception_yds', 'player_anytime_td', 'player_td_anytime'],
+};
+// The heavy part (reading tens of MB) runs in the rjbetz-odds-store Worker, one store per sport. This Worker only passes data along.
+const shop = (env, sport) => env.ODDS.get(env.ODDS.idFromName(sport));
+async function refreshOdds(env, sport) {
+  const st = shop(env, sport), t0 = Date.now();
   try {
-    const { data, bytes, status } = await pl(env, '/sports/basketball_nba/odds', { markets: 'player_points' });
-    const ev = Array.isArray(data) ? data : (data.events || data.data || []);
-    const per = {};
-    for (const e of ev) for (const b of e.bookmakers || []) { let n = 0; for (const m of b.markets || []) n += (m.outcomes || []).length; per[b.key] = (per[b.key] || 0) + n; }
-    console.log(JSON.stringify({ ev: 'probe_books', status, events: ev.length, bytes, ms: Date.now() - t0, books: per }));
-  } catch (e) { console.log(JSON.stringify({ ev: 'probe_books_error', status: e.status || null, error: String(e.message || e).slice(0, 200) })); }
+    const all = await marketKeys(env, sport), keys = SITE_KEYS[sport] ? all.filter(k => SITE_KEYS[sport].includes(k)) : all;
+    const u = new URL(API + `/sports/${SPORTS[sport]}/odds`); u.searchParams.set('markets', GAME.concat(keys).join(',')); u.searchParams.set('bookmakers', BOOK_LIST.join(','));
+    const r = await fetch(u, { headers: { 'X-API-Key': KEY(env), 'Accept-Encoding': 'gzip', 'Accept': 'application/json' } });
+    const usage = usageOf(r.headers);
+    if (usage.limit != null) await cput('usage', { ...usage, at: new Date().toISOString() }, 86400);
+    if (!r.ok) throw new Error('PropLine HTTP ' + r.status + ' ' + (await r.text().catch(() => '')).slice(0, 150));
+    const res = await st.fetch(`https://store/put?sport=${sport}&ttl=${await ttlSec()}`, { method: 'POST', body: r.body, headers: { 'x-meta': JSON.stringify({ markets: keys, usage }) } });
+    if (!res.ok) throw new Error('store: ' + (await res.text()).slice(0, 200));
+    // spare copy, shown only if the store can't be reached
+    await cache().put(ckey('odds-' + sport), new Response(res.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=21600' } }));
+    return true;
+  } catch (e) {
+    console.log(JSON.stringify({ ev: 'odds_error', sport, error: String(e.message || e).slice(0, 200), ms: Date.now() - t0 }));
+    try { await st.fetch('https://store/fail', { method: 'POST' }); } catch (x) {}
+    return false;
+  }
+}
+// Visitors get the stored odds at once; whoever finds them due starts one refresh for everyone, in the background.
+async function oddsRes(env, sport, ctx, opt = '') {
+  try {
+    const ask = async () => shop(env, sport).fetch(`https://store/get?ttl=${await ttlSec()}${opt}`);
+    let r = await ask();
+    if (r.status === 204) {   // nothing stored yet: fetch now, or wait for whoever already is
+      for (let i = 0; i < 12 && r.status === 204; i++) { if (r.headers.get('x-refresh') === '1') { if (!await refreshOdds(env, sport)) break; } else await wait(2000); r = await ask(); }
+    } else if (r.headers.get('x-refresh') === '1') ctx.waitUntil(refreshOdds(env, sport));
+    if (r.status === 200) return r;
+  } catch (e) { console.log(JSON.stringify({ ev: 'store_error', sport, error: String(e.message || e).slice(0, 200) })); }
+  return opt ? null : cache().match(ckey('odds-' + sport));
 }
 /* ---- NBA Live tab (Dec 23): /api/live = tonight's games with score and period; /api/live/game?id= = one game's player stats,
    last pregame line and live prices; /api/live/quarters?id= = points by quarter for the player view.
@@ -263,7 +195,6 @@ async function quarters(env, id) {
 }
 const json = (v, status = 200, extra = {}) => new Response(JSON.stringify(v), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store', ...extra } });
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(probeBooks(env)); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname;
     const onSite = /(^|\.)rjbetzhq\.com$/.test(url.hostname);
@@ -275,11 +206,8 @@ export default {
       const out = { ok: true, usage: await cget('usage'), ttl: await ttlSec(), sports: {} };
       for (const s of (url.searchParams.get('sports') || 'nba,nhl,nfl').split(',')) {
         if (!SPORTS[s]) continue;
-        const d = await getOdds(env, s, onSite && url.searchParams.get('force') === '1', ctx);
-        const per = {}; const mk = {};
-        for (const G of d.g || []) { for (const R of G.p) { mk[R.m] = (mk[R.m] || 0) + 1; for (const b of Object.keys(R.bk)) per[b] = (per[b] || 0) + 1; } }
-        out.sports[s] = { ok: d.ok, error: d.error, stale: d.stale, age_s: d.age_s, fetched_at: d.fetched_at, games: (d.g || []).length, live: (d.g || []).filter(x => x.live).length,
-          props: (d.g || []).reduce((a, G) => a + G.p.length, 0), game_lines: Object.fromEntries(Object.keys(BOOKS).map(b => [BOOKS[b], (d.g || []).filter(G => G.gl[BOOKS[b]]).length])), props_by_book: per, props_by_market: mk };
+        const r = await oddsRes(env, s, ctx, '&sum=1' + (onSite && url.searchParams.get('force') === '1' ? '&force=1' : ''));
+        out.sports[s] = r ? await r.json() : { ok: false };
       }
       if (url.searchParams.get('probe') === '1') {
        try {
@@ -299,7 +227,10 @@ export default {
       return json(out);
     }
     if (!SPORTS[sport]) return json({ ok: false, error: 'unknown sport' }, 400);
-    if (p === '/api/odds') return json(await getOdds(env, sport, false, ctx));
+    if (p === '/api/odds') {
+      const r = await oddsRes(env, sport, ctx);
+      return r ? new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' } }) : json({ ok: false, sport, error: 'odds feed' });
+    }
     if (p.startsWith('/api/live')) {
       if (sport !== 'nba') return json({ ok: false, error: 'nba only' }, 400);
       const id = url.searchParams.get('id') || '';
