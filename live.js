@@ -66,6 +66,7 @@ function card(p,x,u){const top=Math.max(x.pace||0,x.pre||0,x.now,1)*1.12,w=v=>Ma
 const TS=t=>{try{return(NFL()?window.NFLH.avs(tm(t)):window.NBAH.avs({t:tm(t)})).replace(/linear-gradient\([^,]+,([^ ]+) .*?\)(?=;)/,'$1')}catch(e){return''}};
 const cost=x=>{const o=x.lv[0]&&x.lv[0].o;return o?(o[0]<0?-1e4/o[0]:o[0]):1e9};
 function list(D){const u=ST.find(x=>x[0]===S.m)[2];const R=D.p.map(p=>[p,calc(p,S.m)]).filter(([,x])=>x.pre!=null||x.lv.length||(yes()&&x.now>0)).sort((a,b)=>yes()?(b[1].now-a[1].now)||cost(a[1])-cost(b[1]):((b[1].pre||0)-(a[1].pre||0))||b[1].now-a[1].now);
+  if(yes())R.splice(16); /* the long shots past 16 stay off */
   return`<div class="lqr"><b>${esc(D.g.a)} @ ${esc(D.g.h)}</b>${upd(D)}</div>${R.length?R.map(([p,x])=>card(p,x,u)).join(''):`<div class="lqe"><p>No book has a line on this stat ${NFL()?'in this game':'for players who have checked in'} yet.</p></div>`}<p class="lqf">Pace is what he has now plus what he usually does in the time left, moved up or down by how he's playing ${NFL()?'today':'tonight'}. ${NFL()?'Touchdowns get no pace, they come too rarely. ':''}Ahead, close and behind compare it to his pregame line. Live prices move fast, so check the price at the book.</p>`}
 function graph(p,x,D){const Q=NFL()?{ok:!!p.q,P:{[p.pid]:p.q}}:S.q[S.id],d=qn(D.g.q),B=[];let sum=0,ok=!!(Q&&Q.ok&&p.pid&&S.m!=='x');
   if(ok){const me=Q.P[p.pid]||{};for(let i=1;i<=Math.min(4,d.done);i++){const q=me[i]||{};sum+=S.m==='pra'?(q.pts||0)+(q.reb||0)+(q.ast||0):(q[S.m]||0);B.push([['Q1','Half','Q3','End 4'][i-1],sum])}
