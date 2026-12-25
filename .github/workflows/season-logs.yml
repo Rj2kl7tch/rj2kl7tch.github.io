@@ -28,6 +28,7 @@ jobs:
       - name: NFL referee records (data/nflrefs.json)
         if: always()
         continue-on-error: true
+        env: { REFS_ASSIGN: '1' }
         run: |
           git config user.name "refs-bot"; git config user.email "actions@users.noreply.github.com"
           python3 tools/nfl_refs.py

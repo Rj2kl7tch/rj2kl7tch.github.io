@@ -24,3 +24,14 @@ jobs:
           git add data/nflinj.json data/inj.json 2>/dev/null || true
           git commit -m "Injury reports $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: NFL referees for coming games (data/nflrefs.json)
+        if: always()
+        continue-on-error: true
+        env: { REFS_ASSIGN: '1' }
+        run: |
+          git config user.name "refs-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 tools/nfl_refs.py
+          git add data/nflrefs.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "NFL refs $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
