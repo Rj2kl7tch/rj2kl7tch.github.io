@@ -50,7 +50,8 @@ const WORD={a:['Ahead','g'],c:['Close','y'],b:['Behind','r'],s:['Scored','g']};
 const yes=()=>S.m==='td',ln=l=>yes()?'To score':l.l,tmOf=p=>p.tm||(NFL()&&(fsite(p.n)||{}).t)||'';
 const pill=x=>x.st?`<span class="rbmu ${WORD[x.st][1]}">${WORD[x.st][0]}</span>`:'';
 const side=(x,l)=>x?`<b class="${l==='O'?'o':'u'}">${l} ${fp(x[0])}</b><i>${esc(BK[x[1]]||x[1])}</i>`:`<b class="na">${l} –</b>`;const sides=l=>yes()?`<span>${side(l.o,'Yes').replace('class="u"','class="o"')}</span>`:`<span>${side(l.o,'O')}</span><span>${side(l.u,'U')}</span>`;
-const nums=(x,u)=>`<div class="lqn"><span><b>${show(x.now)}</b> ${u} now</span><span>${x.pace==null?'':`on pace for <b class="${x.st?WORD[x.st][1]:''}">${show(x.pace)}</b>`}</span></div>`;
+const ONE={catches:'catch',carries:'carry',completions:'completion','pass TDs':'pass TD','pass attempts':'pass attempt'},unit=(v,u)=>!NFL()?u:u==='TD'?(v===1?u:'TDs'):v===1&&ONE[u]||u;
+const nums=(x,u)=>`<div class="lqn"><span><b>${show(x.now)}</b> ${unit(x.now,u)} now</span><span>${x.pace==null?'':`on pace for <b class="${x.st?WORD[x.st][1]:''}">${show(x.pace)}</b>`}</span></div>`;
 function games(){const L=S.L;return`<div class="lqg" role="group" aria-label="Live games">${L.g.map(G=>`<button type="button" data-lqg="${G.id}" class="${G.id===S.id?'on':''}" aria-pressed="${G.id===S.id}"><small>${mark}${esc(when(G))}</small><span class="${G.as>=G.hs?'w':''}">${esc(G.a)}<b>${G.as==null?'–':G.as}</b></span><span class="${G.hs>=G.as?'w':''}">${esc(G.h)}<b>${G.hs==null?'–':G.hs}</b></span></button>`).join('')}</div>`}
 const tabs=()=>`<div class="lqs">${ST.map(([k,l])=>`<button type="button" class="mk${k===S.m?' on':''}" data-lqm="${k}" aria-pressed="${k===S.m}">${l}</button>`).join('')}</div>`;
 const upd=D=>D.odds_at?`<span data-lqt="${esc(D.odds_at)}">Odds updated ${ago(D.odds_at)}</span>`:'<span>No live odds right now</span>';
