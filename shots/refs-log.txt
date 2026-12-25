@@ -1,0 +1,29 @@
+390 ok sport nfl
+390 ok home rows 0 visible 0 []
+1440 ok sport nfl
+390 down sport nfl
+390 down home rows 0 visible 0 []
+1440 ok home rows 0 visible 0 []
+390 ok HOU@PHI ["Referee\nSince 2022: 53% over · home covers 59% · 80 games\nCarl Cheffers ›"]
+390 down HOU@PHI [""]
+1440 ok HOU@PHI ["Referee\nSince 2022: 53% over · home covers 59% · 80 games\nCarl Cheffers ›"]
+390 ok JAX@DAL ["RefereeUsually named on Tuesday.\nNot named yet"]
+1440 ok JAX@DAL ["RefereeUsually named on Tuesday.\nNot named yet"]
+390 down JAX@DAL [""]
+390 ok after tap #ndeep BUF @ DEN · 12-25 Refs
+390 down after tap #ndeep HOU @ PHI · 12-24 Game
+1440 ok after tap #ndeep BUF @ DEN · 12-25 Refs
+390 ok refs This game: Craig Wrolstad Adrian Hill Alan Eck Alex Kemp Alex Moore Barry Anderson Bill Vinovich Brad Allen Brad Rogers Carl Cheffers Clay Martin Clete Blakeman Craig Wrolstad Don Willard Duane Heydt John Hussey Land Clark Ron Torbert Scott Novak Shawn Hochuli Shawn Smith All since 1999 Since 2022 This season Craig Wrolstad 83 games · Since 2022 Over 48% Home cover 48% Fav cover 52% Avg total 44.8 Avg line 44.5 Home win 51.8% Games went 40-43 over/under (league 677-676, 50% over). Home teams 39-43 against the spread, favorites 43-39. Averaged 44.8 points vs a 44.5 line (+0.3). 5 overtime games. Over % by season '21 56% '22 35% '23 41% '24 61% '25 50% '26 54% All active referees Over %, home-
+1440 ok refs This game: Craig Wrolstad Adrian Hill Alan Eck Alex Kemp Alex Moore Barry Anderson Bill Vinovich Brad Allen Brad Rogers Carl Cheffers Clay Martin Clete Blakeman Craig Wrolstad Don Willard Duane Heydt John Hussey Land Clark Ron Torbert Scott Novak Shawn Hochuli Shawn Smith All since 1999 Since 2022 This season Craig Wrolstad 83 games · Since 2022 Over 48% Home cover 48% Fav cover 52% Avg total 44.8 Avg line 44.5 Home win 51.8% Games went 40-43 over/under (league 677-676, 50% over). Home teams 39-43 against the spread, favorites 43-39. Averaged 44.8 points vs a 44.5 line (+0.3). 5 overtime games. Over % by season '21 56% '22 35% '23 41% '24 61% '25 50% '26 54% All active referees Over %, home-
+390 down refs The referee numbers did not load. Refresh the page to try again.
+390 down sideways scroll false errors none
+1440 ok cheffers Carl Cheffers 12 games · This season Over 50% Home cover 67% Fav cover 50% Avg total 44.3 Avg line 45 Home win 66.7% Games went 6-6 over/under (league 122-102, 54% over). Home teams 8-4 against the spread, favorites 6-6. Averaged 44.3 points vs a 45 line (-0.7). 0 overtime games. Over % by season '21 53% '22 44% '23 41% '24 69% '25 59% '26 50%
+390 ok cheffers Carl Cheffers 12 games · This season Over 50% Home cover 67% Fav cover 50% Avg total 44.3 Avg line 45 Home win 66.7% Games went 6-6 over/under (league 122-102, 54% over). Home teams 8-4 against the spread, favorites 6-6. Averaged 44.3 points vs a 45 line (-0.7). 0 overtime games. Over % by season '21 53% '22 44% '23 41% '24 69% '25 59% '26 50%
+1440 ok game tab Kickoff 12-24 · 20:15 ET Stadium Lincoln Financial Field · Outdoors · grass Spread / total HOU -7 · O/U 35.5 Moneyline HOU -338 · PHI +272 Rest HOU 4 days · short PHI 5 days · short Head coaches HOU DeMeco Ryans PHI Nick Sirianni Referee Since 2022: 53% over · home covers 59% · 80 games Carl Cheffers › HOU defense allows 7.1 yds/target (league 7.2), 85 passer rating, 39 sacks. PHI defense allows 7.3 yds/target (league 7.2), 97 passer rating, 32 sacks.
+390 ok game tab Kickoff 12-24 · 20:15 ET Stadium Lincoln Financial Field · Outdoors · grass Spread / total HOU -7 · O/U 35.5 Moneyline HOU -338 · PHI +272 Rest HOU 4 days · short PHI 5 days · short Head coaches HOU DeMeco Ryans PHI Nick Sirianni Referee Since 2022: 53% over · home covers 59% · 80 games Carl Cheffers › HOU defense allows 7.1 yds/target (league 7.2), 85 passer rating, 39 sacks. PHI defense allows 7.3 yds/target (league 7.2), 97 passer rating, 32 sacks.
+1440 ok nba ref shown on game page: 0
+390 ok nba ref shown on game page: 0
+1440 ok nhl ref shown on game page: 0
+1440 ok sideways scroll false errors none
+390 ok nhl ref shown on game page: 0
+390 ok sideways scroll false errors none
