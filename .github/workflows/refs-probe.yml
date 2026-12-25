@@ -1,0 +1,22 @@
+name: refs probe
+on: { push: { branches: [refs-probe] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          curl -s -o /dev/null -w "%{http_code}\n" https://www.footballzebras.com/robots.txt
+          for u in https://www.footballzebras.com/category/assignments/feed/ ; do
+          curl -sL -A "rjbetz-refs/1.0" -w "%{http_code} %{size_download} $u\n" -o f.xml $u; done
+          python3 - <<'P'
+          import re
+          s=open('f.xml').read()
+          for it in re.findall(r'<item>.*?</item>',s,re.S):
+              print(re.search(r'<title>(.*?)</title>',it,re.S).group(1),re.search(r'<pubDate>(.*?)</pubDate>',it).group(1),len(it))
+          it=re.findall(r'<item>.*?</item>',s,re.S)[0]
+          print(it[:9000])
+          P
+          for e in 401873140 401873125; do
+          curl -s "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=$e" | python3 -c "import sys,json;d=json.load(sys.stdin);print(json.dumps(d.get('gameInfo',{}).get('officials'))[:900])"
+          curl -s "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/$e/competitions/$e/officials" | head -c 700; echo; done
