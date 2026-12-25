@@ -1,0 +1,19 @@
+name: Refs names test
+# RJ's ok, Dec 24: the updater looks up the referees. Writes nothing to the site; compares with the names already there.
+on: { push: { branches: [refs-names] } }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - env: { REFS_ASSIGN: '1' }
+        run: |
+          python3 tools/nfl_refs.py /tmp/new.json
+          python3 - <<'P'
+          import json
+          a=json.load(open('data/nflrefs.json'))['games'];b=json.load(open('/tmp/new.json'))['games']
+          for k,v in a.items():
+              if v['wk']==16:print('RESULT',k,v['ref'],'|',(b.get(k) or {}).get('ref'),(b.get(k) or {}).get('src'),'OK' if (b.get(k) or {}).get('ref')==v['ref'] else 'DIFF')
+          P
