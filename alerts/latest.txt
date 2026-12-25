@@ -1,6 +1,3 @@
-# 2026-12-25 15:02 ET odds refresh
-✅ 7/7 NBA: Klay Thompson Under 3.5 Assists -133 Kalshi · 69% hit · ROI +21% · 2:30 PM
-✅ 6/6 NFL: Rachaad White Under 9.5 Rec Yds -194 Kalshi · 66% hit · ROI +0% · 8:00 PM
-☑️ 5/6 NFL: Tez Johnson Over 9.5 Rec Yds +108 Kalshi · 59% hit · ROI +22% · 1:00 PM · missing: Role
-☑️ 6/7 NBA: Giannis Antetokounmpo Under 1.5 Threes -170 Kalshi · 74% hit · ROI +17% · 2:30 PM · missing: Matchup
-☑️ 5/6 NFL: Tez Johnson Over 0.5 Receptions -144 Kalshi · 69% hit · ROI +17% · 1:00 PM · missing: Role
+# 2026-12-25 18:02 ET odds refresh
+☑️ 5/6 NFL: Ty Johnson Over 9.5 Rec Yds +127 Kalshi · 61% hit · ROI +39% · 4:30 PM · missing: Role
+☑️ 5/6 NFL: RJ Harvey Under 29.5 Rush Yds -127 Kalshi · 77% hit · ROI +39% · 4:30 PM · missing: Supporting cast
