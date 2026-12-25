@@ -812,10 +812,8 @@ th{color:var(--muted)}tr:hover td{background:color-mix(in srgb,var(--card2) 70%,
 @media (min-width:640px){.gcr{grid-template-columns:90px auto 1fr auto;grid-template-areas:"t m o b"}}
 .dtw{margin:0;padding:0}.dtab .pn .pav{width:26px;height:26px;font-size:10px}.dtab .pn b{max-width:118px}.dtab td,.dtab th{padding:9px 3px}.echip{padding:3px 6px;font-size:12.5px}
 .gct b{white-space:nowrap}
-.gcf{grid-column:1/-1;font-size:13px}
 .rfb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .rfb small{display:block;margin-top:2px;color:var(--muted)}.rfb b{white-space:nowrap}
-.rfb.sm{display:inline-block;width:auto;min-height:32px;padding:4px 0;border:0;font-size:13px;color:var(--muted)}.rfb.sm b{color:var(--fg)}
 @media (max-width:440px){.dtab th:nth-child(4),.dtab td:nth-child(4){display:none}}
 /* Live (mockup 2: orange) */
 #pg-live,#pg-live b,#pg-live small,#pg-live h3{font-family:'Inter',system-ui,sans-serif;letter-spacing:normal}
@@ -2561,15 +2559,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let C=null;try{C=JSON.parse($('deepdata').textContent)}catch(e){}
 const ST={ref:'',gm:0,tab:'game',win:'r5',srt:'ov'};
-/* Referees: data/nflrefs.json, kept up to date by tools/nfl_refs.py. window.NFLREF is also used by Game pages and Home */
+/* Referees: data/nflrefs.json, kept up to date by tools/nfl_refs.py. window.NFLREF is also used by Game pages */
 let RF=null,rfBad=false,rfAt=0;
-function rfLoad(){rfAt=Date.now();return fetch('data/nflrefs.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RF=d;rfBad=false}).catch(()=>{if(!RF)rfBad=true}).then(()=>{document.querySelectorAll('[data-rfg]').forEach(el=>{const[a,x]=el.dataset.rfg.split('@');el.innerHTML=rfHtml(a,x,el.dataset.rfs)});if(location.hash==='#ndeep')try{render()}catch(e){console.error(e)}})}
+function rfLoad(){rfAt=Date.now();return fetch('data/nflrefs.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RF=d;rfBad=false}).catch(()=>{if(!RF)rfBad=true}).then(()=>{document.querySelectorAll('[data-rfg]').forEach(el=>{const[a,x]=el.dataset.rfg.split('@');el.innerHTML=rfHtml(a,x)});if(location.hash==='#ndeep')try{render()}catch(e){console.error(e)}})}
 function rfOf(a,x){if(!RF)return null;const k=T(a)+'@'+T(x),g=RF.games[k],i=C&&C.info[k];return g&&(!i||i.wk===g.wk)?g.ref:null}
 function rfSum(n){const v=RF&&RF.refs.r[n]&&rv(RF.refs.r[n].r5);return v?`Since 2022: ${v.o}% over · home covers ${v.h}% · ${v.n} games`:'No games as referee since 2022'}
-function rfHtml(a,x,sm){if(!RF)return rfBad?'':'<span class="mu">Referee: loading</span>';const n=rfOf(a,x);
-  if(!n)return sm?'<span class="mu">Ref: not named yet</span>':'<div class="spr"><span>Referee<small>Usually named on Tuesday.</small></span><b class="mu">Not named yet</b></div>';
-  return sm?`<button type="button" class="rfb sm" data-rfgo="${esc(a+'@'+x)}">Ref: <b>${esc(n)}</b> ›</button>`:`<button type="button" class="rfb" data-rfgo="${esc(a+'@'+x)}"><span>Referee<small>${rfSum(n)}</small></span><b>${esc(n)} ›</b></button>`}
-window.NFLREF={of:rfOf,html:(a,x,sm)=>`<div data-rfg="${esc(a+'@'+x)}"${sm?' data-rfs="1"':''}>${rfHtml(a,x,sm)}</div>`};
+function rfHtml(a,x){if(!RF)return rfBad?'':'<span class="mu">Referee: loading</span>';const n=rfOf(a,x);
+  if(!n)return'<div class="spr"><span>Referee<small>Usually named on Tuesday.</small></span><b class="mu">Not named yet</b></div>';
+  return`<button type="button" class="rfb" data-rfgo="${esc(a+'@'+x)}"><span>Referee<small>${rfSum(n)}</small></span><b>${esc(n)} ›</b></button>`}
+window.NFLREF={of:rfOf,html:(a,x)=>`<div data-rfg="${esc(a+'@'+x)}">${rfHtml(a,x)}</div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rfgo]');if(!b)return;const i=window.NFLH.ND.games.findIndex(g=>g.away+'@'+g.home===b.dataset.rfgo);if(i<0)return;ST.gm=i;ST.ref='';ST.tab='ref';if(location.hash==='#ndeep')render();else location.hash='ndeep';scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-rfAt>9e5)rfLoad()});
 const TABS=[['game','Game'],['snaps','Snaps'],['qb','QB'],['rec','Receivers'],['sec','Secondary'],['ref','Refs']];
@@ -3978,7 +3976,7 @@ function gline(s,g){let o=null;try{o=XT.gameOdds(s,g.a,g.h)}catch(e){}const out=
 function gameCenter(s){const G=gamesOf(s);if(!G.length)return'';const mp=s==='nba'?'matchups':s==='nfl'?'nmatch':'nhmatch';
   return `<section class="dk"><div class="dh">${ic(I.cal)}<h3>Game Center</h3><span class="gcn">${G.length} game${G.length===1?'':'s'}</span></div>
    <div class="gcl">${G.slice(0,12).map(g=>`<div class="gcr"><div class="gct"><b>${esc(g.time||'')}${/PM|AM/.test(g.time||'')?' ET':''}</b><small>${SPN[s]}</small></div>
-    <div class="gcm">${tile(s,g.a)}<em>@</em>${tile(s,g.h)}</div><div class="gco">${gline(s,g)}</div><a class="gcb" href="#${mp}">Research ${ic(I.arrow)}</a>${s==='nfl'&&window.NFLREF?`<div class="gcf">${window.NFLREF.html(g.a,g.h,1)}</div>`:''}</div>`).join('')}</div>
+    <div class="gcm">${tile(s,g.a)}<em>@</em>${tile(s,g.h)}</div><div class="gco">${gline(s,g)}</div><a class="gcb" href="#${mp}">Research ${ic(I.arrow)}</a></div>`).join('')}</div>
    <p class="dnote">Lines are Kalshi or Polymarket prices when posted; NFL falls back to the schedule's spread and total.</p></section>`}
 function feed(){let T=[];try{T=JSON.parse($('topdata').textContent)}catch(e){}if(!T.length)return'';const R=T.slice(-3).reverse();
   return `<section class="dk"><div class="dh">${ic(I.doc)}<h3>Research Feed</h3><a href="#topplays">View More ${ic(I.arrow)}</a></div>

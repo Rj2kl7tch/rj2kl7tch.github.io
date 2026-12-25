@@ -1,4 +1,4 @@
-// Referees on Game pages, Home and Deep data. Runs on the checked-out files; one game's ref is taken out to see "not named yet".
+// Referees on Game pages and Deep data. Runs on the checked-out files; one game's ref is taken out to see "not named yet".
 const {chromium}=require('playwright');const fs=require('fs');const root=process.cwd();fs.mkdirSync('shots',{recursive:true});
 (async()=>{const b=await chromium.launch();
  await Promise.all([[390,844,'ok'],[1440,900,'ok'],[390,844,'down']].map(async([w,h,mode])=>{const ph=w<500,errs=[],T=w+' '+mode,L=(...a)=>console.log(T,...a);
@@ -13,8 +13,6 @@ const {chromium}=require('playwright');const fs=require('fs');const root=process
   const go=async x=>{await p.evaluate(y=>{location.hash=y},x);await p.waitForTimeout(900)},shot=n=>p.screenshot({path:`shots/refs-${w}-${mode}-${n}.png`});
   await p.goto('https://rjbetzhq.com/#home');await p.waitForTimeout(3500);
   L('sport',await p.evaluate(()=>(document.getElementById('sportsel')||{}).value));
-  const gc=p.locator('.gcl [data-rfg]');L('home rows',await gc.count(),'visible',await p.locator('.gcl [data-rfg]:visible').count(),JSON.stringify(await gc.allInnerTexts()));
-  if(await p.locator('.gcr:visible').count()){await p.locator('.gcr:visible').first().scrollIntoViewIfNeeded();await shot('home')}
   await go('game');for(const g of ['HOU@PHI','JAX@DAL']){await p.selectOption('#gpsel',g).catch(()=>L('no select',g));await p.waitForTimeout(300);L(g,JSON.stringify(await p.locator('#gameout [data-rfg]').allInnerTexts()));await shot('game-'+g.slice(0,3))}
   if(mode==='ok'){await p.selectOption('#gpsel','BUF@DEN');await p.locator('#gameout [data-rfgo]').click();await p.waitForTimeout(900)}else await go('ndeep');
   L('after tap',await p.evaluate(()=>location.hash+' '+(document.getElementById('dpgame').selectedOptions[0]||{}).text+' '+document.querySelector('#dptabs .on').textContent));

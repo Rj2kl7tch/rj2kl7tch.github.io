@@ -25,3 +25,12 @@ jobs:
           git add data/seasonlogs.json
           git commit -m "Season logs $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: NFL referee records (data/nflrefs.json)
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "refs-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 tools/nfl_refs.py
+          git add data/nflrefs.json
+          git commit -m "NFL refs $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
