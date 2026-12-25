@@ -1,5 +1,5 @@
 TARGETS=none
 PAGES=home
-SCORES=1
-SITEREF=scores-live
-# 2
+LIVENFL=1
+SITEREF=live-nfl
+# 1
