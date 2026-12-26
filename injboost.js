@@ -36,7 +36,7 @@
   /* how many of the team's latest games in a row he has missed (0 = he played the last one) */
   function streak(sp,team,O){var K=window.RBTM.K[sp],have={},first=Infinity,all={};
     full(sp,O).logs.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});
-    team.forEach(function(p){(full(sp,p).logs||[]).forEach(function(l){if(sp==='nfl'&&l[22])return;all[K.key(l)]=K.ord(l)})});
+    team.forEach(function(p){(full(sp,p).logs||[]).forEach(function(l){if((sp==='nfl'&&l[22])||(sp==='nba'&&l[18]))return;all[K.key(l)]=K.ord(l)})});
     var ks=Object.keys(all).sort(function(a,b){return all[b]-all[a]}),n=0;
     for(var i=0;i<ks.length;i++){if(have[ks[i]]||all[ks[i]]<first)break;n++}return n}
 

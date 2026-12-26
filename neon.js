@@ -101,14 +101,14 @@
      Uses who has a game log for each game in the site's own data (NBA date+opponent, NFL week+opponent,
      NHL date+opponent). Games older than a teammate's oldest logged game are left out, not guessed. */
   var mmd=function(d){var a=String(d).split('-');return(+a[0]<8?12+ +a[0]:+a[0])*100+ +a[1]};
-  var SPK={nba:{key:function(l){return l[11]+'|'+l[9]},ord:function(l){return mmd(l[11])},play:function(l){return(+l[0]||0)>0},full:function(T){return T.logs.length>=(T.gp||0)},sz:function(T){return T.mp||0}},
+  var SPK={nba:{key:function(l){return l[11]+'|'+l[9]},ord:function(l){return mmd(l[11])},play:function(l){return!l[18]&&(+l[0]||0)>0},full:function(T){return T.logs.length>=(T.gp||0)},sz:function(T){return T.mp||0}},
     nfl:{key:function(l){return l[0]+'|'+l[1]},ord:function(l){return +l[0]},play:function(l){return!l[22]},full:function(T){return T.logs.length>=(T.gp||0)},sz:function(T){return T.gp||0}},
     nhl:{key:function(l){return l[0]+'|'+l[1]},ord:function(l){return mmd(l[0])},play:function(l){return(+l[9]||0)>0},full:function(T){return T.logs.length>=(T.gpn||0)},sz:function(T){return parseFloat(T.toi)||0}}};
   /* every game this season (upgrades.js RBSEA), so the teammate filter covers the same games as the graph */
   function sea(sp,P){return window.RBSEA?window.RBSEA(sp,P):P.logs}
   function findLogsOwner(L){var sp=['nba','nfl','nhl'];for(var i=0;i<sp.length;i++){var ps=players(sp[i])||[];for(var j=0;j<ps.length;j++)if(ps[j].logs===L||(ps[j].logs&&L.length>ps[j].logs.length&&ps[j].logs[ps[j].logs.length-1]===L[L.length-1]&&sea(sp[i],ps[j])===L))return{sp:sp[i],P:ps[j]}}return null}
   function tmState(sp,P,T){var K=SPK[sp],have={},first=Infinity,TL=sea(sp,T);TL.forEach(function(l){if(K.play(l))have[K.key(l)]=1;first=Math.min(first,K.ord(l))});var full=K.full(T)||TL!==T.logs;
-    return function(l){if(sp==='nfl'&&l[22])return'?';/* game with his old team */if(have[K.key(l)])return'w';if(!full&&K.ord(l)<first)return'?';return'wo'}}
+    return function(l){if((sp==='nfl'&&l[22])||(sp==='nba'&&l[18]))return'?';/* game with his old team */if(have[K.key(l)])return'w';if(!full&&K.ord(l)<first)return'?';return'wo'}}
   function mates(sp,P){return(players(sp)||[]).filter(function(x){return x.t===P.t&&x.n!==P.n&&x.logs&&x.logs.length}).sort(function(a,b){return SPK[sp].sz(b)-SPK[sp].sz(a)})}
   window.RBTM={state:tmState,mates:mates,K:SPK,players:players};
   function wrapSplit(){var X=window.XT;if(!X||!X.splitOf||X.splitOf.nx)return;var orig=X.splitOf;
