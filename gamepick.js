@@ -1,8 +1,8 @@
-/* Games menu on the NBA, NFL and NHL props pages (Dec 26): tick several games instead of one.
+/* Games menu on the NBA, NFL and NHL props pages and TD Finder (Dec 26): tick several games instead of one.
    The page's own <select> stays as the source of truth: it is hidden, set to multiple, and gets a normal "change" event,
    so the props lists filter themselves. If this file ever fails to load, the old one-game menu still works. */
 (function(){
-  var IDS=['pgame','ngame','nhgame'],CK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9.2 10 3.2" fill="none" stroke="#04120a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var IDS=['pgame','ngame','nhgame','tdg'],CK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9.2 10 3.2" fill="none" stroke="#04120a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var shut=null;
   function make(sel){
     if(!sel||sel.multiple||!sel.options.length)return;
@@ -14,7 +14,7 @@
     var b=w.querySelector('.gpk-b'),s=w.querySelector('.gpk-s'),p=w.querySelector('.gpk-p'),l=w.querySelector('.gpk-l');
     Array.prototype.forEach.call(sel.options,function(o){var r=document.createElement('button');r.type='button';r.className='gpk-o';r.setAttribute('role','checkbox');r.dataset.v=o.value;r.innerHTML='<i>'+CK+'</i><span></span>';r.lastChild.textContent=o.textContent;l.appendChild(r)});
     function sync(){var on=Array.prototype.filter.call(sel.options,function(o){return o.selected&&o.value!=='all'});
-      var t=!on.length?'All games':on.length===1?on[0].textContent:on.length+' games';
+      var t=!on.length?sel.options[0].textContent:on.length===1?on[0].textContent:on.length+' games';
       b.firstChild.textContent=t;b.setAttribute('aria-label','Games: '+t);b.classList.toggle('on',on.length>0);
       l.querySelectorAll('.gpk-o').forEach(function(r){r.setAttribute('aria-checked',r.dataset.v==='all'?!on.length:on.some(function(o){return o.value===r.dataset.v}))})}
     function close(focus){if(p.hidden)return;p.hidden=s.hidden=true;b.setAttribute('aria-expanded','false');shut=null;if(focus)b.focus({preventScroll:true})}
@@ -30,5 +30,6 @@
     w.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){e.stopPropagation();close(true)}});
     sync()}
   IDS.forEach(function(id){make(document.getElementById(id))});
+  window.GPICK=make;/* TD Finder draws its menu when the page opens */
   addEventListener('hashchange',function(){if(shut)shut()});
 })();

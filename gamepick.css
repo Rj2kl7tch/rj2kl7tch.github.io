@@ -2,6 +2,7 @@
 select.gpk-src{display:none!important}
 .gpk{position:relative;min-width:0}
 .gpk-b{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;height:32px;padding:0 8px;background:#0b0b0d;border:1px solid var(--mx-b2,#2c2c34);border-radius:6px;color:var(--fg);font:600 13px Inter,sans-serif;text-align:left;cursor:pointer}
+.tdf .gpk{flex:1}
 #pctl .gpk-b{font-size:12px}
 .gpk-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gpk-b svg{flex:none;width:10px;height:14px}

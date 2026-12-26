@@ -2956,10 +2956,12 @@ function saveObj(r){
 function view(){const o=$('tdout');if(!o)return;if(!T){try{T=JSON.parse($('tddata').textContent)}catch(e){T={rows:[]}}}
   const R=T.rows||[];if(!R.length){o.innerHTML='<div class="empty">No NFL games left this week.</div>';return}
   const games=[...new Map(R.map(r=>{const k=[r.t,r.opp].sort().join('-');return[k,{k,lab:(r.home?r.opp+' @ '+r.t:r.t+' @ '+r.opp),day:r.day,time:r.time||''}]})).values()].sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time));
-  let L=R.filter(r=>(ST.g==='all'||[r.t,r.opp].sort().join('-')===ST.g)&&(ST.pos==='all'||r.pos===ST.pos));
+  let L=R.filter(r=>(ST.g==='all'||ST.g.split(',').includes([r.t,r.opp].sort().join('-')))&&(ST.pos==='all'||r.pos===ST.pos));
   const bt=T.bt||{},cal=(bt.cal||[]).map(c=>`<tr><td>${Math.round(c.lo*100)}–${Math.round(c.hi*100)}%</td><td>${c.n}</td><td>${Math.round(c.pred*100)}%</td><td><b>${Math.round(c.act*100)}%</b></td></tr>`).join('');
-  o.innerHTML=`<div class="tdf"><label class="mu" for="tdg">Game</label><select id="tdg" class="sel"><option value="all">All games (${games.length})</option>${games.map(g=>`<option value="${esc(g.k)}"${ST.g===g.k?' selected':''}>${esc(g.lab)}</option>`).join('')}</select></div>
-  <div class="segs" role="group" aria-label="Position">${['all','RB','WR','TE','QB'].map(p=>`<button type="button" class="seg${ST.pos===p?' on':''}" data-tdp="${p}" aria-pressed="${ST.pos===p}">${p==='all'?'All':p}</button>`).join('')}</div>
+  /* the games menu is built once and stays put, so it can stay open while the list under it changes */
+  if(!$('tdbody')){o.innerHTML=`<div class="tdf"><label class="mu" for="tdg">Game</label><select id="tdg" class="sel" aria-label="Game"><option value="all">All games (${games.length})</option>${games.map(g=>`<option value="${esc(g.k)}">${esc(g.lab)}</option>`).join('')}</select></div><div id="tdbody"></div>`;
+    const sel=$('tdg');sel.onchange=()=>{ST.g=[...sel.selectedOptions].map(x=>x.value).join(',')||'all';ST.n=40;view()};if(window.GPICK)window.GPICK(sel)}
+  $('tdbody').innerHTML=`<div class="segs" role="group" aria-label="Position">${['all','RB','WR','TE','QB'].map(p=>`<button type="button" class="seg${ST.pos===p?' on':''}" data-tdp="${p}" aria-pressed="${ST.pos===p}">${p==='all'?'All':p}</button>`).join('')}</div>
   <p class="mu">Week ${T.week} · ${L.length} players · data through Week ${T.thru}</p>
   ${L.slice(0,ST.n).map(card).join('')||'<div class="empty">Nobody in this filter.</div>'}
   ${L.length>ST.n?`<button type="button" class="btn alt" id="tdmore">Show more</button>`:''}
@@ -2971,7 +2973,6 @@ function view(){const o=$('tdout');if(!o)return;if(!T){try{T=JSON.parse($('tddat
   <h3>Backtest (weeks ${esc(bt.weeks||'')})</h3><p class="mu">Every week was predicted using only the games before it: ${bt.n||0} player-games.</p>
   <div class="tblw"><table class="tdt"><thead><tr><th>Chance</th><th>Players</th><th>Predicted</th><th>Scored</th></tr></thead><tbody>${cal}</tbody></table></div>
   <p class="mu">Each week's top 10 scored ${Math.round((bt.top10||0)*100)}% of the time (${bt.top10n||0} picks). Accuracy score ${bt.brier} vs ${bt.base} for guessing the average for everyone (lower is better). Fair odds are what the chance is worth with no vig; it isn't a sportsbook line. Research only, 21+.</p></section>`;
-  const sel=$('tdg');if(sel)sel.onchange=()=>{ST.g=sel.value;ST.n=40;view()};
   const m=$('tdmore');if(m)m.onclick=()=>{ST.n+=40;view()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tdp]');if(!b)return;ST.pos=b.dataset.tdp;ST.n=40;view()});
 const run=()=>{if(location.hash==='#td')try{view()}catch(e){console.error(e)}};addEventListener('hashchange',run);run();
@@ -6616,6 +6617,6 @@ window.GSIM={build,filtered,typical,SP,open(a,h,sp){sp=sp||sport();UI.g[sp]=a+'@
 <script src="graphdrag.js?v=5" defer></script><script src="propline.js?v=10"></script>
 <script src="upgrades.js?v=6"></script>
 <link rel="stylesheet" href="live.css?v=2"><script src="live.js?v=3"></script>
-<link rel="stylesheet" href="gamepick.css?v=1"><script src="gamepick.js?v=1"></script>
+<link rel="stylesheet" href="gamepick.css?v=2"><script src="gamepick.js?v=2"></script>
 <script>XT.init()</script>
 </body></html>
