@@ -1,0 +1,51 @@
+nfl 1366 games 12 all count 19 label All games
+nfl 390 games 12 all count 19 label All games
+nfl 360 games 12 all count 19 label All games
+nfl 1366 each game alone 1+2+1+2+2+1+2+1+2+2+2+1 = 19 vs all 19 after unticking all 19
+nfl 1366 picked WAS @ MIN / CLE @ BAL / LAC @ MIA count 6 want 6 OK label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 1366 menu {"x":280,"y":328,"b":788,"w":523,"doneOnTop":"gpk-d","scroll":true,"side":false}
+nfl 1366 closed true
+nfl 1366 sort changed 6 teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 1366 stat tab 2 13 label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 1366 back to tab 1 6 OK
+nfl 1366 Good filter 3 of 6 teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 1366 table rows 6
+nfl 1366 search "an" 2 teams CLE,WAS
+nfl 1366 after odds redraw 6 label 3 games
+nfl 1366 player open, list hidden true
+nfl 1366 back: list true 6 label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 1366 All games 19 OK All games
+nfl 1366 tap outside closes true
+nfl 1366 page errors none
+nfl 360 each game alone 1+2+1+2+2+1+2+1+2+2+2+1 = 19 vs all 19 after unticking all 19
+nfl 390 each game alone 1+2+1+2+2+1+2+1+2+2+2+1 = 19 vs all 19 after unticking all 19
+nfl 360 picked WAS @ MIN / CLE @ BAL / LAC @ MIA count 6 want 6 OK label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 360 menu {"x":0,"y":186,"b":844,"w":360,"doneOnTop":"gpk-d","scroll":true,"side":false}
+nfl 360 closed true
+nfl 360 sort changed 6 teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 390 picked WAS @ MIN / CLE @ BAL / LAC @ MIA count 6 want 6 OK label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 360 stat tab 2 13 label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 390 menu {"x":0,"y":186,"b":844,"w":390,"doneOnTop":"gpk-d","scroll":true,"side":false}
+nfl 390 closed true
+nfl 390 sort changed 6 teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 360 back to tab 1 6 OK
+nfl 390 stat tab 2 13 label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 390 back to tab 1 6 OK
+nfl 360 Good filter 3 of 6 teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 390 Good filter 3 of 6 teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 360 table rows 6
+nfl 360 search "an" 2 teams CLE,WAS
+nfl 390 table rows 6
+nfl 360 after odds redraw 6 label 3 games
+nfl 390 search "an" 2 teams CLE,WAS
+nfl 360 player open, list hidden true
+nfl 390 after odds redraw 6 label 3 games
+nfl 360 back: list true 6 label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 360 All games 19 OK All games
+nfl 360 tap outside closes true
+nfl 360 page errors none
+nfl 390 player open, list hidden true
+nfl 390 back: list true 6 label 3 games teams BAL,CLE,LAC,MIA,MIN,WAS
+nfl 390 All games 19 OK All games
+nfl 390 tap outside closes true
+nfl 390 page errors none
