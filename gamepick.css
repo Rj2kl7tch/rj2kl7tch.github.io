@@ -1,0 +1,30 @@
+/* Games menu on the props pages: tick as many games as you want (sheet on phones, drop-down on laptops) */
+select.gpk-src{display:none!important}
+.gpk{position:relative;min-width:0}
+.gpk-b{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;height:32px;padding:0 8px;background:#0b0b0d;border:1px solid var(--mx-b2,#2c2c34);border-radius:6px;color:var(--fg);font:600 13px Inter,sans-serif;text-align:left;cursor:pointer}
+#pctl .gpk-b{font-size:12px}
+.gpk-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gpk-b svg{flex:none;width:10px;height:14px}
+.gpk-b.on,.gpk-b[aria-expanded=true]{border-color:#39ff88}
+.gpk-p[hidden],.gpk-s[hidden]{display:none!important}
+.gpk-p{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:max(100%,260px);background:#111115;border:1px solid #2c2c34;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;max-height:min(460px,60vh);overflow:hidden}
+.gpk-h{display:none}
+.gpk-l{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px;flex:1;min-height:0}
+.gpk-o{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;background:none;border:0;border-radius:7px;color:var(--fg);font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.gpk-o i{flex:none;width:20px;height:20px;border:1.5px solid #4a4a55;border-radius:5px;display:grid;place-items:center}
+.gpk-o i svg{width:12px;height:12px;opacity:0}
+.gpk-o[aria-checked=true]{background:rgba(57,255,136,.09)}
+.gpk-o[aria-checked=true] i{background:#39ff88;border-color:#39ff88}
+.gpk-o[aria-checked=true] i svg{opacity:1}
+.gpk-f{border-top:1px solid #2c2c34;padding:8px}
+.gpk-d{width:100%;height:40px;border:0;border-radius:8px;background:#39ff88;color:#04120a;font:700 14px Inter,sans-serif;cursor:pointer}
+@media (hover:hover){.gpk-o:hover{background:rgba(255,255,255,.06)}.gpk-o[aria-checked=true]:hover{background:rgba(57,255,136,.15)}}
+@media (max-width:700px){
+  .gpk-s{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.6);touch-action:none}
+  .gpk-p{position:fixed;z-index:66;top:auto;left:0;right:0;bottom:0;width:auto;max-height:78vh;max-height:78dvh;border-radius:16px 16px 0 0;border-width:1px 0 0}
+  .gpk-h{display:block;padding:14px 18px 4px;font:700 16px Inter,sans-serif;color:var(--fg)}
+  .gpk-l{padding:6px 10px}
+  .gpk-o{min-height:46px;font-size:16px}
+  .gpk-f{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+  .gpk-d{height:46px;font-size:15px}
+}
