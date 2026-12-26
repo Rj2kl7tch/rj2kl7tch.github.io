@@ -1,4 +1,4 @@
 TARGETS=none
-TDG=1
-SITEREF=td-games
+FGT=1
+SITEREF=find-games
 # 1
