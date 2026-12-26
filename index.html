@@ -5988,19 +5988,26 @@ function wire(box,L){box.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>
 
 /* ---------- Find a play ---------- */
 const FS=Object.assign({sc:'4',roi:true,streak:false,side:'all',mkt:'all',q:'',n:30},ls.get('findf',{}));FS.n=30;
+/* games he ticked, per sport, for this visit only (tomorrow's games are different) */
+const FG={};
 function renderFind(){const box=$('findout');if(!box)return;const s=sp();
   if(!CACHE[s]){box.innerHTML='<div class="empty">Checking every prop against your steps…</div>';setTimeout(()=>{plays(s);renderFind()},30);return}
   const all=plays(s),mk=[...new Set(all.map(x=>x.lab))].sort();
-  let L=all.filter(x=>(FS.sc==='all'||(FS.sc==='5'?x.score===(x.max||5):x.score>=((x.max||5)-1)))&&(!FS.roi||x.roi>0)&&(!FS.streak||x.hr>=.8)&&(FS.side==='all'||x.side===FS.side)&&(FS.mkt==='all'||x.lab===FS.mkt)&&(!FS.q||x.name.toLowerCase().includes(FS.q.toLowerCase())));
+  const G=gamesOf(s),fg=(FG[s]||[]).map(i=>G[i]).filter(Boolean);
+  let L=all.filter(x=>(!fg.length||fg.some(g=>x.t===g.a||x.t===g.h))&&(FS.sc==='all'||(FS.sc==='5'?x.score===(x.max||5):x.score>=((x.max||5)-1)))&&(!FS.roi||x.roi>0)&&(!FS.streak||x.hr>=.8)&&(FS.side==='all'||x.side===FS.side)&&(FS.mkt==='all'||x.lab===FS.mkt)&&(!FS.q||x.name.toLowerCase().includes(FS.q.toLowerCase())));
   L.sort((a,b)=>(b.score||0)-(a.score||0)||(b.roi==null?-9:b.roi)-(a.roi==null?-9:a.roi));
   const chip=(k,v,l)=>`<button type="button" class="seg${FS[k]===v?' on':''}" data-fk="${k}" data-fv="${v}">${l}</button>`,tog=(k,l)=>`<button type="button" class="seg${FS[k]?' on':''}" data-ft="${k}">${l}</button>`;
+  const res=`<p class="mu">${L.length} of ${all.length} ${SPN[s]} props with a posted price. Your steps, the site's chance and ROI, and your odds range (-200 to +137) on every card.</p>
+   <div id="flist">${L.slice(0,FS.n).map(playCard).join('')||`<div class="empty">Nothing matches. Try "All but one step" or turn off a filter. Props usually post mid-morning.</div>`}</div>
+   ${L.length>FS.n?`<button type="button" class="btn alt more" id="fmore">Show more (${L.length-FS.n} left)</button>`:''}`;
+  /* while the games menu is open only the results change, so the menu stays where it is */
+  if(box.dataset.sp===s&&$('fres')&&box.querySelector('.gpk-p:not([hidden])'))$('fres').innerHTML=res;else{box.dataset.sp=s;
   box.innerHTML=`<div class="fbar2"><div class="segs">${chip('sc','5','Every step')}${chip('sc','4','All but one step')}${chip('sc','all','Every prop')}</div>
    <div class="segs">${tog('roi','Positive ROI')}${tog('streak','Hot streak (8+/10)')}${chip('side','all','Both sides')}${chip('side','Over','Overs')}${chip('side','Under','Unders')}</div>
-   <div class="ctl" style="grid-template-columns:1fr 1.3fr"><select id="fmkt" aria-label="Market"><option value="all">All markets</option>${mk.map(m=>`<option${FS.mkt===m?' selected':''}>${esc(m)}</option>`).join('')}</select><input id="fq" type="search" placeholder="Search player" aria-label="Search player" value="${esc(FS.q)}"></div></div>
-   <p class="mu">${L.length} of ${all.length} ${SPN[s]} props with a posted price. Your steps, the site's chance and ROI, and your odds range (-200 to +137) on every card.</p>
-   <div id="flist">${L.slice(0,FS.n).map(playCard).join('')||`<div class="empty">Nothing matches. Try "All but one step" or turn off a filter. Props usually post mid-morning.</div>`}</div>
-   ${L.length>FS.n?`<button type="button" class="btn alt more" id="fmore">Show more (${L.length-FS.n} left)</button>`:''}
-   <div class="fold"><b>Other views</b>${[['check','My steps'],['roi',s==='nhl'?'Best ROI (NHL)':'Best ROI'],['ev','+EV props'],['finder','Filter builder'],['streaks','Streaks'],[s==='nfl'?'ntrend':'trends','Trending']].filter(([p])=>s!=='nhl'||p!=='trends').map(([p,l])=>`<button type="button" class="lk" data-go2="${p==='roi'&&s==='nhl'?'nhroi':p}">${l}</button>`).join('')}</div>`;
+   <div class="ctl" style="grid-template-columns:1fr 1fr"><select id="fgame" aria-label="Game" multiple><option value="all"${fg.length?'':' selected'}>All games</option>${G.map((g,i)=>`<option value="${i}"${fg.includes(g)?' selected':''}>${esc(g.a)} @ ${esc(g.h)}</option>`).join('')}</select><select id="fmkt" aria-label="Market"><option value="all">All markets</option>${mk.map(m=>`<option${FS.mkt===m?' selected':''}>${esc(m)}</option>`).join('')}</select><input id="fq" type="search" placeholder="Search player" aria-label="Search player" value="${esc(FS.q)}" style="grid-column:1/-1"></div></div>
+   <div id="fres">${res}</div>
+   <div class="fold"><b>Other views</b>${[['check','My steps'],['roi',s==='nhl'?'Best ROI (NHL)':'Best ROI'],['ev','+EV props'],['finder','Filter builder'],['streaks','Streaks'],[s==='nfl'?'ntrend':'trends','Trending']].filter(([p])=>s!=='nhl'||p!=='trends').map(([p,l])=>`<button type="button" class="lk" data-go2="${p==='roi'&&s==='nhl'?'nhroi':p}">${l}</button>`).join('')}</div>`;if(window.GPICK)window.GPICK($('fgame'))}
+  $('fgame').onchange=e=>{FG[s]=[...e.target.selectedOptions].filter(o=>o.value!=='all').map(o=>+o.value);FS.n=30;renderFind()};
   const save=()=>{ls.set('findf',FS);renderFind()};
   box.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{FS[b.dataset.fk]=b.dataset.fv;FS.n=30;save()});
   box.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{FS[b.dataset.ft]=!FS[b.dataset.ft];FS.n=30;save()});
@@ -6617,6 +6624,6 @@ window.GSIM={build,filtered,typical,SP,open(a,h,sp){sp=sp||sport();UI.g[sp]=a+'@
 <script src="graphdrag.js?v=5" defer></script><script src="propline.js?v=10"></script>
 <script src="upgrades.js?v=6"></script>
 <link rel="stylesheet" href="live.css?v=2"><script src="live.js?v=3"></script>
-<link rel="stylesheet" href="gamepick.css?v=2"><script src="gamepick.js?v=2"></script>
+<link rel="stylesheet" href="gamepick.css?v=3"><script src="gamepick.js?v=3"></script>
 <script>XT.init()</script>
 </body></html>
