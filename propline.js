@@ -38,7 +38,7 @@ const mlab=k=>ML[k]||String(k).replace(/^player_/,'').replace(/_/g,' ').replace(
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fp=p=>p==null?'–':(p>0?'+'+p:''+p);
 const imp=p=>p==null?null:p>0?100/(p+100):-p/(-p+100);
-const norm=n=>String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.'`]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean).join(' ');
+const NC=new Map(),norm=n=>{n=String(n||'');let v=NC.get(n);if(v===undefined){v=n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.'`]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean).join(' ');NC.set(n,v)}return v};
 const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-new Date(t))/6e4);return isNaN(m)?'':m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
 const PL={},IX={};
 /* fresh = new enough to price a bet; old data is still shown, with a warning, but never used for EV */
