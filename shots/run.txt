@@ -1,4 +1,4 @@
 TARGETS=none
-NOFB=1
-SITEREF=no-filter-btn
+TDG=1
+SITEREF=td-games
 # 1
