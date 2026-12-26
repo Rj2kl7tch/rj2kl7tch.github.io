@@ -1,6 +1,4 @@
 TARGETS=none
-PAGES=home
-GPICK=1
-SITEREF=games-filter-live
-GPS=nfl
-# 6
+NOFB=1
+SITEREF=no-filter-btn
+# 1

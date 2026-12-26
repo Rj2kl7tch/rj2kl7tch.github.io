@@ -44,6 +44,7 @@ jobs:
           if [ -n "$SWPROBE" ]; then node tools/test/switch_probe.js; fi
           if [ -n "$MUF" ]; then node tools/test/mufilter_test.js; fi
           if [ -n "$GPICK" ]; then npx playwright install --with-deps webkit >/dev/null; for g in ${GPS:-nba nfl nhl}; do GP=$g timeout 240 node tools/test/games_test.js & [ -n "$GPS" ] || GP=$g timeout 240 node tools/test/swipe1_test.js & done; wait; fi
+          if [ -n "$NOFB" ]; then npx playwright install --with-deps webkit >/dev/null; node tools/test/nofbtn_test.js; fi
           if [ -n "$DELAY" ]; then node tools/test/delay_test.js; fi
           if [ -n "$UPG" ]; then node tools/test/upgrades_test.js; if [ -n "$UPGVW" ]; then VW=$UPGVW VH=$UPGVH DSF=1 TAG=desk- node tools/test/upgrades_test.js; fi; fi
       - name: Save shots on the branch

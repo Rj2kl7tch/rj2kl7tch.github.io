@@ -1,0 +1,14 @@
+// Filter props button gone; header lines up; Find a play and its Filter builder still open. NBA/NFL/NHL, phone + laptop.
+const cp=require('child_process'),fs=require('fs');const {chromium,webkit}=require('playwright');const root='/tmp/site-nf',OUT=process.cwd()+'/shots',log=[];const L=(...a)=>{console.log(...a);log.push(a.join(' '))};
+cp.execFileSync('git',['clone','-q','--depth','1','-b',process.env.SITEREF||'main','https://github.com/Rj2kl7tch/rj2kl7tch.github.io.git',root]);
+(async()=>{const br={w:await webkit.launch(),c:await chromium.launch()};
+ for(const [sp,hash,cnt,sid] of [['nba','props','pcount','pgame'],['nfl','nprops','ncount','ngame'],['nhl','nhprops','nhcount','nhgame']])await Promise.all([390,1366].map(async w=>{const T=sp+' '+w,ph=w<1000,errs=[];try{
+  const ctx=await br[ph?'w':'c'].newContext({viewport:{width:w,height:844},deviceScaleFactor:ph?2:1,isMobile:ph,hasTouch:ph});ctx.setDefaultTimeout(8000);
+  await ctx.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());if(u.pathname.startsWith('/api/'))return r.fulfill({status:503,contentType:'application/json',body:'{"ok":false}'});const f=root+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':f.endsWith('.css')?'text/css':'text/html';return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)})});
+  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(s=>{localStorage.setItem('sport',s);localStorage.setItem('rjb_props_view','cards')},sp);
+  await p.goto('https://rjbetzhq.com/#'+hash,{timeout:30000});await p.waitForTimeout(3500);await p.screenshot({path:`${OUT}/nf-${sp}-${w}.png`});
+  L(T,'button on page',await p.evaluate(()=>/Filter props/.test(document.querySelector('main.page:not([hidden])').innerText)),'| count',await p.innerText('#'+cnt),'| games menu',await p.isVisible(`#${sid} + .gpk .gpk-b`),'| sideways scroll',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+  await p.getByText('Find a play',{exact:true}).locator('visible=true').first().click();await p.waitForTimeout(1200);L(T,'Find a play opens',await p.evaluate(()=>location.hash+' '+document.querySelector('main.page:not([hidden])').id));
+  await p.getByText('Filter builder',{exact:true}).locator('visible=true').first().click();await p.waitForTimeout(1000);L(T,'Filter builder opens',await p.evaluate(()=>location.hash+' '+document.querySelector('main.page:not([hidden])').id));await ctx.close()
+  }catch(e){L(T,'CRASH',e.message.slice(0,250))}L(T,'page errors',errs.length?errs.join(' | '):'none')}));
+ fs.writeFileSync(OUT+'/nf-log.txt',log.join('\n'));await br.w.close();await br.c.close()})();
