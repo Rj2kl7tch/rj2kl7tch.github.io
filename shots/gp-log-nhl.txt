@@ -12,24 +12,24 @@ nhl 1366 Good filter 21 of 63 teams BUF,CAR,MIN,NJD,PIT,WPG
 nhl 1366 table rows 63
 nhl 1366 search "an" 10 teams BUF,CAR,MIN,NJD,PIT
 nhl 1366 after odds redraw 63 label 3 games
-nhl 390 each game alone 16+18+22+15+19+14+22+18+0+0+0 = 144 vs all 144 after unticking all 144
 nhl 1366 player open, list hidden true
-nhl 360 each game alone 16+18+22+15+19+14+22+18+0+0+0 = 144 vs all 144 after unticking all 144
 nhl 1366 back: list true 63 label 3 games teams BUF,CAR,MIN,NJD,PIT,WPG
-nhl 390 picked NJD @ BUF / PIT @ CAR / WPG @ MIN count 63 want 63 OK label 3 games teams CAR,MIN,NJD
 nhl 1366 All games 144 OK All games
 nhl 1366 tap outside closes true
 nhl 1366 page errors none
+nhl 390 each game alone 16+18+22+15+19+14+22+18+0+0+0 = 144 vs all 144 after unticking all 144
+nhl 360 each game alone 16+18+22+15+19+14+22+18+0+0+0 = 144 vs all 144 after unticking all 144
+nhl 390 picked NJD @ BUF / PIT @ CAR / WPG @ MIN count 63 want 63 OK label 3 games teams CAR,MIN,NJD
+nhl 360 picked NJD @ BUF / PIT @ CAR / WPG @ MIN count 63 want 63 OK label 3 games teams CAR,MIN,NJD
 nhl 390 menu {"x":0,"y":186,"b":844,"w":390,"doneOnTop":"gpk-d","scroll":true,"side":false}
 nhl 390 closed true
 nhl 390 sort changed 63 teams BUF,CAR,MIN,NJD,PIT,WPG
-nhl 360 picked NJD @ BUF / PIT @ CAR / WPG @ MIN count 63 want 63 OK label 3 games teams CAR,MIN,NJD
 nhl 360 menu {"x":0,"y":186,"b":844,"w":360,"doneOnTop":"gpk-d","scroll":true,"side":false}
 nhl 360 closed true
-nhl 390 stat tab 2 52 label 3 games teams BUF,CAR,MIN,NJD,PIT,WPG
 nhl 360 sort changed 63 teams BUF,CAR,MIN,NJD,PIT,WPG
-nhl 390 back to tab 1 63 OK
+nhl 390 stat tab 2 52 label 3 games teams BUF,CAR,MIN,NJD,PIT,WPG
 nhl 360 stat tab 2 52 label 3 games teams BUF,CAR,MIN,NJD,PIT,WPG
+nhl 390 back to tab 1 63 OK
 nhl 360 back to tab 1 63 OK
 nhl 390 Good filter 21 of 63 teams BUF,CAR,MIN,NJD,PIT,WPG
 nhl 360 Good filter 21 of 63 teams BUF,CAR,MIN,NJD,PIT,WPG
