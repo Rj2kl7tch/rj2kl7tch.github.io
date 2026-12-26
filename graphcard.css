@@ -85,9 +85,9 @@
 .gfcard .slh .mu{color:#39ff88}
 /* swipe cards under the graph (RJ, Dec 23, idea 3). Goes with swipecards.js */
 #rsw{margin:10px 0}
-.rst{position:relative;display:flex;gap:10px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.rst::-webkit-scrollbar{display:none}.rst:focus-visible{outline:2px solid #39ff88;outline-offset:2px;border-radius:12px}
-.rsc{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;margin:0;padding:12px;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px;font-family:Inter,sans-serif}
+.rst{position:relative;display:flex;gap:10px;align-items:flex-start;overflow:hidden;touch-action:pan-y pinch-zoom}
+.rst:focus-visible{outline:2px solid #39ff88;outline-offset:2px;border-radius:12px}
+.rsc{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0;padding:12px;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px;font-family:Inter,sans-serif}
 .rsh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 14px/20px Inter,sans-serif;color:#fff}
 .rsh small{margin-left:auto;font:500 11.5px/16px Inter,sans-serif;color:#9da1aa}
 .rsh i{padding:0 9px;font:800 13px/20px Inter,sans-serif;font-style:normal;color:#04130a;background:#39ff88;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}

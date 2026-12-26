@@ -1098,7 +1098,7 @@ a.dkb{border-color:#53d337;color:#53d337}.dkk{opacity:.85}.dkn{opacity:.6;font-s
 <script src="polish.js?v=2" defer></script>
 <script src="neon.js?v=15" defer></script>
 <script src="injboost.js?v=9" defer></script>
-<link rel="stylesheet" href="graphcard.css?v=7"><script src="graphcard.js?v=4"></script><script src="swipecards.js?v=2"></script>
+<link rel="stylesheet" href="graphcard.css?v=8"><script src="graphcard.js?v=4"></script><script src="swipecards.js?v=3"></script>
 <script src="data/sgoprops.js"></script>
 <div class="w">
 <div class="top"><div class="tl"><button type="button" id="menubtn" class="menu" hidden aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i class="pardot" id="pardot" hidden></i></button><div class="brand">RJ2KL7TCH</div></div><select id="sportsel" class="sportsel" aria-label="Sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option></select><div class="tr"><button type="button" class="gearbtn" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
@@ -4297,7 +4297,7 @@ function mktBar(box,cur,cb){box.innerHTML=MKTS.map(([k,l])=>`<button class="mk${
 function list(){
   const m=ST.mk,q=ST.q.trim().toLowerCase();
   let pl=D.players.filter(p=>q?p.n.toLowerCase().includes(q):p.mp>=18);
-  if(ST.game!=='all'){const g=D.games[+ST.game];pl=pl.filter(p=>p.t===g.away||p.t===g.home)}
+  if(ST.game!=='all'){const gs=ST.game.split(',').map(i=>D.games[+i]);pl=pl.filter(p=>gs.some(g=>p.t===g.away||p.t===g.home))}
   if(!q&&window.XT&&window.XT.hasOdds)pl=pl.filter(P=>window.XT.hasOdds('nba',P.n,m));
   const rows=pl.map(P=>{const line=lineOf(P,m),h=hitOf(P,m,line),sc=mscore(P,m),pr=projOf(P,m);return{P,line,h,sc,edge:pr-line,pr}});
   const key={grade:r=>-r.sc,edge:r=>-Math.abs(r.edge),hit:r=>-(r.h.n?r.h.h/r.h.n:0),line:r=>-r.line}[ST.sort];
@@ -4324,7 +4324,7 @@ function renderProps(){
     c.querySelector('.open').onclick=()=>{window.RBMARK(ST,id);ST.detail=id;resetFlt();renderProps();window.scrollTo(0,0)}})}
 function bind(id,open){/* rebind after single-card refresh */renderPropsKeep(id,open)}
 function renderPropsKeep(id,open){const y=scrollY;renderProps();const c=[...$('plist').querySelectorAll('.pc')].find(x=>x.dataset.id===id);if(c&&open){c.classList.add('open');c.querySelector('.ph').setAttribute('aria-expanded','true')}scrollTo(0,y)}
-$('pgame').onchange=e=>{ST.game=e.target.value;ST.shown=30;renderProps()};$('psort').onchange=e=>{ST.sort=e.target.value;renderProps()};$('psearch').oninput=e=>{ST.q=e.target.value;ST.shown=30;renderProps()};
+$('pgame').onchange=e=>{ST.game=[...e.target.selectedOptions].map(o=>o.value).join(',')||'all';ST.shown=30;renderProps()};$('psort').onchange=e=>{ST.sort=e.target.value;renderProps()};$('psearch').oninput=e=>{ST.q=e.target.value;ST.shown=30;renderProps()};
 /* DETAIL */
 const curD=()=>D.players.find(p=>p.t+'|'+p.n===ST.detail);
 function chartSVG(P,m,line,n){const l=logsOf(P,m,n),W=360,H=210,pt=28,pb=36,pl=6,pr=6,cw=W-pl-pr,bw=cw/l.length;
@@ -4668,7 +4668,7 @@ function setHome(){const g=ND.games;if($('nslate'))$('nslate').innerHTML=g.map((
   if($('nstats'))$('nstats').innerHTML=`<div><span>Games</span><b>${g.length}</b></div><div><span>Players</span><b>${ND.players.length}</b></div><div><span>Data thru</span><b>${ND.asof}</b></div>`;
   $('nweek').textContent='Week '+ND.week}
 /* props */
-function inGame(P){if(NS.game==='all')return true;const g=ND.games[+NS.game];return P.t===g.away||P.t===g.home}
+function inGame(P){return NS.game==='all'||NS.game.split(',').some(i=>{const g=ND.games[+i];return P.t===g.away||P.t===g.home})}
 function renderProps(){const m=M[NS.m];$('nmseg').querySelectorAll('.mk').forEach(b=>b.classList.toggle('on',b.dataset.m===NS.m));
   let ps=ND.players.filter(P=>m.pos.includes(P.pos)&&inGame(P)&&(NS.q===''||P.n.toLowerCase().includes(NS.q)));
   ps=ps.filter(P=>avg(vals(P,m))>=(m.td?0:m.st>=2?5:.9));
@@ -4805,7 +4805,7 @@ function runSim(){const g=ND.games[+$('sgame').value],tl=num($('stot').value),sp
 const num=s=>{const v=parseFloat(String(s).replace(/[^0-9.+\-]/g,''));return isFinite(v)?v:NaN};
 /* wire */
 $('ngame').innerHTML='<option value="all">All games</option>'+ND.games.map((g,i)=>`<option value="${i}">${g.away} @ ${g.home}</option>`).join('');
-$('ngame').onchange=e=>{NS.game=e.target.value;NS.shown=30;NS.open=null;renderProps()};
+$('ngame').onchange=e=>{NS.game=[...e.target.selectedOptions].map(o=>o.value).join(',')||'all';NS.shown=30;NS.open=null;renderProps()};
 $('nsort').innerHTML='<option value="match">Sort: Matchup</option><option value="proj">Sort: Projection</option>';
 $('nsort').onchange=e=>{NS.sort=e.target.value;renderProps()};
 $('nsearch').oninput=e=>{NS.q=e.target.value.trim().toLowerCase();NS.shown=30;renderProps()};
@@ -5020,7 +5020,7 @@ function setHome(){if($('nhstats'))$('nhstats').innerHTML=`<div><span>Games</spa
   if($('nhslate'))$('nhslate').innerHTML=HD.games.map((x,i)=>`<div class="gm"><span class="t">${x.time}</span><b>${x.away}</b><em>@</em><b>${x.home}</b><span class="go"><button type="button" class="lk" data-g="${i}">Props</button></span></div>`).join('');
   if($('nhslate'))$('nhslate').querySelectorAll('.lk').forEach(b=>b.onclick=()=>{NS.game=b.dataset.g;$('nhgame').value=NS.game;NS.shown=30;NS.open=null;renderProps();location.hash='nhprops'});
   $('nhday').textContent=HD.day.slice(5)}
-function inGame(P){if(NS.game==='all')return true;const g=HD.games[+NS.game];return P.t===g.away||P.t===g.home}
+function inGame(P){return NS.game==='all'||NS.game.split(',').some(i=>{const g=HD.games[+i];return P.t===g.away||P.t===g.home})}
 function chart(P,m,line){const v=vals(P,m).slice(-10),W=340,H=120,bw=W/Math.max(v.length,1),mx=Math.max(line*1.4,...v,1);
   return`<svg viewBox="0 0 ${W} ${H+16}" class="nhchart" role="img" aria-label="Last ${v.length} games vs line">${v.map((x,i)=>{const h=x/mx*H;return`<rect x="${(i*bw+3).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw-6).toFixed(1)}" height="${Math.max(h,1).toFixed(1)}" rx="3" fill="${x>line?'var(--g)':'var(--red)'}"/><text x="${(i*bw+bw/2).toFixed(1)}" y="${H+12}" text-anchor="middle" font-size="10" fill="var(--muted)">${x}</text>`}).join('')}<line x1="0" x2="${W}" y1="${(H-line/mx*H).toFixed(1)}" y2="${(H-line/mx*H).toFixed(1)}" stroke="var(--fg)" stroke-dasharray="4 3" opacity=".6"/></svg>`}
 function renderProps(){const m=M[NS.m];$('nhmseg').innerHTML=MK.map(k=>`<button class="mk${k===NS.m?' on':''}" data-m="${k}" type="button">${M[k].l}</button>`).join('');
@@ -5180,7 +5180,7 @@ function renderMatch(){$('nhmm').innerHTML=MK.map(k=>`<button class="mk${k===MS.
   $('nhmmout').innerHTML=`<h4 class="best">Softest defenses (best matchups)</h4>${tbl(tm.slice(-6).reverse())}<h4 class="worst">Toughest defenses</h4>${tbl(tm.slice(0,6))}`}
 $('nhgame').innerHTML='<option value="all">All games</option>'+HD.games.map((g,i)=>`<option value="${i}">${g.away} @ ${g.home}</option>`).join('');
 $('nhsort').innerHTML='<option value="match">Sort: Matchup</option><option value="proj">Sort: Projection</option>';
-$('nhgame').onchange=e=>{NS.game=e.target.value;NS.shown=30;NS.open=null;renderProps()};$('nhsort').onchange=e=>{NS.sort=e.target.value;renderProps()};
+$('nhgame').onchange=e=>{NS.game=[...e.target.selectedOptions].map(o=>o.value).join(',')||'all';NS.shown=30;NS.open=null;renderProps()};$('nhsort').onchange=e=>{NS.sort=e.target.value;renderProps()};
 $('nhsearch').oninput=e=>{NS.q=e.target.value.trim().toLowerCase();NS.shown=30;renderProps()};$('nhmore').onclick=()=>{NS.shown+=30;renderProps()};
 setHome();renderProps();renderMatch();
 const PMIN={sog:2,pts:.6,g:.35,a:.45,hits:1.5,blk:1};
@@ -6613,5 +6613,6 @@ window.GSIM={build,filtered,typical,SP,open(a,h,sp){sp=sp||sport();UI.g[sp]=a+'@
 <script src="graphdrag.js?v=5" defer></script><script src="propline.js?v=10"></script>
 <script src="upgrades.js?v=6"></script>
 <link rel="stylesheet" href="live.css?v=2"><script src="live.js?v=3"></script>
+<link rel="stylesheet" href="gamepick.css?v=1"><script src="gamepick.js?v=1"></script>
 <script>XT.init()</script>
 </body></html>
