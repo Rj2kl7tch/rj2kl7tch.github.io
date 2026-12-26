@@ -1,0 +1,27 @@
+td 1366 games 12 all 160 All games (12) menus 1
+td 390 games 12 all 160 All games (12) menus 1
+td 360 games 12 all 160 All games (12) menus 1
+td 1366 each alone 18+9+12+14+17+9+10+12+16+11+16+16 = 160 OK
+td 1366 picked WAS @ MIN / TB @ ATL / ARI @ NO 40 OK still open true teams ARI,ATL,MIN,NO,TB,WAS
+td 1366 RB only 13 label 3 games teams ARI,ATL,MIN,NO,TB,WAS OK
+td 390 each alone 18+9+12+14+17+9+10+12+16+11+16+16 = 160 OK
+td 1366 props menu 2 games 4 players · Pass Yds
+td 390 picked WAS @ MIN / TB @ ATL / ARI @ NO 40 OK still open true teams ARI,ATL,MIN,NO,TB,WAS
+td 1366 back on TD Finder OK 3 games
+td 360 each alone 18+9+12+14+17+9+10+12+16+11+16+16 = 160 OK
+td 1366 All games OK All games (12)
+td 1366 sideways scroll false
+td 1366 page errors none
+td 390 RB only 13 label 3 games teams ARI,ATL,MIN,NO,TB,WAS OK
+td 360 picked WAS @ MIN / TB @ ATL / ARI @ NO 40 OK still open true teams ARI,ATL,MIN,NO,TB,WAS
+td 360 RB only 13 label 3 games teams ARI,ATL,MIN,NO,TB,WAS OK
+td 390 props menu 2 games 4 players · Pass Yds
+td 390 back on TD Finder OK 3 games
+td 360 props menu 2 games 4 players · Pass Yds
+td 390 All games OK All games (12)
+td 390 sideways scroll false
+td 390 page errors none
+td 360 back on TD Finder OK 3 games
+td 360 All games OK All games (12)
+td 360 sideways scroll false
+td 360 page errors none
