@@ -35,7 +35,7 @@ const C=[['nba','props','plist','pgame','psort','psearch','pcount','#mkts'],['nf
   await p.evaluate(()=>dispatchEvent(new Event('rjodds')));await p.waitForTimeout(800);L(T,'after odds redraw',await N(),'label',await p.innerText(g+' .gpk-b'));
   await p.screenshot({path:`${OUT}/gp-${sp}-${w}-picked.png`});
   // open a player and come back
-  await tap('#'+list+' article.pc .ph .nm').catch(e=>L(T,'open fail',e.message.slice(0,90)));await p.waitForTimeout(1200);L(T,'player open, list hidden',!(await p.isVisible('#'+list)));await tap('main.page:not([hidden]) .dh .back');await p.waitForTimeout(900);L(T,'back: list',await p.isVisible('#'+list),await N(),'label',await p.innerText(g+' .gpk-b'),'teams',await teams());
+  await tap('#'+list+' article.pc .ph .nm').catch(e=>L(T,'open fail',e.message.slice(0,90)));await p.waitForTimeout(1200);L(T,'player open, list hidden',!(await p.isVisible('#'+list)));await tap(sp==='nhl'?'#nhback':'main.page:not([hidden]) .dh .back');await p.waitForTimeout(900);L(T,'back: list',await p.isVisible('#'+list),await N(),'label',await p.innerText(g+' .gpk-b'),'teams',await teams());
   await tap(g+' .gpk-b');await tap(g+' .gpk-o:nth-child(1)');L(T,'All games',await N(),(await N())===all?'OK':'WRONG',await p.innerText(g+' .gpk-b'));
   await p.mouse.click(w-10,ph?30:850);await p.waitForTimeout(200);L(T,'tap outside closes',await p.isHidden(g+' .gpk-p'));
   await ctx.close()}catch(e){L(T,'CRASH',e.message.slice(0,400))}
