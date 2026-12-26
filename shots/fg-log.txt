@@ -1,140 +1,133 @@
+nfl 390 default 6,234 All games games 12
 nhl 390 default 1,407 All games games 11
-nfl 390 default 8,230 All games games 12
-nba 390 default 25,342 All games games 8
-nba 390 every prop 342 of 342 | each game alone 41+62+30+42+42+29+34+62 = 342 OK
-nba 390 picked CHA @ ATL / NO @ BKN / MEM @ LAC 166 OK open true 3 games | Show more (136 left) | teams ATL,BKN,LAC,MEM,NO
-nfl 390 every prop 230 of 230 | each game alone 28+32+12+22+13+13+21+23+18+22+18+8 = 230 OK
+nba 390 default 23,338 All games games 8
+nba 390 every prop 338 of 338 | each game alone 39+62+34+36+39+29+35+64 = 338 OK
 nhl 390 every prop 407 of 407 | each game alone 37+41+46+41+52+38+40+32+26+29+25 = 407 OK
+nba 390 picked POR @ WSH / CHA @ ATL / MEM @ LAC 165 OK open true 3 games | Show more (135 left) | teams ATL,LAC,POR,WSH
+nfl 390 every prop 234 of 234 | each game alone 29+33+11+23+13+15+19+20+17+23+21+10 = 234 OK
 nba 390 odds redraw while open: still open true OK
-nfl 390 picked CIN @ IND / WAS @ MIN / CAR @ PIT 83 OK open true 3 games | Show more (53 left) | teams CAR,CIN,IND,MIN,PIT,WAS
 nhl 390 picked NYI @ BOS / NJD @ BUF / PIT @ CAR 139 OK open true 3 games | Show more (109 left) | teams BOS,BUF,CAR,NJD,NYI,PIT
-nfl 390 odds redraw while open: still open true OK
-nba 390 show more 30 to 60 Show more (106 left) 3 games teams ATL,BKN,CHA,LAC,MEM,NO
+nfl 390 picked CIN @ IND / WAS @ MIN / CLE @ BAL 85 OK open true 3 games | Show more (55 left) | teams BAL,CIN,CLE,IND,MIN,WAS
 nhl 390 odds redraw while open: still open true OK
-nba 390 unders+overs 126 + 40 OK 3 games
-nba 390 all but one step + ROI 12 3 games teams ATL,LAC
-nfl 390 show more 30 to 60 Show more (23 left) 3 games teams CAR,CIN,IND,MIN,PIT,WAS
-nfl 390 unders+overs 54 + 29 OK 3 games
+nfl 390 odds redraw while open: still open true OK
+nba 390 show more 30 to 60 Show more (105 left) 3 games teams ATL,CHA,LAC,MEM,POR,WSH
+nba 390 unders+overs 108 + 57 OK 3 games
 nhl 390 show more 30 to 60 Show more (79 left) 3 games teams BOS,BUF,CAR,NJD,NYI,PIT
-nfl 390 all but one step + ROI 4 3 games teams WAS
 nhl 390 unders+overs 85 + 54 OK 3 games
+nba 390 all but one step + ROI 19 3 games teams ATL,LAC,POR,WSH
+nfl 390 show more 30 to 60 Show more (25 left) 3 games teams BAL,CIN,CLE,IND,MIN,WAS
 nhl 390 all but one step + ROI 0 3 games teams 
-nba 390 search "an" 44 3 games still typing in box fq
-nfl 390 search "an" 24 3 games still typing in box fq
+nfl 390 unders+overs 55 + 30 OK 3 games
+nfl 390 all but one step + ROI 4 3 games teams BAL,WAS
+nba 390 search "an" 56 3 games still typing in box fq
 nhl 390 search "an" 11 3 games still typing in box fq
-nba 390 one market 16 3 games
-nfl 390 one market 5 3 games
+nfl 390 search "an" 28 3 games still typing in box fq
+nba 390 one market 14 3 games
 nhl 390 one market 31 3 games
+nfl 390 one market 7 3 games
 nba 390 opened player at #props | back OK 3 games
-nfl 390 opened player at #nprops | back OK 3 games
 nhl 390 opened player at #nhprops | back OK 3 games
-nba 390 switch to nfl 166 of 342 NBA props with a po 3 games first game POR @ WSH
-nfl 390 switch to nba 83 of 230 NFL props with a pos 3 games first game CIN @ IND
-nhl 390 switch to nba 139 of 407 NHL props with a po 3 games first game TBL @ FLA
-nba 390 switch back OK 3 games
-nba 390 All games OK All games sideways scroll false
-nfl 390 switch back OK 3 games
-nfl 390 All games OK All games sideways scroll false
-nhl 390 switch back OK 3 games
-nhl 390 All games OK All games sideways scroll false
+nfl 390 opened player at #nprops | back OK 3 games
+nba 390 tapped nfl #nhome 165 of 338 NBA props with a po 3 games first game POR @ WSH WRONG
+nhl 390 tapped nba #home 139 of 407 NHL props with a po 3 games first game TBL @ FLA WRONG
+nfl 390 tapped nba #home 85 of 234 NFL props with a pos 3 games first game CIN @ IND WRONG
+nba 390 tapped back OK 3 games
+nhl 390 tapped back OK 3 games
+nfl 390 tapped back OK 3 games
 nba 390 CRASH page.tap: Timeout 10000ms exceeded.
 Call log:
-  - waiting for locator('#pgame + .gpk .gpk-b')
-    - locator resolved to <button type="button" class="gpk-b" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: All games">…</button>
+  - waiting for locator('#fgame + .gpk .gpk-b')
+    - locator resolved to <button type="button" class="gpk-b on" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: 3 games">…</button>
   - attempting tap action
-    2 × waiting for element to b
+    2 × waiting for element to 
 nba 390 page errors ResizeObserver loop completed with undelivered notifications.
-nfl 390 CRASH page.tap: Timeout 10000ms exceeded.
-Call log:
-  - waiting for locator('#ngame + .gpk .gpk-b')
-    - locator resolved to <button type="button" class="gpk-b" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: All games">…</button>
-  - attempting tap action
-    2 × waiting for element to b
-nfl 390 page errors ResizeObserver loop completed with undelivered notifications.
 nhl 390 CRASH page.tap: Timeout 10000ms exceeded.
 Call log:
-  - waiting for locator('#nhgame + .gpk .gpk-b')
-    - locator resolved to <button type="button" class="gpk-b" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: All games">…</button>
+  - waiting for locator('#fgame + .gpk .gpk-b')
+    - locator resolved to <button type="button" class="gpk-b on" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: 3 games">…</button>
   - attempting tap action
     2 × waiting for element to 
 nhl 390 page errors ResizeObserver loop completed with undelivered notifications.
+nfl 390 CRASH page.tap: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('#fgame + .gpk .gpk-b')
+    - locator resolved to <button type="button" class="gpk-b on" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: 3 games">…</button>
+  - attempting tap action
+    2 × waiting for element to 
+nfl 390 page errors ResizeObserver loop completed with undelivered notifications.
 nhl 1366 default 1,407 All games games 11
-nfl 1366 default 6,231 All games games 12
-nba 1366 default 26,335 All games games 8
+nfl 1366 default 7,236 All games games 12
+nba 1366 default 24,335 All games games 8
 nhl 1366 every prop 407 of 407 | each game alone 37+41+46+41+52+38+40+32+26+29+25 = 407 OK
 nhl 1366 picked NYI @ BOS / NJD @ BUF / PIT @ CAR 139 OK open true 3 games | Show more (109 left) | teams BOS,BUF,CAR,NJD,NYI,PIT
-nba 1366 every prop 335 of 335 | each game alone 38+58+30+38+43+28+35+65 = 335 OK
-nfl 1366 every prop 231 of 231 | each game alone 30+32+9+22+13+14+22+21+17+21+20+10 = 231 OK
+nfl 1366 every prop 236 of 236 | each game alone 29+33+10+23+13+14+20+20+19+22+22+11 = 236 OK
+nfl 1366 picked CIN @ IND / WAS @ MIN / CLE @ BAL 85 OK open true 3 games | Show more (55 left) | teams BAL,CIN,CLE,IND,MIN,WAS
+nba 1366 every prop 335 of 335 | each game alone 39+62+26+40+39+28+38+63 = 335 OK
 nhl 1366 odds redraw while open: still open true OK
-nba 1366 picked CHA @ ATL / TOR @ ORL / MEM @ LAC 166 OK open true 3 games | Show more (136 left) | teams ATL,LAC,ORL,TOR
-nfl 1366 picked CIN @ IND / WAS @ MIN / CLE @ BAL 84 OK open true 3 games | Show more (54 left) | teams BAL,CIN,CLE,IND,MIN,WAS
-nhl 1366 show more 30 to 60 Show more (79 left) 3 games teams BOS,BUF,CAR,NJD,NYI,PIT
-nba 1366 odds redraw while open: still open true OK
+nba 1366 picked CHA @ ATL / NO @ BKN / MEM @ LAC 165 OK open true 3 games | Show more (135 left) | teams ATL,BKN,LAC,MEM,NO
 nfl 1366 odds redraw while open: still open true OK
+nhl 1366 show more 30 to 60 Show more (79 left) 3 games teams BOS,BUF,CAR,NJD,NYI,PIT
 nhl 1366 unders+overs 85 + 54 OK 3 games
+nba 1366 odds redraw while open: still open true OK
 nhl 1366 all but one step + ROI 0 3 games teams 
-nba 1366 show more 30 to 60 Show more (106 left) 3 games teams ATL,CHA,LAC,MEM,ORL,TOR
-nfl 1366 show more 30 to 60 Show more (24 left) 3 games teams BAL,CIN,CLE,IND,MIN,WAS
-nba 1366 unders+overs 135 + 31 OK 3 games
-nfl 1366 unders+overs 54 + 30 OK 3 games
-nfl 1366 all but one step + ROI 4 3 games teams BAL,WAS
-nba 1366 all but one step + ROI 17 3 games teams ATL,LAC,ORL,TOR
+nfl 1366 show more 30 to 60 Show more (25 left) 3 games teams BAL,CIN,CLE,IND,MIN,WAS
+nfl 1366 unders+overs 54 + 31 OK 3 games
+nba 1366 show more 30 to 60 Show more (105 left) 3 games teams ATL,BKN,CHA,LAC,MEM,NO
+nfl 1366 all but one step + ROI 5 3 games teams BAL,WAS
+nba 1366 unders+overs 121 + 44 OK 3 games
+nba 1366 all but one step + ROI 13 3 games teams ATL,LAC
 nhl 1366 search "an" 11 3 games still typing in box fq
-nfl 1366 search "an" 26 3 games still typing in box fq
-nba 1366 search "an" 55 3 games still typing in box fq
+nfl 1366 search "an" 27 3 games still typing in box fq
 nhl 1366 one market 31 3 games
-nfl 1366 one market 7 3 games
-nba 1366 one market 12 3 games
+nba 1366 search "an" 44 3 games still typing in box fq
+nfl 1366 one market 6 3 games
+nba 1366 one market 15 3 games
 nhl 1366 opened player at #nhprops | back OK 3 games
 nfl 1366 opened player at #nprops | back OK 3 games
 nba 1366 opened player at #props | back OK 3 games
-nhl 1366 switch to nba 139 of 407 NHL props with a po 3 games first game TBL @ FLA
-nfl 1366 switch to nba 84 of 231 NFL props with a pos 3 games first game CIN @ IND
-nba 1366 switch to nfl 166 of 335 NBA props with a po 3 games first game POR @ WSH
-nhl 1366 switch back OK 3 games
-nhl 1366 All games OK All games sideways scroll false
-nfl 1366 switch back OK 3 games
-nba 1366 switch back OK 3 games
-nfl 1366 All games OK All games sideways scroll false
-nba 1366 All games OK All games sideways scroll false
+nhl 1366 tapped nba #home 139 of 407 NHL props with a po 3 games first game TBL @ FLA WRONG
+nfl 1366 tapped nba #home 85 of 236 NFL props with a pos 3 games first game CIN @ IND WRONG
+nba 1366 tapped nfl #nhome 165 of 335 NBA props with a po 3 games first game POR @ WSH WRONG
+nhl 1366 tapped back OK 3 games
+nba 1366 tapped back OK 3 games
+nfl 1366 tapped back OK 3 games
 nhl 1366 CRASH page.click: Timeout 10000ms exceeded.
 Call log:
-  - waiting for locator('#nhgame + .gpk .gpk-b')
-    - locator resolved to <button type="button" class="gpk-b" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: All games">…</button>
+  - waiting for locator('#fgame + .gpk .gpk-b')
+    - locator resolved to <button type="button" class="gpk-b on" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: 3 games">…</button>
   - attempting click action
     2 × waiting for element
 nhl 1366 page errors none
-nfl 1366 CRASH page.click: Timeout 10000ms exceeded.
-Call log:
-  - waiting for locator('#ngame + .gpk .gpk-b')
-    - locator resolved to <button type="button" class="gpk-b" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: All games">…</button>
-  - attempting click action
-    2 × waiting for element 
-nfl 1366 page errors none
 nba 1366 CRASH page.click: Timeout 10000ms exceeded.
 Call log:
-  - waiting for locator('#pgame + .gpk .gpk-b')
-    - locator resolved to <button type="button" class="gpk-b" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: All games">…</button>
+  - waiting for locator('#fgame + .gpk .gpk-b')
+    - locator resolved to <button type="button" class="gpk-b on" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: 3 games">…</button>
   - attempting click action
-    2 × waiting for element 
+    2 × waiting for element
 nba 1366 page errors none
-nfl 360 default 9,240 All games games 12
-nfl 360 every prop 240 of 240 | each game alone 29+33+11+22+13+14+22+23+18+22+22+11 = 240 OK
-nfl 360 picked CIN @ IND / WAS @ MIN / CAR @ PIT 85 OK open true 3 games | Show more (55 left) | teams CAR,CIN,IND,MIN,PIT,WAS
+nfl 1366 CRASH page.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('#fgame + .gpk .gpk-b')
+    - locator resolved to <button type="button" class="gpk-b on" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: 3 games">…</button>
+  - attempting click action
+    2 × waiting for element
+nfl 1366 page errors none
+nfl 360 default 8,236 All games games 12
+nfl 360 every prop 236 of 236 | each game alone 30+33+9+23+13+12+22+23+19+23+20+9 = 236 OK
+nfl 360 picked CIN @ IND / WAS @ MIN / CLE @ BAL 86 OK open true 3 games | Show more (56 left) | teams BAL,CIN,CLE,IND,MIN,WAS
 nfl 360 odds redraw while open: still open true OK
-nfl 360 show more 30 to 60 Show more (25 left) 3 games teams CAR,CIN,IND,MIN,PIT,WAS
-nfl 360 unders+overs 57 + 28 OK 3 games
-nfl 360 all but one step + ROI 5 3 games teams WAS
-nfl 360 search "an" 25 3 games still typing in box fq
-nfl 360 one market 6 3 games
+nfl 360 show more 30 to 60 Show more (26 left) 3 games teams BAL,CIN,CLE,IND,MIN,WAS
+nfl 360 unders+overs 57 + 29 OK 3 games
+nfl 360 all but one step + ROI 6 3 games teams BAL,WAS
+nfl 360 search "an" 29 3 games still typing in box fq
+nfl 360 one market 7 3 games
 nfl 360 opened player at #nprops | back OK 3 games
-nfl 360 switch to nba 85 of 240 NFL props with a pos 3 games first game CIN @ IND
-nfl 360 switch back OK 3 games
-nfl 360 All games OK All games sideways scroll false
+nfl 360 tapped nba #home 86 of 236 NFL props with a pos 3 games first game CIN @ IND WRONG
+nfl 360 tapped back OK 3 games
 nfl 360 CRASH page.tap: Timeout 10000ms exceeded.
 Call log:
-  - waiting for locator('#ngame + .gpk .gpk-b')
-    - locator resolved to <button type="button" class="gpk-b" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: All games">…</button>
+  - waiting for locator('#fgame + .gpk .gpk-b')
+    - locator resolved to <button type="button" class="gpk-b on" aria-expanded="false" aria-haspopup="dialog" aria-label="Games: 3 games">…</button>
   - attempting tap action
-    2 × waiting for element to b
+    2 × waiting for element to 
 nfl 360 page errors ResizeObserver loop completed with undelivered notifications.
