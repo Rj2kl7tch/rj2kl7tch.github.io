@@ -1,5 +1,5 @@
 TARGETS=none
 PAGES=home
-LIVENFL=1
-SITEREF=live-nfl
-# 3
+GPICK=1
+SITEREF=games-filter
+# 1

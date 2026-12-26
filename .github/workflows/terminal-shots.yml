@@ -43,6 +43,7 @@ jobs:
           if [ -n "$TABST" ]; then node tools/test/tabs_test.js; fi
           if [ -n "$SWPROBE" ]; then node tools/test/switch_probe.js; fi
           if [ -n "$MUF" ]; then node tools/test/mufilter_test.js; fi
+          if [ -n "$GPICK" ]; then node tools/test/games_test.js; fi
           if [ -n "$DELAY" ]; then node tools/test/delay_test.js; fi
           if [ -n "$UPG" ]; then node tools/test/upgrades_test.js; if [ -n "$UPGVW" ]; then VW=$UPGVW VH=$UPGVH DSF=1 TAG=desk- node tools/test/upgrades_test.js; fi; fi
       - name: Save shots on the branch
