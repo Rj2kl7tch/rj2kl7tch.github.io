@@ -24,21 +24,28 @@ function dots(){const d=document.querySelector('#rsw .rsd');if(!d)return;const C
    edge and jump the page while the finger was down. One swipe = one card, and the height changes once, after the finger lifts. */
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const step=t=>t.getBoundingClientRect().width+GAP;
-let drag=false,ezT=0;
+let drag=false,run=0;/* run: id of the glide that is going, 0 when still */
 const slide=x=>document.querySelectorAll('#rsw .rsc').forEach(c=>{c.style.transform=x?`translate3d(${-x}px,0,0)`:''});
 /* where the strip is right now, also in the middle of a glide */
 const at=t=>{const c=cards()[0];return c?t.getBoundingClientRect().left-c.getBoundingClientRect().left:0};
 /* the strip is as tall as the card in view */
-function fit(){const t=document.querySelector('#rsw .rst');if(!t||!t.clientWidth||drag)return;const c=cards()[S.i];if(c)t.style.height=Math.ceil(c.offsetHeight)+'px'}
-function ease(t,on){clearTimeout(ezT);t.classList.toggle('ez',on);if(on)ezT=setTimeout(()=>t.classList.remove('ez'),340)}
-function go(i,smooth){const t=document.querySelector('#rsw .rst');if(!t)return;drag=false;S.i=Math.max(0,Math.min(cards().length-1,i));ease(t,!!smooth&&!calm());slide(S.i*step(t));dots();fit()}
+function fit(){const t=document.querySelector('#rsw .rst');if(!t||!t.clientWidth||drag||run)return;const c=cards()[S.i];if(c)t.style.height=Math.ceil(c.offsetHeight)+'px'}
+const stop=()=>{cancelAnimationFrame(run);run=0};
+/* glide to card i: cards and height move together, frame by frame, and always end exactly on the edge */
+function go(i,smooth){const t=document.querySelector('#rsw .rst');if(!t)return;drag=false;stop();S.i=Math.max(0,Math.min(cards().length-1,i));dots();
+  if(!smooth||calm()){slide(S.i*step(t));fit();return}
+  const x0=at(t),h0=t.getBoundingClientRect().height,c=cards()[S.i],t0=performance.now();
+  const tick=now=>{const k=Math.min(1,Math.max(0,(now-t0)/280)),q=1-Math.pow(1-k,3);
+    if(k===1||!t.isConnected){run=0;slide(S.i*step(t));fit();return}
+    slide(x0+(S.i*step(t)-x0)*q);t.style.height=h0+(Math.ceil(c.offsetHeight)-h0)*q+'px';run=requestAnimationFrame(tick)};
+  run=requestAnimationFrame(tick)}
 /* finger: decide sideways or up-and-down in the first few pixels; up-and-down stays a normal page scroll */
 function swipe(t){let f=null;
   t.addEventListener('touchstart',e=>{if(e.touches.length>1){if(f&&f.on)go(S.i,true);f=null;return}
     const p=e.touches[0];f={x:p.clientX,y:p.clientY,on:false,h:[]};if(e.target.closest&&e.target.closest('input,select,textarea'))f=null},{passive:true});
   t.addEventListener('touchmove',e=>{if(!f)return;const p=e.touches[0],dx=p.clientX-f.x,dy=p.clientY-f.y;
     if(!f.on){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;if(Math.abs(dy)>=Math.abs(dx)){f=null;return}
-      f.on=true;f.from=at(t);f.x0=p.clientX;drag=true;ease(t,false)}
+      f.on=true;f.from=at(t);f.x0=p.clientX;drag=true;stop()}
     if(e.cancelable)e.preventDefault();
     const w=step(t),n=cards().length-1,lo=Math.max(0,S.i-1)*w,hi=Math.min(n,S.i+1)*w;let x=f.from-(p.clientX-f.x0);
     if(x<lo)x=lo+(x-lo)*.25;if(x>hi)x=hi+(x-hi)*.25;slide(x);
@@ -59,7 +66,7 @@ function sync(){const c=document.querySelector('#rsw .rsc[data-c="chart"]');if(!
     if(was!==c.hidden){if(S.i>=cards().length)S.i=cards().length-1;go(S.i)}}
   dots();fit()}
 function mount(){const t=document.querySelector('#rsw .rst');if(!t)return;
-  drag=false;swipe(t);
+  drag=false;stop();swipe(t);
   if(RO)RO.disconnect();if(window.ResizeObserver){let w=t.clientWidth;RO=new ResizeObserver(()=>{if(t.clientWidth!==w){w=t.clientWidth;go(S.i)}else fit()});t.querySelectorAll('.rsc').forEach(c=>RO.observe(c));RO.observe(t)}
   sync();go(S.i)}
 /* small sim. s: score(line) gives {over,under,push}, plus proj, med, n and lab. It never re-runs when the line moves, it re-counts. */

@@ -86,7 +86,6 @@
 /* swipe cards under the graph (RJ, Dec 23, idea 3). Goes with swipecards.js */
 #rsw{margin:10px 0}
 .rst{position:relative;display:flex;gap:10px;align-items:flex-start;overflow:hidden;touch-action:pan-y pinch-zoom}
-.rst.ez{transition:height .3s ease-out}.rst.ez .rsc{transition:transform .3s cubic-bezier(.2,.8,.3,1)}
 .rst:focus-visible{outline:2px solid #39ff88;outline-offset:2px;border-radius:12px}
 .rsc{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0;padding:12px;background:#0b0b0d;border:1px solid #1f1f25;border-radius:12px;font-family:Inter,sans-serif}
 .rsh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 14px/20px Inter,sans-serif;color:#fff}
