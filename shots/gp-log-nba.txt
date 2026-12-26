@@ -1,7 +1,7 @@
 nba 1366 games 8 all count 77 label All games
-nba 1366 each game alone 12+7+9+8+8+11+9+13 = 77 vs all 77 after unticking all 77
 nba 360 games 8 all count 77 label All games
 nba 390 games 8 all count 77 label All games
+nba 1366 each game alone 12+7+9+8+8+11+9+13 = 77 vs all 77 after unticking all 77
 nba 1366 picked POR @ WSH / DET @ CHI / MEM @ LAC count 36 want 36 OK label 3 games teams CHI,DET,LAC,MEM,POR,WSH
 nba 1366 menu {"x":280,"y":338,"b":769,"w":524,"doneOnTop":"gpk-d","scroll":false,"side":false}
 nba 1366 closed true
@@ -19,33 +19,33 @@ nba 390 each game alone 12+7+9+8+8+11+9+13 = 77 vs all 77 after unticking all 77
 nba 1366 All games 77 OK All games
 nba 1366 tap outside closes true
 nba 1366 page errors none
-nba 390 picked POR @ WSH / DET @ CHI / MEM @ LAC count 36 want 36 OK label 3 games teams CHI,DET,LAC,MEM,POR,WSH
 nba 360 picked POR @ WSH / DET @ CHI / MEM @ LAC count 36 want 36 OK label 3 games teams CHI,DET,LAC,MEM,POR,WSH
+nba 390 picked POR @ WSH / DET @ CHI / MEM @ LAC count 36 want 36 OK label 3 games teams CHI,DET,LAC,MEM,POR,WSH
+nba 360 menu {"x":0,"y":312,"b":844,"w":360,"doneOnTop":"gpk-d","scroll":false,"side":false}
+nba 360 closed true
 nba 390 menu {"x":0,"y":312,"b":844,"w":390,"doneOnTop":"gpk-d","scroll":false,"side":false}
 nba 390 closed true
 nba 390 sort changed 36 teams CHI,DET,LAC,MEM,POR,WSH
-nba 360 menu {"x":0,"y":312,"b":844,"w":360,"doneOnTop":"gpk-d","scroll":false,"side":false}
-nba 390 stat tab 2 30 label 3 games teams CHI,DET,LAC,MEM,POR,WSH
-nba 360 closed true
 nba 360 sort changed 36 teams CHI,DET,LAC,MEM,POR,WSH
-nba 390 back to tab 1 36 OK
 nba 360 stat tab 2 30 label 3 games teams CHI,DET,LAC,MEM,POR,WSH
+nba 390 stat tab 2 30 label 3 games teams CHI,DET,LAC,MEM,POR,WSH
 nba 360 back to tab 1 36 OK
-nba 390 Good filter 15 of 36 teams CHI,DET,LAC,MEM,POR,WSH
+nba 390 back to tab 1 36 OK
 nba 360 Good filter 15 of 36 teams CHI,DET,LAC,MEM,POR,WSH
-nba 390 table rows 36
-nba 390 search "an" 16 teams CHI,DET,LAC,MEM,POR,WSH
+nba 390 Good filter 15 of 36 teams CHI,DET,LAC,MEM,POR,WSH
 nba 360 table rows 36
+nba 390 table rows 36
 nba 360 search "an" 16 teams CHI,DET,LAC,MEM,POR,WSH
-nba 390 after odds redraw 36 label 3 games
+nba 390 search "an" 16 teams CHI,DET,LAC,MEM,POR,WSH
 nba 360 after odds redraw 36 label 3 games
-nba 390 player open, list hidden true
-nba 390 back: list true 36 label 3 games teams CHI,DET,LAC,MEM,POR,WSH
+nba 390 after odds redraw 36 label 3 games
 nba 360 player open, list hidden true
+nba 390 player open, list hidden true
+nba 360 back: list true 36 label 3 games teams CHI,DET,LAC,MEM,POR,WSH
+nba 360 All games 77 OK All games
+nba 390 back: list true 36 label 3 games teams CHI,DET,LAC,MEM,POR,WSH
+nba 360 tap outside closes true
+nba 360 page errors none
 nba 390 All games 77 OK All games
 nba 390 tap outside closes true
 nba 390 page errors none
-nba 360 back: list true 36 label 3 games teams CHI,DET,LAC,MEM,POR,WSH
-nba 360 All games 77 OK All games
-nba 360 tap outside closes true
-nba 360 page errors none

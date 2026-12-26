@@ -1,56 +1,56 @@
-nba chromium 360 cards 3 {"on":0,"off":0,"cut":0,"h":160,"card":160,"y":523,"x":0,"below":460}
 nba chromium 390 cards 3 {"on":0,"off":0,"cut":0,"h":160,"card":160,"y":528,"x":0,"below":460}
-nba chromium 360 OK   hard flick left {"from":0,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 cards 3 {"on":0,"off":0,"cut":0,"h":160,"card":160,"y":523,"x":0,"below":460}
 nba chromium 390 OK   hard flick left {"from":0,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   hard flick left {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   hard flick left {"from":0,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   hard flick left {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   hard flick left {"from":2,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   hard flick left {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   hard flick left {"from":2,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 360 OK   hard flick left {"from":2,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   hard flick left {"from":2,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   hard flick right {"from":2,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   hard flick left {"from":2,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   hard flick right {"from":2,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   hard flick right {"from":1,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   hard flick right {"from":2,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 cards 3 {"on":0,"off":0,"cut":0,"h":160,"card":160,"y":527,"x":0,"below":460}
 nba chromium 390 OK   hard flick right {"from":1,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   hard flick right {"from":0,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   hard flick right {"from":1,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   hard flick left {"from":0,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   hard flick right {"from":0,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 360 OK   hard flick right {"from":0,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   hard flick left {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   hard flick right {"from":0,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   hard flick right {"from":0,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   hard flick left {"from":2,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   slow long left {"from":0,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba webkit 390 OK   hard flick left {"from":2,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   slow long left {"from":0,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba webkit 390 OK   hard flick left {"from":2,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   slow long left {"from":0,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   hard flick right {"from":2,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   short slow left (goes back) {"from":1,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   short slow left (goes back) {"from":1,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   hard flick right {"from":1,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   short slow left (goes back) {"from":1,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   hard flick right {"from":0,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   slow right {"from":1,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   slow right {"from":1,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   slow right {"from":1,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   hard flick right {"from":0,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   two quick flicks {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":false,"mono":true,"pageY":0}
 nba chromium 390 OK   two quick flicks {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":false,"mono":true,"pageY":0}
+nba chromium 360 OK   two quick flicks {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":false,"mono":true,"pageY":0}
 nba webkit 390 OK   slow long left {"from":0,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   one back {"from":2,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   one back {"from":2,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
+nba chromium 360 OK   one back {"from":2,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   short slow left (goes back) {"from":1,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   up swipe scrolls the page, card kept 523 597
 nba chromium 390 OK   up swipe scrolls the page, card kept 528 602
-nba chromium 360 OK   dot {"on":0,"off":0,"cut":0,"h":160,"card":160,"y":597,"x":0,"below":386}
+nba chromium 360 OK   up swipe scrolls the page, card kept 523 597
 nba chromium 390 OK   dot {"on":0,"off":0,"cut":0,"h":160,"card":160,"y":602,"x":0,"below":386}
+nba chromium 360 OK   dot {"on":0,"off":0,"cut":0,"h":160,"card":160,"y":597,"x":0,"below":386}
 nba webkit 390 OK   slow right {"from":1,"to":0,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
-nba chromium 360 OK   resize keeps card {"on":1,"off":0,"cut":0,"h":142,"card":142,"y":597,"x":0,"below":368}
-nba webkit 390 OK   two quick flicks {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba chromium 390 OK   resize keeps card {"on":1,"off":0,"cut":0,"h":142,"card":142,"y":602,"x":0,"below":368}
-nba chromium 360 OK   after L5 redraw {"on":1,"off":0,"cut":0,"h":142,"card":142,"y":578,"x":0,"below":368}
+nba webkit 390 OK   two quick flicks {"from":1,"to":2,"off":0,"cut":0,"fits":true,"still":false,"mono":true,"pageY":0}
 nba chromium 390 OK   after L5 redraw {"on":1,"off":0,"cut":0,"h":142,"card":142,"y":602,"x":0,"below":368}
-nba chromium 360 OK   arrow key 0
-nba chromium 360 page errors none
+nba chromium 360 OK   resize keeps card {"on":1,"off":0,"cut":0,"h":142,"card":142,"y":597,"x":0,"below":368}
+nba chromium 360 OK   after L5 redraw {"on":1,"off":0,"cut":0,"h":142,"card":142,"y":578,"x":0,"below":368}
 nba chromium 390 OK   arrow key 0
 nba chromium 390 page errors none
+nba chromium 360 OK   arrow key 0
+nba chromium 360 page errors none
 nba webkit 390 OK   one back {"from":2,"to":1,"off":0,"cut":0,"fits":true,"still":true,"mono":true,"pageY":0}
 nba webkit 390 OK   dot {"on":0,"off":0,"cut":0,"h":160,"card":160,"y":527,"x":0,"below":460}
 nba webkit 390 OK   resize keeps card {"on":1,"off":0,"cut":0,"h":142,"card":142,"y":527,"x":0,"below":442}
