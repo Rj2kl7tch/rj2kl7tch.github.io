@@ -4930,14 +4930,18 @@ function legPrice(l,i){if(l.oddsUser&&isFinite(l.odds)&&Math.abs(l.odds)>=100)re
   return{a:-110,src:'default'}}
 function renderParlay(){const box=$('parout');
   if(!PAR.legs.length){box.innerHTML='<div class="empty">No picks yet. Tap the ☆ on any player card (NBA or NFL) to save him here. His side is set to the model\'s lean, and you can flip it.</div>';return}
-  const infos=PAR.legs.map(l=>({l,i:legInfo(l)})).filter(x=>x.i);
+  /* a saved pick whose team isn't on the slate stays listed (and removable) instead of being hidden */
+  const all=PAR.legs.map((l,n)=>{let i=null;try{i=legInfo(l)}catch(e){}return{l,n,i}}),infos=all.filter(x=>x.i),
+    offH=all.filter(x=>!x.i).map(({l,n})=>{const[t,nm]=l.id.split('|'),mk=((l.sp==='nhl'?window.NHLH.M:l.sp==='nfl'?M:{})[l.m]||{}).l||NH.SHORT[l.m]||l.m;return`<div class="leg paroff"><div class="legh"><div class="who"><b>${esc(nm)}</b><span>${esc(t)} · ${esc(l.side)} ${l.line} ${esc(mk)} · ${l.sp.toUpperCase()}</span><br><span>Not on the current slate, so not counted.</span></div><button class="x" type="button" data-rm="${n}" aria-label="Remove">✕</button></div></div>`}).join('');
+  const wireRm=()=>box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{PAR.legs.splice(+b.dataset.rm,1);parSaveRefresh();renderParlay()});
+  if(!infos.length){box.innerHTML=offH;wireRm();return}
   const probs=infos.map(x=>legProb(x.l,x.i));
   const comb=1,pHit=probs.reduce((a,b)=>a*b,1);const pr=infos.map(x=>legPrice(x.l,x.i)),dTot=pr.reduce((t,x)=>t*dec2(x.a),1),stk=PS.stake>0?PS.stake:0,toWin=stk*(dTot-1);
   const games={};infos.forEach(x=>{const k=[x.i.t,x.i.opp].sort().join('@');games[k]=(games[k]||0)+1});const sgp=Object.values(games).some(v=>v>1);
   const wi=probs.indexOf(Math.min(...probs));const sig=JSON.stringify([infos.map(x=>[x.l.k,x.l.side,x.l.line]),PS.corr]);if(PS.res&&PS.res.sig!==sig)PS.res=null;const pUse=PS.res?PS.res.pAll:pHit,gr=gradeCalc(probs,pUse,comb);
-  box.innerHTML=infos.map(({l,i},ix)=>`<div class="leg"><div class="legh"><span class="av" data-pk="${l.sp}|${i.P?i.P.n:''}" style="${l.sp==='nba'?NH.avs(i.P):l.sp==='nhl'?window.NHLH.avs(i.t):avs(i.t)}">${NH.initials(i.P.n)}</span><div class="who"><button type="button" class="lname" data-open="${ix}">${esc(i.P.n)} ›</button><span>${i.t} ${i.home?'vs':'@'} ${i.opp} · ${i.lab} · ${l.sp.toUpperCase()}</span></div><button class="x" type="button" data-rm="${ix}" aria-label="Remove">✕</button></div>
-   <div class="legc"><div class="segs">${['Over','Under'].map(s=>`<button type="button" class="seg${l.side===s?' on':''}" data-side="${ix}|${s}">${s}</button>`).join('')}</div><div class="lnbox"><button class="seg st" data-ld="${ix}|-1" type="button" aria-label="Lower line">−</button><span>${l.line}</span><button class="seg st" data-ld="${ix}|1" type="button" aria-label="Raise line">+</button></div><span class="pbad ${probs[ix]>=.6?'g':probs[ix]>=.45?'y':'r'}">${(probs[ix]*100).toFixed(0)}%</span></div>
-   <div class="legp"><label>Odds <input class="oin" type="text" inputmode="numeric" data-od="${ix}" value="${fa(pr[ix].a)}" aria-label="Odds for this play"></label><span class="mu">${pr[ix].book?'best price · '+esc(pr[ix].src):pr[ix].src==='edited'?'your price':'no book price at this line (edit it)'}</span><span class="lwin">$${stk} wins <b>${$$(stk*(dec2(pr[ix].a)-1))}</b></span><button type="button" class="seg bsv" data-savebet="${esc(JSON.stringify({sp:l.sp,type:'prop',player:i.P.n,stat:i.lab,side:l.side,line:String(l.line),odds:fa(pr[ix].a),book:pr[ix].book?pr[ix].src:''}))}">Save bet</button></div></div>`).join('')+
+  box.innerHTML=offH+infos.map(({l,i,n},ix)=>`<div class="leg"><div class="legh"><span class="av" data-pk="${l.sp}|${i.P?i.P.n:''}" style="${l.sp==='nba'?NH.avs(i.P):l.sp==='nhl'?window.NHLH.avs(i.t):avs(i.t)}">${NH.initials(i.P.n)}</span><div class="who"><button type="button" class="lname" data-open="${n}">${esc(i.P.n)} ›</button><span>${i.t} ${i.home?'vs':'@'} ${i.opp} · ${i.lab} · ${l.sp.toUpperCase()}</span></div><button class="x" type="button" data-rm="${n}" aria-label="Remove">✕</button></div>
+   <div class="legc"><div class="segs">${['Over','Under'].map(s=>`<button type="button" class="seg${l.side===s?' on':''}" data-side="${n}|${s}">${s}</button>`).join('')}</div><div class="lnbox"><button class="seg st" data-ld="${n}|-1" type="button" aria-label="Lower line">−</button><span>${l.line}</span><button class="seg st" data-ld="${n}|1" type="button" aria-label="Raise line">+</button></div><span class="pbad ${probs[ix]>=.6?'g':probs[ix]>=.45?'y':'r'}">${(probs[ix]*100).toFixed(0)}%</span></div>
+   <div class="legp"><label>Odds <input class="oin" type="text" inputmode="numeric" data-od="${n}" value="${fa(pr[ix].a)}" aria-label="Odds for this play"></label><span class="mu">${pr[ix].book?'best price · '+esc(pr[ix].src):pr[ix].src==='edited'?'your price':'no book price at this line (edit it)'}</span><span class="lwin">$${stk} wins <b>${$$(stk*(dec2(pr[ix].a)-1))}</b></span><button type="button" class="seg bsv" data-savebet="${esc(JSON.stringify({sp:l.sp,type:'prop',player:i.P.n,stat:i.lab,side:l.side,line:String(l.line),odds:fa(pr[ix].a),book:pr[ix].book?pr[ix].src:''}))}">Save bet</button></div></div>`).join('')+
   `<div class="simbox"><div class="evbig u"><span>${infos.length}-leg parlay · chance every leg hits</span><b>${(pUse*100).toFixed(1)}%</b><em>${PS.res?'from '+PS.res.N.toLocaleString()+' simulations':'quick estimate; run the simulation below'}</em></div>
    <div class="payb"><label class="f"><span class="fl">Amount you bet ($)</span><input id="parstake" type="text" inputmode="decimal" value="${stk}" aria-label="Amount you bet"></label>
    <div class="evgrid"><div><span>Parlay odds</span><b>${fAm(dTot)}</b></div><div><span>To win</span><b class="u">${$$(toWin)}</b></div><div><span>Total payout</span><b>${$$(stk+toWin)}</b></div></div>
@@ -4950,7 +4954,7 @@ function renderParlay(){const box=$('parout');
    <button class="btn alt" type="button" style="width:100%;margin-top:10px" data-savebet="${esc(JSON.stringify({sp:infos[0].l.sp,type:'parlay',legs:String(infos.length),desc:infos.map(x=>x.i.P.n+' '+x.l.side+' '+x.l.line+' '+x.i.lab).join(', ').slice(0,120),odds:fAm(dTot),amt:String(stk||10)}))}">Save this parlay to My Bets</button><div class="row2"><button class="btn alt" id="parcopy" type="button">Copy slip</button><button class="btn alt" id="parclr" type="button">Clear all</button></div><div id="parmsg" class="mu"></div>`;
   box.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const l=PAR.legs[+b.dataset.open];if(!l)return;PAR.ret=true;
     openLeg(l)});
-  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{PAR.legs.splice(+b.dataset.rm,1);parSaveRefresh();renderParlay()});
+  wireRm();
   const sk=$('parstake');if(sk)sk.onchange=()=>{const v=parseFloat(String(sk.value).replace(/[$,]/g,''));PS.stake=isFinite(v)&&v>=0?v:10;try{localStorage.setItem('parstake',PS.stake)}catch(e){}renderParlay()};
   box.querySelectorAll('[data-od]').forEach(inp=>inp.onchange=()=>{const l=PAR.legs[+inp.dataset.od];const v=parseFloat(String(inp.value).replace(/[+\s]/g,''));if(l&&isFinite(v)&&Math.abs(v)>=100){l.odds=v;l.oddsUser=true}else if(l){l.oddsUser=false}parSaveRefresh();renderParlay()});
   box.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{const[i,s]=b.dataset.side.split('|');PAR.legs[+i].side=s;parSaveRefresh();renderParlay()});
@@ -5004,7 +5008,7 @@ try{const t=localStorage.getItem(PLK);if(t){$('pltext').value=t;applyLines(t,tru
 $('plex').onclick=()=>{$('pltext').value=['James Cook, Rush Yds, 59.5','Josh Allen, Pass Yds, 244.5','CeeDee Lamb, Receptions, 6.5','Jalen Johnson, Points, 19.5','Anthony Davis, Pts+Reb+Ast, 38.5'].join('\n')};
 setHome();renderProps();renderMatch();renderTrend();
 window.SIDEFN.push(()=>{if(!D2.id||$('ndetail').hidden)return;dChart()});
-window.NFLH={gameOf,oppOf,ND,M,MK,vals,lineOf,proj,oppRank,grade,avs,legInfo,legProb,newLeg,openLeg,gradeCalc,runParlaySim,parSaveRefresh};
+window.NFLH={gameOf,oppOf,ND,M,MK,vals,lineOf,proj,oppRank,grade,avs,legInfo,legProb,newLeg,openLeg,gradeCalc,runParlaySim,parSaveRefresh,renderParlay};
 })();
 </script>
 <script>(function(){
@@ -6638,7 +6642,7 @@ window.GSIM={build,filtered,typical,SP,open(a,h,sp){sp=sp||sport();UI.g[sp]=a+'@
 <script src="data/locks.js"></script>
 <script src="sgolines.js?v=4"></script>
 <script src="graphdrag.js?v=5" defer></script><script src="propline.js?v=10"></script>
-<script src="upgrades.js?v=6"></script>
+<script src="upgrades.js?v=6"></script><script src="parsync.js?v=1"></script>
 <link rel="stylesheet" href="live.css?v=2"><script src="live.js?v=3"></script>
 <link rel="stylesheet" href="gamepick.css?v=3"><script src="gamepick.js?v=3"></script>
 <script>XT.init()</script>
