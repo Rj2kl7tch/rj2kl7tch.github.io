@@ -398,7 +398,7 @@ svg.prochart{width:100%;height:auto;display:block;overflow:visible}svg.prochart 
 
 .cvbar{display:flex;height:30px;border-radius:10px;overflow:hidden;font-size:12px;font-weight:800;margin:8px 0 6px}.cvbar i{display:flex;align-items:center;padding:0 9px;font-style:normal;white-space:nowrap;overflow:hidden}.cvbar .man{background:rgba(238,58,78,.75);color:#fff}.cvbar .zone{background:rgba(80,110,255,.75);color:#fff}
 .cvchs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cvch{background:var(--card,#141414);border:1px solid var(--line,rgba(255,255,255,.1));border-radius:10px;padding:5px 9px;font-size:12px;display:flex;flex-direction:column}.cvch.top{border-color:#5b7cff}.cvch small{opacity:.65;font-size:10px}
-.cvr{flex-wrap:wrap}.pc table tr.hl td{background:rgba(91,124,255,.14)}
+.cvr{flex-wrap:wrap}.pc table tr.hl td{background:rgba(91,124,255,.14)}.pc table tr.lu td{border-top:0;padding:0 8px 10px;text-align:left;font-size:12.5px;line-height:1.35}.pc table tr.lu td>b{font-size:12.5px;font-weight:700}.pc table tr.lu small{display:block;font-size:11px;color:var(--muted);font-weight:600}.pc table tr.lu small b{font-size:11px;font-weight:700}
 
 .cvp{margin:6px 0 12px}.cvbet{width:100%;text-align:left;margin-top:6px;border-radius:12px;padding:9px 12px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--card,#141414);color:inherit;display:flex;flex-direction:column;gap:1px;cursor:pointer;font:inherit}.cvbet span{font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.06em}.cvbet b{font-size:15px}.cvbet small{font-size:11px;opacity:.7}.cvbet.ov{border-color:#22c55e}.cvbet.ov b{color:#4ade80}.cvbet.un{border-color:#ef4444}.cvbet.un b{color:#f87171}
 
@@ -2551,6 +2551,22 @@ function rfSum(n){const v=RF&&RF.refs.r[n]&&rv(RF.refs.r[n].r5);return v?`Since 
 function rfHtml(a,x){if(!RF)return rfBad?'':'<span class="mu">Referee: loading</span>';const n=rfOf(a,x);
   if(!n)return'<div class="spr"><span>Referee<small>Usually named on Tuesday.</small></span><b class="mu">Not named yet</b></div>';
   return`<button type="button" class="rfb" data-rfgo="${esc(a+'@'+x)}"><span>Referee<small>${rfSum(n)}</small></span><b>${esc(n)} ›</b></button>`}
+/* Where each defensive back lines up and who he is most likely on: data/nfllineup.json, built by tools/nfl_lineup.py */
+let LU=null,luAt=0;
+const luKey=n=>String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\./g,'').replace(/\b(jr|sr|ii|iii|iv|v)\b/g,'').replace(/[^a-z]/g,'');
+function luLoad(){if(Date.now()-luAt<9e5)return;luAt=Date.now();fetch('data/nfllineup.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LU=d;if(location.hash==='#ndeep'&&ST.tab==='sec')render()}).catch(()=>{luAt=0})}
+const LUS={o:'outside',s:'slot',f:'safety'};
+function luRow(t,g,n){if(!LU)return'';const k=luKey(n),c=(LU.sp[t]||{})[k],G=LU.g[T(g.away)+'@'+T(g.home)],m=G&&(G.m[t]||{})[k];if(!c)return'';
+  const s=['o','s','f'].map((x,i)=>[x,c[i]]).sort((a,b)=>b[1]-a[1]),top=s[0],nx=s[1],cap=x=>x[0].toUpperCase()+x.slice(1);
+  let spot=top[1]>=90?cap(LUS[top[0]]):top[1]>=60?'Mostly '+LUS[top[0]]+', some '+LUS[nx[0]]:'Splits '+LUS[top[0]]+' and '+LUS[nx[0]];
+  if(m&&LUS[m[0]]&&m[0]!==top[0]&&top[1]>=60)spot+=' · now '+LUS[m[0]];
+  let on='';if(m){const nmz=m.slice(1).map(x=>`<b>${esc(x)}</b>`);
+    if(m[0]==='x')on=m[1]==='ir'?'On injured reserve':m[1]==='out'?'Out this game':'Not on the active roster';
+    else if(m[0]==='b')on=m[1]?'Backup, behind '+nmz[0]:'Backup';
+    else if(nmz.length)on='Most likely on '+nmz.join(' or ')+(m[0]==='f'?' (TE)':'')}
+  return`<tr class="lu"><td colspan="7"><b>${spot}</b>${on?`<small>${on}</small>`:''}</td></tr>`}
+function luNote(){if(!LU)return'';let w='';try{w=' Updated '+new Date(LU.ts).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET.'}catch(e){}
+  return`<div class="mu" style="margin-top:8px">Outside or slot is his depth chart spot on game days, counted by his snaps this season. "Most likely on" is an estimate from where the other team's receivers usually line up and who's healthy. Zone coverage and switches change it.${w}</div>`}
 window.NFLREF={of:rfOf,html:(a,x)=>`<div data-rfg="${esc(a+'@'+x)}">${rfHtml(a,x)}</div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rfgo]');if(!b)return;const i=window.NFLH.ND.games.findIndex(g=>g.away+'@'+g.home===b.dataset.rfgo);if(i<0)return;ST.gm=i;ST.ref='';ST.tab='ref';if(location.hash==='#ndeep')render();else location.hash='ndeep';scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-rfAt>9e5)rfLoad()});
@@ -2585,11 +2601,11 @@ function recTab(g){return[g.away,g.home].map(t=>{const T2=T(t),r=Object.entries(
   uu=ru.map(([n,x])=>`<tr>${nm(n)}<td>${x.c}</td><td>${x.ybc.toFixed(1)}</td><td>${x.yac.toFixed(1)}</td><td>${x.bt}</td></tr>`);
   return`<article class="pc"><div class="nm">${esc(t)} pass catchers</div><div class="mu">Targets, drops, broken tackles and passer rating when targeted</div>${tbl(['Player','Tgt','Drops','Brk tkl','Rtg'],rr)}
   <h5>${esc(t)} rushers</h5><div class="mu">Yards before contact and after contact per carry</div>${tbl(['Player','Car','Before','After','Brk tkl'],uu)}</article>`}).join('')}
-function secTab(g){return[g.away,g.home].map(t=>{const s=C.secs[T(t)],L=C.dfp[T(t)]||[];if(!s)return'';
-  const rows=L.map(x=>`<tr>${nm(x.n,x.pos)}<td>${x.tg}</td><td>${x.ypt.toFixed(1)}</td><td>${x.rt==null?'-':x.rt.toFixed(0)}</td><td>${x.adot.toFixed(1)}</td><td>${x.int}</td><td>${x.td}</td></tr>`),
+function secTab(g){luLoad();return[g.away,g.home].map(t=>{const s=C.secs[T(t)],L=C.dfp[T(t)]||[];if(!s)return'';
+  const rows=L.map(x=>`<tr>${nm(x.n,x.pos)}<td>${x.tg}</td><td>${x.ypt.toFixed(1)}</td><td>${x.rt==null?'-':x.rt.toFixed(0)}</td><td>${x.adot.toFixed(1)}</td><td>${x.int}</td><td>${x.td}</td></tr>${luRow(T(t),g,x.n)}`),
   d=s.ypt-C.lg.ypt;
   return`<article class="pc"><div class="nm">${esc(t)} secondary</div><div class="frm"><span><b>${s.ypt.toFixed(1)}</b> yds/target allowed ${oc(sgn(d)+' vs league',d<=-.4?'g':d>=.4?'r':'y')}</span><span><b>${(s.cmp/s.tg*100).toFixed(0)}%</b> completions</span><span><b>${s.rt==null?'-':s.rt.toFixed(0)}</b> rating allowed</span><span>${s.int} INT · ${s.td} TD · ${s.sk} sacks · ${s.pr} pressures</span></div>
-  <h5>Most-targeted defenders</h5><div class="mu">Each defender's coverage numbers when he was the target's man. Lower yards/target and rating is better for the defense.</div>${tbl(['Defender','Tgt','Yds/tgt','Rating','ADOT','INT','TD'],rows)}</article>`}).join('')}
+  <h5>Most-targeted defenders</h5><div class="mu">Each defender's coverage numbers when he was the target's man. Lower yards/target and rating is better for the defense.</div>${tbl(['Defender','Tgt','Yds/tgt','Rating','ADOT','INT','TD'],rows)}${luNote()}</article>`}).join('')}
 
 const WL={all:'All since 1999',r5:'Since 2022',cur:'This season'};
 const pc=(a,b)=>a+b?Math.round(a/(a+b)*100):null;
