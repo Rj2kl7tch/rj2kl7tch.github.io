@@ -35,3 +35,13 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "NFL refs $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: NFL likely matchups with the newest injuries (data/nfllineup.json)
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "lineup-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 tools/nfl_lineup.py quick
+          git add data/nfllineup.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "NFL lineup spots $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q origin main || { git rebase --abort; exit 0; }; git push -q origin HEAD:main && break; sleep 5; done
