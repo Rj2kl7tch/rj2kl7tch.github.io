@@ -1,6 +1,8 @@
 name: Site check (odds)
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -10,10 +12,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: curl -s --max-time 30 https://rjbetz-members-test.rjbetzhq.workers.dev/t-9f3k2q7x; echo; curl -s -o /dev/null -w '%{http_code}\n' https://rjbetz-members.rjbetzhq.workers.dev/api/me/parlay; curl -s -o /dev/null -w 'live %{http_code} %{redirect_url}\n' https://rjbetzhq.com/api/me/parlay | cut -c1-90
       - run: |
           npm i --no-save playwright@latest >/dev/null
           npx playwright install --with-deps chromium webkit >/dev/null
           mkdir -p shots; BROWSER=1 timeout 500 node tools/test/parsync_test.js
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots/parsync* }
+      - run: |
+          git config user.name rj-bot; git config user.email actions@users.noreply.github.com
+          git add -f shots/parsync*; git commit -qm shots; git push -q origin HEAD:parlay-sync
