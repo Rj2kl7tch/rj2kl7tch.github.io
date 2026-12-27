@@ -47,6 +47,7 @@ jobs:
           if [ -n "$NOFB" ]; then npx playwright install --with-deps webkit >/dev/null; node tools/test/nofbtn_test.js; fi
           if [ -n "$TDG" ]; then npx playwright install --with-deps webkit >/dev/null; node tools/test/tdgames_test.js; fi
           if [ -n "$FGT" ]; then npx playwright install --with-deps webkit >/dev/null; timeout 400 node tools/test/findgames_test.js; fi
+          if [ -n "$LUT" ]; then npx playwright install --with-deps webkit >/dev/null; timeout 400 node tools/test/lineup_test.js; fi
           if [ -n "$DELAY" ]; then node tools/test/delay_test.js; fi
           if [ -n "$UPG" ]; then node tools/test/upgrades_test.js; if [ -n "$UPGVW" ]; then VW=$UPGVW VH=$UPGVH DSF=1 TAG=desk- node tools/test/upgrades_test.js; fi; fi
       - name: Save shots on the branch
