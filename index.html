@@ -4344,7 +4344,7 @@ function renderProps(){
     c.querySelector('.open').onclick=()=>{window.RBMARK(ST,id);ST.detail=id;resetFlt();renderProps();window.scrollTo(0,0)}})}
 function bind(id,open){/* rebind after single-card refresh */renderPropsKeep(id,open)}
 function renderPropsKeep(id,open){const y=scrollY;renderProps();const c=[...$('plist').querySelectorAll('.pc')].find(x=>x.dataset.id===id);if(c&&open){c.classList.add('open');c.querySelector('.ph').setAttribute('aria-expanded','true')}scrollTo(0,y)}
-$('pgame').onchange=e=>{ST.game=[...e.target.selectedOptions].map(o=>o.value).join(',')||'all';ST.shown=30;renderProps()};$('psort').onchange=e=>{ST.sort=e.target.value;renderProps()};$('psearch').oninput=e=>{ST.q=e.target.value;ST.shown=30;renderProps()};
+$('pgame').onchange=e=>{const was=ST.game.split(','),now=[...e.target.selectedOptions].map(o=>o.value);/* a newly picked game clears a leftover player search */if(now.some(v=>v!=='all'&&!was.includes(v))){ST.q='';$('psearch').value=''}ST.game=now.join(',')||'all';ST.shown=30;renderProps()};$('psort').onchange=e=>{ST.sort=e.target.value;renderProps()};$('psearch').oninput=e=>{ST.q=e.target.value;ST.shown=30;renderProps()};
 /* DETAIL */
 const curD=()=>D.players.find(p=>p.t+'|'+p.n===ST.detail);
 function chartSVG(P,m,line,n){const l=logsOf(P,m,n),W=360,H=210,pt=28,pb=36,pl=6,pr=6,cw=W-pl-pr,bw=cw/l.length;
@@ -4825,7 +4825,7 @@ function runSim(){const g=ND.games[+$('sgame').value],tl=num($('stot').value),sp
 const num=s=>{const v=parseFloat(String(s).replace(/[^0-9.+\-]/g,''));return isFinite(v)?v:NaN};
 /* wire */
 $('ngame').innerHTML='<option value="all">All games</option>'+ND.games.map((g,i)=>`<option value="${i}">${g.away} @ ${g.home}</option>`).join('');
-$('ngame').onchange=e=>{NS.game=[...e.target.selectedOptions].map(o=>o.value).join(',')||'all';NS.shown=30;NS.open=null;renderProps()};
+$('ngame').onchange=e=>{const was=NS.game.split(','),now=[...e.target.selectedOptions].map(o=>o.value);/* a newly picked game clears a leftover player search */if(now.some(v=>v!=='all'&&!was.includes(v))){NS.q='';$('nsearch').value=''}NS.game=now.join(',')||'all';NS.shown=30;NS.open=null;renderProps()};
 $('nsort').innerHTML='<option value="match">Sort: Matchup</option><option value="proj">Sort: Projection</option>';
 $('nsort').onchange=e=>{NS.sort=e.target.value;renderProps()};
 $('nsearch').oninput=e=>{NS.q=e.target.value.trim().toLowerCase();NS.shown=30;renderProps()};
@@ -5204,7 +5204,7 @@ function renderMatch(){$('nhmm').innerHTML=MK.map(k=>`<button class="mk${k===MS.
   $('nhmmout').innerHTML=`<h4 class="best">Softest defenses (best matchups)</h4>${tbl(tm.slice(-6).reverse())}<h4 class="worst">Toughest defenses</h4>${tbl(tm.slice(0,6))}`}
 $('nhgame').innerHTML='<option value="all">All games</option>'+HD.games.map((g,i)=>`<option value="${i}">${g.away} @ ${g.home}</option>`).join('');
 $('nhsort').innerHTML='<option value="match">Sort: Matchup</option><option value="proj">Sort: Projection</option>';
-$('nhgame').onchange=e=>{NS.game=[...e.target.selectedOptions].map(o=>o.value).join(',')||'all';NS.shown=30;NS.open=null;renderProps()};$('nhsort').onchange=e=>{NS.sort=e.target.value;renderProps()};
+$('nhgame').onchange=e=>{const was=NS.game.split(','),now=[...e.target.selectedOptions].map(o=>o.value);/* a newly picked game clears a leftover player search */if(now.some(v=>v!=='all'&&!was.includes(v))){NS.q='';$('nhsearch').value=''}NS.game=now.join(',')||'all';NS.shown=30;NS.open=null;renderProps()};$('nhsort').onchange=e=>{NS.sort=e.target.value;renderProps()};
 $('nhsearch').oninput=e=>{NS.q=e.target.value.trim().toLowerCase();NS.shown=30;renderProps()};$('nhmore').onclick=()=>{NS.shown+=30;renderProps()};
 setHome();renderProps();renderMatch();
 const PMIN={sog:2,pts:.6,g:.35,a:.45,hits:1.5,blk:1};
