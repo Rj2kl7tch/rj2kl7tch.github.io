@@ -1,5 +1,3 @@
 TARGETS=none
 SCT=1
-GPICK=1
-GPS="nba nfl nhl"
 SITEREF=search-clear

@@ -3,7 +3,7 @@ const cp=require('child_process');const {chromium,webkit}=require('playwright');
 const roots={};for(const r of [...new Set([REF,'main'])]){roots[r]='/tmp/site-sc-'+r;cp.execFileSync('git',['clone','-q','--depth','1','-b',r,'https://github.com/Rj2kl7tch/rj2kl7tch.github.io.git',roots[r]])}
 const C=[['nba','props','plist','pgame','psort','psearch','pcount'],['nfl','nprops','nlist','ngame','nsort','nsearch','ncount'],['nhl','nhprops','nhlist','nhgame','nhsort','nhsearch','nhcount']];
 (async()=>{const br={w:await webkit.launch(),c:await chromium.launch()};const jobs=[];
- for(const ref of Object.keys(roots))for(const [sp,hash,list,sid,sort,srch,cnt] of C)for(const w of ref===REF?[390,1366]:[390])jobs.push((async()=>{const T=[ref,sp,w].join(' '),ph=w<1000,errs=[],root=roots[ref];const ok=(n,c,...x)=>L(T,c?'OK  ':'FAIL',n,...x);
+ for(const ref of Object.keys(roots))for(const [sp,hash,list,sid,sort,srch,cnt] of C)for(const w of ref===REF?[390,1366]:[390])if(!process.env.SCSP||sp===process.env.SCSP)jobs.push((async()=>{const T=[ref,sp,w].join(' '),ph=w<1000,errs=[],root=roots[ref];const ok=(n,c,...x)=>L(T,c?'OK  ':'FAIL',n,...x);
   try{const ctx=await br[ph?'w':'c'].newContext({viewport:{width:w,height:ph?844:900},deviceScaleFactor:ph?2:1,isMobile:ph,hasTouch:ph,serviceWorkers:'block'});ctx.setDefaultTimeout(8000);
   await ctx.route('https://rjbetzhq.com/**',async r=>{const u=new URL(r.request().url());if(u.pathname.startsWith('/api/'))return r.fulfill({status:503,contentType:'application/json',body:'{"ok":false}'});
    const f=root+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});const ct=f.endsWith('.js')?'application/javascript':f.endsWith('.json')?'application/json':f.endsWith('.css')?'text/css':'text/html';return r.fulfill({status:200,contentType:ct,body:fs.readFileSync(f)})});
@@ -16,6 +16,7 @@ const C=[['nba','props','plist','pgame','psort','psearch','pcount'],['nfl','npro
   const first=()=>p.evaluate(l=>document.querySelector('#'+l+' article.pc').dataset.id.split('|').sort((a,b)=>b.length-a.length)[0],list);
   const ng=await p.evaluate(i=>document.getElementById(i).options.length-1,sid),all=await N(),solo=[];
   for(let i=0;i<ng;i++){await menu(i);solo.push([await N(),i,await N()?await p.evaluate(l=>document.querySelector('#'+l+' article.pc .nm').textContent.trim(),list):'']);await menu(i)}
+  if(ng===1){L(T,'one game only, all',all);await type('Paul');ok('leftover name hides everyone',(await N())===0,await N());await menu(0);ok('picking the game clears it',(await Q())===''&&(await N())===solo[0][0],`box="${await Q()}" count=${await N()}`);if(ph)await p.screenshot({path:`${OUT}/sc-${ref}-${sp}.png`});await ctx.close();L(T,errs.length?'FAIL':'OK  ','page errors',errs.join(' | ')||'none');return}
   const [A,B]=solo.slice().sort((a,b)=>b[0]-a[0]);
   await p.evaluate(()=>scrollTo(0,0));
   // a real name from game B's list, found through the card itself
@@ -38,4 +39,4 @@ const C=[['nba','props','plist','pgame','psort','psearch','pcount'],['nfl','npro
   const side=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);ok('no sideways scroll',!side)}
   await ctx.close()}catch(e){L(T,'FAIL CRASH',e.message.slice(0,400))}
   L(T,errs.length?'FAIL':'OK  ','page errors',errs.length?[...new Set(errs)].join(' | '):'none')})());await Promise.all(jobs);
- fs.writeFileSync(OUT+'/sc-log.txt',log.join('\n'));await br.w.close();await br.c.close()})();
+ fs.writeFileSync(OUT+'/sc-log'+(process.env.SCTAG||'')+'.txt',log.join('\n'));await br.w.close();await br.c.close()})();
