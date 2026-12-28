@@ -45,6 +45,7 @@ jobs:
           if [ -n "$MUF" ]; then node tools/test/mufilter_test.js; fi
           if [ -n "$GPICK" ]; then npx playwright install --with-deps webkit >/dev/null; for g in ${GPS:-nba nfl nhl}; do GP=$g timeout 240 node tools/test/games_test.js & [ -n "$GPS" ] || GP=$g timeout 240 node tools/test/swipe1_test.js & done; wait; fi
           if [ -n "$NOFB" ]; then npx playwright install --with-deps webkit >/dev/null; node tools/test/nofbtn_test.js; fi
+          if [ -n "$SCT" ]; then npx playwright install --with-deps webkit >/dev/null; timeout 300 node tools/test/srchclear_test.js; fi
           if [ -n "$TDG" ]; then npx playwright install --with-deps webkit >/dev/null; node tools/test/tdgames_test.js; fi
           if [ -n "$FGT" ]; then npx playwright install --with-deps webkit >/dev/null; timeout 400 node tools/test/findgames_test.js; fi
           if [ -n "$LUT" ]; then npx playwright install --with-deps webkit >/dev/null; timeout 400 node tools/test/lineup_test.js; fi
