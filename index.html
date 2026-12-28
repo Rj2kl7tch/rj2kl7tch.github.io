@@ -4825,7 +4825,7 @@ function runSim(){const g=ND.games[+$('sgame').value],tl=num($('stot').value),sp
 const num=s=>{const v=parseFloat(String(s).replace(/[^0-9.+\-]/g,''));return isFinite(v)?v:NaN};
 /* wire */
 $('ngame').innerHTML='<option value="all">All games</option>'+ND.games.map((g,i)=>`<option value="${i}">${g.away} @ ${g.home}</option>`).join('');
-$('ngame').onchange=e=>{NS.game=[...e.target.selectedOptions].map(o=>o.value).join(',')||'all';NS.shown=30;NS.open=null;renderProps()};
+$('ngame').onchange=e=>{const was=NS.game.split(','),now=[...e.target.selectedOptions].map(o=>o.value);/* a newly picked game clears a leftover player search */if(now.some(v=>v!=='all'&&!was.includes(v))){NS.q='';$('nsearch').value=''}NS.game=now.join(',')||'all';NS.shown=30;NS.open=null;renderProps()};
 $('nsort').innerHTML='<option value="match">Sort: Matchup</option><option value="proj">Sort: Projection</option>';
 $('nsort').onchange=e=>{NS.sort=e.target.value;renderProps()};
 $('nsearch').oninput=e=>{NS.q=e.target.value.trim().toLowerCase();NS.shown=30;renderProps()};
