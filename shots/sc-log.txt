@@ -1,0 +1,66 @@
+search-clear nfl 1366 FAIL CRASH Cannot read properties of undefined (reading '1')
+search-clear nfl 1366 OK   page errors none
+search-clear nfl 390 FAIL CRASH Cannot read properties of undefined (reading '1')
+search-clear nfl 390 OK   page errors none
+main nfl 390 FAIL CRASH Cannot read properties of undefined (reading '1')
+main nfl 390 OK   page errors none
+search-clear nba 1366 games 4 all 51 A 15/1/Neemias Queta B 14/0/Immanuel Quickley names Neemias Queta | Immanuel Quickley
+search-clear nba 1366 OK   name typed with all games 1
+search-clear nba 1366 OK   new game clears it, game shows box="" count=14 want 14
+search-clear nba 1366 OK   typing after picking searches inside the game 1
+search-clear nba 1366 OK   name from the other game finds nobody here 0
+search-clear nhl 1366 games 7 all 115 A 20/3/C. McDavid B 17/1/L. Raymond names C. McDavid | L. Raymond
+search-clear nhl 1366 OK   name typed with all games 1
+search-clear nba 1366 OK   odds refresh keeps the typing box="Immanuel Quickley"
+search-clear nba 1366 OK   sort keeps it
+search-clear nhl 1366 OK   new game clears it, game shows box="" count=17 want 17
+search-clear nba 1366 OK   adding a 2nd game clears it 29 want 29
+search-clear nhl 1366 OK   typing after picking searches inside the game 1
+search-clear nhl 1366 OK   name from the other game finds nobody here 0
+search-clear nba 1366 OK   unticking a game keeps it 1
+search-clear nba 1366 OK   All games keeps it 1
+main nba 390 games 4 all 51 A 15/1/Neemias Queta B 14/0/Immanuel Quickley names Neemias Queta | Immanuel Quickley
+search-clear nba 1366 OK   back to everyone 51
+search-clear nba 1366 OK   no sideways scroll
+search-clear nba 1366 OK   page errors none
+search-clear nhl 1366 OK   odds refresh keeps the typing box="L. Raymond"
+main nba 390 OK   name typed with all games 1
+search-clear nhl 1366 OK   sort keeps it
+search-clear nba 390 games 4 all 51 A 15/1/Neemias Queta B 14/0/Immanuel Quickley names Neemias Queta | Immanuel Quickley
+search-clear nhl 1366 OK   adding a 2nd game clears it 37 want 37
+main nba 390 FAIL new game clears it, game shows box="Neemias Queta" count=0 want 14
+search-clear nba 390 OK   name typed with all games 1
+main nba 390 OK   page errors none
+search-clear nhl 1366 OK   unticking a game keeps it 1
+search-clear nhl 1366 OK   All games keeps it 1
+search-clear nhl 1366 OK   back to everyone 115
+search-clear nhl 1366 OK   no sideways scroll
+search-clear nhl 1366 OK   page errors none
+search-clear nba 390 OK   new game clears it, game shows box="" count=14 want 14
+search-clear nba 390 OK   typing after picking searches inside the game 1
+search-clear nba 390 OK   name from the other game finds nobody here 0
+main nhl 390 games 7 all 115 A 20/3/C. McDavid B 17/1/L. Raymond names C. McDavid | L. Raymond
+search-clear nhl 390 games 7 all 115 A 20/3/C. McDavid B 17/1/L. Raymond names C. McDavid | L. Raymond
+search-clear nba 390 OK   odds refresh keeps the typing box="Immanuel Quickley"
+search-clear nba 390 OK   sort keeps it
+main nhl 390 OK   name typed with all games 1
+search-clear nhl 390 OK   name typed with all games 1
+search-clear nba 390 OK   adding a 2nd game clears it 29 want 29
+main nhl 390 FAIL new game clears it, game shows box="C. McDavid" count=0 want 17
+main nhl 390 OK   page errors none
+search-clear nhl 390 OK   new game clears it, game shows box="" count=17 want 17
+search-clear nba 390 OK   unticking a game keeps it 1
+search-clear nba 390 OK   All games keeps it 1
+search-clear nhl 390 OK   typing after picking searches inside the game 1
+search-clear nba 390 OK   back to everyone 51
+search-clear nba 390 OK   no sideways scroll
+search-clear nba 390 OK   page errors none
+search-clear nhl 390 OK   name from the other game finds nobody here 0
+search-clear nhl 390 OK   odds refresh keeps the typing box="L. Raymond"
+search-clear nhl 390 OK   sort keeps it
+search-clear nhl 390 OK   adding a 2nd game clears it 37 want 37
+search-clear nhl 390 OK   unticking a game keeps it 1
+search-clear nhl 390 OK   All games keeps it 1
+search-clear nhl 390 OK   back to everyone 115
+search-clear nhl 390 OK   no sideways scroll
+search-clear nhl 390 OK   page errors none
