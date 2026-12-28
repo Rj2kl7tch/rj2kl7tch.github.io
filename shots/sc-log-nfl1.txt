@@ -1,0 +1,12 @@
+search-clear nfl 1366 one game only, all 2
+search-clear nfl 1366 OK   leftover name hides everyone 0
+search-clear nfl 1366 OK   picking the game clears it box="" count=2
+search-clear nfl 1366 OK   page errors none
+main nfl 390 one game only, all 2
+search-clear nfl 390 one game only, all 2
+main nfl 390 OK   leftover name hides everyone 0
+search-clear nfl 390 OK   leftover name hides everyone 0
+main nfl 390 FAIL picking the game clears it box="Paul" count=0
+search-clear nfl 390 OK   picking the game clears it box="" count=2
+main nfl 390 OK   page errors none
+search-clear nfl 390 OK   page errors none

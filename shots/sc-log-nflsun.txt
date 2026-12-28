@@ -1,0 +1,30 @@
+main nfl 390 one game only, all 2
+main nfl 390 OK   leftover name hides everyone 0
+main nfl 390 FAIL picking the game clears it box="Paul" count=0
+main nfl 390 OK   page errors none
+search-clear-nfl nfl 1366 games 12 all 16 A 2/3/Shedeur Sanders B 2/4/Malik Willis names Shedeur Sanders | Malik Willis
+search-clear-nfl nfl 1366 OK   name typed with all games 1
+search-clear-nfl nfl 1366 OK   new game clears it, game shows box="" count=2 want 2
+search-clear-nfl nfl 1366 OK   typing after picking searches inside the game 1
+search-clear-nfl nfl 1366 OK   name from the other game finds nobody here 0
+search-clear-nfl nfl 1366 OK   odds refresh keeps the typing box="Malik Willis"
+search-clear-nfl nfl 1366 OK   sort keeps it
+search-clear-nfl nfl 1366 OK   adding a 2nd game clears it 4 want 4
+search-clear-nfl nfl 390 games 12 all 16 A 2/3/Shedeur Sanders B 2/4/Malik Willis names Shedeur Sanders | Malik Willis
+search-clear-nfl nfl 390 OK   name typed with all games 1
+search-clear-nfl nfl 1366 OK   unticking a game keeps it 1
+search-clear-nfl nfl 1366 OK   All games keeps it 1
+search-clear-nfl nfl 1366 OK   back to everyone 16
+search-clear-nfl nfl 1366 OK   no sideways scroll
+search-clear-nfl nfl 1366 OK   page errors none
+search-clear-nfl nfl 390 OK   new game clears it, game shows box="" count=2 want 2
+search-clear-nfl nfl 390 OK   typing after picking searches inside the game 1
+search-clear-nfl nfl 390 OK   name from the other game finds nobody here 0
+search-clear-nfl nfl 390 OK   odds refresh keeps the typing box="Malik Willis"
+search-clear-nfl nfl 390 OK   sort keeps it
+search-clear-nfl nfl 390 OK   adding a 2nd game clears it 4 want 4
+search-clear-nfl nfl 390 OK   unticking a game keeps it 1
+search-clear-nfl nfl 390 OK   All games keeps it 1
+search-clear-nfl nfl 390 OK   back to everyone 16
+search-clear-nfl nfl 390 OK   no sideways scroll
+search-clear-nfl nfl 390 OK   page errors none
