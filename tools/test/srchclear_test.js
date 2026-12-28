@@ -1,6 +1,6 @@
 // Picking a new game clears a leftover player search (Dec 28): iPhone WebKit 390 + laptop Chromium 1366, NBA/NFL/NHL. Live main is run too, to show the old problem.
 const cp=require('child_process');const {chromium,webkit}=require('playwright');const fs=require('fs');const REF=process.env.SITEREF||'main',OUT=process.cwd()+'/shots';const log=[];const L=(...a)=>{const s=a.join(' ');console.log(s);log.push(s)};
-const roots={};for(const r of [...new Set([REF,'main'])]){roots[r]='/tmp/site-sc-'+r;cp.execFileSync('git',['clone','-q','--depth','1','-b',r,'https://github.com/Rj2kl7tch/rj2kl7tch.github.io.git',roots[r]])}
+const roots={};for(const r of [...new Set([REF,'main'])]){roots[r]='/tmp/site-sc'+(process.env.SCTAG||'')+'-'+r;cp.execFileSync('git',['clone','-q','--depth','1','-b',r,'https://github.com/Rj2kl7tch/rj2kl7tch.github.io.git',roots[r]])}
 const C=[['nba','props','plist','pgame','psort','psearch','pcount'],['nfl','nprops','nlist','ngame','nsort','nsearch','ncount'],['nhl','nhprops','nhlist','nhgame','nhsort','nhsearch','nhcount']];
 (async()=>{const br={w:await webkit.launch(),c:await chromium.launch()};const jobs=[];
  for(const ref of Object.keys(roots))for(const [sp,hash,list,sid,sort,srch,cnt] of C)for(const w of ref===REF?[390,1366]:[390])if(!process.env.SCSP||sp===process.env.SCSP)jobs.push((async()=>{const T=[ref,sp,w].join(' '),ph=w<1000,errs=[],root=roots[ref];const ok=(n,c,...x)=>L(T,c?'OK  ':'FAIL',n,...x);
