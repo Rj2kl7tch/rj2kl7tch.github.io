@@ -1,11 +1,5 @@
-# 2026-12-28 15:03 ET odds refresh
-✅ 6/6 NHL: A. Panarin Over 0.5 Assists -138 Kalshi · 69% hit · ROI +19% · 9:30 PM
-✅ 6/6 NHL: A. Kempe Over 0.5 Points -194 Kalshi · 75% hit · ROI +14% · 9:30 PM
-✅ 6/6 NHL: L. Draisaitl Over 0.5 Assists -127 Kalshi · 60% hit · ROI +7% · 7:00 PM
-✅ 7/7 NBA: Derrick White Over 14.5 Points -104 Kalshi · 52% hit · ROI +1% · 8:00 PM
-✅ 7/7 NBA: Jayson Tatum Over 3.5 Threes +133 Kalshi · 43% hit · ROI +0% · 8:00 PM
-🥅 Goalie switch: VGK now Carter Hart (was Adin Hill, Confirmed)
-🥅 Goalie switch: MIN now Filip Gustavsson (was Jesper Wallstedt, Confirmed)
-🥅 Goalie switch: FLA now Akira Schmid (was Jacob Markstrom, Confirmed)
-🥅 Goalie switch: VAN now Kevin Lankinen (was Leevi Merilainen, Confirmed)
-☑️ 6/7 NBA: Brandon Williams Under 3.5 Assists -163 Kalshi · 72% hit · ROI +17% · 9:00 PM · missing: Supporting cast
+# 2026-12-28 18:02 ET odds refresh
+🥅 Confirmed: CAR Pyotr Kochetkov, WSH Logan Thompson, BUF Colten Ellis
+☑️ 5/6 NFL: Sam LaPorta Under 4.5 Receptions -122 Kalshi · 61% hit · ROI +12% · 8:15 PM · missing: Matchup
+☑️ 6/7 NBA: Jordan Walsh Over 4.5 Points -138 Kalshi · 64% hit · ROI +11% · 8:00 PM · missing: Role
+☑️ 6/7 NBA: Brandin Podziemski Under 5.5 Assists -178 Kalshi · 69% hit · ROI +8% · 9:00 PM · missing: Supporting cast
