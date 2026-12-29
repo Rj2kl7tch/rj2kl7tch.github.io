@@ -1,6 +1,11 @@
-# 2026-12-29 00:02 ET odds refresh
-🥅 Goalie switch: NSH now Justus Annunen (was Juuse Saros, Confirmed)
-🥅 Confirmed: TBL Andrei Vasilevskiy, LAK Anton Forsberg
-☑️ 6/7 NBA: LaMelo Ball Over 1.5 Threes +133 Kalshi · 62% hit · ROI +44% · 10:30 PM · missing: Matchup
-☑️ 6/7 NBA: Jaden McDaniels Under 24.5 Points -138 Kalshi · 72% hit · ROI +23% · 10:30 PM · missing: Matchup
-☑️ 6/7 NBA: Trey Lyles Over 0.5 Threes -113 Kalshi · 65% hit · ROI +22% · 10:30 PM · missing: Role
+# 2026-12-29 15:02 ET odds refresh
+✅ 7/7 NBA: Desmond Bane Under 3.5 Rebounds -113 Kalshi · 58% hit · ROI +9% · 7:00 PM
+✅ 7/7 NBA: Stephon Castle Under 5.5 Rebounds -170 Kalshi · 67% hit · ROI +6% · 8:00 PM
+✅ 6/6 NHL: W. Smith Over 0.5 Points -138 Kalshi · 61% hit · ROI +5% · 8:00 PM
+✅ 6/6 NHL: M. Celebrini Over 0.5 Assists -138 Kalshi · 61% hit · ROI +5% · 8:00 PM
+✅ 7/7 NBA: Jared McCain Over 19.5 Points +127 Kalshi · 44% hit · ROI +0% · 8:00 PM
+🥅 Goalie switch: NSH now Juuse Saros (was Justus Annunen, Projected)
+🥅 Goalie switch: TBL now Dennis Hildeby (was Andrei Vasilevskiy, Confirmed)
+🥅 Goalie switch: DET now Daniil Tarasov (was Michal Postava, Projected)
+🥅 Goalie switch: CAR now Brandon Bussi (was Pyotr Kochetkov, Likely)
+🥅 Goalie switch: SJS now Eric Comrie (was Alex Nedeljkovic, Projected)
