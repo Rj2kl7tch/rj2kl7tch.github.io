@@ -1,11 +1,3 @@
-# 2026-12-29 15:02 ET odds refresh
-✅ 7/7 NBA: Desmond Bane Under 3.5 Rebounds -113 Kalshi · 58% hit · ROI +9% · 7:00 PM
-✅ 7/7 NBA: Stephon Castle Under 5.5 Rebounds -170 Kalshi · 67% hit · ROI +6% · 8:00 PM
-✅ 6/6 NHL: W. Smith Over 0.5 Points -138 Kalshi · 61% hit · ROI +5% · 8:00 PM
-✅ 6/6 NHL: M. Celebrini Over 0.5 Assists -138 Kalshi · 61% hit · ROI +5% · 8:00 PM
-✅ 7/7 NBA: Jared McCain Over 19.5 Points +127 Kalshi · 44% hit · ROI +0% · 8:00 PM
-🥅 Goalie switch: NSH now Juuse Saros (was Justus Annunen, Projected)
-🥅 Goalie switch: TBL now Dennis Hildeby (was Andrei Vasilevskiy, Confirmed)
-🥅 Goalie switch: DET now Daniil Tarasov (was Michal Postava, Projected)
-🥅 Goalie switch: CAR now Brandon Bussi (was Pyotr Kochetkov, Likely)
-🥅 Goalie switch: SJS now Eric Comrie (was Alex Nedeljkovic, Projected)
+# 2026-12-29 18:02 ET odds refresh
+🥅 Confirmed: DET Daniil Tarasov, SJS Eric Comrie
+☑️ 6/7 NBA: Aaron Nesmith Over 14.5 Points -100 Kalshi · 55% hit · ROI +10% · 7:00 PM · missing: Game total
