@@ -1,7 +1,9 @@
-# 2026-12-31 00:02 ET odds refresh
-✅ 6/6 NFL: Kyren Williams Under 19.5 Rec Yds +108 Kalshi · 56% hit · ROI +17% · 1:00 PM
-✅ 6/6 NFL: Jared Goff Over 249.5 Pass Yds -104 Kalshi · 51% hit · ROI +0% · 4:25 PM
-🥅 Confirmed: EDM Devon Levi, SEA Joey Daccord, VAN Leevi Merilainen, TOR Sergei Bobrovsky
-☑️ 6/7 NBA: Reed Sheppard Under 5.5 Assists -138 Kalshi · 76% hit · ROI +31% · 10:00 PM · missing: Matchup
-☑️ 5/6 NFL: Keon Coleman Under 29.5 Rec Yds -127 Kalshi · 65% hit · ROI +16% · 1:00 PM · missing: Supporting cast
-☑️ 5/6 NFL: Bo Nix Under 9.5 Rush Yds -178 Kalshi · 72% hit · ROI +12% · 8:20 PM · missing: Matchup
+# 2026-12-31 15:02 ET odds refresh
+✅ 6/6 NHL: M. Knies Over 0.5 Points +113 Kalshi · 55% hit · ROI +18% · 2:00 PM
+✅ 7/7 NBA: Andrew Nembhard Under 14.5 Points -186 Kalshi · 70% hit · ROI +7% · 3:00 PM
+✅ 7/7 NBA: James Harden Over 19.5 Points +104 Kalshi · 52% hit · ROI +6% · 3:00 PM
+✅ 7/7 NBA: Jared McCain Over 2.5 Threes -133 Kalshi · 59% hit · ROI +3% · 8:00 PM
+✅ 7/7 NBA: Rudy Gobert Over 11.5 Rebounds -127 Kalshi · 56% hit · ROI +0% · 4:00 PM
+🥅 Goalie switch: WSH now Charlie Lindgren (was Logan Thompson, Confirmed)
+☑️ 5/6 NHL: A. Lafrenière Over 0.5 Points -104 Kalshi · 58% hit · ROI +13% · 9:00 PM · missing: Matchup
+☑️ 5/6 NFL: George Kittle Under 59.5 Rec Yds -133 Kalshi · 63% hit · ROI +10% · 4:25 PM · missing: Supporting cast
