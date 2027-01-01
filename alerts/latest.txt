@@ -1,6 +1,10 @@
-# 2027-01-01 00:02 ET odds refresh
-✅ 6/6 NFL: Jared Goff Over 249.5 Pass Yds -100 Kalshi · 52% hit · ROI +4% · 4:25 PM
-🥅 Confirmed: WPG Stuart Skinner, NYR Joonas Korpisalo
-☑️ 5/6 NFL: Kaelon Black Under 69.5 Rush Yds +127 Kalshi · 65% hit · ROI +48% · 4:25 PM · missing: Matchup
-☑️ 5/6 NFL: Keon Coleman Under 29.5 Rec Yds -104 Kalshi · 64% hit · ROI +26% · 1:00 PM · missing: Supporting cast
-☑️ 5/6 NFL: George Kittle Under 4.5 Receptions -104 Kalshi · 62% hit · ROI +21% · 4:25 PM · missing: Supporting cast
+# 2027-01-01 15:02 ET odds refresh
+✅ 6/6 NFL: Kyren Williams Under 19.5 Rec Yds +122 Kalshi · 55% hit · ROI +22% · 1:00 PM
+✅ 7/7 NBA: Trae Young Under 19.5 Points -150 Kalshi · 66% hit · ROI +10% · 5:00 PM
+✅ 6/6 NFL: Tyler Allgeier Over 29.5 Rush Yds -138 Kalshi · 63% hit · ROI +9% · 4:05 PM
+✅ 7/7 NBA: Joel Embiid Over 7.5 Rebounds -150 Kalshi · 63% hit · ROI +5% · 8:00 PM
+✅ 7/7 NBA: Brandon Ingram Under 1.5 Threes -170 Kalshi · 65% hit · ROI +3% · 7:30 PM
+🥅 Goalie switch: PIT now Sergei Murashov (was Arturs Silovs, Likely)
+☑️ 5/6 NFL: Chris Brooks Under 19.5 Rush Yds +108 Kalshi · 63% hit · ROI +31% · 8:15 PM · missing: Matchup
+☑️ 6/7 NBA: Santi Aldama Under 5.5 Rebounds +113 Kalshi · 57% hit · ROI +22% · 8:30 PM · missing: Supporting cast
+☑️ 5/6 NFL: Tyler Higbee Under 2.5 Receptions +113 Kalshi · 55% hit · ROI +17% · 1:00 PM · missing: Matchup
